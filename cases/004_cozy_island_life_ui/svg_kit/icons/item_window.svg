@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="wood-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd994" />
+      <stop offset="52%" stop-color="#eca652" />
+      <stop offset="100%" stop-color="#c4762a" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(28.0, 28.0)" filter="url(#soft-icon-shadow)">
+    <rect x="-20.5" y="-20.5" width="41" height="41" rx="4.5" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.3" />
+    <path d="M -16,-17 L 16,-17" stroke="#fff2cc" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
+    <g fill="#9be7ff" stroke="#5a3115" stroke-width="1.8">
+      <rect x="-15" y="-15" width="13" height="13" rx="1.5" />
+      <rect x="2" y="-15" width="13" height="13" rx="1.5" />
+      <rect x="-15" y="2" width="13" height="13" rx="1.5" />
+      <rect x="2" y="2" width="13" height="13" rx="1.5" />
+    </g>
+    <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88">
+      <line x1="-12" y1="-6" x2="-6" y2="-12" />
+      <line x1="5" y1="-6" x2="11" y2="-12" />
+      <line x1="-12" y1="11" x2="-6" y2="5" />
+      <line x1="5" y1="11" x2="11" y2="5" />
+    </g>
+  </g>
+</svg>

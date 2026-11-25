@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.00 44.00" width="106.00" height="44.00">
+  <defs>
+    <linearGradient id="tab-inact" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DF8958"/>
+      <stop offset="100%" stop-color="#ECA070"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="102.00" height="38.00" rx="11" fill="#FFE6C4" opacity="0.58"/>
+  <rect x="2" y="3" width="102.00" height="37.00" rx="11" fill="url(#tab-inact)"/>
+  <line x1="12" y1="5.5" x2="94.00" y2="5.5" stroke="#B6542B" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
+  <text x="53" y="21" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="16" font-weight="700" fill="#5A210C">船只</text>
+</svg>

@@ -1,0 +1,22 @@
+Private Repository License — All Rights Reserved (私有仓库 · 保留所有权利)
+
+Copyright (c) 2026 koerye
+
+All custom additions, studio modules, `craft-studio` engines (`craft-ui-composer`,
+`craft-matgraph`, `craft-pbr-preview`, `craft-seamless`), `design_engine`,
+agent skills (`.agents/`), Chinese localization additions (`craft-i18n`), and
+archived artwork/UI cases (`cases/`) in this private repository are proprietary
+and confidential to the repository owner (`koerye`).
+
+Unauthorized viewing, copying, modification, redistribution, or commercial use
+is strictly prohibited without explicit written permission from the copyright holder.
+
+本仓库为私有工程仓库，其中全部原创工作区模块、独立引擎代码、设计引擎、Agent Skill、
+中文本地化增补与案例库美术/UI 资产版权归仓库所有者 `koerye` 所有。未经书面授权，
+严禁任何形式的查看、复制、修改、分发或商业使用。
+
+---
+Upstream Attribution Notice:
+The `photocraft/` subtree builds upon upstream PhotoCraft components governed by
+their respective licenses (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `ATTRIBUTION.md`,
+and `OFL-*.txt` font licenses retained intact in this repository).

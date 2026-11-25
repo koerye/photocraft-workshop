@@ -1,0 +1,213 @@
+{
+  "canvas_width": 960,
+  "canvas_height": 680,
+  "nine_slice": {
+    "source_size": [
+      960,
+      680
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.035416666,
+      0.05,
+      0.035416666,
+      0.05882353
+    ]
+  },
+  "components": [
+    {
+      "id": "screen_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 960.0,
+      "height": 680.0,
+      "interactive": false
+    },
+    {
+      "id": "event_notice_dialog",
+      "kind": "panel",
+      "x": 56.0,
+      "y": 52.0,
+      "width": 848.0,
+      "height": 576.0,
+      "interactive": false
+    },
+    {
+      "id": "event_body_split",
+      "kind": "row",
+      "x": 98.0,
+      "y": 133.0,
+      "width": 763.0,
+      "height": 456.0,
+      "interactive": false
+    },
+    {
+      "id": "event_nav_card",
+      "kind": "panel",
+      "x": 98.0,
+      "y": 133.0,
+      "width": 248.0,
+      "height": 456.0,
+      "interactive": false
+    },
+    {
+      "id": "ev_island_festival",
+      "kind": "list_item",
+      "x": 115.0,
+      "y": 150.0,
+      "width": 214.0,
+      "height": 98.0,
+      "interactive": true
+    },
+    {
+      "id": "ev_adventurer_rally",
+      "kind": "list_item",
+      "x": 115.0,
+      "y": 258.0,
+      "width": 214.0,
+      "height": 98.0,
+      "interactive": true
+    },
+    {
+      "id": "ev_recharge_rebate",
+      "kind": "list_item",
+      "x": 115.0,
+      "y": 366.0,
+      "width": 214.0,
+      "height": 98.0,
+      "interactive": true
+    },
+    {
+      "id": "ev_mystery_treasure",
+      "kind": "list_item",
+      "x": 115.0,
+      "y": 474.0,
+      "width": 214.0,
+      "height": 98.0,
+      "interactive": true
+    },
+    {
+      "id": "event_detail_col",
+      "kind": "column",
+      "x": 364.0,
+      "y": 133.0,
+      "width": 497.0,
+      "height": 456.0,
+      "interactive": false
+    },
+    {
+      "id": "island_festival_stage",
+      "kind": "hero_stage",
+      "x": 364.0,
+      "y": 133.0,
+      "width": 497.0,
+      "height": 266.0,
+      "interactive": false
+    },
+    {
+      "id": "event_desc_card",
+      "kind": "panel",
+      "x": 364.0,
+      "y": 413.0,
+      "width": 497.0,
+      "height": 110.0,
+      "interactive": false
+    },
+    {
+      "id": "event_desc_div",
+      "kind": "divider",
+      "x": 387.0,
+      "y": 432.0,
+      "width": 451.0,
+      "height": 14.0,
+      "interactive": false
+    },
+    {
+      "id": "event_desc_text",
+      "kind": "label",
+      "x": 387.0,
+      "y": 458.0,
+      "width": 451.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "event_time_row",
+      "kind": "row",
+      "x": 387.0,
+      "y": 487.0,
+      "width": 451.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "event_countdown",
+      "kind": "label",
+      "x": 387.0,
+      "y": 487.0,
+      "width": 347.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "event_days_badge",
+      "kind": "badge",
+      "x": 744.0,
+      "y": 487.0,
+      "width": 94.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "event_cta_row",
+      "kind": "row",
+      "x": 364.0,
+      "y": 537.0,
+      "width": 497.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_event_rules",
+      "kind": "button",
+      "x": 517.0,
+      "y": 537.0,
+      "width": 134.0,
+      "height": 52.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_go_festival",
+      "kind": "button",
+      "x": 665.0,
+      "y": 537.0,
+      "width": 196.0,
+      "height": 52.0,
+      "interactive": true
+    }
+  ]
+}

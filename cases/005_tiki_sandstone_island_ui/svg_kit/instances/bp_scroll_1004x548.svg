@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004.00 548.00" width="1004.00" height="548.00">
+  <defs>
+    <linearGradient id="papyrus-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD4A6"/>
+      <stop offset="32%" stop-color="#FBC090"/>
+      <stop offset="76%" stop-color="#F2AA78"/>
+      <stop offset="100%" stop-color="#E59360"/>
+    </linearGradient>
+    <linearGradient id="papyrus-curl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0D6"/>
+      <stop offset="55%" stop-color="#FAD0A3"/>
+      <stop offset="100%" stop-color="#D98352"/>
+    </linearGradient>
+    <linearGradient id="papyrus-top-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A3615" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#B95026" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B95026" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="papyrus-clip">
+      <path d="
+        M 26,8
+        L 978.00,8
+        Q 994.00,8 992.00,26
+        L 990.00,131.52
+        L 978.00,145.22
+        L 991.00,161.66
+        L 990.00,350.72
+        L 981.00,364.42
+        L 992.00,378.12
+        L 995.00,520.00
+        Q 998.00,538.00 980.00,538.00
+        L 24,538.00
+        Q 6,538.00 9,520.00
+        L 12,416.48
+        L 24,402.78
+        L 13,389.08
+        L 14,202.76
+        L 25,189.06
+        L 13,175.36
+        L 12,26
+        Q 10,8 26,8 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Warm drop shadow behind scroll -->
+  <path d="
+    M 28,16 L 980.00,16 Q 998.00,16 996.00,34
+    L 998.00,528.00 Q 1000.00,546.00 982.00,546.00
+    L 26,546.00 Q 8,546.00 10,528.00
+    L 12,34 Q 10,16 28,16 Z"
+    fill="#240D08" opacity="0.44"/>
+
+  <!-- Subtle curled thickness lip underneath bottom edge -->
+  <path d="
+    M 14,528.00 Q 10,544.00 28,544.00
+    L 976.00,544.00 Q 994.00,544.00 990.00,528.00 Z"
+    fill="#B8562C"/>
+
+  <!-- Main tattered papyrus body -->
+  <g clip-path="url(#papyrus-clip)">
+    <rect x="0" y="0" width="1004.00" height="548.00" fill="url(#papyrus-body)"/>
+
+    <!-- Soft organic sandy-ochre parchment aging blotches (zero mud, pure warm style match) -->
+    <ellipse cx="44" cy="98.64" rx="56" ry="34" fill="#DC8350" opacity="0.22"/>
+    <ellipse cx="962.00" cy="263.04" rx="64" ry="48" fill="#D97C4A" opacity="0.20"/>
+    <ellipse cx="64" cy="488.00" rx="76" ry="38" fill="#D47644" opacity="0.24"/>
+    <ellipse cx="932.00" cy="498.00" rx="68" ry="32" fill="#DE8452" opacity="0.20"/>
+    <ellipse cx="502.00" cy="230.16" rx="341.36" ry="142.48" fill="#FFE5C4" opacity="0.26"/>
+
+    <!-- Top cast shadow directly beneath overhanging terracotta title plaque -->
+    <rect x="0" y="8" width="1004.00" height="44" fill="url(#papyrus-top-shade)"/>
+
+    <!-- Subtle warm edge shading around left/right torn perimeter -->
+    <rect x="8" y="8" width="12" height="528.00" fill="#D87E4B" opacity="0.22"/>
+    <rect x="984.00" y="8" width="12" height="528.00" fill="#D87E4B" opacity="0.22"/>
+
+    <!-- Sunlit bottom curled papyrus fold highlight -->
+    <path d="
+      M 12,526.00
+      Q 251.00,521.00 502.00,525.00
+      Q 753.00,528.00 992.00,525.00
+      L 994.00,538.00 L 10,538.00 Z"
+      fill="url(#papyrus-curl)" opacity="0.82"/>
+    <path d="
+      M 20,527.00
+      Q 502.00,523.00 984.00,527.00"
+      fill="none" stroke="#FFF4DF" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Tiny carved tear micro-shadows near side notches -->
+    <polygon points="990.00,131.52 976.00,145.22 990.00,150.70" fill="#B6542B" opacity="0.35"/>
+    <polygon points="14,175.36 27,189.06 14,194.54" fill="#B6542B" opacity="0.35"/>
+    <polygon points="14,389.08 26,402.78 14,408.26" fill="#B6542B" opacity="0.35"/>
+  </g>
+
+  <!-- Crisp sunlit warm rim stroke along top/left edges (NO dark outline!) -->
+  <path d="M 28,9.5 L 976.00,9.5" stroke="#FFE7C8" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sq-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F47D36"/>
+      <stop offset="52%" stop-color="#DE5D23"/>
+      <stop offset="100%" stop-color="#BE4016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="{{w-8}}" height="{{h-10}}" rx="13" fill="#2A0C05" opacity="0.40"/>
+  <rect x="2" y="7" width="{{w-4}}" height="{{h-9}}" rx="13" fill="#8F280E"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-10}}" rx="13" fill="url(#sq-face)"/>
+  <line x1="12" y1="5.2" x2="{{w-12}}" y2="5.2" stroke="#FFBC6B" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="{{w-2}},{{h*0.62}} {{w-6.5}},{{h*0.68}} {{w-2}},{{h*0.74}}" fill="#8F280E" opacity="0.65"/>
+  <!-- Subtle inset catchlight + recessed terracotta stamped icon -->
+  <g transform="translate(0,1.7)" opacity="0.72" fill="#FB9552" stroke="#FB9552">
+    <rect x="{{w*0.24}}" y="{{h*0.29}}" width="{{w*0.52}}" height="{{h*0.34}}" rx="4" fill="none" stroke-width="4.2"/>
+    <path d="M {{w*0.26}},{{h*0.32}} L {{w*0.5}},{{h*0.49}} L {{w*0.74}},{{h*0.32}}" fill="none" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <g fill="#8F2910" stroke="#8F2910">
+    <rect x="{{w*0.24}}" y="{{h*0.29}}" width="{{w*0.52}}" height="{{h*0.34}}" rx="4" fill="none" stroke-width="4.2"/>
+    <path d="M {{w*0.26}},{{h*0.32}} L {{w*0.5}},{{h*0.49}} L {{w*0.74}},{{h*0.32}}" fill="none" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  
+  <circle cx="{{w-9}}" cy="10" r="8.5" fill="#9E1A1F"/>
+  <circle cx="{{w-9}}" cy="9" r="7.5" fill="#FF3B47"/>
+  <circle cx="{{w-11}}" cy="6.8" r="2.2" fill="#FFADB3" opacity="0.85"/>
+
+</svg>

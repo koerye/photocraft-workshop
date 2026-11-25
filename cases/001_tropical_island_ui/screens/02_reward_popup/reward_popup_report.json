@@ -1,0 +1,100 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "reward_dialog",
+        "text": "恭喜获得",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "reward_blue_orb",
+        "text": "x300",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_blue_orb",
+        "text": "碧海晶珠",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_star_coin",
+        "text": "x5000",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_star_coin",
+        "text": "星芒金币",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_amethyst",
+        "text": "x10",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_amethyst",
+        "text": "秘境紫晶",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "reward_caption",
+        "text": "海岛寻宝满载而归，点击领取即可存入行囊。",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_claim",
+        "text": "领取",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.233469,
+    "all_passed": true,
+    "warnings": []
+  }
+}

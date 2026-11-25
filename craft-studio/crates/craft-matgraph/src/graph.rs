@@ -1,0 +1,746 @@
+use std::collections::BTreeMap;
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+use crate::error::{MatGraphError, Result};
+
+/// Reference to an upstream node output, formatted in JSON as `"node_id"` or `"node_id.port"`.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct InputRef {
+    pub node: String,
+    pub port: Option<String>,
+}
+
+impl InputRef {
+    pub fn node(id: impl Into<String>) -> Self {
+        Self {
+            node: id.into(),
+            port: None,
+        }
+    }
+
+    pub fn port(id: impl Into<String>, port: impl Into<String>) -> Self {
+        Self {
+            node: id.into(),
+            port: Some(port.into()),
+        }
+    }
+
+    pub fn parse(s: &str) -> Self {
+        if let Some((node, port)) = s.split_once('.') {
+            Self {
+                node: node.to_string(),
+                port: Some(port.to_string()),
+            }
+        } else {
+            Self {
+                node: s.to_string(),
+                port: None,
+            }
+        }
+    }
+}
+
+impl From<&str> for InputRef {
+    fn from(s: &str) -> Self {
+        Self::parse(s)
+    }
+}
+
+impl fmt::Display for InputRef {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self.port {
+            Some(p) => write!(f, "{}.{}", self.node, p),
+            None => write!(f, "{}", self.node),
+        }
+    }
+}
+
+impl Serialize for InputRef {
+    fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
+        serializer.serialize_str(&self.to_string())
+    }
+}
+
+impl<'de> Deserialize<'de> for InputRef {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
+        let s = String::deserialize(deserializer)?;
+        Ok(Self::parse(&s))
+    }
+}
+
+/// Typed value for an exposed graph parameter.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum ParamValue {
+    Float { value: f32 },
+    Int { value: i64 },
+    Bool { value: bool },
+    Color { value: [f32; 4] },
+}
+
+/// Binds an exposed parameter to a specific node op field (dot-separated JSON path).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ParamBinding {
+    pub node_id: String,
+    /// Dot-separated field path inside the node's `op`, e.g. `"intensity"`, `"position"`, `"rgba"`.
+    pub field: String,
+    #[serde(default = "default_one")]
+    pub scale: f32,
+    #[serde(default)]
+    pub bias: f32,
+}
+
+/// High-level parameter exposed by a material graph so an AI Agent or artist can tweak mood/wear/scale in 1 call.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExposedParam {
+    #[serde(default)]
+    pub description: String,
+    #[serde(flatten)]
+    pub value: ParamValue,
+    #[serde(default)]
+    pub min: Option<f32>,
+    #[serde(default)]
+    pub max: Option<f32>,
+    #[serde(default)]
+    pub bindings: Vec<ParamBinding>,
+}
+
+/// Top-level Substance-Designer-class procedural PBR material DAG IR (human & AI-readable JSON).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MaterialGraph {
+    pub name: String,
+    #[serde(default = "default_seed")]
+    pub seed: u64,
+    #[serde(default = "default_resolution")]
+    pub resolution: u32,
+    #[serde(default)]
+    pub exposed_params: BTreeMap<String, ExposedParam>,
+    pub nodes: Vec<NodeDef>,
+    pub outputs: PbrOutputMap,
+}
+
+impl MaterialGraph {
+    pub fn from_json(json: &str) -> Result<Self> {
+        Ok(serde_json::from_str(json)?)
+    }
+
+    pub fn to_json_pretty(&self) -> Result<String> {
+        Ok(serde_json::to_string_pretty(self)?)
+    }
+
+    /// Update an exposed parameter value (validating range if `min`/`max` are set).
+    pub fn set_param(&mut self, name: &str, value: ParamValue) -> Result<()> {
+        let param = self
+            .exposed_params
+            .get_mut(name)
+            .ok_or_else(|| MatGraphError::UnknownParam(name.to_string()))?;
+        let clamped = match value {
+            ParamValue::Float { value: mut v } => {
+                if let Some(lo) = param.min {
+                    v = v.max(lo);
+                }
+                if let Some(hi) = param.max {
+                    v = v.min(hi);
+                }
+                ParamValue::Float { value: v }
+            }
+            other => other,
+        };
+        param.value = clamped;
+        Ok(())
+    }
+}
+
+/// Node definition inside `MaterialGraph`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NodeDef {
+    pub id: String,
+    pub op: NodeOp,
+    #[serde(default)]
+    pub inputs: BTreeMap<String, InputRef>,
+}
+
+impl NodeDef {
+    pub fn new(id: impl Into<String>, op: NodeOp) -> Self {
+        Self {
+            id: id.into(),
+            op,
+            inputs: BTreeMap::new(),
+        }
+    }
+
+    pub fn with_input(mut self, slot: impl Into<String>, src: impl Into<InputRef>) -> Self {
+        self.inputs.insert(slot.into(), src.into());
+        self
+    }
+}
+
+/// PBR output slot bindings for a `MaterialGraph`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PbrOutputMap {
+    pub base_color: Option<InputRef>,
+    pub height: Option<InputRef>,
+    pub normal: Option<InputRef>,
+    pub roughness: Option<InputRef>,
+    pub metallic: Option<InputRef>,
+    pub ao: Option<InputRef>,
+    pub emissive: Option<InputRef>,
+}
+
+// ---------- Node Option Enums ----------
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ShapeKind {
+    #[default]
+    Disc,
+    Square,
+    Paraboloid,
+    Bell,
+    Capsule,
+    Polygon,
+    Star,
+    Brick,
+    Wave,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum GradientKind {
+    #[default]
+    Linear,
+    Radial,
+    Axial,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum TileShape {
+    #[default]
+    Brick,
+    Square,
+    Disc,
+    Paraboloid,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ScatterBlendMode {
+    #[default]
+    Max,
+    Add,
+    Alpha,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum MultiWarpMode {
+    #[default]
+    Average,
+    Min,
+    Max,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum SlopeBlurMode {
+    #[default]
+    Blur,
+    Min,
+    Max,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum BevelCornerMode {
+    #[default]
+    Round,
+    Angular,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum BlendMode {
+    #[default]
+    Copy,
+    Add,
+    Subtract,
+    Multiply,
+    Screen,
+    Overlay,
+    Max,
+    Min,
+    SoftLight,
+    Divide,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum NormalFormat {
+    #[default]
+    Opengl,
+    Directx,
+}
+
+// ---------- Defaults ----------
+
+const fn default_seed() -> u64 {
+    42
+}
+const fn default_resolution() -> u32 {
+    512
+}
+const fn default_one() -> f32 {
+    1.0
+}
+const fn default_half() -> f32 {
+    0.5
+}
+const fn default_scale_4() -> f32 {
+    4.0
+}
+const fn default_octaves() -> u32 {
+    5
+}
+const fn default_lacunarity() -> f32 {
+    2.0
+}
+const fn default_jitter() -> f32 {
+    0.85
+}
+const fn default_shape_scale() -> f32 {
+    0.8
+}
+const fn default_sides() -> u32 {
+    6
+}
+const fn default_tile_count() -> u32 {
+    4
+}
+const fn default_gap() -> f32 {
+    0.06
+}
+const fn default_bevel_tile() -> f32 {
+    0.12
+}
+const fn default_splatter_count() -> u32 {
+    12
+}
+const fn default_splatter_radius() -> f32 {
+    0.3
+}
+const fn default_warp_intensity() -> f32 {
+    0.04
+}
+const fn default_multi_dirs() -> u32 {
+    4
+}
+const fn default_slope_samples() -> u32 {
+    12
+}
+const fn default_blur_radius() -> f32 {
+    0.01
+}
+const fn default_bevel_distance() -> f32 {
+    0.03
+}
+const fn default_edge_width() -> f32 {
+    0.015
+}
+const fn default_edge_tol() -> f32 {
+    0.08
+}
+const fn default_normal_strength() -> f32 {
+    2.5
+}
+const fn default_ao_radius() -> f32 {
+    0.04
+}
+const fn default_ao_directions() -> u32 {
+    12
+}
+const fn default_ao_steps() -> u32 {
+    8
+}
+const fn default_curv_radius() -> f32 {
+    0.012
+}
+const fn default_roughness_base() -> f32 {
+    0.55
+}
+const fn default_roughness_var() -> f32 {
+    0.25
+}
+const fn default_roughness_min() -> f32 {
+    0.08
+}
+const fn default_roughness_max() -> f32 {
+    0.96
+}
+const fn default_contrast_hb() -> f32 {
+    0.7
+}
+const fn default_detail_weight() -> f32 {
+    0.65
+}
+
+/// Complete catalog of 32 Substance-Designer-class procedural nodes (all 100% periodic on Torus).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum NodeOp {
+    // ===== Generators =====
+    /// Periodic gradient-lattice FBM / ridged multifractal noise.
+    PerlinNoise {
+        #[serde(default = "default_scale_4")]
+        scale_x: f32,
+        #[serde(default = "default_scale_4")]
+        scale_y: f32,
+        #[serde(default = "default_octaves")]
+        octaves: u32,
+        #[serde(default = "default_half")]
+        persistence: f32,
+        #[serde(default = "default_lacunarity")]
+        lacunarity: f32,
+        #[serde(default)]
+        seed: u64,
+        #[serde(default)]
+        ridged: bool,
+    },
+    /// Periodic Torus Voronoi cellular generator.
+    /// Multi-port outputs: `f1` (default), `f2_minus_f1`, `edge_distance`, `cell_id`.
+    VoronoiCells {
+        #[serde(default = "default_scale_4")]
+        scale_x: f32,
+        #[serde(default = "default_scale_4")]
+        scale_y: f32,
+        #[serde(default = "default_jitter")]
+        jitter: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Deterministic high-frequency uniform white noise.
+    WhiteNoise {
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Parametric geometric shape generator.
+    Shape {
+        #[serde(default)]
+        kind: ShapeKind,
+        #[serde(default = "default_shape_scale")]
+        scale: f32,
+        #[serde(default = "default_sides")]
+        sides: u32,
+        #[serde(default)]
+        rounding: f32,
+        #[serde(default)]
+        bevel: f32,
+    },
+    /// Periodic linear, radial, or axial gradient.
+    Gradient {
+        #[serde(default)]
+        kind: GradientKind,
+        #[serde(default)]
+        angle_deg: f32,
+        #[serde(default = "default_one")]
+        tiling: f32,
+    },
+    /// Uniform scalar grayscale buffer.
+    ConstantGray {
+        #[serde(default = "default_half")]
+        value: f32,
+    },
+    /// Uniform RGBA color buffer.
+    ConstantColor {
+        rgba: [f32; 4],
+    },
+    /// Load an external image file as a ColorBuf (resized to graph resolution).
+    BitmapInput {
+        path: String,
+    },
+    /// Live in-memory image linked from an interactive editor (e.g. PhotoCraft PS workspace),
+    /// with an optional `fallback_path` PNG for portable headless CLI / JSON evaluation.
+    LiveImage {
+        asset_id: String,
+        #[serde(default)]
+        label: String,
+        #[serde(default)]
+        fallback_path: Option<String>,
+    },
+
+    // ===== Pattern & Scatter =====
+    /// Procedural periodic brick/tile grid generator.
+    /// Multi-port outputs: `height` (default), `cell_id`, `mask`.
+    TileGenerator {
+        #[serde(default = "default_tile_count")]
+        count_x: u32,
+        #[serde(default = "default_tile_count")]
+        count_y: u32,
+        #[serde(default)]
+        offset_stagger: f32,
+        #[serde(default = "default_gap")]
+        gap_x: f32,
+        #[serde(default = "default_gap")]
+        gap_y: f32,
+        #[serde(default = "default_bevel_tile")]
+        bevel: f32,
+        #[serde(default)]
+        size_random: f32,
+        #[serde(default)]
+        pos_random: f32,
+        #[serde(default)]
+        rot_random_deg: f32,
+        #[serde(default)]
+        luma_random: f32,
+        #[serde(default)]
+        shape: TileShape,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Scatter an input `pattern` across a periodic `count_x × count_y` grid with optional
+    /// `scale_map`, `rot_map`, and `mask_map` inputs.
+    TileSampler {
+        #[serde(default = "default_tile_count")]
+        count_x: u32,
+        #[serde(default = "default_tile_count")]
+        count_y: u32,
+        #[serde(default)]
+        offset_stagger: f32,
+        #[serde(default = "default_one")]
+        scale: f32,
+        #[serde(default)]
+        size_random: f32,
+        #[serde(default)]
+        pos_random: f32,
+        #[serde(default)]
+        rot_random_deg: f32,
+        #[serde(default)]
+        luma_random: f32,
+        #[serde(default = "default_half")]
+        scale_map_strength: f32,
+        #[serde(default = "default_one")]
+        rot_map_strength: f32,
+        #[serde(default = "default_half")]
+        mask_threshold: f32,
+        #[serde(default)]
+        blend_mode: ScatterBlendMode,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Scatter an input `pattern` along circular rings (wraps periodically on Torus).
+    SplatterCircular {
+        #[serde(default = "default_splatter_count")]
+        count: u32,
+        #[serde(default = "default_splatter_radius")]
+        radius: f32,
+        #[serde(default = "default_shape_scale")]
+        scale: f32,
+        #[serde(default = "default_true")]
+        rot_align: bool,
+        #[serde(default)]
+        rot_random_deg: f32,
+        #[serde(default)]
+        size_random: f32,
+        #[serde(default)]
+        luma_random: f32,
+        #[serde(default = "default_rings")]
+        rings: u32,
+        #[serde(default)]
+        seed: u64,
+    },
+
+    // ===== Sculpt & Deform =====
+    /// Displace `source` along `angle_deg` driven by `warp` grayscale height.
+    DirectionalWarp {
+        #[serde(default = "default_warp_intensity")]
+        intensity: f32,
+        #[serde(default)]
+        angle_deg: f32,
+    },
+    /// Warp `source` along 2, 4, or 8 symmetric directions driven by `warp` map.
+    MultiDirectionalWarp {
+        #[serde(default = "default_warp_intensity")]
+        intensity: f32,
+        #[serde(default = "default_multi_dirs")]
+        directions: u32,
+        #[serde(default)]
+        mode: MultiWarpMode,
+        #[serde(default)]
+        angle_offset_deg: f32,
+    },
+    /// Advect `source` along the gradient of `slope` height map (stone chipping, rock erosion).
+    SlopeBlur {
+        #[serde(default = "default_warp_intensity")]
+        intensity: f32,
+        #[serde(default = "default_slope_samples")]
+        samples: u32,
+        #[serde(default)]
+        mode: SlopeBlurMode,
+    },
+    /// Separable periodic Torus Gaussian blur (`radius` in normalized UV units).
+    Blur {
+        #[serde(default = "default_blur_radius")]
+        radius: f32,
+    },
+    /// Periodic Torus distance-field bevel (`distance` in normalized UV units).
+    Bevel {
+        #[serde(default = "default_bevel_distance")]
+        distance: f32,
+        #[serde(default)]
+        smoothing: f32,
+        #[serde(default)]
+        corner_mode: BevelCornerMode,
+        #[serde(default = "default_half")]
+        threshold: f32,
+    },
+    /// Periodic Torus edge/outline extractor (`width` in normalized UV units).
+    EdgeDetect {
+        #[serde(default = "default_edge_width")]
+        width: f32,
+        #[serde(default)]
+        roundness: f32,
+        #[serde(default = "default_edge_tol")]
+        tolerance: f32,
+    },
+    /// Periodic Torus connected-component analyzer on a thresholded mask.
+    /// Multi-port outputs: `random_gray` (default), `gradient_x`, `gradient_y`, `random_slope`,
+    /// `bbox_size`, `distance_to_edge`.
+    FloodFill {
+        #[serde(default = "default_half")]
+        threshold: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// 2D affine UV transform with periodic Torus wrap.
+    #[serde(rename = "transform_2d")]
+    Transform2D {
+        #[serde(default = "default_one")]
+        scale_x: f32,
+        #[serde(default = "default_one")]
+        scale_y: f32,
+        #[serde(default)]
+        rotate_deg: f32,
+        #[serde(default)]
+        offset_x: f32,
+        #[serde(default)]
+        offset_y: f32,
+    },
+
+    // ===== Tone, Blend & Color =====
+    /// Input/output remapping with gamma curve (operates on Gray or Color).
+    Levels {
+        #[serde(default)]
+        in_low: f32,
+        #[serde(default = "default_one")]
+        in_high: f32,
+        #[serde(default = "default_one")]
+        gamma: f32,
+        #[serde(default)]
+        out_low: f32,
+        #[serde(default = "default_one")]
+        out_high: f32,
+    },
+    /// Substance Designer's #1 mask isolation operator (`position` & `contrast` in `[0..1]`).
+    HistogramScan {
+        #[serde(default = "default_half")]
+        position: f32,
+        #[serde(default = "default_half")]
+        contrast: f32,
+        #[serde(default)]
+        invert_position: bool,
+    },
+    /// Remap values into a narrow window around `position` of total width `range`.
+    HistogramRange {
+        #[serde(default = "default_half")]
+        range: f32,
+        #[serde(default = "default_half")]
+        position: f32,
+    },
+    /// Invert grayscale or RGB values (`1.0 - v`).
+    Invert,
+    /// Composite `fg` over `bg` using `mode`, `opacity`, and optional `mask`.
+    Blend {
+        #[serde(default)]
+        mode: BlendMode,
+        #[serde(default = "default_one")]
+        opacity: f32,
+    },
+    /// Physically natural height-based blending of two layers (`height_a`, `height_b`, optional `color_a`, `color_b`).
+    /// Multi-port outputs: `height` (default), `mask`, `color`.
+    HeightBlend {
+        #[serde(default)]
+        height_offset: f32,
+        #[serde(default = "default_contrast_hb")]
+        contrast: f32,
+    },
+    /// Colorize grayscale input through perceptual multi-stop RGBA gradient.
+    GradientMap {
+        stops: Vec<(f32, [f32; 4])>,
+    },
+    /// Adjust hue (degrees), saturation delta (`-1..1`), and lightness delta (`-1..1`).
+    HslAdjust {
+        #[serde(default)]
+        hue_deg: f32,
+        #[serde(default)]
+        saturation: f32,
+        #[serde(default)]
+        lightness: f32,
+    },
+    /// Unsharp mask sharpening on periodic Torus.
+    Sharpen {
+        #[serde(default = "default_half")]
+        intensity: f32,
+    },
+
+    // ===== PBR Derivation =====
+    /// Multi-scale Scharr tangent-space normal map generator.
+    HeightToNormal {
+        #[serde(default = "default_normal_strength")]
+        strength: f32,
+        #[serde(default)]
+        format: NormalFormat,
+        #[serde(default = "default_detail_weight")]
+        detail_weight: f32,
+    },
+    /// Periodic Torus Horizon-Based Ambient Occlusion (HBAO).
+    HeightToAo {
+        #[serde(default = "default_ao_radius")]
+        radius: f32,
+        #[serde(default = "default_one")]
+        strength: f32,
+        #[serde(default = "default_ao_directions")]
+        directions: u32,
+        #[serde(default = "default_ao_steps")]
+        steps: u32,
+    },
+    /// Multi-scale periodic surface curvature (`0.5` neutral, `>0.5` convex worn edge, `<0.5` concave crevice).
+    HeightToCurvature {
+        #[serde(default = "default_one")]
+        strength: f32,
+        #[serde(default = "default_curv_radius")]
+        radius: f32,
+    },
+    /// Derive physically plausible PBR roughness map from height/wear map.
+    RoughnessFromHeight {
+        #[serde(default = "default_roughness_base")]
+        base_roughness: f32,
+        #[serde(default = "default_roughness_var")]
+        variation: f32,
+        #[serde(default)]
+        invert: bool,
+        #[serde(default = "default_roughness_min")]
+        min_roughness: f32,
+        #[serde(default = "default_roughness_max")]
+        max_roughness: f32,
+    },
+}
+
+const fn default_true() -> bool {
+    true
+}
+
+const fn default_rings() -> u32 {
+    1
+}

@@ -1,0 +1,249 @@
+{
+  "canvas_width": 1060,
+  "canvas_height": 700,
+  "nine_slice": {
+    "source_size": [
+      1060,
+      700
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 38
+    },
+    "unity_border": [
+      34,
+      38,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.032075472,
+      0.04857143,
+      0.032075472,
+      0.054285713
+    ]
+  },
+  "components": [
+    {
+      "id": "screen_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1060.0,
+      "height": 700.0,
+      "interactive": false
+    },
+    {
+      "id": "main_dialog",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 50.0,
+      "width": 976.0,
+      "height": 622.0,
+      "interactive": false
+    },
+    {
+      "id": "main_tabs",
+      "kind": "tab_bar",
+      "x": 81.0,
+      "y": 129.0,
+      "width": 899.0,
+      "height": 40.0,
+      "interactive": true
+    },
+    {
+      "id": "quest_master_detail",
+      "kind": "row",
+      "x": 81.0,
+      "y": 181.0,
+      "width": 899.0,
+      "height": 396.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_list_card",
+      "kind": "panel",
+      "x": 81.0,
+      "y": 181.0,
+      "width": 372.0,
+      "height": 396.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_item_0",
+      "kind": "list_item",
+      "x": 98.0,
+      "y": 198.0,
+      "width": 338.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "quest_item_1",
+      "kind": "list_item",
+      "x": 98.0,
+      "y": 280.0,
+      "width": 338.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "quest_item_2",
+      "kind": "list_item",
+      "x": 98.0,
+      "y": 362.0,
+      "width": 338.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "quest_item_3",
+      "kind": "list_item",
+      "x": 98.0,
+      "y": 444.0,
+      "width": 338.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "quest_detail_card",
+      "kind": "panel",
+      "x": 469.0,
+      "y": 181.0,
+      "width": 511.0,
+      "height": 396.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_det_hdr",
+      "kind": "row",
+      "x": 492.0,
+      "y": 200.0,
+      "width": 465.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_det_title",
+      "kind": "label",
+      "x": 492.0,
+      "y": 200.0,
+      "width": 247.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_det_diff",
+      "kind": "badge",
+      "x": 889.0,
+      "y": 202.0,
+      "width": 68.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_lore_div",
+      "kind": "divider",
+      "x": 492.0,
+      "y": 238.0,
+      "width": 465.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_obj_bar",
+      "kind": "progress_bar",
+      "x": 492.0,
+      "y": 272.0,
+      "width": 465.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_rew_div",
+      "kind": "divider",
+      "x": 492.0,
+      "y": 310.0,
+      "width": 465.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "quest_rewards_strip",
+      "kind": "row",
+      "x": 492.0,
+      "y": 344.0,
+      "width": 465.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "item_slot_0",
+      "kind": "icon_slot",
+      "x": 492.0,
+      "y": 346.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_1",
+      "kind": "icon_slot",
+      "x": 596.0,
+      "y": 346.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_2",
+      "kind": "icon_slot",
+      "x": 700.0,
+      "y": 346.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_actions",
+      "kind": "row",
+      "x": 81.0,
+      "y": 590.0,
+      "width": 899.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "footer_btn_0",
+      "kind": "button",
+      "x": 630.0,
+      "y": 591.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_btn_1",
+      "kind": "button",
+      "x": 792.0,
+      "y": 591.0,
+      "width": 188.0,
+      "height": 48.0,
+      "interactive": true
+    }
+  ]
+}

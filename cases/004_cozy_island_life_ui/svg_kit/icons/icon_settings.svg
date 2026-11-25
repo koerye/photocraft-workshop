@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" width="62" height="62">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="gear-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3eaf2" />
+      <stop offset="50%" stop-color="#b2becd" />
+      <stop offset="100%" stop-color="#8090a6" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(31.0, 31.0)" filter="url(#soft-icon-shadow)">
+    <path d="M -5,-22 L 5,-22 L 7,-16.5 L 11,-14.8 L 16.5,-17.5 L 22,-12 L 19.3,-6.5 L 21,-2.5 L 26,-1 L 26,8 L 20.5,9.5 L 18.8,13.5 L 21.5,18.8 L 16,24.3 L 10.5,21.6 L 6.5,23.3 L 5,28 L -5,28 L -6.5,23.3 L -10.5,21.6 L -16,24.3 L -21.5,18.8 L -18.8,13.5 L -20.5,9.5 L -26,8 L -26,-1 L -21,-2.5 L -19.3,-6.5 L -22,-12 L -16.5,-17.5 L -11,-14.8 L -7,-16.5 Z" transform="translate(0, -2.5) scale(0.84)" fill="url(#gear-metal)" stroke="#404b59" stroke-width="2.7" stroke-linejoin="round" />
+    <circle cx="0" cy="0" r="8" fill="#fdf0da" stroke="#404b59" stroke-width="2.3" />
+    <path d="M -9,-8 A 12,12 0 0,1 9,-8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+  </g>
+</svg>

@@ -1,0 +1,375 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 38
+    },
+    "unity_border": [
+      34,
+      38,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.0265625,
+      0.047222223,
+      0.0265625,
+      0.05277778
+    ]
+  },
+  "components": [
+    {
+      "id": "cozy_island_hud_stage",
+      "kind": "stack",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_wood_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "cozy_island_hud_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_status_cluster",
+      "kind": "panel",
+      "x": 14.0,
+      "y": 10.0,
+      "width": 520.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_status_sandwich",
+      "kind": "stack",
+      "x": 14.0,
+      "y": 10.0,
+      "width": 520.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_status_pill_pos",
+      "kind": "column",
+      "x": 14.0,
+      "y": 10.0,
+      "width": 520.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_status_pill",
+      "kind": "panel",
+      "x": 102.0,
+      "y": 38.0,
+      "width": 404.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_avatar_pos",
+      "kind": "column",
+      "x": 14.0,
+      "y": 10.0,
+      "width": 520.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_avatar_medallion",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 16.0,
+      "width": 124.0,
+      "height": 124.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_collapse_btn",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 271.0,
+      "width": 64.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_tracker",
+      "kind": "column",
+      "x": 18.0,
+      "y": 146.0,
+      "width": 444.0,
+      "height": 142.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_1",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 146.0,
+      "width": 444.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_2",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 216.0,
+      "width": 372.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_top_right_menu",
+      "kind": "panel",
+      "x": 670.0,
+      "y": 14.0,
+      "width": 596.0,
+      "height": 130.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_dock_sandwich",
+      "kind": "stack",
+      "x": 670.0,
+      "y": 14.0,
+      "width": 596.0,
+      "height": 130.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_dock_row",
+      "kind": "row",
+      "x": 670.0,
+      "y": 14.0,
+      "width": 596.0,
+      "height": 130.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_handbook",
+      "kind": "panel",
+      "x": 705.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_backpack",
+      "kind": "panel",
+      "x": 793.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_homestead",
+      "kind": "panel",
+      "x": 882.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_companions",
+      "kind": "panel",
+      "x": 970.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_wardrobe",
+      "kind": "panel",
+      "x": 1059.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "dock_settings",
+      "kind": "panel",
+      "x": 1147.0,
+      "y": 16.0,
+      "width": 87.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_dock_front_curls",
+      "kind": "panel",
+      "x": 670.0,
+      "y": 14.0,
+      "width": 596.0,
+      "height": 130.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_interact_prompt",
+      "kind": "panel",
+      "x": 493.0,
+      "y": 338.0,
+      "width": 486.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_bottom_hotbar",
+      "kind": "panel",
+      "x": 210.0,
+      "y": 568.0,
+      "width": 860.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_hotbar_sandwich",
+      "kind": "stack",
+      "x": 210.0,
+      "y": 568.0,
+      "width": 860.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_hotbar_slots",
+      "kind": "row",
+      "x": 210.0,
+      "y": 568.0,
+      "width": 860.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_1",
+      "kind": "panel",
+      "x": 297.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_2",
+      "kind": "panel",
+      "x": 374.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_3",
+      "kind": "panel",
+      "x": 451.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_4",
+      "kind": "panel",
+      "x": 528.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_5",
+      "kind": "panel",
+      "x": 605.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_6",
+      "kind": "panel",
+      "x": 682.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_7",
+      "kind": "panel",
+      "x": 759.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_8",
+      "kind": "panel",
+      "x": 836.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hb_9",
+      "kind": "panel",
+      "x": 913.0,
+      "y": 601.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_hotbar_front_curls",
+      "kind": "panel",
+      "x": 210.0,
+      "y": 568.0,
+      "width": 860.0,
+      "height": 136.0,
+      "interactive": false
+    }
+  ]
+}

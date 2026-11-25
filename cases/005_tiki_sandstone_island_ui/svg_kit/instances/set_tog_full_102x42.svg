@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102.00 42.00" width="102.00" height="42.00">
+  <defs>
+    <pattern id="tog-mosaic" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <rect x="0" y="0" width="11" height="22" fill="#FFD326"/>
+      <rect x="11" y="0" width="11" height="22" fill="#18C2FF"/>
+    </pattern>
+    <linearGradient id="knob-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFA54F"/><stop offset="55%" stop-color="#E66424"/><stop offset="100%" stop-color="#BE3F15"/></linearGradient>
+    <clipPath id="tog-clip"><rect x="2" y="2" width="98.00" height="34.00" rx="18"/></clipPath>
+  </defs>
+  <!-- Bottom terracotta 3D lip -->
+  <rect x="2" y="7" width="98.00" height="33.00" rx="18" fill="#8C280F"/>
+  <!-- Gold & Turquoise Mosaic Enamel Outer Frame (EXACT reference toggle!) -->
+  <g clip-path="url(#tog-clip)">
+    <rect x="2" y="2" width="98.00" height="34.00" fill="url(#tog-mosaic)"/>
+    <rect x="2" y="2" width="98.00" height="4" fill="#FFF4AE" opacity="0.45"/>
+  </g>
+  <!-- Recessed terracotta inner trough -->
+  
+    <rect x="7" y="7" width="88.00" height="24.00" rx="13" fill="#9E3112"/>
+    <rect x="7" y="10" width="88.00" height="21.00" rx="11" fill="#C4481B"/>
+<rect x="10" y="11" width="66.00" height="18.00" rx="10" fill="#14B3F5" opacity="0.88"/>
+    <rect x="13" y="13" width="58.00" height="4" rx="2" fill="#9AF0FF" opacity="0.72"/>
+  <!-- Chunky circular sliding terracotta knob -->
+  <circle cx="80.00" cy="21.00" r="16.5" fill="#7D200B"/>
+  <circle cx="80.00" cy="19.32" r="16.0" fill="url(#knob-grad)"/>
+  <ellipse cx="80.00" cy="10.92" rx="8.0" ry="2.6" fill="#FFD59E" opacity="0.52"/>
+  <!-- Bold crisp Chinese ON/OFF indicator dead-centered on knob -->
+  <text x="80.00" y="20.79" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="15.5" font-weight="700" fill="#781E09">开</text>
+  <text x="80.00" y="19.32" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="15.5" font-weight="700" fill="#FFFDF8">开</text>
+</svg>

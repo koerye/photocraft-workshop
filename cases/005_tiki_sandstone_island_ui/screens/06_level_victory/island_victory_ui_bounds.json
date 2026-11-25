@@ -1,0 +1,357 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ]
+  },
+  "components": [
+    {
+      "id": "tiki_island_victory_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_dusk_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_hero_crown",
+      "kind": "panel",
+      "x": 464.0,
+      "y": 6.0,
+      "width": 352.0,
+      "height": 204.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_parchment_scroll",
+      "kind": "panel",
+      "x": 218.0,
+      "y": 150.0,
+      "width": 844.0,
+      "height": 524.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_header_plaque",
+      "kind": "panel",
+      "x": 444.0,
+      "y": 122.0,
+      "width": 392.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_btn_close",
+      "kind": "panel",
+      "x": 1004.0,
+      "y": 128.0,
+      "width": 58.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_stars_arc",
+      "kind": "panel",
+      "x": 412.0,
+      "y": 192.0,
+      "width": 456.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_trophy_pedestal",
+      "kind": "panel",
+      "x": 268.0,
+      "y": 310.0,
+      "width": 206.0,
+      "height": 166.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_trophy_icon",
+      "kind": "panel",
+      "x": 299.0,
+      "y": 316.0,
+      "width": 144.0,
+      "height": 125.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_trophy_ribbon",
+      "kind": "panel",
+      "x": 297.0,
+      "y": 452.0,
+      "width": 148.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_stats_card",
+      "kind": "panel",
+      "x": 492.0,
+      "y": 310.0,
+      "width": 520.0,
+      "height": 166.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_score_lbl",
+      "kind": "label",
+      "x": 520.0,
+      "y": 333.0,
+      "width": 108.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_score_pill",
+      "kind": "panel",
+      "x": 636.0,
+      "y": 326.0,
+      "width": 158.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_newrec_tag",
+      "kind": "panel",
+      "x": 808.0,
+      "y": 330.0,
+      "width": 98.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_time_lbl",
+      "kind": "label",
+      "x": 520.0,
+      "y": 380.0,
+      "width": 224.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_combo_lbl",
+      "kind": "label",
+      "x": 760.0,
+      "y": 380.0,
+      "width": 224.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rank_lbl",
+      "kind": "label",
+      "x": 520.0,
+      "y": 426.0,
+      "width": 98.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rank_bar",
+      "kind": "panel",
+      "x": 624.0,
+      "y": 428.0,
+      "width": 274.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rank_val",
+      "kind": "label",
+      "x": 906.0,
+      "y": 422.0,
+      "width": 78.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew_strip",
+      "kind": "panel",
+      "x": 268.0,
+      "y": 498.0,
+      "width": 744.0,
+      "height": 122.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew_header",
+      "kind": "panel",
+      "x": 566.0,
+      "y": 480.0,
+      "width": 148.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew1",
+      "kind": "panel",
+      "x": 288.0,
+      "y": 522.0,
+      "width": 224.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew1_icon",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 531.0,
+      "width": 60.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew1_val",
+      "kind": "panel",
+      "x": 372.0,
+      "y": 527.0,
+      "width": 132.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew1_name",
+      "kind": "label",
+      "x": 382.0,
+      "y": 572.0,
+      "width": 118.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew2",
+      "kind": "panel",
+      "x": 530.0,
+      "y": 522.0,
+      "width": 224.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew2_icon",
+      "kind": "panel",
+      "x": 549.0,
+      "y": 531.0,
+      "width": 54.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew2_val",
+      "kind": "panel",
+      "x": 614.0,
+      "y": 527.0,
+      "width": 132.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew2_name",
+      "kind": "label",
+      "x": 624.0,
+      "y": 572.0,
+      "width": 118.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew3",
+      "kind": "panel",
+      "x": 772.0,
+      "y": 522.0,
+      "width": 224.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew3_icon",
+      "kind": "panel",
+      "x": 788.0,
+      "y": 531.0,
+      "width": 60.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew3_val",
+      "kind": "panel",
+      "x": 856.0,
+      "y": 527.0,
+      "width": 132.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_rew3_name",
+      "kind": "label",
+      "x": 866.0,
+      "y": 572.0,
+      "width": 118.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_btn_replay",
+      "kind": "panel",
+      "x": 404.0,
+      "y": 645.0,
+      "width": 216.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "vic_btn_next_cta",
+      "kind": "panel",
+      "x": 644.0,
+      "y": 640.0,
+      "width": 232.0,
+      "height": 64.0,
+      "interactive": false
+    }
+  ]
+}

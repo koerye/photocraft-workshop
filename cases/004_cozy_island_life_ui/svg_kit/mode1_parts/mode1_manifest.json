@@ -1,0 +1,54 @@
+{
+  "name": "cozy_island_hud_mode1",
+  "description": "5-part modular Cozy Island HUD composition (edit 1 partial independently, recompose with deduplicated <defs>)",
+  "width": 1024,
+  "height": 409,
+  "viewBox": "0 0 1024 409",
+  "parts": [
+    {
+      "id": "layer-top-left-status",
+      "path": "01_top_left_status.svg",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "id": "layer-top-right-menu",
+      "path": "02_top_right_menu.svg",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "id": "layer-quest-tracker",
+      "path": "03_quest_tracker.svg",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "id": "layer-action-prompt",
+      "path": "04_action_prompt.svg",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "id": "layer-bottom-hotbar",
+      "path": "05_bottom_hotbar.svg",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "opacity": 1.0,
+      "visible": true
+    }
+  ]
+}

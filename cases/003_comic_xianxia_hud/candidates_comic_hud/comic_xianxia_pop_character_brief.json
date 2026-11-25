@@ -1,0 +1,171 @@
+{
+  "archetype": "character",
+  "title": "王爷 · 剑猫",
+  "subtitle": "青云镇 · 安全据点 · 练气一层 Lv.1",
+  "tabs": [
+    "技能配置 1",
+    "装备 2",
+    "修为境界",
+    "城内传闻"
+  ],
+  "active_tab": 0,
+  "tab_dots": [
+    0,
+    1
+  ],
+  "hero": {
+    "name": "王爷 · 剑猫",
+    "subtitle": "青云镇安全据点 · 仙霞剑宗弟子",
+    "level_badge": "练气一层 Lv.1",
+    "power_text": "可用点: 1",
+    "stars": 4,
+    "max_stars": 5,
+    "emblem": "jade_sword",
+    "stamp_key": "wangye_avatar"
+  },
+  "items": [
+    {
+      "name": "分 · Q",
+      "rarity": "rare",
+      "count": null,
+      "emblem": "jade_sword",
+      "description": "剑影分身突进，造成多段剑气连斩",
+      "stats": [
+        "冷却 14s",
+        "消耗 15 灵力"
+      ],
+      "selected": false,
+      "stamp_key": "skill_q_fen"
+    },
+    {
+      "name": "燕 · W",
+      "rarity": "rare",
+      "count": null,
+      "emblem": "jade_sword",
+      "description": "飞燕回旋穿刺，灵活调整身位",
+      "stats": [
+        "冷却 6s",
+        "消耗 10 灵力"
+      ],
+      "selected": false,
+      "stamp_key": "skill_w_yan"
+    },
+    {
+      "name": "挑 · E",
+      "rarity": "epic",
+      "count": null,
+      "emblem": "jade_sword",
+      "description": "上挑剑挑飞目标并衔接浮空连击",
+      "stats": [
+        "冷却 14s",
+        "破霸体"
+      ],
+      "selected": false,
+      "stamp_key": "skill_e_tiao"
+    },
+    {
+      "name": "追 · R",
+      "rarity": "epic",
+      "count": null,
+      "emblem": "jade_sword",
+      "description": "瞬步追风斩，快速贴近远距妖兽",
+      "stats": [
+        "冷却 14s",
+        "突进位移"
+      ],
+      "selected": false,
+      "stamp_key": "skill_r_zhui"
+    },
+    {
+      "name": "坠 · A",
+      "rarity": "rare",
+      "count": null,
+      "emblem": "crystal",
+      "description": "凌空下坠震击，落地溅射仙霞剑浪",
+      "stats": [
+        "冷却 6s",
+        "范围击飞"
+      ],
+      "selected": false,
+      "stamp_key": "skill_a_zhui2"
+    },
+    {
+      "name": "回 · S",
+      "rarity": "rare",
+      "count": null,
+      "emblem": "talisman",
+      "description": "剑阵回旋护体，弹反飞行法术",
+      "stats": [
+        "冷却 14s",
+        "护体反制"
+      ],
+      "selected": false,
+      "stamp_key": "skill_s_hui"
+    },
+    {
+      "name": "镜 · D",
+      "rarity": "epic",
+      "count": null,
+      "emblem": "spirit_lotus",
+      "description": "仙镜幻象复制上一式剑技",
+      "stats": [
+        "冷却 14s",
+        "双倍伤害"
+      ],
+      "selected": false,
+      "stamp_key": "skill_d_jing"
+    },
+    {
+      "name": "万 · F",
+      "rarity": "legendary",
+      "count": null,
+      "emblem": "star",
+      "description": "奥义·万剑归宗，漫天仙霞剑雨齐发",
+      "stats": [
+        "冷却 25s",
+        "奥义终结"
+      ],
+      "selected": false,
+      "stamp_key": "skill_f_wan"
+    }
+  ],
+  "stats": [
+    {
+      "label": "气血 500/500",
+      "value": 1.0,
+      "display": null,
+      "style": "health",
+      "segments": null
+    },
+    {
+      "label": "灵力 100/100",
+      "value": 1.0,
+      "display": null,
+      "style": "mana",
+      "segments": null
+    },
+    {
+      "label": "修为 0/100",
+      "value": 0.08,
+      "display": null,
+      "style": "xp",
+      "segments": null
+    }
+  ],
+  "traits": [],
+  "quests": [],
+  "settings": [],
+  "actions": [
+    {
+      "label": "装备 2",
+      "emphasis": "primary"
+    },
+    {
+      "label": "保存配置",
+      "emphasis": "primary"
+    }
+  ],
+  "footer_hint": null,
+  "canvas_width": null,
+  "canvas_height": null
+}

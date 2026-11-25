@@ -1,0 +1,346 @@
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::sync::Arc;
+
+use craft_seamless::ImageF32;
+use image::{GrayImage, Luma, Rgba, RgbaImage};
+use rayon::prelude::*;
+
+use crate::error::{MatGraphError, Result};
+use crate::math::{lerp, wrap_i32};
+
+/// Single-channel 32-bit floating-point periodic Torus image buffer.
+#[derive(Debug, Clone)]
+pub struct GrayBuf {
+    pub width: u32,
+    pub height: u32,
+    pub data: Vec<f32>,
+}
+
+impl GrayBuf {
+    pub fn new(width: u32, height: u32, fill: f32) -> Self {
+        Self {
+            width,
+            height,
+            data: vec![fill; (width as usize) * (height as usize)],
+        }
+    }
+
+    pub fn from_fn<F>(width: u32, height: u32, f: F) -> Self
+    where
+        F: Fn(u32, u32, f32, f32) -> f32 + Sync,
+    {
+        let inv_w = 1.0 / width as f32;
+        let inv_h = 1.0 / height as f32;
+        let w = width as usize;
+        let mut data = vec![0.0f32; w * (height as usize)];
+        data.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+            let v = (y as f32 + 0.5) * inv_h;
+            for (x, dst) in row.iter_mut().enumerate() {
+                let u = (x as f32 + 0.5) * inv_w;
+                *dst = f(x as u32, y as u32, u, v);
+            }
+        });
+        Self {
+            width,
+            height,
+            data,
+        }
+    }
+
+    #[inline]
+    pub fn idx(&self, x: u32, y: u32) -> usize {
+        (y as usize) * (self.width as usize) + (x as usize)
+    }
+
+    #[inline]
+    pub fn get_wrap(&self, x: i32, y: i32) -> f32 {
+        let wx = wrap_i32(x, self.width);
+        let wy = wrap_i32(y, self.height);
+        self.data[self.idx(wx, wy)]
+    }
+
+    /// Exact periodic Torus bilinear sampling at normalized UV `(u, v)`.
+    #[inline]
+    pub fn sample_uv(&self, u: f32, v: f32) -> f32 {
+        let fx = u.rem_euclid(1.0) * (self.width as f32) - 0.5;
+        let fy = v.rem_euclid(1.0) * (self.height as f32) - 0.5;
+        let x0 = fx.floor() as i32;
+        let y0 = fy.floor() as i32;
+        let tx = fx - x0 as f32;
+        let ty = fy - y0 as f32;
+
+        let p00 = self.get_wrap(x0, y0);
+        let p10 = self.get_wrap(x0 + 1, y0);
+        let p01 = self.get_wrap(x0, y0 + 1);
+        let p11 = self.get_wrap(x0 + 1, y0 + 1);
+
+        let top = lerp(p00, p10, tx);
+        let bot = lerp(p01, p11, tx);
+        lerp(top, bot, ty)
+    }
+
+    pub fn to_color(&self) -> ColorBuf {
+        let data = self
+            .data
+            .par_iter()
+            .map(|&v| [v, v, v, 1.0])
+            .collect::<Vec<_>>();
+        ColorBuf {
+            width: self.width,
+            height: self.height,
+            data,
+        }
+    }
+
+    pub fn to_image_f32(&self) -> Result<ImageF32> {
+        let pixels = self.data.iter().map(|&v| {
+            let c = v.clamp(0.0, 1.0);
+            [c, c, c, 1.0]
+        });
+        Ok(ImageF32::from_pixels(
+            self.width,
+            self.height,
+            pixels.collect(),
+        )?)
+    }
+
+    pub fn save_png(&self, path: impl AsRef<Path>) -> Result<()> {
+        let mut img = GrayImage::new(self.width, self.height);
+        for (i, &v) in self.data.iter().enumerate() {
+            let x = (i % self.width as usize) as u32;
+            let y = (i / self.width as usize) as u32;
+            let byte = (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+            img.put_pixel(x, y, Luma([byte]));
+        }
+        img.save(path)?;
+        Ok(())
+    }
+}
+
+/// 4-channel RGBA 32-bit floating-point periodic Torus image buffer (sRGB `[0..1]` for color,
+/// or encoded `[0..1]` tangent-space vectors for normal maps).
+#[derive(Debug, Clone)]
+pub struct ColorBuf {
+    pub width: u32,
+    pub height: u32,
+    pub data: Vec<[f32; 4]>,
+}
+
+impl ColorBuf {
+    pub fn new(width: u32, height: u32, fill: [f32; 4]) -> Self {
+        Self {
+            width,
+            height,
+            data: vec![fill; (width as usize) * (height as usize)],
+        }
+    }
+
+    pub fn from_fn<F>(width: u32, height: u32, f: F) -> Self
+    where
+        F: Fn(u32, u32, f32, f32) -> [f32; 4] + Sync,
+    {
+        let inv_w = 1.0 / width as f32;
+        let inv_h = 1.0 / height as f32;
+        let w = width as usize;
+        let mut data = vec![[0.0f32; 4]; w * (height as usize)];
+        data.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+            let v = (y as f32 + 0.5) * inv_h;
+            for (x, dst) in row.iter_mut().enumerate() {
+                let u = (x as f32 + 0.5) * inv_w;
+                *dst = f(x as u32, y as u32, u, v);
+            }
+        });
+        Self {
+            width,
+            height,
+            data,
+        }
+    }
+
+    #[inline]
+    pub fn idx(&self, x: u32, y: u32) -> usize {
+        (y as usize) * (self.width as usize) + (x as usize)
+    }
+
+    #[inline]
+    pub fn get_wrap(&self, x: i32, y: i32) -> [f32; 4] {
+        let wx = wrap_i32(x, self.width);
+        let wy = wrap_i32(y, self.height);
+        self.data[self.idx(wx, wy)]
+    }
+
+    /// Exact periodic Torus bilinear sampling at normalized UV `(u, v)`.
+    #[inline]
+    pub fn sample_uv(&self, u: f32, v: f32) -> [f32; 4] {
+        let fx = u.rem_euclid(1.0) * (self.width as f32) - 0.5;
+        let fy = v.rem_euclid(1.0) * (self.height as f32) - 0.5;
+        let x0 = fx.floor() as i32;
+        let y0 = fy.floor() as i32;
+        let tx = fx - x0 as f32;
+        let ty = fy - y0 as f32;
+
+        let p00 = self.get_wrap(x0, y0);
+        let p10 = self.get_wrap(x0 + 1, y0);
+        let p01 = self.get_wrap(x0, y0 + 1);
+        let p11 = self.get_wrap(x0 + 1, y0 + 1);
+
+        let mut out = [0.0f32; 4];
+        for c in 0..4 {
+            let top = lerp(p00[c], p10[c], tx);
+            let bot = lerp(p01[c], p11[c], tx);
+            out[c] = lerp(top, bot, ty);
+        }
+        out
+    }
+
+    pub fn to_gray(&self) -> GrayBuf {
+        let data = self
+            .data
+            .par_iter()
+            .map(|p| 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2])
+            .collect::<Vec<_>>();
+        GrayBuf {
+            width: self.width,
+            height: self.height,
+            data,
+        }
+    }
+
+    pub fn to_image_f32(&self) -> Result<ImageF32> {
+        let pixels = self
+            .data
+            .iter()
+            .map(|p| {
+                [
+                    p[0].clamp(0.0, 1.0),
+                    p[1].clamp(0.0, 1.0),
+                    p[2].clamp(0.0, 1.0),
+                    p[3].clamp(0.0, 1.0),
+                ]
+            })
+            .collect();
+        Ok(ImageF32::from_pixels(self.width, self.height, pixels)?)
+    }
+
+    pub fn load_resized(path: impl AsRef<Path>, width: u32, height: u32) -> Result<Self> {
+        let dyn_img = image::open(path)?;
+        let rgba = dyn_img.to_rgba8();
+        let (sw, sh) = rgba.dimensions();
+        let mut raw = Vec::with_capacity((sw as usize) * (sh as usize));
+        for p in rgba.pixels() {
+            raw.push([
+                p.0[0] as f32 / 255.0,
+                p.0[1] as f32 / 255.0,
+                p.0[2] as f32 / 255.0,
+                p.0[3] as f32 / 255.0,
+            ]);
+        }
+        let src = Self {
+            width: sw,
+            height: sh,
+            data: raw,
+        };
+        if sw == width && sh == height {
+            return Ok(src);
+        }
+        Ok(Self::from_fn(width, height, |_, _, u, v| {
+            src.sample_uv(u, v)
+        }))
+    }
+
+    pub fn save_png(&self, path: impl AsRef<Path>) -> Result<()> {
+        let mut img = RgbaImage::new(self.width, self.height);
+        for (i, p) in self.data.iter().enumerate() {
+            let x = (i % self.width as usize) as u32;
+            let y = (i / self.width as usize) as u32;
+            img.put_pixel(
+                x,
+                y,
+                Rgba([
+                    (p[0].clamp(0.0, 1.0) * 255.0).round() as u8,
+                    (p[1].clamp(0.0, 1.0) * 255.0).round() as u8,
+                    (p[2].clamp(0.0, 1.0) * 255.0).round() as u8,
+                    (p[3].clamp(0.0, 1.0) * 255.0).round() as u8,
+                ]),
+            );
+        }
+        img.save(path)?;
+        Ok(())
+    }
+}
+
+/// Polymorphic value flowing along DAG edges with automatic Gray ↔ Color promotion.
+#[derive(Debug, Clone)]
+pub enum Value {
+    Gray(Arc<GrayBuf>),
+    Color(Arc<ColorBuf>),
+}
+
+impl Value {
+    pub fn gray(buf: GrayBuf) -> Self {
+        Self::Gray(Arc::new(buf))
+    }
+
+    pub fn color(buf: ColorBuf) -> Self {
+        Self::Color(Arc::new(buf))
+    }
+
+    pub fn is_color(&self) -> bool {
+        matches!(self, Self::Color(_))
+    }
+
+    pub fn as_gray(&self) -> Arc<GrayBuf> {
+        match self {
+            Self::Gray(g) => Arc::clone(g),
+            Self::Color(c) => Arc::new(c.to_gray()),
+        }
+    }
+
+    pub fn as_color(&self) -> Arc<ColorBuf> {
+        match self {
+            Self::Color(c) => Arc::clone(c),
+            Self::Gray(g) => Arc::new(g.to_color()),
+        }
+    }
+
+    pub fn dimensions(&self) -> (u32, u32) {
+        match self {
+            Self::Gray(g) => (g.width, g.height),
+            Self::Color(c) => (c.width, c.height),
+        }
+    }
+}
+
+/// Output bundle for a single evaluated node (supports single-port and multi-port nodes).
+#[derive(Debug, Clone)]
+pub struct NodeOutput {
+    pub default_port: String,
+    pub ports: BTreeMap<String, Value>,
+}
+
+impl NodeOutput {
+    pub fn single(value: Value) -> Self {
+        let mut ports = BTreeMap::new();
+        ports.insert("out".to_string(), value);
+        Self {
+            default_port: "out".to_string(),
+            ports,
+        }
+    }
+
+    pub fn multi(default_port: impl Into<String>, ports: BTreeMap<String, Value>) -> Self {
+        Self {
+            default_port: default_port.into(),
+            ports,
+        }
+    }
+
+    pub fn resolve(&self, node_id: &str, port: Option<&str>) -> Result<&Value> {
+        let key = port.unwrap_or(&self.default_port);
+        self.ports.get(key).ok_or_else(|| MatGraphError::UnknownPort {
+            node: node_id.to_string(),
+            port: key.to_string(),
+        })
+    }
+}

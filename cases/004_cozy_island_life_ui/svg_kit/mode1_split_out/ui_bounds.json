@@ -1,0 +1,56 @@
+{
+  "canvas_width": 1024,
+  "canvas_height": 409,
+  "components": [
+    {
+      "id": "layer-top-left-status",
+      "kind": "svg_group",
+      "x": 3.0,
+      "y": 3.0,
+      "width": 474.0,
+      "height": 136.0,
+      "interactive": false,
+      "semantic_id": "layer-top-left-status"
+    },
+    {
+      "id": "layer-top-right-menu",
+      "kind": "svg_group",
+      "x": 494.0,
+      "y": 19.0,
+      "width": 530.0,
+      "height": 121.0,
+      "interactive": false,
+      "semantic_id": "layer-top-right-menu"
+    },
+    {
+      "id": "layer-quest-tracker",
+      "kind": "svg_group",
+      "x": 20.0,
+      "y": 146.0,
+      "width": 384.0,
+      "height": 144.0,
+      "interactive": false,
+      "semantic_id": "layer-quest-tracker"
+    },
+    {
+      "id": "layer-action-prompt",
+      "kind": "svg_group",
+      "x": 432.0,
+      "y": 159.0,
+      "width": 413.0,
+      "height": 105.0,
+      "interactive": false,
+      "semantic_id": "layer-action-prompt"
+    },
+    {
+      "id": "layer-bottom-hotbar",
+      "kind": "svg_group",
+      "x": 96.0,
+      "y": 275.0,
+      "width": 833.0,
+      "height": 134.0,
+      "interactive": false,
+      "semantic_id": "layer-bottom-hotbar"
+    }
+  ]
+}

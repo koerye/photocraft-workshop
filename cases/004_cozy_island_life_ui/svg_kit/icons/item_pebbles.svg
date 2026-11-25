@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="stone-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#dadbE2" />
+      <stop offset="52%" stop-color="#afb2be" />
+      <stop offset="100%" stop-color="#818492" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(28.0, 29.0)" filter="url(#soft-icon-shadow)">
+    <path d="M -15,6 L -17,-6 L -9,-16 L 1,-20 L 11,-15 L 17,-4 L 15,8 L 4,14 L -9,13 Z" fill="url(#stone-grad)" stroke="#484a54" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -9,-16 L -4,-4 L 9,-6 L 11,-15" fill="#d9dbe3" opacity="0.55" />
+    <path d="M -4,-4 L 4,14 L 15,8 L 17,-4 L 9,-6 Z" fill="#8b8e9c" opacity="0.45" />
+    <path d="M -10,-12 L -1,-16 L 7,-12" fill="none" stroke="#f4f5fa" stroke-width="2" stroke-linecap="round" opacity="0.82" />
+    <path d="M -20,8 C -20,2 -14,0 -8,2 C -3,4 -3,11 -8,14 C -14,16 -20,13 -20,8 Z" fill="#b5b8c4" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 5,8 C 6,2 13,0 18,3 C 23,6 22,13 16,15 C 10,17 4,13 5,8 Z" fill="#a3a6b4" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round" />
+    <ellipse cx="-1" cy="14" rx="7" ry="5" fill="#c3c5d0" stroke="#484a54" stroke-width="2" />
+    <circle cx="-4" cy="-6" r="1.1" fill="#5e616e" />
+    <circle cx="6" cy="-1" r="1.2" fill="#5e616e" />
+    <circle cx="15" cy="9" r="1" fill="#5e616e" />
+  </g>
+</svg>

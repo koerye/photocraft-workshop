@@ -1,0 +1,224 @@
+{
+  "name": "comic_xianxia_pop",
+  "description": "Bold Chinese comic-ink Xianxia Action-RPG UI kit (国漫厚黑描边·沙雕修仙涂鸦风): thick jet-black hand-inked contours, sunlit golden-amber hero frame & keycaps, warm cream comic paper interior, crimson HP / sky-cyan MP & skill orbs, red lacquer scroll accents, fluffy clouds & starburst comic AssetKit.",
+  "palette": {
+    "bg_primary": "#FFF6E2",
+    "bg_secondary": "#F4E5C6",
+    "surface_elevated": "#C9342D",
+    "frame_outer": "#FFC834",
+    "frame_inner": "#161418",
+    "frame_highlight": "#FFFDF2",
+    "accent_primary": "#FFC834",
+    "accent_secondary": "#2AA3F4",
+    "accent_glow": "#FFE670",
+    "text_primary": "#161418",
+    "text_secondary": "#4B3B2E",
+    "text_disabled": "#8A7A68",
+    "shadow_color": "#111114",
+    "danger": "#E52842",
+    "success": "#249A5C"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 24.0,
+    "outer_border_width": 8.0,
+    "inner_border_width": 2.6,
+    "inner_inset": 3.0,
+    "ornament": "rivets",
+    "ornament_size": 9.5,
+    "ink_outline_width": 4.2,
+    "ink_outline_color": "#111114"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.16,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.04,
+    "seed": 3003
+  },
+  "lighting": {
+    "light_azimuth_deg": -125.0,
+    "light_elevation_deg": 62.0,
+    "bevel_width": 5.0,
+    "bevel_height": 1.6,
+    "bevel_profile": "pillow",
+    "metallic": 0.12,
+    "roughness": 0.45,
+    "specular_strength": 0.32,
+    "rim_light_strength": 0.52,
+    "inner_ao_strength": 0.10,
+    "outer_glow_radius": 4.0,
+    "outer_glow_strength": 0.06,
+    "drop_shadow_offset": [
+      0.0,
+      6.0
+    ],
+    "drop_shadow_blur": 8.0,
+    "drop_shadow_opacity": 0.34
+  },
+  "typography": {
+    "font_path": null,
+    "title_font_path": null,
+    "title_size": 26.0,
+    "body_size": 16.0,
+    "label_size": 13.0,
+    "text_shadow_offset": [
+      1.0,
+      1.5
+    ],
+    "text_outline_width": 1.6
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.32,
+    "subpanel_ink_scale": 0.45,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": true,
+    "warm_trough_color": "#38343E",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.14,
+    "target_whitespace_max": 0.65
+  },
+  "asset_kit": {
+    "name": "comic_xianxia_pop_kit",
+    "hero_crown": null,
+    "corner_tl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/corner_tl_sparks.png",
+      "anchor": "top_left_outset",
+      "offset": [
+        -10.0,
+        -12.0
+      ],
+      "scale": 0.72,
+      "opacity": 1.0
+    },
+    "corner_tr": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/corner_tr_stars.png",
+      "anchor": "top_right_outset",
+      "offset": [
+        -24.0,
+        -12.0
+      ],
+      "scale": 0.72,
+      "opacity": 1.0
+    },
+    "corner_bl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/corner_bl_cloud.png",
+      "anchor": "bottom_left_outset",
+      "offset": [
+        -6.0,
+        -4.0
+      ],
+      "scale": 0.78,
+      "opacity": 1.0
+    },
+    "corner_br": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/corner_br_cloud.png",
+      "anchor": "bottom_right_outset",
+      "offset": [
+        6.0,
+        -4.0
+      ],
+      "scale": 0.78,
+      "opacity": 1.0
+    },
+    "close_badge": null,
+    "footer_crest": null,
+    "icon_stamps": {
+      "wangye_avatar": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/wangye_avatar.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.32,
+        "opacity": 1.0
+      },
+      "skill_q_fen": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_q_fen.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_w_yan": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_w_yan.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_e_tiao": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_e_tiao.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_r_zhui": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_r_zhui.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_a_zhui2": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_a_zhui2.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_s_hui": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_s_hui.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_d_jing": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_d_jing.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "skill_f_wan": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/skill_f_wan.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.18,
+        "opacity": 1.0
+      },
+      "icon_backpack": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/icon_backpack.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.08,
+        "opacity": 1.0
+      },
+      "icon_sword": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/icon_sword.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.08,
+        "opacity": 1.0
+      },
+      "icon_lightning": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/icon_lightning.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.08,
+        "opacity": 1.0
+      },
+      "icon_heart": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/asset_kit/icon_heart.png",
+        "anchor": "center_fill",
+        "offset": [0.0, 0.0],
+        "scale": 1.08,
+        "opacity": 1.0
+      }
+    }
+  }
+}

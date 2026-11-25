@@ -1,0 +1,2713 @@
+{
+  "name": "stylized_flagstone_path",
+  "seed": 2026,
+  "resolution": 1024,
+  "exposed_params": {
+    "dirt_erosion": {
+      "description": "Meandering warm reddish-brown packed-dirt erosion coverage (higher = wider dirt channels)",
+      "type": "float",
+      "value": 0.21,
+      "min": 0.05,
+      "max": 0.5,
+      "bindings": [
+        {
+          "node_id": "dirt_erosion_mask",
+          "field": "position",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "moss_amount": {
+      "description": "Localized forest-green moss and grass clump coverage in sheltered stone-to-dirt crevices",
+      "type": "float",
+      "value": 0.46,
+      "min": 0.0,
+      "max": 0.85,
+      "bindings": [
+        {
+          "node_id": "moss_pockets",
+          "field": "position",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "crack_strength": {
+      "description": "Opacity and depth of sparse internal hand-inked angular stone cracks",
+      "type": "float",
+      "value": 0.78,
+      "min": 0.0,
+      "max": 1.0,
+      "bindings": [
+        {
+          "node_id": "color_cracks_dark",
+          "field": "opacity",
+          "scale": 1.0,
+          "bias": 0.0
+        },
+        {
+          "node_id": "main_stone_height",
+          "field": "opacity",
+          "scale": 0.14,
+          "bias": 0.0
+        }
+      ]
+    },
+    "normal_strength": {
+      "description": "Tangent-space OpenGL normal map relief depth for chiseled flagstones and crevices",
+      "type": "float",
+      "value": 3.1,
+      "min": 0.8,
+      "max": 5.5,
+      "bindings": [
+        {
+          "node_id": "normal",
+          "field": "strength",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "stone_roughness": {
+      "description": "Base matte-satin roughness of worn stylized flagstone faces",
+      "type": "float",
+      "value": 0.7,
+      "min": 0.42,
+      "max": 0.9,
+      "bindings": [
+        {
+          "node_id": "stone_rough",
+          "field": "base_roughness",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "slabs_raw",
+      "op": {
+        "op": "tile_generator",
+        "count_x": 3,
+        "count_y": 7,
+        "offset_stagger": 0.38,
+        "gap_x": 0.009,
+        "gap_y": 0.02,
+        "bevel": 0.025,
+        "size_random": 0.13,
+        "pos_random": 0.055,
+        "rot_random_deg": 1.8,
+        "luma_random": 0.18,
+        "shape": "brick",
+        "seed": 113
+      },
+      "inputs": {}
+    },
+    {
+      "id": "slabs_base",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.087,
+        "offset_y": 0.068
+      },
+      "inputs": {
+        "input": "slabs_raw.mask"
+      }
+    },
+    {
+      "id": "base_slabs_ff",
+      "op": {
+        "op": "flood_fill",
+        "threshold": 0.5,
+        "seed": 119
+      },
+      "inputs": {
+        "input": "slabs_base"
+      }
+    },
+    {
+      "id": "wobble_lo_x",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 2,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 120,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "wobble_lo_y",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 2,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 121,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "wobble_med_x",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 9.0,
+        "scale_y": 9.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 122,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "wobble_med_y",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 9.0,
+        "scale_y": 9.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 123,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "frac_voronoi",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "jitter": 0.9,
+        "seed": 211
+      },
+      "inputs": {}
+    },
+    {
+      "id": "frac_vor_shift",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.071,
+        "offset_y": 0.113
+      },
+      "inputs": {
+        "input": "frac_voronoi.edge_distance"
+      }
+    },
+    {
+      "id": "frac_vor_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.013,
+        "angle_deg": 32.0
+      },
+      "inputs": {
+        "source": "frac_vor_shift",
+        "warp": "wobble_med_x"
+      }
+    },
+    {
+      "id": "frac_vor_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.01,
+        "angle_deg": 122.0
+      },
+      "inputs": {
+        "source": "frac_vor_w1",
+        "warp": "wobble_med_y"
+      }
+    },
+    {
+      "id": "frac_cut_lines",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.968,
+        "contrast": 0.96,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "frac_vor_w2"
+      }
+    },
+    {
+      "id": "frac_slab_select",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.66,
+        "contrast": 0.99,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "base_slabs_ff.random_gray"
+      }
+    },
+    {
+      "id": "const_one",
+      "op": {
+        "op": "constant_gray",
+        "value": 1.0
+      },
+      "inputs": {}
+    },
+    {
+      "id": "frac_effective",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "const_one",
+        "fg": "frac_cut_lines",
+        "mask": "frac_slab_select"
+      }
+    },
+    {
+      "id": "slabs_fractured",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "slabs_base",
+        "fg": "frac_effective"
+      }
+    },
+    {
+      "id": "slabs_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.011,
+        "angle_deg": 16.0
+      },
+      "inputs": {
+        "source": "slabs_fractured",
+        "warp": "wobble_lo_x"
+      }
+    },
+    {
+      "id": "slabs_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.009,
+        "angle_deg": 106.0
+      },
+      "inputs": {
+        "source": "slabs_w1",
+        "warp": "wobble_lo_y"
+      }
+    },
+    {
+      "id": "slabs_w3",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.004,
+        "angle_deg": 28.0
+      },
+      "inputs": {
+        "source": "slabs_w2",
+        "warp": "wobble_med_x"
+      }
+    },
+    {
+      "id": "slabs_w4",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.004,
+        "angle_deg": 118.0
+      },
+      "inputs": {
+        "source": "slabs_w3",
+        "warp": "wobble_med_y"
+      }
+    },
+    {
+      "id": "all_slabs_mask",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.5,
+        "contrast": 0.94,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "slabs_w4"
+      }
+    },
+    {
+      "id": "all_slabs_ff",
+      "op": {
+        "op": "flood_fill",
+        "threshold": 0.5,
+        "seed": 307
+      },
+      "inputs": {
+        "input": "all_slabs_mask"
+      }
+    },
+    {
+      "id": "river_ridged_a",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 1,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 429,
+        "ridged": true
+      },
+      "inputs": {}
+    },
+    {
+      "id": "river_ridged_b_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 1,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 443,
+        "ridged": true
+      },
+      "inputs": {}
+    },
+    {
+      "id": "river_ridged_b",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.43,
+        "offset_y": 0.47
+      },
+      "inputs": {
+        "input": "river_ridged_b_raw"
+      }
+    },
+    {
+      "id": "river_net_raw",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 0.68
+      },
+      "inputs": {
+        "bg": "river_ridged_a",
+        "fg": "river_ridged_b"
+      }
+    },
+    {
+      "id": "river_warp_x",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 1,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 431,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "river_warp_y",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 1,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 432,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "river_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.14,
+        "angle_deg": 38.0
+      },
+      "inputs": {
+        "source": "river_net_raw",
+        "warp": "river_warp_x"
+      }
+    },
+    {
+      "id": "river_warped",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.12,
+        "angle_deg": 128.0
+      },
+      "inputs": {
+        "source": "river_w1",
+        "warp": "river_warp_y"
+      }
+    },
+    {
+      "id": "river_smooth",
+      "op": {
+        "op": "blur",
+        "radius": 0.044
+      },
+      "inputs": {
+        "input": "river_warped"
+      }
+    },
+    {
+      "id": "river_stretched",
+      "op": {
+        "op": "levels",
+        "in_low": 0.4,
+        "in_high": 0.94,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "river_smooth"
+      }
+    },
+    {
+      "id": "erosion_mix",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.9
+      },
+      "inputs": {
+        "bg": "river_stretched",
+        "fg": "all_slabs_ff.random_gray"
+      }
+    },
+    {
+      "id": "dirt_erosion_mask",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.21,
+        "contrast": 0.94,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "erosion_mix"
+      }
+    },
+    {
+      "id": "keep_stone_mask",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "dirt_erosion_mask"
+      }
+    },
+    {
+      "id": "surviving_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "all_slabs_mask",
+        "fg": "keep_stone_mask"
+      }
+    },
+    {
+      "id": "morph_erode_dt",
+      "op": {
+        "op": "bevel",
+        "distance": 0.0115,
+        "smoothing": 0.0,
+        "corner_mode": "round",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "surviving_raw"
+      }
+    },
+    {
+      "id": "morph_eroded",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.14,
+        "contrast": 0.99,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "morph_erode_dt"
+      }
+    },
+    {
+      "id": "morph_dilate_dt",
+      "op": {
+        "op": "bevel",
+        "distance": -0.011,
+        "smoothing": 0.001,
+        "corner_mode": "round",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "morph_eroded"
+      }
+    },
+    {
+      "id": "surviving_opened",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.88,
+        "contrast": 0.96,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "morph_dilate_dt"
+      }
+    },
+    {
+      "id": "surviving_slabs_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "surviving_opened",
+        "fg": "all_slabs_mask"
+      }
+    },
+    {
+      "id": "surviving_ff",
+      "op": {
+        "op": "flood_fill",
+        "threshold": 0.5,
+        "seed": 311
+      },
+      "inputs": {
+        "input": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "slab_bevel_raw",
+      "op": {
+        "op": "bevel",
+        "distance": 0.019,
+        "smoothing": 0.0015,
+        "corner_mode": "angular",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "chip_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 15.0,
+        "scale_y": 15.0,
+        "octaves": 4,
+        "persistence": 0.55,
+        "lacunarity": 2.0,
+        "seed": 501,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "slab_bevel_chipped",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.0062,
+        "samples": 12,
+        "mode": "min"
+      },
+      "inputs": {
+        "source": "slab_bevel_raw",
+        "slope": "chip_noise"
+      }
+    },
+    {
+      "id": "slab_plateau",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.95,
+        "out_low": 0.0,
+        "out_high": 0.88
+      },
+      "inputs": {
+        "input": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "slab_crown",
+      "op": {
+        "op": "blend",
+        "mode": "add",
+        "opacity": 0.045
+      },
+      "inputs": {
+        "bg": "slab_plateau",
+        "fg": "surviving_ff.distance_to_edge",
+        "mask": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "slab_tilted",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.17
+      },
+      "inputs": {
+        "bg": "slab_crown",
+        "fg": "surviving_ff.random_slope",
+        "mask": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "slab_varied",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.11
+      },
+      "inputs": {
+        "bg": "slab_tilted",
+        "fg": "surviving_ff.random_gray",
+        "mask": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "gouache_cells_a",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 8.0,
+        "scale_y": 8.0,
+        "jitter": 0.9,
+        "seed": 510
+      },
+      "inputs": {}
+    },
+    {
+      "id": "gouache_warp_1",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 511,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "gouache_warp_2",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 512,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "gouache_a_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.045,
+        "angle_deg": 24.0
+      },
+      "inputs": {
+        "source": "gouache_cells_a.cell_id",
+        "warp": "gouache_warp_1"
+      }
+    },
+    {
+      "id": "gouache_a_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.045,
+        "angle_deg": 114.0
+      },
+      "inputs": {
+        "source": "gouache_a_w1",
+        "warp": "gouache_warp_2"
+      }
+    },
+    {
+      "id": "gouache_a_blur",
+      "op": {
+        "op": "blur",
+        "radius": 0.003
+      },
+      "inputs": {
+        "input": "gouache_a_w2"
+      }
+    },
+    {
+      "id": "gouache_broad",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.014,
+        "samples": 10,
+        "mode": "blur"
+      },
+      "inputs": {
+        "source": "gouache_a_blur",
+        "slope": "gouache_warp_1"
+      }
+    },
+    {
+      "id": "chisel_planes",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 7.0,
+        "scale_y": 7.0,
+        "jitter": 0.88,
+        "seed": 514
+      },
+      "inputs": {}
+    },
+    {
+      "id": "chisel_planes_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.025,
+        "angle_deg": 40.0
+      },
+      "inputs": {
+        "source": "chisel_planes.f2_minus_f1",
+        "warp": "gouache_warp_1"
+      }
+    },
+    {
+      "id": "brush_sweep_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 6.0,
+        "scale_y": 16.0,
+        "octaves": 3,
+        "persistence": 0.48,
+        "lacunarity": 2.0,
+        "seed": 515,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "brush_sweep",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.042,
+        "angle_deg": 18.0
+      },
+      "inputs": {
+        "source": "brush_sweep_raw",
+        "warp": "gouache_warp_2"
+      }
+    },
+    {
+      "id": "paint_mix_1",
+      "op": {
+        "op": "blend",
+        "mode": "soft_light",
+        "opacity": 0.42
+      },
+      "inputs": {
+        "bg": "gouache_broad",
+        "fg": "brush_sweep"
+      }
+    },
+    {
+      "id": "paint_mix_2",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.3
+      },
+      "inputs": {
+        "bg": "paint_mix_1",
+        "fg": "chisel_planes_w"
+      }
+    },
+    {
+      "id": "paint_stretched",
+      "op": {
+        "op": "levels",
+        "in_low": 0.14,
+        "in_high": 0.86,
+        "gamma": 1.0,
+        "out_low": 0.04,
+        "out_high": 0.96
+      },
+      "inputs": {
+        "input": "paint_mix_2"
+      }
+    },
+    {
+      "id": "painterly_per_slab",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.42,
+        "angle_deg": 37.0
+      },
+      "inputs": {
+        "source": "paint_stretched",
+        "warp": "surviving_ff.random_gray"
+      }
+    },
+    {
+      "id": "slab_faceted",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.12
+      },
+      "inputs": {
+        "bg": "slab_varied",
+        "fg": "painterly_per_slab",
+        "mask": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "crack_voronoi",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 8.0,
+        "scale_y": 8.0,
+        "jitter": 0.92,
+        "seed": 520
+      },
+      "inputs": {}
+    },
+    {
+      "id": "crack_warp_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 11.0,
+        "scale_y": 11.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 521,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "crack_vor_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.015,
+        "angle_deg": 41.0
+      },
+      "inputs": {
+        "source": "crack_voronoi.edge_distance",
+        "warp": "crack_warp_noise"
+      }
+    },
+    {
+      "id": "crack_lines_dark",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.972,
+        "contrast": 0.96,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "crack_vor_w1"
+      }
+    },
+    {
+      "id": "crack_lines_bright",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "crack_lines_dark"
+      }
+    },
+    {
+      "id": "crack_sparsity_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3.0,
+        "scale_y": 3.0,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 522,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "crack_sparsity",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.34,
+        "contrast": 0.8,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "crack_sparsity_noise"
+      }
+    },
+    {
+      "id": "slab_face_inner",
+      "op": {
+        "op": "levels",
+        "in_low": 0.12,
+        "in_high": 0.28,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "crack_sparse_masked",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "crack_lines_bright",
+        "fg": "crack_sparsity"
+      }
+    },
+    {
+      "id": "crack_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "crack_sparse_masked",
+        "fg": "slab_face_inner"
+      }
+    },
+    {
+      "id": "main_stone_height",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 0.11
+      },
+      "inputs": {
+        "bg": "slab_faceted",
+        "fg": "crack_mask",
+        "mask": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "shard_shape",
+      "op": {
+        "op": "shape",
+        "kind": "polygon",
+        "scale": 0.88,
+        "sides": 5,
+        "rounding": 0.04,
+        "bevel": 0.15
+      },
+      "inputs": {}
+    },
+    {
+      "id": "slabs_dilated_wide",
+      "op": {
+        "op": "blur",
+        "radius": 0.022
+      },
+      "inputs": {
+        "input": "surviving_slabs_mask"
+      }
+    },
+    {
+      "id": "open_dirt_mask",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "slabs_dilated_wide"
+      }
+    },
+    {
+      "id": "shards_scatter",
+      "op": {
+        "op": "tile_sampler",
+        "count_x": 4,
+        "count_y": 4,
+        "offset_stagger": 0.42,
+        "scale": 0.28,
+        "size_random": 0.36,
+        "pos_random": 0.78,
+        "rot_random_deg": 180.0,
+        "luma_random": 0.16,
+        "scale_map_strength": 0.0,
+        "rot_map_strength": 0.0,
+        "mask_threshold": 0.76,
+        "blend_mode": "max",
+        "seed": 549
+      },
+      "inputs": {
+        "pattern": "shard_shape",
+        "mask_map": "open_dirt_mask"
+      }
+    },
+    {
+      "id": "shards_chipped",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.005,
+        "samples": 10,
+        "mode": "min"
+      },
+      "inputs": {
+        "source": "shards_scatter",
+        "slope": "chip_noise"
+      }
+    },
+    {
+      "id": "shards_height",
+      "op": {
+        "op": "levels",
+        "in_low": 0.08,
+        "in_high": 1.0,
+        "gamma": 1.85,
+        "out_low": 0.0,
+        "out_high": 0.54
+      },
+      "inputs": {
+        "input": "shards_chipped"
+      }
+    },
+    {
+      "id": "stone_height_full",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "main_stone_height",
+        "fg": "shards_height"
+      }
+    },
+    {
+      "id": "dirt_broad",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3.0,
+        "scale_y": 3.0,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 601,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "dirt_med",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 11.0,
+        "scale_y": 11.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 602,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "dirt_fine",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 30.0,
+        "scale_y": 30.0,
+        "octaves": 3,
+        "persistence": 0.48,
+        "lacunarity": 2.0,
+        "seed": 603,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "dirt_bm",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.34
+      },
+      "inputs": {
+        "bg": "dirt_broad",
+        "fg": "dirt_med"
+      }
+    },
+    {
+      "id": "dirt_surface",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.14
+      },
+      "inputs": {
+        "bg": "dirt_bm",
+        "fg": "dirt_fine"
+      }
+    },
+    {
+      "id": "dirt_height",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.17,
+        "out_high": 0.31
+      },
+      "inputs": {
+        "input": "dirt_surface"
+      }
+    },
+    {
+      "id": "stone_temp_zone",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2.0,
+        "scale_y": 2.0,
+        "octaves": 2,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 610,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "stone_id_compressed",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.24,
+        "out_high": 0.78
+      },
+      "inputs": {
+        "input": "surviving_ff.random_gray"
+      }
+    },
+    {
+      "id": "stone_tone_a",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.28
+      },
+      "inputs": {
+        "bg": "stone_id_compressed",
+        "fg": "stone_temp_zone"
+      }
+    },
+    {
+      "id": "stone_tone_mix",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.56
+      },
+      "inputs": {
+        "bg": "stone_tone_a",
+        "fg": "painterly_per_slab"
+      }
+    },
+    {
+      "id": "stone_tone_final",
+      "op": {
+        "op": "levels",
+        "in_low": 0.1,
+        "in_high": 0.9,
+        "gamma": 1.0,
+        "out_low": 0.04,
+        "out_high": 0.96
+      },
+      "inputs": {
+        "input": "stone_tone_mix"
+      }
+    },
+    {
+      "id": "stone_albedo",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.25,
+              0.268,
+              0.264,
+              1.0
+            ]
+          ],
+          [
+            0.28,
+            [
+              0.295,
+              0.312,
+              0.304,
+              1.0
+            ]
+          ],
+          [
+            0.56,
+            [
+              0.335,
+              0.346,
+              0.328,
+              1.0
+            ]
+          ],
+          [
+            0.8,
+            [
+              0.366,
+              0.368,
+              0.336,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.398,
+              0.402,
+              0.376,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "stone_tone_final"
+      }
+    },
+    {
+      "id": "dirt_brush_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 9.0,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 621,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "dirt_brush_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.055,
+        "angle_deg": 28.0
+      },
+      "inputs": {
+        "source": "dirt_brush_raw",
+        "warp": "gouache_warp_1"
+      }
+    },
+    {
+      "id": "dirt_brush_soft",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.012,
+        "samples": 8,
+        "mode": "blur"
+      },
+      "inputs": {
+        "source": "dirt_brush_w",
+        "slope": "gouache_warp_2"
+      }
+    },
+    {
+      "id": "dirt_clod_shape",
+      "op": {
+        "op": "shape",
+        "kind": "polygon",
+        "scale": 0.72,
+        "sides": 5,
+        "rounding": 0.18,
+        "bevel": 0.38
+      },
+      "inputs": {}
+    },
+    {
+      "id": "dirt_clods",
+      "op": {
+        "op": "tile_sampler",
+        "count_x": 14,
+        "count_y": 14,
+        "offset_stagger": 0.4,
+        "scale": 0.28,
+        "size_random": 0.55,
+        "pos_random": 0.85,
+        "rot_random_deg": 180.0,
+        "luma_random": 0.5,
+        "scale_map_strength": 0.0,
+        "rot_map_strength": 0.0,
+        "mask_threshold": 0.48,
+        "blend_mode": "max",
+        "seed": 625
+      },
+      "inputs": {
+        "pattern": "dirt_clod_shape",
+        "mask_map": "dirt_med"
+      }
+    },
+    {
+      "id": "dirt_paint_a",
+      "op": {
+        "op": "blend",
+        "mode": "soft_light",
+        "opacity": 0.46
+      },
+      "inputs": {
+        "bg": "dirt_bm",
+        "fg": "dirt_brush_soft"
+      }
+    },
+    {
+      "id": "dirt_paint_mix",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.22
+      },
+      "inputs": {
+        "bg": "dirt_paint_a",
+        "fg": "dirt_clods"
+      }
+    },
+    {
+      "id": "dirt_albedo",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.245,
+              0.162,
+              0.115,
+              1.0
+            ]
+          ],
+          [
+            0.34,
+            [
+              0.338,
+              0.232,
+              0.166,
+              1.0
+            ]
+          ],
+          [
+            0.68,
+            [
+              0.412,
+              0.288,
+              0.208,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.476,
+              0.342,
+              0.248,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "dirt_paint_mix"
+      }
+    },
+    {
+      "id": "stone_dirt_blend",
+      "op": {
+        "op": "height_blend",
+        "height_offset": 0.0,
+        "contrast": 0.92
+      },
+      "inputs": {
+        "height_a": "stone_height_full",
+        "height_b": "dirt_height",
+        "color_a": "stone_albedo",
+        "color_b": "dirt_albedo"
+      }
+    },
+    {
+      "id": "visible_stone_mask",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "stone_dirt_blend.mask"
+      }
+    },
+    {
+      "id": "stone_prox_out",
+      "op": {
+        "op": "bevel",
+        "distance": -0.04,
+        "smoothing": 0.008,
+        "corner_mode": "round",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "crevice_band_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "stone_prox_out",
+        "fg": "stone_dirt_blend.mask"
+      }
+    },
+    {
+      "id": "crevice_band",
+      "op": {
+        "op": "levels",
+        "in_low": 0.04,
+        "in_high": 0.52,
+        "gamma": 1.35,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "crevice_band_raw"
+      }
+    },
+    {
+      "id": "crevice_band_soft",
+      "op": {
+        "op": "blur",
+        "radius": 0.011
+      },
+      "inputs": {
+        "input": "crevice_band"
+      }
+    },
+    {
+      "id": "moss_cluster_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3.0,
+        "scale_y": 3.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 743,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "moss_cluster_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.075,
+        "angle_deg": 48.0
+      },
+      "inputs": {
+        "source": "moss_cluster_raw",
+        "warp": "river_warp_x"
+      }
+    },
+    {
+      "id": "moss_cluster",
+      "op": {
+        "op": "levels",
+        "in_low": 0.22,
+        "in_high": 0.78,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "moss_cluster_w"
+      }
+    },
+    {
+      "id": "moss_zone_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "crevice_band_soft",
+        "fg": "moss_cluster"
+      }
+    },
+    {
+      "id": "moss_pockets",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.46,
+        "contrast": 0.84,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "moss_zone_raw"
+      }
+    },
+    {
+      "id": "moss_velvet_lo",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 18.0,
+        "scale_y": 14.0,
+        "octaves": 4,
+        "persistence": 0.56,
+        "lacunarity": 2.0,
+        "seed": 750,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "moss_tuft_hi",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 52.0,
+        "scale_y": 20.0,
+        "octaves": 4,
+        "persistence": 0.6,
+        "lacunarity": 2.0,
+        "seed": 751,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "moss_stipple_vor",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 38.0,
+        "scale_y": 30.0,
+        "jitter": 0.92,
+        "seed": 752
+      },
+      "inputs": {}
+    },
+    {
+      "id": "moss_grain_a",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.52
+      },
+      "inputs": {
+        "bg": "moss_velvet_lo",
+        "fg": "moss_tuft_hi"
+      }
+    },
+    {
+      "id": "moss_grain",
+      "op": {
+        "op": "blend",
+        "mode": "soft_light",
+        "opacity": 0.48
+      },
+      "inputs": {
+        "bg": "moss_grain_a",
+        "fg": "moss_stipple_vor.f1"
+      }
+    },
+    {
+      "id": "moss_tuft_sloped",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.016,
+        "samples": 14,
+        "mode": "max"
+      },
+      "inputs": {
+        "source": "moss_pockets",
+        "slope": "moss_tuft_hi"
+      }
+    },
+    {
+      "id": "moss_tuft_mask",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.56,
+        "contrast": 0.86,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "moss_tuft_sloped"
+      }
+    },
+    {
+      "id": "grass_fleck_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 54.0,
+        "scale_y": 32.0,
+        "octaves": 2,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 755,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "grass_fleck_peaks",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.25,
+        "contrast": 0.82,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "grass_fleck_noise"
+      }
+    },
+    {
+      "id": "grass_tips_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "moss_tuft_mask",
+        "fg": "grass_fleck_peaks"
+      }
+    },
+    {
+      "id": "moss_relief_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "moss_tuft_mask",
+        "fg": "moss_grain"
+      }
+    },
+    {
+      "id": "final_height",
+      "op": {
+        "op": "blend",
+        "mode": "add",
+        "opacity": 0.08
+      },
+      "inputs": {
+        "bg": "stone_dirt_blend.height",
+        "fg": "moss_relief_raw"
+      }
+    },
+    {
+      "id": "normal",
+      "op": {
+        "op": "height_to_normal",
+        "strength": 3.1,
+        "format": "opengl",
+        "detail_weight": 0.54
+      },
+      "inputs": {
+        "input": "final_height"
+      }
+    },
+    {
+      "id": "ao",
+      "op": {
+        "op": "height_to_ao",
+        "radius": 0.036,
+        "strength": 1.32,
+        "directions": 14,
+        "steps": 8
+      },
+      "inputs": {
+        "input": "final_height"
+      }
+    },
+    {
+      "id": "curvature",
+      "op": {
+        "op": "height_to_curvature",
+        "strength": 1.5,
+        "radius": 0.0085
+      },
+      "inputs": {
+        "input": "final_height"
+      }
+    },
+    {
+      "id": "color_ao",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.44
+      },
+      "inputs": {
+        "bg": "stone_dirt_blend.color",
+        "fg": "ao"
+      }
+    },
+    {
+      "id": "stone_ink_edt",
+      "op": {
+        "op": "bevel",
+        "distance": -0.0035,
+        "smoothing": 0.0007,
+        "corner_mode": "round",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "stone_ink_dilated",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.72,
+        "contrast": 0.9,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "stone_ink_edt"
+      }
+    },
+    {
+      "id": "cliff_ink_ring",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "stone_ink_dilated",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "stone_shift_br",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.0032,
+        "offset_y": 0.0042
+      },
+      "inputs": {
+        "input": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "drop_ink_raw",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "stone_shift_br",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "drop_ink_mask",
+      "op": {
+        "op": "levels",
+        "in_low": 0.12,
+        "in_high": 0.65,
+        "gamma": 1.05,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "drop_ink_raw"
+      }
+    },
+    {
+      "id": "grout_lines_all",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "all_slabs_mask"
+      }
+    },
+    {
+      "id": "near_stone_zone",
+      "op": {
+        "op": "bevel",
+        "distance": -0.008,
+        "smoothing": 0.001,
+        "corner_mode": "round",
+        "threshold": 0.5
+      },
+      "inputs": {
+        "input": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "grout_ink_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "grout_lines_all",
+        "fg": "near_stone_zone"
+      }
+    },
+    {
+      "id": "ink_comb_a",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "cliff_ink_ring",
+        "fg": "drop_ink_mask"
+      }
+    },
+    {
+      "id": "ink_outline_mask",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "ink_comb_a",
+        "fg": "grout_ink_mask"
+      }
+    },
+    {
+      "id": "ink_color",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.092,
+          0.095,
+          0.084,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_inked",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.86
+      },
+      "inputs": {
+        "bg": "color_ao",
+        "fg": "ink_color",
+        "mask": "ink_outline_mask"
+      }
+    },
+    {
+      "id": "crack_ink_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.115,
+          0.12,
+          0.108,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_cracks_dark",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.78
+      },
+      "inputs": {
+        "bg": "color_inked",
+        "fg": "crack_ink_col",
+        "mask": "crack_mask"
+      }
+    },
+    {
+      "id": "crack_shift",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.0024,
+        "offset_y": 0.0024
+      },
+      "inputs": {
+        "input": "crack_mask"
+      }
+    },
+    {
+      "id": "crack_lip_raw",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "crack_shift",
+        "fg": "crack_mask"
+      }
+    },
+    {
+      "id": "crack_lip_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "crack_lip_raw",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "crack_lip_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.53,
+          0.55,
+          0.51,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_cracks_lip",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.46
+      },
+      "inputs": {
+        "bg": "color_cracks_dark",
+        "fg": "crack_lip_col",
+        "mask": "crack_lip_mask"
+      }
+    },
+    {
+      "id": "rim_brush_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.54,
+        "lacunarity": 2.0,
+        "seed": 801,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "rim_notch_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 14.0,
+        "scale_y": 14.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 802,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "rim_breakup_mix",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.55
+      },
+      "inputs": {
+        "bg": "rim_brush_noise",
+        "fg": "rim_notch_noise"
+      }
+    },
+    {
+      "id": "rim_brush_var",
+      "op": {
+        "op": "levels",
+        "in_low": 0.14,
+        "in_high": 0.84,
+        "gamma": 1.0,
+        "out_low": 0.26,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "rim_breakup_mix"
+      }
+    },
+    {
+      "id": "bevel_shift_tl_wide",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.0095,
+        "offset_y": 0.0095
+      },
+      "inputs": {
+        "input": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "bevel_shift_tl_tight",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.0046,
+        "offset_y": 0.0046
+      },
+      "inputs": {
+        "input": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "bevel_shift_br",
+      "op": {
+        "op": "transform_2d",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "rotate_deg": 0.0,
+        "offset_x": 0.0052,
+        "offset_y": 0.0052
+      },
+      "inputs": {
+        "input": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "tl_diff_wide",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "slab_bevel_chipped",
+        "fg": "bevel_shift_tl_wide"
+      }
+    },
+    {
+      "id": "tl_diff_tight",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "slab_bevel_chipped",
+        "fg": "bevel_shift_tl_tight"
+      }
+    },
+    {
+      "id": "br_diff",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "bevel_shift_br",
+        "fg": "slab_bevel_chipped"
+      }
+    },
+    {
+      "id": "tl_wide_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.008,
+        "angle_deg": 38.0
+      },
+      "inputs": {
+        "source": "tl_diff_wide",
+        "warp": "rim_brush_noise"
+      }
+    },
+    {
+      "id": "tl_wide_mod",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tl_wide_w",
+        "fg": "rim_brush_var"
+      }
+    },
+    {
+      "id": "tl_soft_scan",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.62,
+        "contrast": 0.72,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "tl_wide_mod"
+      }
+    },
+    {
+      "id": "curv_hi_raw",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.34,
+        "contrast": 0.8,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "curvature"
+      }
+    },
+    {
+      "id": "curv_hi_var",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "curv_hi_raw",
+        "fg": "rim_brush_var"
+      }
+    },
+    {
+      "id": "tl_soft_comb",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 0.34
+      },
+      "inputs": {
+        "bg": "tl_soft_scan",
+        "fg": "curv_hi_var"
+      }
+    },
+    {
+      "id": "edge_hl_soft_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tl_soft_comb",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "tl_tight_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.0055,
+        "angle_deg": 42.0
+      },
+      "inputs": {
+        "source": "tl_diff_tight",
+        "warp": "rim_breakup_mix"
+      }
+    },
+    {
+      "id": "tl_tight_mod",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tl_tight_w",
+        "fg": "rim_brush_var"
+      }
+    },
+    {
+      "id": "tl_core_scan",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.58,
+        "contrast": 0.8,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "tl_tight_mod"
+      }
+    },
+    {
+      "id": "edge_hl_core_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tl_core_scan",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "br_shade_raw",
+      "op": {
+        "op": "levels",
+        "in_low": 0.06,
+        "in_high": 0.42,
+        "gamma": 1.15,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "br_diff"
+      }
+    },
+    {
+      "id": "br_shade_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "br_shade_raw",
+        "fg": "visible_stone_mask"
+      }
+    },
+    {
+      "id": "br_shade_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.39,
+          0.41,
+          0.39,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_br_shaded",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.48
+      },
+      "inputs": {
+        "bg": "color_cracks_lip",
+        "fg": "br_shade_col",
+        "mask": "br_shade_mask"
+      }
+    },
+    {
+      "id": "hl_soft_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.5,
+          0.52,
+          0.49,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_hl_soft",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.52
+      },
+      "inputs": {
+        "bg": "color_br_shaded",
+        "fg": "hl_soft_col",
+        "mask": "edge_hl_soft_mask"
+      }
+    },
+    {
+      "id": "hl_core_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.62,
+          0.64,
+          0.6,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_stones_done",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.68
+      },
+      "inputs": {
+        "bg": "color_hl_soft",
+        "fg": "hl_core_col",
+        "mask": "edge_hl_core_mask"
+      }
+    },
+    {
+      "id": "moss_shadow_edt",
+      "op": {
+        "op": "bevel",
+        "distance": -0.0055,
+        "smoothing": 0.0022,
+        "corner_mode": "round",
+        "threshold": 0.45
+      },
+      "inputs": {
+        "input": "moss_tuft_mask"
+      }
+    },
+    {
+      "id": "moss_shadow_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.24,
+          0.22,
+          0.17,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "color_moss_shadow",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.52
+      },
+      "inputs": {
+        "bg": "color_stones_done",
+        "fg": "moss_shadow_col",
+        "mask": "moss_shadow_edt"
+      }
+    },
+    {
+      "id": "moss_shade_driver",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.42
+      },
+      "inputs": {
+        "bg": "moss_grain",
+        "fg": "ao"
+      }
+    },
+    {
+      "id": "moss_albedo",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.1,
+              0.175,
+              0.055,
+              1.0
+            ]
+          ],
+          [
+            0.3,
+            [
+              0.158,
+              0.272,
+              0.088,
+              1.0
+            ]
+          ],
+          [
+            0.62,
+            [
+              0.228,
+              0.372,
+              0.12,
+              1.0
+            ]
+          ],
+          [
+            0.86,
+            [
+              0.305,
+              0.455,
+              0.152,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.388,
+              0.525,
+              0.185,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "moss_shade_driver"
+      }
+    },
+    {
+      "id": "color_with_moss",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.96
+      },
+      "inputs": {
+        "bg": "color_moss_shadow",
+        "fg": "moss_albedo",
+        "mask": "moss_tuft_mask"
+      }
+    },
+    {
+      "id": "grass_tip_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.46,
+          0.595,
+          0.215,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "base_color",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.46
+      },
+      "inputs": {
+        "bg": "color_with_moss",
+        "fg": "grass_tip_col",
+        "mask": "grass_tips_mask"
+      }
+    },
+    {
+      "id": "stone_rough",
+      "op": {
+        "op": "roughness_from_height",
+        "base_roughness": 0.7,
+        "variation": 0.09,
+        "invert": true,
+        "min_roughness": 0.56,
+        "max_roughness": 0.8
+      },
+      "inputs": {
+        "input": "painterly_per_slab"
+      }
+    },
+    {
+      "id": "worn_rim_rough",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.54
+      },
+      "inputs": {}
+    },
+    {
+      "id": "rough_stone_worn",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.65
+      },
+      "inputs": {
+        "bg": "stone_rough",
+        "fg": "worn_rim_rough",
+        "mask": "edge_hl_core_mask"
+      }
+    },
+    {
+      "id": "dirt_rough",
+      "op": {
+        "op": "roughness_from_height",
+        "base_roughness": 0.88,
+        "variation": 0.04,
+        "invert": true,
+        "min_roughness": 0.83,
+        "max_roughness": 0.93
+      },
+      "inputs": {
+        "input": "dirt_surface"
+      }
+    },
+    {
+      "id": "rough_stone_dirt",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "rough_stone_worn",
+        "fg": "dirt_rough",
+        "mask": "stone_dirt_blend.mask"
+      }
+    },
+    {
+      "id": "moss_rough_val",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.86
+      },
+      "inputs": {}
+    },
+    {
+      "id": "rough_with_moss",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.94
+      },
+      "inputs": {
+        "bg": "rough_stone_dirt",
+        "fg": "moss_rough_val",
+        "mask": "moss_tuft_mask"
+      }
+    },
+    {
+      "id": "crevice_rough_mask",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "ink_outline_mask",
+        "fg": "crack_mask"
+      }
+    },
+    {
+      "id": "crevice_rough_val",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.95
+      },
+      "inputs": {}
+    },
+    {
+      "id": "roughness",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.86
+      },
+      "inputs": {
+        "bg": "rough_with_moss",
+        "fg": "crevice_rough_val",
+        "mask": "crevice_rough_mask"
+      }
+    },
+    {
+      "id": "metallic",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.0
+      },
+      "inputs": {}
+    }
+  ],
+  "outputs": {
+    "base_color": "base_color",
+    "height": "final_height",
+    "normal": "normal",
+    "roughness": "roughness",
+    "metallic": "metallic",
+    "ao": "ao",
+    "emissive": null
+  }
+}

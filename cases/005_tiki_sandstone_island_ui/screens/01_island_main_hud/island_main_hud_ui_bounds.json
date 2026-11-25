@@ -1,0 +1,510 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ]
+  },
+  "components": [
+    {
+      "id": "tiki_island_main_hud_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_cove_viewport",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_profile_plate",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 16.0,
+      "width": 364.0,
+      "height": 102.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_explorer_avatar",
+      "kind": "panel",
+      "x": 22.0,
+      "y": 10.0,
+      "width": 92.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_level_badge",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 94.0,
+      "width": 72.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_player_name",
+      "kind": "label",
+      "x": 114.0,
+      "y": 34.0,
+      "width": 146.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_rank_stars",
+      "kind": "panel",
+      "x": 276.0,
+      "y": 32.0,
+      "width": 92.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_xp_bar",
+      "kind": "panel",
+      "x": 112.0,
+      "y": 62.0,
+      "width": 248.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_gold",
+      "kind": "panel",
+      "x": 498.0,
+      "y": 20.0,
+      "width": 192.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_gold_icon",
+      "kind": "panel",
+      "x": 494.0,
+      "y": 16.0,
+      "width": 50.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_gem",
+      "kind": "panel",
+      "x": 704.0,
+      "y": 20.0,
+      "width": 192.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_gem_icon",
+      "kind": "panel",
+      "x": 700.0,
+      "y": 17.0,
+      "width": 44.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_energy",
+      "kind": "panel",
+      "x": 910.0,
+      "y": 20.0,
+      "width": 192.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_pill_energy_icon",
+      "kind": "panel",
+      "x": 906.0,
+      "y": 19.0,
+      "width": 48.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_btn_mail",
+      "kind": "panel",
+      "x": 1128.0,
+      "y": 16.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_btn_settings",
+      "kind": "panel",
+      "x": 1200.0,
+      "y": 16.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_scroll",
+      "kind": "panel",
+      "x": 20.0,
+      "y": 168.0,
+      "width": 272.0,
+      "height": 148.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_quest_header",
+      "kind": "panel",
+      "x": 70.0,
+      "y": 144.0,
+      "width": 172.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_q1_text",
+      "kind": "label",
+      "x": 42.0,
+      "y": 198.0,
+      "width": 228.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_q1_bar",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 224.0,
+      "width": 224.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_q2_text",
+      "kind": "label",
+      "x": 42.0,
+      "y": 258.0,
+      "width": 228.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_q2_hint",
+      "kind": "label",
+      "x": 42.0,
+      "y": 282.0,
+      "width": 228.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_event_fan",
+      "kind": "panel",
+      "x": 1126.0,
+      "y": 134.0,
+      "width": 144.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_event_card",
+      "kind": "panel",
+      "x": 1150.0,
+      "y": 146.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_event_chest",
+      "kind": "panel",
+      "x": 1158.0,
+      "y": 152.0,
+      "width": 80.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_event_label",
+      "kind": "panel",
+      "x": 1140.0,
+      "y": 232.0,
+      "width": 116.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_compass_disc",
+      "kind": "panel",
+      "x": 22.0,
+      "y": 554.0,
+      "width": 136.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_location_banner",
+      "kind": "panel",
+      "x": 28.0,
+      "y": 672.0,
+      "width": 124.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_dock_rail",
+      "kind": "panel",
+      "x": 332.0,
+      "y": 604.0,
+      "width": 476.0,
+      "height": 102.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_1",
+      "kind": "panel",
+      "x": 368.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_1_icon",
+      "kind": "panel",
+      "x": 378.0,
+      "y": 621.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_1_badge",
+      "kind": "panel",
+      "x": 368.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_2",
+      "kind": "panel",
+      "x": 450.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_2_icon",
+      "kind": "panel",
+      "x": 460.0,
+      "y": 621.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_2_badge",
+      "kind": "panel",
+      "x": 450.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_3",
+      "kind": "panel",
+      "x": 532.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_3_icon",
+      "kind": "panel",
+      "x": 542.0,
+      "y": 621.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_3_badge",
+      "kind": "panel",
+      "x": 532.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_4",
+      "kind": "panel",
+      "x": 614.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_4_icon",
+      "kind": "panel",
+      "x": 624.0,
+      "y": 621.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_4_badge",
+      "kind": "panel",
+      "x": 614.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_5",
+      "kind": "panel",
+      "x": 696.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_5_icon",
+      "kind": "panel",
+      "x": 706.0,
+      "y": 621.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_qslot_5_badge",
+      "kind": "panel",
+      "x": 696.0,
+      "y": 612.0,
+      "width": 74.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_bag",
+      "kind": "panel",
+      "x": 834.0,
+      "y": 608.0,
+      "width": 66.0,
+      "height": 66.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_bag_label",
+      "kind": "panel",
+      "x": 835.0,
+      "y": 676.0,
+      "width": 64.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_build",
+      "kind": "panel",
+      "x": 910.0,
+      "y": 608.0,
+      "width": 66.0,
+      "height": 66.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_build_label",
+      "kind": "panel",
+      "x": 911.0,
+      "y": 676.0,
+      "width": 64.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_codex",
+      "kind": "panel",
+      "x": 986.0,
+      "y": 608.0,
+      "width": 66.0,
+      "height": 66.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_nav_codex_label",
+      "kind": "panel",
+      "x": 987.0,
+      "y": 676.0,
+      "width": 64.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_hero_cta_crown",
+      "kind": "panel",
+      "x": 1080.0,
+      "y": 560.0,
+      "width": 174.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_btn_explore_cta",
+      "kind": "panel",
+      "x": 1072.0,
+      "y": 622.0,
+      "width": 190.0,
+      "height": 78.0,
+      "interactive": false
+    }
+  ]
+}

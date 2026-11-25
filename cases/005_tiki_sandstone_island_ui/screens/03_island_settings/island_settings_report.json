@@ -1,0 +1,150 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "set_sl_music_lbl",
+        "text": "背景音乐",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl_music_pct",
+        "text": "82%",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl_sfx_lbl",
+        "text": "游戏音效",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl_sfx_pct",
+        "text": "65%",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl_wave_lbl",
+        "text": "海浪环境",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl_wave_pct",
+        "text": "90%",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tog_fps_lbl",
+        "text": "高帧率 60FPS",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tog_full_lbl",
+        "text": "全屏显示",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tog_fx_lbl",
+        "text": "海浪粒子特效",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tog_vib_lbl",
+        "text": "震动反馈",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_util_lang_lbl",
+        "text": "语言：中文",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_util_gfx_lbl",
+        "text": "画质：极高",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_util_help_lbl",
+        "text": "客服帮助",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_util_reset_lbl",
+        "text": "恢复默认",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.652375,
+    "all_passed": true,
+    "warnings": []
+  }
+}

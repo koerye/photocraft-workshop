@@ -1,0 +1,17 @@
+[package]
+name = "craft-matgraph"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Substance-Designer-class native-torus 32-bit procedural PBR material DAG engine with JSON IR and content-hash caching."
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-seamless = { path = "../craft-seamless" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "tiff"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"

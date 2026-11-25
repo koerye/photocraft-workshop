@@ -1,0 +1,2468 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FFD3A4",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "tiki_island_main_hud_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 1280.0
+        },
+        "height": {
+          "fixed": 720.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_cove_viewport",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/island_cove_viewport_1280x720.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 18.0,
+        "offset_y": 16.0,
+        "width": {
+          "fixed": 364.0
+        },
+        "height": {
+          "fixed": 102.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_profile_plate",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_profile_plate_364x102.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 22.0,
+        "offset_y": 10.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_explorer_avatar",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/explorer_avatar.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 30.0,
+        "offset_y": 94.0,
+        "width": {
+          "fixed": 72.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_level_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_lv_badge_72x28.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 114.0,
+        "offset_y": 34.0,
+        "width": {
+          "fixed": 146.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "label",
+          "id": "hud_player_name",
+          "text": "海岛探险家",
+          "role": "body",
+          "align": "left",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 276.0,
+        "offset_y": 32.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_rank_stars",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_stars_92x28.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 112.0,
+        "offset_y": 62.0,
+        "width": {
+          "fixed": 248.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_xp_bar",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_xp_bar_248x28.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 498.0,
+        "offset_y": 20.0,
+        "width": {
+          "fixed": 192.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_gold",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_pill_gold_192x48.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 494.0,
+        "offset_y": 16.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_gold_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_gold_coins.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 704.0,
+        "offset_y": 20.0,
+        "width": {
+          "fixed": 192.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_gem",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_pill_gem_192x48.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 700.0,
+        "offset_y": 17.0,
+        "width": {
+          "fixed": 44.0
+        },
+        "height": {
+          "fixed": 52.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_gem_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_ocean_gem.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 910.0,
+        "offset_y": 20.0,
+        "width": {
+          "fixed": 192.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_energy",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_pill_energy_192x48.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 906.0,
+        "offset_y": 19.0,
+        "width": {
+          "fixed": 48.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_pill_energy_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_sun_energy.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1128.0,
+        "offset_y": 16.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_btn_mail",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_btn_mail_60x60.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1200.0,
+        "offset_y": 16.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_btn_settings",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_btn_gear_60x60.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 20.0,
+        "offset_y": 168.0,
+        "width": {
+          "fixed": 272.0
+        },
+        "height": {
+          "fixed": 148.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_quest_scroll",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_quest_scroll_272x148.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 70.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 172.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_quest_header",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_quest_hdr_172x42.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 42.0,
+        "offset_y": 198.0,
+        "width": {
+          "fixed": 228.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "hud_q1_text",
+          "text": "★ 收集图腾碎片   3 / 5",
+          "role": "caption",
+          "align": "left",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 42.0,
+        "offset_y": 224.0,
+        "width": {
+          "fixed": 224.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_q1_bar",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_q1_bar_224x22.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 42.0,
+        "offset_y": 258.0,
+        "width": {
+          "fixed": 228.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "hud_q2_text",
+          "text": "★ 修复珊瑚海湾木桥 (0/1)",
+          "role": "caption",
+          "align": "left",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 42.0,
+        "offset_y": 282.0,
+        "width": {
+          "fixed": 228.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "hud_q2_hint",
+          "text": "奖励：金币 ×500 · 海晶 ×20",
+          "role": "caption",
+          "align": "left",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "color_override": "#6E260D"
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1126.0,
+        "offset_y": 134.0,
+        "width": {
+          "fixed": 144.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_event_fan",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/crest_sun_fan.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1150.0,
+        "offset_y": 146.0,
+        "width": {
+          "fixed": 96.0
+        },
+        "height": {
+          "fixed": 96.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_event_card",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_event_card_96x96.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1158.0,
+        "offset_y": 152.0,
+        "width": {
+          "fixed": 80.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_event_chest",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_treasure_chest.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1140.0,
+        "offset_y": 232.0,
+        "width": {
+          "fixed": 116.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_event_label",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_event_pill_116x30.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 22.0,
+        "offset_y": 554.0,
+        "width": {
+          "fixed": 136.0
+        },
+        "height": {
+          "fixed": 136.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_compass_disc",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_compass_136x136.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 28.0,
+        "offset_y": 672.0,
+        "width": {
+          "fixed": 124.0
+        },
+        "height": {
+          "fixed": 34.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_location_banner",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_loc_banner_124x34.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 332.0,
+        "offset_y": 604.0,
+        "width": {
+          "fixed": 476.0
+        },
+        "height": {
+          "fixed": 102.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_dock_rail",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_dock_rail_476x102.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 368.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_1_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 378.0,
+        "offset_y": 621.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_1_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_golden_compass.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 368.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_1_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_1_front_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 450.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_2_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 460.0,
+        "offset_y": 621.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_2_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_totem_staff.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 450.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_2_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_2_front_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 532.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_3_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 542.0,
+        "offset_y": 621.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_3_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_coconut_brew.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 532.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_3_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_3_front_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 614.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_4",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_4_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 624.0,
+        "offset_y": 621.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_4_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_treasure_map.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 614.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_4_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_4_front_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 696.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_5",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_5_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 706.0,
+        "offset_y": 621.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 54.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_5_icon",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/icon_driftwood_timber.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 696.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 74.0
+        },
+        "height": {
+          "fixed": 74.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_qslot_5_badge",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_qslot_5_front_74x74.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 834.0,
+        "offset_y": 608.0,
+        "width": {
+          "fixed": 66.0
+        },
+        "height": {
+          "fixed": 66.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_bag",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_bag_66x66.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 835.0,
+        "offset_y": 676.0,
+        "width": {
+          "fixed": 64.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_bag_label",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_bag_lbl_64x26.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 910.0,
+        "offset_y": 608.0,
+        "width": {
+          "fixed": 66.0
+        },
+        "height": {
+          "fixed": 66.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_build",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_build_66x66.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 911.0,
+        "offset_y": 676.0,
+        "width": {
+          "fixed": 64.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_build_label",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_build_lbl_64x26.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 986.0,
+        "offset_y": 608.0,
+        "width": {
+          "fixed": 66.0
+        },
+        "height": {
+          "fixed": 66.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_codex",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_codex_66x66.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 987.0,
+        "offset_y": 676.0,
+        "width": {
+          "fixed": 64.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_nav_codex_label",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_nav_codex_lbl_64x26.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1080.0,
+        "offset_y": 560.0,
+        "width": {
+          "fixed": 174.0
+        },
+        "height": {
+          "fixed": 90.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_hero_cta_crown",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/asset_kit/crest_wave_gem.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1072.0,
+        "offset_y": 622.0,
+        "width": {
+          "fixed": 190.0
+        },
+        "height": {
+          "fixed": 78.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "hud_btn_explore_cta",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/svg_kit/instances/hud_hero_cta_190x78.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      }
+    ]
+  }
+}

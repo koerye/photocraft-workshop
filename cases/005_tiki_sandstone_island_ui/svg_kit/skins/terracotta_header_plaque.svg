@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="tc-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F27A35"/>
+      <stop offset="48%" stop-color="#DC5B23"/>
+      <stop offset="100%" stop-color="#C14116"/>
+    </linearGradient>
+    <linearGradient id="tc-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A63212"/>
+      <stop offset="100%" stop-color="#7D200B"/>
+    </linearGradient>
+    <clipPath id="tc-clip">
+      <path d="
+        M 18,4
+        L {{w*0.26}},4 L {{w*0.285}},9 L {{w*0.31}},4
+        L {{w-18}},4
+        Q {{w-4}},4 {{w-4}},18
+        L {{w-4}},{{h-24}}
+        L {{w-9}},{{h-20}}
+        L {{w-4}},{{h-16}}
+        Q {{w-4}},{{h-10}} {{w-18}},{{h-10}}
+        L {{w*0.74}},{{h-10}} L {{w*0.72}},{{h-15}} L {{w*0.70}},{{h-10}}
+        L 18,{{h-10}}
+        Q 4,{{h-10}} 4,{{h-24}}
+        L 4,18
+        Q 4,4 18,4 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Contact shadow on scroll below -->
+  <rect x="6" y="13" width="{{w-12}}" height="{{h-13}}" rx="16" fill="#591808" opacity="0.34"/>
+  <!-- Chunky 3D mahogany sandstone bottom extrusion lip -->
+  <rect x="4" y="10" width="{{w-8}}" height="{{h-12}}" rx="15" fill="url(#tc-lip)"/>
+  <!-- Main carved terracotta body -->
+  <g clip-path="url(#tc-clip)">
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-14}}" fill="url(#tc-face)"/>
+    <!-- Warm sunlit brushed center highlight -->
+    <ellipse cx="{{w*0.5}}" cy="{{h*0.36}}" rx="{{w*0.38}}" ry="{{h*0.24}}" fill="#FF9C52" opacity="0.28"/>
+    <!-- Crisp bright apricot top specular bevel -->
+    <path d="M 16,6.5 L {{w*0.255}},6.5 M {{w*0.315}},6.5 L {{w-16}},6.5" stroke="#FFB766" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+    <!-- Subtle carved clay crack lines with warm catchlight -->
+    <path d="M 22,{{h-18}} L 30,{{h-25}} L 38,{{h-23}}" fill="none" stroke="#8C260E" stroke-width="1.8" stroke-linecap="round" opacity="0.52"/>
+    <path d="M 22,{{h-16.5}} L 30,{{h-23.5}} L 38,{{h-21.5}}" fill="none" stroke="#FA9250" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+    <path d="M {{w-26}},12 L {{w-34}},19" fill="none" stroke="#8C260E" stroke-width="1.8" stroke-linecap="round" opacity="0.46"/>
+    <!-- Subtle lower bevel shading just above 3D lip -->
+    <rect x="4" y="{{h-16}}" width="{{w-8}}" height="6" fill="#9E2F12" opacity="0.32"/>
+  </g>
+</svg>

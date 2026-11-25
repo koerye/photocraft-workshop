@@ -1,0 +1,591 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ]
+  },
+  "components": [
+    {
+      "id": "tiki_island_backpack_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_dusk_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_hero_crown",
+      "kind": "panel",
+      "x": 464.0,
+      "y": 4.0,
+      "width": 352.0,
+      "height": 204.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_parchment_scroll",
+      "kind": "panel",
+      "x": 138.0,
+      "y": 144.0,
+      "width": 1004.0,
+      "height": 536.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_header_plaque",
+      "kind": "panel",
+      "x": 468.0,
+      "y": 114.0,
+      "width": 344.0,
+      "height": 72.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_close",
+      "kind": "panel",
+      "x": 1082.0,
+      "y": 122.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_tab_all",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_tab_relic",
+      "kind": "panel",
+      "x": 300.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_tab_equip",
+      "kind": "panel",
+      "x": 416.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_tab_mat",
+      "kind": "panel",
+      "x": 532.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_capacity_pill",
+      "kind": "panel",
+      "x": 796.0,
+      "y": 197.0,
+      "width": 136.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_gold_pill",
+      "kind": "panel",
+      "x": 942.0,
+      "y": 195.0,
+      "width": 162.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_gold_icon",
+      "kind": "panel",
+      "x": 938.0,
+      "y": 191.0,
+      "width": 44.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_01",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_01_icon",
+      "kind": "panel",
+      "x": 199.0,
+      "y": 265.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_01_badge",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_02",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_02_icon",
+      "kind": "panel",
+      "x": 319.0,
+      "y": 265.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_02_badge",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_03",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_03_icon",
+      "kind": "panel",
+      "x": 439.0,
+      "y": 265.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_03_badge",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_04",
+      "kind": "panel",
+      "x": 544.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_04_icon",
+      "kind": "panel",
+      "x": 559.0,
+      "y": 265.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_04_badge",
+      "kind": "panel",
+      "x": 544.0,
+      "y": 252.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_05",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_05_icon",
+      "kind": "panel",
+      "x": 199.0,
+      "y": 381.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_05_badge",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_06",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_06_icon",
+      "kind": "panel",
+      "x": 319.0,
+      "y": 381.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_06_badge",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_07",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_07_icon",
+      "kind": "panel",
+      "x": 439.0,
+      "y": 381.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_07_badge",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_08",
+      "kind": "panel",
+      "x": 544.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_08_icon",
+      "kind": "panel",
+      "x": 559.0,
+      "y": 381.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_08_badge",
+      "kind": "panel",
+      "x": 544.0,
+      "y": 368.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_09",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_09_icon",
+      "kind": "panel",
+      "x": 199.0,
+      "y": 497.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_09_badge",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_10",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_10_icon",
+      "kind": "panel",
+      "x": 319.0,
+      "y": 497.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_10_badge",
+      "kind": "panel",
+      "x": 304.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_11",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_11_icon",
+      "kind": "panel",
+      "x": 439.0,
+      "y": 497.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_11_badge",
+      "kind": "panel",
+      "x": 424.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_slot_12",
+      "kind": "panel",
+      "x": 544.0,
+      "y": 484.0,
+      "width": 106.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_detail_card",
+      "kind": "panel",
+      "x": 678.0,
+      "y": 252.0,
+      "width": 422.0,
+      "height": 362.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_hero_pedestal",
+      "kind": "panel",
+      "x": 823.0,
+      "y": 266.0,
+      "width": 132.0,
+      "height": 132.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_hero_item_icon",
+      "kind": "panel",
+      "x": 837.0,
+      "y": 278.0,
+      "width": 104.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_item_stars",
+      "kind": "panel",
+      "x": 826.0,
+      "y": 402.0,
+      "width": 126.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_item_title",
+      "kind": "label",
+      "x": 704.0,
+      "y": 442.0,
+      "width": 240.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_rarity_pill",
+      "kind": "panel",
+      "x": 972.0,
+      "y": 441.0,
+      "width": 104.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_item_desc_1",
+      "kind": "label",
+      "x": 704.0,
+      "y": 478.0,
+      "width": 372.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_item_desc_2",
+      "kind": "label",
+      "x": 704.0,
+      "y": 500.0,
+      "width": 372.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stat_lbl",
+      "kind": "label",
+      "x": 704.0,
+      "y": 526.0,
+      "width": 118.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_dur_bar",
+      "kind": "panel",
+      "x": 834.0,
+      "y": 526.0,
+      "width": 242.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sell",
+      "kind": "panel",
+      "x": 704.0,
+      "y": 554.0,
+      "width": 172.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_sell_coin",
+      "kind": "panel",
+      "x": 716.0,
+      "y": 559.0,
+      "width": 32.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_equip_cta",
+      "kind": "panel",
+      "x": 888.0,
+      "y": 554.0,
+      "width": 188.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sort",
+      "kind": "panel",
+      "x": 315.0,
+      "y": 650.0,
+      "width": 204.0,
+      "height": 52.0,
+      "interactive": false
+    }
+  ]
+}

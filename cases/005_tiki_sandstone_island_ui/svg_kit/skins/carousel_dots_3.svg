@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="dot-act" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5CEAFF"/>
+      <stop offset="100%" stop-color="#0789DF"/>
+    </linearGradient>
+  </defs>
+  <!-- Active left pill -->
+  <rect x="6" y="{{h*0.26}}" width="26" height="{{h*0.54}}" rx="6" fill="#065394"/>
+  <rect x="6" y="{{h*0.20}}" width="26" height="{{h*0.52}}" rx="6" fill="url(#dot-act)"/>
+  <line x1="12" y1="{{h*0.32}}" x2="26" y2="{{h*0.32}}" stroke="#C6FAFF" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <!-- Inactive middle & right dots -->
+  <circle cx="48" cy="{{h*0.48}}" r="6" fill="#B6542B" opacity="0.72"/>
+  <circle cx="68" cy="{{h*0.48}}" r="6" fill="#B6542B" opacity="0.72"/>
+</svg>

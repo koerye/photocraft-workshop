@@ -1,0 +1,50 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "hud_player_name",
+        "text": "海岛探险家",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q1_text",
+        "text": "★ 收集图腾碎片   3 / 5",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q2_text",
+        "text": "★ 修复珊瑚海湾木桥 (0/1)",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q2_hint",
+        "text": "奖励：金币 ×500 · 海晶 ×20",
+        "role": "label_caption",
+        "fg": "#6E260D",
+        "bg": "#FFD3A4",
+        "ratio": 7.7622495,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.652375,
+    "all_passed": true,
+    "warnings": []
+  }
+}

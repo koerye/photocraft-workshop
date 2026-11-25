@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 409" width="1024" height="409">
+  <defs>
+    <filter id="ui-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#4e2b11" flood-opacity="0.18" />
+    </filter>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="menu-card-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8" />
+      <stop offset="22%" stop-color="#fef3e0" />
+      <stop offset="80%" stop-color="#f9e3c2" />
+      <stop offset="100%" stop-color="#e9c79b" />
+    </linearGradient>
+    <linearGradient id="ocean-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdfbff" />
+      <stop offset="26%" stop-color="#6ee5f2" />
+      <stop offset="68%" stop-color="#1cb7ce" />
+      <stop offset="100%" stop-color="#0b87a0" />
+    </linearGradient>
+    <linearGradient id="ocean-foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cffcff" />
+    </linearGradient>
+    <linearGradient id="palm-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#d2f55a" />
+      <stop offset="45%" stop-color="#90da3e" />
+      <stop offset="100%" stop-color="#4ea826" />
+    </linearGradient>
+    <linearGradient id="palm-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9fe043" />
+      <stop offset="52%" stop-color="#61b92d" />
+      <stop offset="100%" stop-color="#37851c" />
+    </linearGradient>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2" />
+      <stop offset="45%" stop-color="#ff629f" />
+      <stop offset="100%" stop-color="#e03678" />
+    </linearGradient>
+    <linearGradient id="book-cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8f1ff" />
+      <stop offset="52%" stop-color="#58ccf0" />
+      <stop offset="100%" stop-color="#2ea2cb" />
+    </linearGradient>
+    <linearGradient id="bag-leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08f" />
+      <stop offset="46%" stop-color="#f3b04e" />
+      <stop offset="100%" stop-color="#c97c28" />
+    </linearGradient>
+    <linearGradient id="roof-coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff998a" />
+      <stop offset="52%" stop-color="#f25e4e" />
+      <stop offset="100%" stop-color="#c9392d" />
+    </linearGradient>
+    <linearGradient id="gear-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3eaf2" />
+      <stop offset="50%" stop-color="#b2becd" />
+      <stop offset="100%" stop-color="#8090a6" />
+    </linearGradient>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d" />
+      <stop offset="100%" stop-color="#f2a200" />
+    </linearGradient>
+    <style>
+.ui-label {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+</style>
+  </defs>
+  <g id="layer-top-right-menu" filter="url(#ui-shadow)">
+    <g id="tr-palm-left" stroke="#2c631a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 541,74 C 525,58 503,63 499,80 C 509,81 517,79 525,78 C 516,85 513,93 522,94 C 531,94 538,87 542,81 Z" fill="url(#palm-bright)" />
+      <path d="M 538,86 C 519,84 506,98 506,112 C 517,109 525,103 534,96 Z" fill="url(#palm-deep)" />
+      <path d="M 534,76 C 521,69 510,70 504,77" fill="none" stroke="#e8fc96" stroke-width="1.4" opacity="0.88" />
+      <path d="M 1006,86 C 1015,84 1022,91 1021,100 C 1014,99 1010,96 1005,94 Z" fill="url(#palm-bright)" />
+    </g>
+    <g id="tr-ocean-wave">
+      <path d="M 544,106 C 535,101 533,91 544,92 C 551,92 553,99 548,103 C 541,94 520,96 518,112 C 516,128 536,133 564,132 L 976,132 C 1005,132 1020,120 1018,103 C 1017,94 1007,94 1005,100 C 1009,105 1005,113 993,115 L 562,115 C 551,115 547,110 544,106 Z" fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 523,111 C 526,100 538,99 544,106 C 552,117 566,121 588,121 L 972,121 C 993,121 1005,117 1012,106" fill="none" stroke="url(#ocean-foam)" stroke-width="3.4" stroke-linecap="round" opacity="0.93" />
+      <path d="M 529,121 C 539,127 554,128 576,127" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.78" />
+    </g>
+    <g id="tr-btn-handbook">
+      <path d="M 538,87 C 537,51 545,25 578,25 C 611,25 619,51 618,87 C 617,108 607,117 578,117 C 549,117 539,108 538,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 547,107 C 555,115 566,117 578,117 C 590,117 601,115 609,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 552,35 C 562,28 594,28 604,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(578, 60) rotate(-6)" filter="url(#soft-icon-shadow)">
+        <path d="M -27,18 L -22,-18 C -13,-22 -3,-19 0,-14 C 3,-19 13,-22 22,-18 L 27,18 C 15,14 5,16 0,21 C -5,16 -15,14 -27,18 Z" fill="#d98e46" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+        <path d="M -25,14 L -20,-19 C -12,-23 -3,-20 0,-15 C 3,-20 12,-23 20,-19 L 25,14 C 14,10 4,12 0,17 C -4,12 -14,10 -25,14 Z" fill="#fff7e6" stroke="#5a3115" stroke-width="1.9" stroke-linejoin="round" />
+        <path d="M -22,10 L -18,-18 C -10,-21 -3,-18 0,-13 C 3,-18 10,-21 18,-18 L 22,10 C 12,6 4,8 0,13 C -4,8 -12,6 -22,10 Z" fill="url(#book-cover)" stroke="#1a5b7c" stroke-width="1.9" stroke-linejoin="round" />
+        <line x1="0" y1="-13" x2="0" y2="13" stroke="#1a5b7c" stroke-width="1.6" />
+        <path d="M -14,-10 L -6,-8 M 6,-8 L 14,-10 M -15,-2 L -6,0 M 6,0 L 15,-2" stroke="#d1f8ff" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+        <path d="M -6,-21 L 8,-21 L 9,2 L 1,-3.5 L -7,2 Z" fill="url(#spark-gold)" stroke="#6e3d0a" stroke-width="1.9" stroke-linejoin="round" />
+        <polygon points="1,-17 2.8,-12.5 7.4,-12.2 3.8,-9.2 5,-4.7 1,-7.2 -3,-4.7 -1.8,-9.2 -5.4,-12.2 -0.8,-12.5" fill="#fffef2" stroke="#c97d00" stroke-width="0.9" stroke-linejoin="round" />
+      </g>
+      <text x="578" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">手册</text>
+    </g>
+    <g id="tr-btn-bag">
+      <path d="M 621,87 C 620,51 628,25 660,25 C 692,25 700,51 699,87 C 698,108 688,117 660,117 C 632,117 622,108 621,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 630,107 C 638,115 648,117 660,117 C 672,117 682,115 690,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 634,35 C 644,28 676,28 686,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(660, 61)" filter="url(#soft-icon-shadow)">
+        <path d="M -9,-19 C -9,-27 9,-27 9,-19" fill="none" stroke="#5a3115" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M -7,-19 C -7,-25 7,-25 7,-19" fill="none" stroke="#f0ab4c" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M -22,-11 C -22,-18 -14,-21 0,-21 C 14,-21 22,-18 22,-11 L 24,11 C 24,19 17,22 0,22 C -17,22 -24,19 -24,11 Z" fill="url(#bag-leather)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M -23,3 C -26,3 -26,15 -22,16 M 23,3 C 26,3 26,15 22,16" fill="none" stroke="#5a3115" stroke-width="2" stroke-linecap="round" />
+        <path d="M -21,-9 C -21,-17 -13,-20 0,-20 C 13,-20 21,-17 21,-9 C 21,-1 13,2 0,2 C -13,2 -21,-1 -21,-9 Z" fill="#ffdc86" stroke="#5a3115" stroke-width="2.1" />
+        <path d="M -16,6 L 16,6 C 17,6 17,17 14,18 L -14,18 C -17,17 -17,6 -16,6 Z" fill="#e9a143" stroke="#804518" stroke-width="1.6" stroke-linejoin="round" />
+        <rect x="-13" y="-3" width="6" height="8" rx="2" fill="#ffe985" stroke="#5a3115" stroke-width="1.6" />
+        <rect x="7" y="-3" width="6" height="8" rx="2" fill="#ffe985" stroke="#5a3115" stroke-width="1.6" />
+        <path d="M -11,-15 C -4,-17 4,-17 11,-15" fill="none" stroke="#fff9de" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+      </g>
+      <text x="660" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">背包</text>
+    </g>
+    <g id="tr-btn-home">
+      <path d="M 703,87 C 702,51 710,25 742,25 C 774,25 782,51 781,87 C 780,108 770,117 742,117 C 714,117 704,108 703,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 712,107 C 720,115 730,117 742,117 C 754,117 764,115 772,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 716,35 C 726,28 758,28 768,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(742, 62)" filter="url(#soft-icon-shadow)">
+        <rect x="11" y="-20" width="7.5" height="13" rx="2" fill="#e5936a" stroke="#5a3115" stroke-width="2" />
+        <path d="M -19,-2 L 19,-2 L 19,18 C 19,20 17,21 15,21 L -15,21 C -17,21 -19,20 -19,18 Z" fill="#fff5e0" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+        <path d="M -6.5,21 L -6.5,6.5 C -6.5,2.5 -3.5,0 0,0 C 3.5,0 6.5,2.5 6.5,6.5 L 6.5,21 Z" fill="#c97736" stroke="#5a3115" stroke-width="2.1" />
+        <circle cx="3.2" cy="11.5" r="1.3" fill="#ffe99c" />
+        <path d="M -26,0 L -2,-22 C -0.8,-23.2 0.8,-23.2 2,-22 L 26,0 C 27.5,1.4 26,3.8 23.5,3.8 L -23.5,3.8 C -26,3.8 -27.5,1.4 -26,0 Z" fill="url(#roof-coral)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round" />
+        <circle cx="-7" cy="-9.5" r="2.1" fill="#ffe1dc" opacity="0.85" />
+        <circle cx="5.5" cy="-5.5" r="1.7" fill="#ffe1dc" opacity="0.78" />
+        <path d="M -14,-5.5 L -4,-14.5" stroke="#ffc7bf" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+      </g>
+      <g transform="translate(772, 36)">
+        <circle cx="0" cy="0" r="15" fill="#e82626" />
+        <path d="M -8,-8 A 11.5,11.5 0 0,1 8,-8" fill="none" stroke="#ff7a7a" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+        <rect x="-2.2" y="-9" width="4.4" height="11" rx="2.2" fill="#ffffff" />
+        <circle cx="0" cy="6.8" r="2.5" fill="#ffffff" />
+      </g>
+      <text x="742" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">家园</text>
+    </g>
+    <g id="tr-btn-friends">
+      <path d="M 785,87 C 784,51 792,25 824,25 C 856,25 864,51 863,87 C 862,108 852,117 824,117 C 796,117 786,108 785,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 794,107 C 802,115 812,117 824,117 C 836,117 846,115 854,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 798,35 C 808,28 840,28 850,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(824, 62)" filter="url(#soft-icon-shadow)">
+        <path d="M 0,20 C -5,16 -23.5,3.5 -23.5,-9 C -23.5,-18.5 -16,-23.5 -8,-23.5 C -3.5,-23.5 -0.5,-21 0,-18 C 0.5,-21 3.5,-23.5 8,-23.5 C 16,-23.5 23.5,-18.5 23.5,-9 C 23.5,3.5 5,16 0,20 Z" fill="#ffffff" stroke="#5a3115" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M 0,14.5 C -4,11.5 -17.8,1.5 -17.8,-8.5 C -17.8,-14.5 -13,-18.3 -7.5,-18.3 C -3.6,-18.3 -1,-16 0,-13 C 1,-16 3.6,-18.3 7.5,-18.3 C 13,-18.3 17.8,-14.5 17.8,-8.5 C 17.8,1.5 4,11.5 0,14.5 Z" fill="url(#pink-heart)" />
+        <ellipse cx="-8" cy="-10" rx="4.4" ry="2.4" fill="#ffffff" opacity="0.75" transform="rotate(-30 -8 -10)" />
+      </g>
+      <text x="824" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">伙伴</text>
+    </g>
+    <g id="tr-btn-wardrobe">
+      <path d="M 865,87 C 864,51 872,25 903,25 C 934,25 942,51 941,87 C 940,108 930,117 903,117 C 876,117 866,108 865,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 874,107 C 882,115 891,117 903,117 C 915,117 924,115 932,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 878,35 C 888,28 918,28 928,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(902, 62)" filter="url(#soft-icon-shadow)">
+        <path d="M -2,-20 C 14,-20 24,-9 22,5 C 20,16 10,12 7,17 C 4,22 -6,23 -15,17 C -24,10 -26,-3 -20,-13 C -15,-19 -9,-20 -2,-20 Z" fill="url(#bag-leather)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+        <ellipse cx="9" cy="7" rx="4.2" ry="3.2" fill="#fdf0da" stroke="#5a3115" stroke-width="1.8" transform="rotate(-15 9 7)" />
+        <circle cx="-11" cy="-8" r="4.2" fill="#ff5454" stroke="#821f1f" stroke-width="1" />
+        <circle cx="0" cy="-12" r="4.2" fill="#ffe140" stroke="#997000" stroke-width="1" />
+        <circle cx="-14" cy="3" r="4.2" fill="#46b6ff" stroke="#185a8c" stroke-width="1" />
+        <circle cx="-5" cy="11" r="4" fill="#63d64b" stroke="#286e18" stroke-width="1" />
+        <g transform="translate(13, -6) rotate(44)">
+          <rect x="-2.7" y="-10" width="5.4" height="13" rx="2.5" fill="#43b5e8" stroke="#1b4d6e" stroke-width="1.7" />
+          <rect x="-2.4" y="2.5" width="4.8" height="2.8" fill="#e0e8f2" stroke="#4d5c6e" stroke-width="1.2" />
+          <path d="M -2.5,5.3 C -3.6,9 0,12 0,12 C 0,12 3.6,9 2.5,5.3 Z" fill="#5a3115" />
+        </g>
+      </g>
+      <text x="903" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">装扮</text>
+    </g>
+    <g id="tr-btn-settings">
+      <path d="M 941,87 C 940,51 948,25 978,25 C 1008,25 1016,51 1015,87 C 1014,108 1004,117 978,117 C 952,117 942,108 941,87 Z" fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3" />
+      <path d="M 950,107 C 958,115 967,117 978,117 C 989,117 998,115 1006,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 954,35 C 964,28 992,28 1002,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88" />
+      <g transform="translate(978, 61)" filter="url(#soft-icon-shadow)">
+        <path d="M -5,-22 L 5,-22 L 7,-16.5 L 11,-14.8 L 16.5,-17.5 L 22,-12 L 19.3,-6.5 L 21,-2.5 L 26,-1 L 26,8 L 20.5,9.5 L 18.8,13.5 L 21.5,18.8 L 16,24.3 L 10.5,21.6 L 6.5,23.3 L 5,28 L -5,28 L -6.5,23.3 L -10.5,21.6 L -16,24.3 L -21.5,18.8 L -18.8,13.5 L -20.5,9.5 L -26,8 L -26,-1 L -21,-2.5 L -19.3,-6.5 L -22,-12 L -16.5,-17.5 L -11,-14.8 L -7,-16.5 Z" transform="translate(0, -2.5) scale(0.84)" fill="url(#gear-metal)" stroke="#404b59" stroke-width="2.7" stroke-linejoin="round" />
+        <circle cx="0" cy="0" r="8" fill="#fdf0da" stroke="#404b59" stroke-width="2.3" />
+        <path d="M -9,-8 A 12,12 0 0,1 9,-8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+      </g>
+      <text x="978" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">设置</text>
+    </g>
+  </g>
+</svg>

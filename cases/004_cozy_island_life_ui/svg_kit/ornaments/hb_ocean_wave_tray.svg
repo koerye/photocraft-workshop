@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 833 96" width="833" height="96">
+  <defs>
+    <linearGradient id="ocean-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdfbff" />
+      <stop offset="26%" stop-color="#6ee5f2" />
+      <stop offset="68%" stop-color="#1cb7ce" />
+      <stop offset="100%" stop-color="#0b87a0" />
+    </linearGradient>
+    <linearGradient id="ocean-foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cffcff" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-96.0, -310.0)">
+    <g id="hb-ocean-wave">
+      <path d="M 136,348 C 138,325 158,314 178,324 C 191,330 195,342 192,354 L 852,354 C 855,334 873,326 890,335 C 902,341 906,352 901,360 C 912,354 924,361 924,376 C 924,394 900,402 868,400 L 158,400 C 120,400 100,384 102,366 C 104,352 118,346 129,351 C 121,359 125,368 136,366 C 141,365 140,356 136,348 Z" fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 142,346 C 145,326 164,321 177,330 C 183,335 184,342 180,348" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" />
+      <path d="M 108,366 C 110,354 122,351 130,356 C 123,365 131,375 145,378 C 155,379 165,379 175,379" fill="none" stroke="url(#ocean-foam)" stroke-width="3.8" stroke-linecap="round" />
+      <path d="M 113,382 C 127,391 147,393 174,393 L 858,393 C 885,393 905,388 914,375" fill="none" stroke="url(#ocean-foam)" stroke-width="3.4" stroke-linecap="round" opacity="0.92" />
+      <path d="M 118,389 C 134,396 154,397 180,397 L 855,397 C 884,397 905,392 916,381" fill="none" stroke="#0d7a91" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+      <path d="M 858,352 C 862,337 878,333 889,340 C 896,345 896,354 890,359 C 884,364 876,359 879,351 C 881,346 887,347 886,352" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+      <path d="M 898,365 C 908,360 918,366 917,375 C 916,383 905,388 891,387" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
+    </g>
+  </g>
+</svg>

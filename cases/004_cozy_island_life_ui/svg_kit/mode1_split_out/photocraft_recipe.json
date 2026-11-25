@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "document_name": "svg_split_document",
+  "style_name": "svg_skin",
+  "width": 1024,
+  "height": 409,
+  "layers": [
+    {
+      "index": 1,
+      "name": "01_layer-top-left-status",
+      "filename": "layers/01_layer-top-left-status.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Top-level SVG group #layer-top-left-status"
+    },
+    {
+      "index": 2,
+      "name": "02_layer-top-right-menu",
+      "filename": "layers/02_layer-top-right-menu.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Top-level SVG group #layer-top-right-menu"
+    },
+    {
+      "index": 3,
+      "name": "03_layer-quest-tracker",
+      "filename": "layers/03_layer-quest-tracker.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Top-level SVG group #layer-quest-tracker"
+    },
+    {
+      "index": 4,
+      "name": "04_layer-action-prompt",
+      "filename": "layers/04_layer-action-prompt.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Top-level SVG group #layer-action-prompt"
+    },
+    {
+      "index": 5,
+      "name": "05_layer-bottom-hotbar",
+      "filename": "layers/05_layer-bottom-hotbar.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Top-level SVG group #layer-bottom-hotbar"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188.00 48.00" width="188.00" height="48.00">
+  <defs>
+    <linearGradient id="cta-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F77F34"/>
+      <stop offset="45%" stop-color="#E25A20"/>
+      <stop offset="100%" stop-color="#C43D14"/>
+    </linearGradient>
+    <linearGradient id="cta-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E2D10"/>
+      <stop offset="100%" stop-color="#761C09"/>
+    </linearGradient>
+    <clipPath id="cta-clip">
+      <path d="
+        M 15,3
+        L 173.00,3
+        Q 185.00,3 185.00,15
+        L 185.00,30.00
+        Q 185.00,39.00 173.00,39.00
+        L 48.88,39.00 L 44.18,34.50 L 39.48,39.00
+        L 15,39.00
+        Q 3,39.00 3,30.00
+        L 3,15
+        Q 3,3 15,3 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="5" y="11" width="178.00" height="37.00" rx="14" fill="#3B1106" opacity="0.36"/>
+  <rect x="3" y="9" width="182.00" height="37.00" rx="14" fill="url(#cta-lip)"/>
+  <g clip-path="url(#cta-clip)">
+    <rect x="3" y="3" width="182.00" height="36.00" fill="url(#cta-face)"/>
+    <!-- Glossy sunlit golden-amber top bevel -->
+    <rect x="8" y="4.5" width="172.00" height="5.5" rx="3" fill="#FFC168" opacity="0.72"/>
+    <ellipse cx="94.00" cy="17.28" rx="67.68" ry="11.52" fill="#FFA252" opacity="0.28"/>
+    <!-- Carved right stone chip -->
+    <polygon points="185.00,17.28 179.50,20.16 185.00,23.04" fill="#8A250D" opacity="0.65"/>
+    <path d="M 16,31.00 L 23,26.00" stroke="#8A250D" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <text x="94.0" y="23.2" text-anchor="middle" dominant-baseline="central" font-family="STHupo, Microsoft YaHei" font-size="19.5" font-weight="700" letter-spacing="1.5" fill="#751E0A" stroke="#751E0A" stroke-width="2.0" stroke-linejoin="round" paint-order="stroke fill">立即装备</text>
+  <text x="94.0" y="21.0" text-anchor="middle" dominant-baseline="central" font-family="STHupo, Microsoft YaHei" font-size="19.5" font-weight="700" letter-spacing="1.5" fill="#FFFDF7" stroke="#751E0A" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke fill">立即装备</text>
+</svg>

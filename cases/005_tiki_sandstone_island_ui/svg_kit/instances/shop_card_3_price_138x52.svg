@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.00 52.00" width="138.00" height="52.00">
+  <defs>
+    <linearGradient id="cta-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F77F34"/>
+      <stop offset="45%" stop-color="#E25A20"/>
+      <stop offset="100%" stop-color="#C43D14"/>
+    </linearGradient>
+    <linearGradient id="cta-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E2D10"/>
+      <stop offset="100%" stop-color="#761C09"/>
+    </linearGradient>
+    <clipPath id="cta-clip">
+      <path d="
+        M 15,3
+        L 123.00,3
+        Q 135.00,3 135.00,15
+        L 135.00,34.00
+        Q 135.00,43.00 123.00,43.00
+        L 35.88,43.00 L 32.43,38.50 L 28.98,43.00
+        L 15,43.00
+        Q 3,43.00 3,34.00
+        L 3,15
+        Q 3,3 15,3 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="5" y="11" width="128.00" height="41.00" rx="14" fill="#3B1106" opacity="0.36"/>
+  <rect x="3" y="9" width="132.00" height="41.00" rx="14" fill="url(#cta-lip)"/>
+  <g clip-path="url(#cta-clip)">
+    <rect x="3" y="3" width="132.00" height="40.00" fill="url(#cta-face)"/>
+    <!-- Glossy sunlit golden-amber top bevel -->
+    <rect x="8" y="4.5" width="122.00" height="5.5" rx="3" fill="#FFC168" opacity="0.72"/>
+    <ellipse cx="69.00" cy="18.72" rx="49.68" ry="12.48" fill="#FFA252" opacity="0.28"/>
+    <!-- Carved right stone chip -->
+    <polygon points="135.00,18.72 129.50,21.84 135.00,24.96" fill="#8A250D" opacity="0.65"/>
+    <path d="M 16,35.00 L 23,30.00" stroke="#8A250D" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <text x="69.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Impact, Microsoft YaHei" font-size="24.0" font-weight="700" letter-spacing="0.6" fill="#751E0A" stroke="#751E0A" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill">6$</text>
+  <text x="69.0" y="22.5" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Impact, Microsoft YaHei" font-size="24.0" font-weight="700" letter-spacing="0.6" fill="#FFFDF7" stroke="#751E0A" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke fill">6$</text>
+</svg>

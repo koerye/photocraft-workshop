@@ -1,0 +1,339 @@
+{
+  "canvas_width": 1080,
+  "canvas_height": 700,
+  "nine_slice": {
+    "source_size": [
+      1080,
+      700
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.031481482,
+      0.04857143,
+      0.031481482,
+      0.057142857
+    ]
+  },
+  "components": [
+    {
+      "id": "hud_studio_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1080.0,
+      "height": 700.0,
+      "interactive": false
+    },
+    {
+      "id": "skill_loadout_frame",
+      "kind": "panel",
+      "x": 44.0,
+      "y": 42.0,
+      "width": 992.0,
+      "height": 616.0,
+      "interactive": false
+    },
+    {
+      "id": "top_status_strip",
+      "kind": "row",
+      "x": 87.0,
+      "y": 128.0,
+      "width": 906.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "loc_badge",
+      "kind": "badge",
+      "x": 87.0,
+      "y": 132.0,
+      "width": 210.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "realm_badge",
+      "kind": "badge",
+      "x": 334.0,
+      "y": 132.0,
+      "width": 156.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "revive_badge",
+      "kind": "badge",
+      "x": 526.0,
+      "y": 132.0,
+      "width": 250.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "timer_badge",
+      "kind": "badge",
+      "x": 813.0,
+      "y": 132.0,
+      "width": 180.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "main_split",
+      "kind": "row",
+      "x": 87.0,
+      "y": 184.0,
+      "width": 906.0,
+      "height": 373.0,
+      "interactive": false
+    },
+    {
+      "id": "hero_col",
+      "kind": "column",
+      "x": 87.0,
+      "y": 184.0,
+      "width": 320.0,
+      "height": 373.0,
+      "interactive": false
+    },
+    {
+      "id": "wangye_stage",
+      "kind": "hero_stage",
+      "x": 87.0,
+      "y": 184.0,
+      "width": 320.0,
+      "height": 244.0,
+      "interactive": false
+    },
+    {
+      "id": "vitals_card",
+      "kind": "panel",
+      "x": 87.0,
+      "y": 440.0,
+      "width": 320.0,
+      "height": 117.0,
+      "interactive": false
+    },
+    {
+      "id": "hp_meter",
+      "kind": "progress_bar",
+      "x": 106.0,
+      "y": 457.0,
+      "width": 282.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "mp_meter",
+      "kind": "progress_bar",
+      "x": 106.0,
+      "y": 488.0,
+      "width": 282.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "xp_meter",
+      "kind": "progress_bar",
+      "x": 106.0,
+      "y": 519.0,
+      "width": 282.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "skills_col",
+      "kind": "column",
+      "x": 423.0,
+      "y": 184.0,
+      "width": 570.0,
+      "height": 373.0,
+      "interactive": false
+    },
+    {
+      "id": "skill_scroll_card",
+      "kind": "panel",
+      "x": 423.0,
+      "y": 184.0,
+      "width": 570.0,
+      "height": 258.0,
+      "interactive": false
+    },
+    {
+      "id": "hotbar_div",
+      "kind": "divider",
+      "x": 444.0,
+      "y": 201.0,
+      "width": 528.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "skill_orb_grid",
+      "kind": "grid",
+      "x": 444.0,
+      "y": 237.0,
+      "width": 528.0,
+      "height": 188.0,
+      "interactive": false
+    },
+    {
+      "id": "slot_q",
+      "kind": "icon_slot",
+      "x": 444.0,
+      "y": 237.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_w",
+      "kind": "icon_slot",
+      "x": 579.0,
+      "y": 237.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_e",
+      "kind": "icon_slot",
+      "x": 714.0,
+      "y": 237.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_r",
+      "kind": "icon_slot",
+      "x": 849.0,
+      "y": 237.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_a",
+      "kind": "icon_slot",
+      "x": 444.0,
+      "y": 337.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_s",
+      "kind": "icon_slot",
+      "x": 579.0,
+      "y": 337.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_d",
+      "kind": "icon_slot",
+      "x": 714.0,
+      "y": 337.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_f",
+      "kind": "icon_slot",
+      "x": 849.0,
+      "y": 337.0,
+      "width": 123.0,
+      "height": 88.0,
+      "interactive": true
+    },
+    {
+      "id": "chatter_controls_card",
+      "kind": "panel",
+      "x": 423.0,
+      "y": 454.0,
+      "width": 570.0,
+      "height": 103.0,
+      "interactive": false
+    },
+    {
+      "id": "hint_div",
+      "kind": "divider",
+      "x": 444.0,
+      "y": 469.0,
+      "width": 528.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "npc_chatter_lbl",
+      "kind": "label",
+      "x": 444.0,
+      "y": 496.0,
+      "width": 528.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "controls_lbl",
+      "kind": "label",
+      "x": 444.0,
+      "y": 523.0,
+      "width": 528.0,
+      "height": 19.0,
+      "interactive": false
+    },
+    {
+      "id": "footer_actions",
+      "kind": "row",
+      "x": 87.0,
+      "y": 571.0,
+      "width": 906.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_equip_2",
+      "kind": "button",
+      "x": 627.0,
+      "y": 573.0,
+      "width": 156.0,
+      "height": 44.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_confirm_loadout",
+      "kind": "button",
+      "x": 797.0,
+      "y": 573.0,
+      "width": 196.0,
+      "height": 44.0,
+      "interactive": true
+    }
+  ]
+}

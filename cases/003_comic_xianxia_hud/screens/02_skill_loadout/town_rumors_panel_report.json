@@ -1,0 +1,160 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "npc_rumor_panel",
+        "text": "青云镇 · 城内传闻",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "town_tabs[0]",
+        "text": "城内八卦",
+        "role": "tab_active",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "town_tabs[1]",
+        "text": "仙界特惠",
+        "role": "tab_inactive",
+        "fg": "#4B3B2E",
+        "bg": "#F4E5C6",
+        "ratio": 8.588595,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "town_tabs[2]",
+        "text": "神秘舞仙",
+        "role": "tab_inactive",
+        "fg": "#4B3B2E",
+        "bg": "#F4E5C6",
+        "ratio": 8.588595,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_piaoxia",
+        "text": "小道消息：「飘霞仙」的正确念法",
+        "role": "list_title",
+        "fg": "#161418",
+        "bg": "#FFF2C4",
+        "ratio": 16.341734,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_piaoxia",
+        "text": "奴家偷偷告诉你：是从后山的鹿鹿鹿念才够味呢~ 嘻嘻！",
+        "role": "list_subtitle",
+        "fg": "#4B3B2E",
+        "bg": "#FFF2C4",
+        "ratio": 9.54581,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_piaoxia",
+        "text": "八卦",
+        "role": "list_badge",
+        "fg": "#FFFDF5",
+        "bg": "#931A2A",
+        "ratio": 8.5145855,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_hair",
+        "text": "仙界爆款：「防秃生发」限时特惠！",
+        "role": "list_title",
+        "fg": "#161418",
+        "bg": "#FAEED5",
+        "ratio": 15.910727,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_hair",
+        "text": "瞧一瞧看一看啦！修仙炼丹不掉发，青云镇热卖中！",
+        "role": "list_subtitle",
+        "fg": "#4B3B2E",
+        "bg": "#FAEED5",
+        "ratio": 9.294043,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_hair",
+        "text": "特惠",
+        "role": "list_badge",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_xiaren",
+        "text": "与「虾仁」交谈（神秘舞仙）",
+        "role": "list_title",
+        "fg": "#161418",
+        "bg": "#FAEED5",
+        "ratio": 15.910727,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_xiaren",
+        "text": "嘿道友，想看本尊仙霞一手吗？按 [Enter] 立即切磋！",
+        "role": "list_subtitle",
+        "fg": "#4B3B2E",
+        "bg": "#FAEED5",
+        "ratio": 9.294043,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rumor_xiaren",
+        "text": "互动",
+        "role": "list_badge",
+        "fg": "#FFFDF5",
+        "bg": "#1B689C",
+        "ratio": 5.8802023,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "revive_footer_badge",
+        "text": "复活币 0/2 · 城内 11 可领",
+        "role": "badge",
+        "fg": "#FFFDF5",
+        "bg": "#591E40",
+        "ratio": 12.241305,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_talk_xiaren",
+        "text": "按 Enter 交谈",
+        "role": "button",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1389804,
+    "all_passed": true,
+    "warnings": []
+  }
+}

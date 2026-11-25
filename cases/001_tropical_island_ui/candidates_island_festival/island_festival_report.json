@@ -1,0 +1,300 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "main_dialog",
+        "text": "活动公告 · 海岛狂欢节",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[0]",
+        "text": "海岛狂欢节",
+        "role": "tab_active",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[1]",
+        "text": "冒险家集结",
+        "role": "tab_inactive",
+        "fg": "#6E4B2E",
+        "bg": "#EBD7B4",
+        "ratio": 5.504732,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[2]",
+        "text": "限时充值返利",
+        "role": "tab_inactive",
+        "fg": "#6E4B2E",
+        "bg": "#EBD7B4",
+        "ratio": 5.504732,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[3]",
+        "text": "神秘宝藏来袭",
+        "role": "tab_inactive",
+        "fg": "#6E4B2E",
+        "bg": "#EBD7B4",
+        "ratio": 5.504732,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "海岛狂欢节",
+        "role": "hero_title",
+        "fg": "#4A2E1A",
+        "bg": "#F8E7BF",
+        "ratio": 10.1208935,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "夏日椰风嘉年华 · 收集狂欢币兑换稀有秘宝",
+        "role": "hero_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F8E7BF",
+        "ratio": 6.339877,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "限时活动",
+        "role": "hero_level",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "狂欢币 1,280 / 2,000",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_stat_hdr",
+        "text": "护山灵阵状态",
+        "role": "divider_title",
+        "fg": "#4A2E1A",
+        "bg": "#EFD9A7",
+        "ratio": 8.930072,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_lbl_0",
+        "text": "狂欢热力值 · 全服盛典进度",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_bar_0",
+        "text": "热力  8,400 / 10,000",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#B83A2E",
+        "ratio": 5.5992565,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_lbl_1",
+        "text": "狂欢币收集 · 兑换里程碑",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_bar_1",
+        "text": "狂欢币  1,280 / 2,000",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#2A727E",
+        "ratio": 5.4170074,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_lbl_2",
+        "text": "每日打卡 · 海岛寻宝签章",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_bar_2",
+        "text": "已打卡  5 / 7 天",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#946216",
+        "ratio": 5.1322684,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "guild_vault_hdr",
+        "text": "宗门灵宝",
+        "role": "divider_title",
+        "fg": "#4A2E1A",
+        "bg": "#EFD9A7",
+        "ratio": 8.930072,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_0",
+        "text": "x300",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_0",
+        "text": "碧海晶珠",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_1",
+        "text": "x5000",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_1",
+        "text": "星芒金币",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_2",
+        "text": "x10",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_2",
+        "text": "秘境紫晶",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_3",
+        "text": "限定",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_3",
+        "text": "海岛徽章",
+        "role": "slot_label",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_hint",
+        "text": "活动时间：06.01 00:00 - 06.15 23:59 · 活动结束后未兑换的狂欢币将自动折算金币。",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#F6E8CE",
+        "ratio": 6.405765,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_btn_0",
+        "text": "活动规则",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#EDDAB8",
+        "ratio": 9.029263,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_btn_1",
+        "text": "兑换商店",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_btn_2",
+        "text": "前往狂欢",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1322684,
+    "all_passed": true,
+    "warnings": []
+  }
+}

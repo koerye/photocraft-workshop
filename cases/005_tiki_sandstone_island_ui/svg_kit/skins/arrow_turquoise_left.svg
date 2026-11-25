@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="arr-l-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5CEAFF"/>
+      <stop offset="46%" stop-color="#14BAFF"/>
+      <stop offset="100%" stop-color="#057AD4"/>
+    </linearGradient>
+    <linearGradient id="arr-l-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#075DA8"/>
+      <stop offset="100%" stop-color="#043D75"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop shadow -->
+  <path d="M {{w*0.78}},{{h*0.16}} Q {{w*0.92}},{{h*0.14}} {{w*0.92}},{{h*0.28}} L {{w*0.92}},{{h*0.78}} Q {{w*0.92}},{{h*0.92}} {{w*0.78}},{{h*0.90}} L {{w*0.16}},{{h*0.61}} Q {{w*0.04}},{{h*0.54}} {{w*0.16}},{{h*0.47}} Z"
+        fill="#0B1628" opacity="0.48"/>
+  <!-- Chunky 3D deep ocean-blue extrusion lip -->
+  <path d="M {{w*0.78}},{{h*0.14}} Q {{w*0.92}},{{h*0.12}} {{w*0.92}},{{h*0.26}} L {{w*0.92}},{{h*0.76}} Q {{w*0.92}},{{h*0.90}} {{w*0.78}},{{h*0.88}} L {{w*0.15}},{{h*0.59}} Q {{w*0.03}},{{h*0.52}} {{w*0.15}},{{h*0.45}} Z"
+        fill="url(#arr-l-lip)"/>
+  <!-- Glossy electric turquoise arrow body -->
+  <path d="M {{w*0.78}},{{h*0.08}} Q {{w*0.92}},{{h*0.06}} {{w*0.92}},{{h*0.20}} L {{w*0.92}},{{h*0.70}} Q {{w*0.92}},{{h*0.84}} {{w*0.78}},{{h*0.82}} L {{w*0.15}},{{h*0.53}} Q {{w*0.03}},{{h*0.46}} {{w*0.15}},{{h*0.39}} Z"
+        fill="url(#arr-l-face)"/>
+  <!-- Bright aqua specular catchlight along top slope -->
+  <path d="M {{w*0.22}},{{h*0.42}} L {{w*0.78}},{{h*0.14}}" stroke="#C6FAFF" stroke-width="4.2" stroke-linecap="round" opacity="0.88"/>
+  <ellipse cx="{{w*0.76}}" cy="{{h*0.26}}" rx="4.5" ry="9" fill="#B5F6FF" opacity="0.42"/>
+</svg>

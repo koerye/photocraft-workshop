@@ -1,0 +1,61 @@
+{
+  "canvas_width": 1600,
+  "canvas_height": 900,
+  "theme": "cozy_island_life",
+  "components": [
+    {
+      "id": "hud_01_avatar_weather",
+      "name_zh": "02_左上头像与天气胶囊",
+      "x": 16,
+      "y": 10,
+      "width": 537,
+      "height": 155,
+      "interactive": true
+    },
+    {
+      "id": "hud_03_quest_pill_1",
+      "name_zh": "03_左侧任务追踪卡1",
+      "x": 34,
+      "y": 152,
+      "width": 395,
+      "height": 56,
+      "interactive": true
+    },
+    {
+      "id": "hud_04_quest_pill_2_toggle",
+      "name_zh": "04_左侧任务追踪卡2与折叠钮",
+      "x": 34,
+      "y": 212,
+      "width": 344,
+      "height": 93,
+      "interactive": true
+    },
+    {
+      "id": "hud_02_top_right_dock",
+      "name_zh": "05_右上六宫功能导航栏",
+      "x": 968,
+      "y": 16,
+      "width": 611,
+      "height": 133,
+      "interactive": true
+    },
+    {
+      "id": "hud_05_interact_bubble",
+      "name_zh": "06_居中料理交互气泡",
+      "x": 522,
+      "y": 376,
+      "width": 458,
+      "height": 113,
+      "interactive": true
+    },
+    {
+      "id": "hud_06_bottom_hotbar",
+      "name_zh": "07_底部九格海岛快捷栏",
+      "x": 364,
+      "y": 754,
+      "width": 868,
+      "height": 138,
+      "interactive": true
+    }
+  ]
+}

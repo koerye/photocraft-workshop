@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 44" width="72" height="44">
+  <defs>
+    <linearGradient id="v3-cream-grad" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="28%" stop-color="#FFF6E4"/>
+      <stop offset="80%" stop-color="#F8E3BF"/>
+      <stop offset="100%" stop-color="#EBC693"/>
+    </linearGradient>
+    <linearGradient id="v3-hotbar-grad" x1="0" y1="0" x2="0.06" y2="1">
+      <stop offset="0%" stop-color="#FDECC9"/>
+      <stop offset="28%" stop-color="#F7D8A5"/>
+      <stop offset="80%" stop-color="#EBC082"/>
+      <stop offset="100%" stop-color="#D7A160"/>
+    </linearGradient>
+    <pattern id="v3-light-wood" width="240" height="64" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,14 C 60,10 130,19 195,13 C 220,11 232,14 240,14" stroke="#B67C43" stroke-width="1.4" opacity="0.18"/>
+        <path d="M 0,31 C 70,36 145,25 210,32 C 226,33 234,31 240,31" stroke="#A66D36" stroke-width="1.6" opacity="0.15"/>
+        <path d="M 0,48 C 75,44 155,52 225,47 C 234,46 238,48 240,48" stroke="#B2783F" stroke-width="1.4" opacity="0.18"/>
+        <path d="M 0,22 C 85,18 165,26 240,22" stroke="#FFFFFF" stroke-width="1.3" opacity="0.42"/>
+      </g>
+    </pattern>
+    <pattern id="v3-oak-wood" width="280" height="88" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,16 C 70,12 150,21 225,15 C 254,13 270,16 280,16" stroke="#9A602C" stroke-width="1.7" opacity="0.24"/>
+        <path d="M 0,35 C 80,40 165,29 245,36 C 266,37 274,35 280,35" stroke="#8C5322" stroke-width="2.0" opacity="0.21"/>
+        <path d="M 0,55 C 85,50 175,60 255,54 C 270,53 276,55 280,55" stroke="#9C632F" stroke-width="1.7" opacity="0.23"/>
+        <path d="M 0,73 C 100,78 200,68 280,73" stroke="#8A5120" stroke-width="1.9" opacity="0.22"/>
+        <path d="M 0,25 C 105,21 195,29 280,25" stroke="#FFF6E2" stroke-width="1.5" opacity="0.34"/>
+      </g>
+    </pattern>
+    <filter id="v3-ground-shadow" x="-8%" y="-14%" width="116%" height="148%">
+      <feDropShadow dx="0.6" dy="3.8" stdDeviation="2.6" flood-color="#4A270F" flood-opacity="0.34"/>
+    </filter>
+    <filter id="v3-ao-blur" x="-14%" y="-14%" width="128%" height="136%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+</defs>
+  <path d="M 10,8 L 62,8 L 62,18 C 62,30 50,36 36,36 C 22,36 10,30 10,18 Z" transform="translate(0.5, 4.6)" fill="#4A270F" opacity="0.30" filter="url(#v3-ao-blur)"/>
+  <path d="M 10,8 L 62,8 L 62,18 C 62,30 50,36 36,36 C 22,36 10,30 10,18 Z" transform="translate(0.5, 3.2)" fill="#BA7D45" stroke="#573118" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M 10,8 L 62,8 L 62,18 C 62,30 50,36 36,36 C 22,36 10,30 10,18 Z" fill="url(#v3-cream-grad)" stroke="#5A3318" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M 27,18 L 36,26.5 L 45,18" fill="none" stroke="#5A3318" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

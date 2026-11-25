@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sl-housing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EE7231"/>
+      <stop offset="55%" stop-color="#D4531E"/>
+      <stop offset="100%" stop-color="#AE3814"/>
+    </linearGradient>
+    <linearGradient id="sl-aqua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4AE2FF"/>
+      <stop offset="42%" stop-color="#14B9FA"/>
+      <stop offset="100%" stop-color="#057DD1"/>
+    </linearGradient>
+    <radialGradient id="gold-knob" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFF58C"/>
+      <stop offset="42%" stop-color="#FFD426"/>
+      <stop offset="84%" stop-color="#F2940A"/>
+      <stop offset="100%" stop-color="#C85D06"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer carved terracotta slider frame -->
+  <rect x="2" y="7" width="{{w-4}}" height="{{h-9}}" rx="11" fill="#8F280E"/>
+  <rect x="2" y="3" width="{{w-4}}" height="{{h-10}}" rx="11" fill="url(#sl-housing)"/>
+  <line x1="12" y1="5.5" x2="{{w-12}}" y2="5.5" stroke="#FFB566" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <!-- Deep recessed slot trough -->
+  <rect x="8" y="8" width="{{w-16}}" height="{{h-18}}" rx="7" fill="#7D230D"/>
+  <rect x="8" y="10" width="{{w-16}}" height="{{h-20}}" rx="6" fill="#A63816"/>
+  <!-- Vivid glossy turquoise fill bar -->
+  <rect x="9" y="9" width="{{w*0.640}}" height="{{h-20}}" rx="6" fill="url(#sl-aqua)"/>
+  <rect x="12" y="10.5" width="{{w*0.600}}" height="4.5" rx="2.2" fill="#B5F6FF" opacity="0.82"/>
+  <!-- Glossy golden spherical knob (EXACT reference Music/Effect slider!) -->
+  <circle cx="{{w*0.640}}" cy="{{h*0.52}}" r="14.0" fill="#8C280E" opacity="0.58"/>
+  <circle cx="{{w*0.640}}" cy="{{h*0.47}}" r="13.5" fill="url(#gold-knob)"/>
+  <circle cx="{{w*0.640}}" cy="{{h*0.47}}" r="10.5" fill="none" stroke="#FFE97A" stroke-width="1.4" opacity="0.58"/>
+  <ellipse cx="{{w*0.640}}" cy="{{h*0.32}}" rx="5.5" ry="3.0" fill="#FFFBE0" opacity="0.84"/>
+</svg>

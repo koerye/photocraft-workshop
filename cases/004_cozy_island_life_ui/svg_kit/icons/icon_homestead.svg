@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66" width="66" height="66">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="roof-coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff998a" />
+      <stop offset="52%" stop-color="#f25e4e" />
+      <stop offset="100%" stop-color="#c9392d" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(33.0, 34.0)" filter="url(#soft-icon-shadow)">
+    <rect x="11" y="-20" width="7.5" height="13" rx="2" fill="#e5936a" stroke="#5a3115" stroke-width="2" />
+    <path d="M -19,-2 L 19,-2 L 19,18 C 19,20 17,21 15,21 L -15,21 C -17,21 -19,20 -19,18 Z" fill="#fff5e0" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -6.5,21 L -6.5,6.5 C -6.5,2.5 -3.5,0 0,0 C 3.5,0 6.5,2.5 6.5,6.5 L 6.5,21 Z" fill="#c97736" stroke="#5a3115" stroke-width="2.1" />
+    <circle cx="3.2" cy="11.5" r="1.3" fill="#ffe99c" />
+    <path d="M -26,0 L -2,-22 C -0.8,-23.2 0.8,-23.2 2,-22 L 26,0 C 27.5,1.4 26,3.8 23.5,3.8 L -23.5,3.8 C -26,3.8 -27.5,1.4 -26,0 Z" fill="url(#roof-coral)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round" />
+    <circle cx="-7" cy="-9.5" r="2.1" fill="#ffe1dc" opacity="0.85" />
+    <circle cx="5.5" cy="-5.5" r="1.7" fill="#ffe1dc" opacity="0.78" />
+    <path d="M -14,-5.5 L -4,-14.5" stroke="#ffc7bf" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  </g>
+</svg>

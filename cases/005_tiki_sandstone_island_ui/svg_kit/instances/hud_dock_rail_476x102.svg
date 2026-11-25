@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476.00 102.00" width="476.00" height="102.00">
+  <defs>
+    <linearGradient id="dock-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EC7535"/>
+      <stop offset="45%" stop-color="#D25220"/>
+      <stop offset="100%" stop-color="#B03A14"/>
+    </linearGradient>
+    <pattern id="dock-mosaic" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <rect x="0" y="0" width="11" height="22" fill="#FFD326"/>
+      <rect x="11" y="0" width="11" height="22" fill="#18C2FF"/>
+    </pattern>
+    <clipPath id="dock-clip"><rect x="4" y="4" width="468.00" height="90.00" rx="20"/></clipPath>
+  </defs>
+  <rect x="8" y="13" width="460.00" height="89.00" rx="20" fill="#1E0B05" opacity="0.44"/>
+  <rect x="4" y="10" width="468.00" height="90.00" rx="20" fill="#84240D"/>
+  <g clip-path="url(#dock-clip)">
+    <rect x="4" y="4" width="468.00" height="90.00" fill="url(#dock-stone)"/>
+    <!-- Signature Gold & Turquoise Mosaic Trim Caps on Left & Right ends -->
+    <rect x="4" y="4" width="18" height="90.00" fill="url(#dock-mosaic)"/>
+    <rect x="454.00" y="4" width="18" height="90.00" fill="url(#dock-mosaic)"/>
+    <rect x="22" y="4" width="3" height="90.00" fill="#8A260D" opacity="0.55"/>
+    <rect x="451.00" y="4" width="3" height="90.00" fill="#8A260D" opacity="0.55"/>
+    <!-- Inner recessed parchment bed -->
+    <rect x="27" y="10" width="422.00" height="78.00" rx="14" fill="#F8BC8B"/>
+    <line x1="28" y1="6.8" x2="448.00" y2="6.8" stroke="#FFB766" stroke-width="2.5" stroke-linecap="round" opacity="0.82"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68.00 68.00" width="68.00" height="68.00">
+  <defs>
+    <linearGradient id="sq-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F47D36"/>
+      <stop offset="52%" stop-color="#DE5D23"/>
+      <stop offset="100%" stop-color="#BE4016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="60.00" height="58.00" rx="13" fill="#2A0C05" opacity="0.40"/>
+  <rect x="2" y="7" width="64.00" height="59.00" rx="13" fill="#8F280E"/>
+  <rect x="2" y="2" width="64.00" height="58.00" rx="13" fill="url(#sq-face)"/>
+  <line x1="12" y1="5.2" x2="56.00" y2="5.2" stroke="#FFBC6B" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="66.00,42.16 61.50,46.24 66.00,50.32" fill="#8F280E" opacity="0.65"/>
+  <!-- Subtle inset catchlight + recessed terracotta stamped icon -->
+  <g transform="translate(0,1.7)" opacity="0.72" fill="#FB9552" stroke="#FB9552">
+    <circle cx="34.00" cy="31.28" r="14" fill="none" stroke-width="3.6"/>
+    <ellipse cx="34.00" cy="31.28" rx="6.5" ry="14" fill="none" stroke-width="2.8"/>
+    <line x1="17.68" y1="31.28" x2="50.32" y2="31.28" stroke-width="2.8"/>
+    <line x1="20.40" y1="23.80" x2="47.60" y2="23.80" stroke-width="2.4"/>
+    <line x1="20.40" y1="38.76" x2="47.60" y2="38.76" stroke-width="2.4"/>
+</g>
+  <g fill="#8F2910" stroke="#8F2910">
+    <circle cx="34.00" cy="31.28" r="14" fill="none" stroke-width="3.6"/>
+    <ellipse cx="34.00" cy="31.28" rx="6.5" ry="14" fill="none" stroke-width="2.8"/>
+    <line x1="17.68" y1="31.28" x2="50.32" y2="31.28" stroke-width="2.8"/>
+    <line x1="20.40" y1="23.80" x2="47.60" y2="23.80" stroke-width="2.4"/>
+    <line x1="20.40" y1="38.76" x2="47.60" y2="38.76" stroke-width="2.4"/>
+</g>
+  
+</svg>

@@ -1,0 +1,330 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "hm_main_frame",
+        "text": "海岛家园 · 庭院工坊",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "hm_b1",
+        "text": "晴天 14:35 · 阳光海岸",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#FFE59E",
+        "ratio": 10.840561,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_b2",
+        "text": "庭院等级 Lv.6",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#B9F1FF",
+        "ratio": 10.927219,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_b3",
+        "text": "伙伴好感：小蝴蝶 ★4",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#FFD3E2",
+        "ratio": 10.018542,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_hero_avatar",
+        "text": "岛主 · 小晴",
+        "role": "hero_title",
+        "fg": "#4A2511",
+        "bg": "#FFF5D8",
+        "ratio": 12.343919,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "hm_hero_avatar",
+        "text": "晴日花田小院 · 见习手作师",
+        "role": "hero_subtitle",
+        "fg": "#724B2D",
+        "bg": "#FFF5D8",
+        "ratio": 6.9948926,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_hero_avatar",
+        "text": "Lv.12",
+        "role": "hero_level",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_hero_avatar",
+        "text": "舒适度：860",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_bar_comfort",
+        "text": "庭院舒适度 860/1000",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#946216",
+        "ratio": 5.1322684,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_bar_stamina",
+        "text": "料理体力 110/120",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#B83A2E",
+        "ratio": 5.5992565,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_bar_breeze",
+        "text": "海风愉悦度 78/100",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#2A727E",
+        "ratio": 5.4170074,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_div_bp",
+        "text": "庭院功能与手作蓝图",
+        "role": "divider_title",
+        "fg": "#4A2511",
+        "bg": "#F8E6B8",
+        "ratio": 10.871707,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g1",
+        "text": "新",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g1",
+        "text": "小屋翻新",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g2",
+        "text": "装扮",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g2",
+        "text": "夏日调色盘",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g3",
+        "text": "好感",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g3",
+        "text": "伙伴茶会",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g4",
+        "text": "×4",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g4",
+        "text": "海景木窗",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g5",
+        "text": "×2",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g5",
+        "text": "手造木梯",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g6",
+        "text": "×6",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_g6",
+        "text": "转角原木桌",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_rt[0]",
+        "text": "快捷提示：按 ",
+        "role": "richtext_span",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_rt[1]",
+        "text": "F",
+        "role": "richtext_span",
+        "fg": "#4B2D18",
+        "bg": "#FFFFF6",
+        "ratio": 12.375763,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_rt[2]",
+        "text": " 使用热腾腾的料理，按 ",
+        "role": "richtext_span",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_rt[3]",
+        "text": "G",
+        "role": "richtext_span",
+        "fg": "#127796",
+        "bg": "#FFFFF6",
+        "ratio": 5.0883117,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_rt[4]",
+        "text": " 切换快捷食谱",
+        "role": "richtext_span",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_tip_sub",
+        "text": "布置 1 件手作原木家具即可完成今日庭院委托并解锁灯塔风铃图纸。",
+        "role": "label_caption",
+        "fg": "#724B2D",
+        "bg": "#FFFFF6",
+        "ratio": 7.568204,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_btn_wardrobe",
+        "text": "更换装扮",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hm_btn_place",
+        "text": "开始布置庭院",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.023476,
+    "all_passed": true,
+    "warnings": []
+  }
+}

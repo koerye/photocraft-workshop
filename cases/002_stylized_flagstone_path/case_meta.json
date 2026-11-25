@@ -1,0 +1,115 @@
+{
+  "case_id": "002_stylized_flagstone_path",
+  "title": "Stylized Hand-Painted Stone Flagstone Path (PBR Procedural Torus DAG)",
+  "category": "procedural_pbr_material",
+  "engine": "craft-matgraph + craft-pbr-preview + photocraft-cli",
+  "resolution": [1024, 1024],
+  "seed": 2026,
+  "node_count": 198,
+  "eval_ms_1024": 1881.35,
+  "reference": {
+    "path": "reference/ref_flagstone_path.jpg",
+    "style_target": "Blizzard / Torchlight hand-painted fantasy RPG ruined flagstone road with horizontal-biased fractured cool slate-gray slabs, meandering warm reddish-brown packed-dirt channels, crisp dark comic-ink outlines and internal hairline cracks, top-left chiseled bevel catchlights, and localized lush forest-green moss/grass tufts tucked into sheltered stone-to-dirt seams."
+  },
+  "exposed_params": {
+    "dirt_erosion": {
+      "value": 0.21,
+      "min": 0.05,
+      "max": 0.50,
+      "description": "Meandering warm reddish-brown packed-dirt erosion coverage (higher = wider dirt channels)"
+    },
+    "moss_amount": {
+      "value": 0.46,
+      "min": 0.0,
+      "max": 0.85,
+      "description": "Localized forest-green moss and grass clump coverage in sheltered stone-to-dirt crevices"
+    },
+    "crack_strength": {
+      "value": 0.78,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Opacity and depth of sparse internal hand-inked angular stone cracks"
+    },
+    "normal_strength": {
+      "value": 3.1,
+      "min": 0.8,
+      "max": 5.5,
+      "description": "Tangent-space OpenGL normal map relief depth for chiseled flagstones and crevices"
+    },
+    "stone_roughness": {
+      "value": 0.70,
+      "min": 0.42,
+      "max": 0.90,
+      "description": "Base matte-satin roughness of worn stylized flagstone faces"
+    }
+  },
+  "verified_metrics": {
+    "base_color_seam_eval": {
+      "overall_seam_score": 0.0,
+      "verdict": "seamless",
+      "horizontal_seam_score": 0.0,
+      "vertical_seam_score": 0.0,
+      "horizontal_edge_delta_e_mean": 0.7682,
+      "vertical_edge_delta_e_mean": 0.5197,
+      "horizontal_luminance_drift": 0.0056,
+      "vertical_luminance_drift": 0.0050,
+      "repetitiveness_risk": 0.2072,
+      "recommended_lighting_equalize": 0.0
+    },
+    "base_color_seam_standalone_png": {
+      "overall_seam_score": 0.0,
+      "verdict": "seamless",
+      "horizontal_seam_score": 0.0,
+      "vertical_seam_score": 0.0,
+      "horizontal_edge_delta_e_mean": 0.9200,
+      "vertical_edge_delta_e_mean": 0.6192,
+      "horizontal_luminance_drift": 0.0056,
+      "vertical_luminance_drift": 0.0050,
+      "repetitiveness_risk": 0.2070,
+      "recommended_lighting_equalize": 0.0
+    },
+    "height_seam": {
+      "overall_seam_score": 0.0,
+      "verdict": "seamless",
+      "horizontal_seam_score": 0.0,
+      "vertical_seam_score": 0.0,
+      "horizontal_luminance_drift": 0.0471,
+      "vertical_luminance_drift": 0.0357,
+      "recommended_lighting_equalize": 0.0
+    },
+    "albedo_region_coverage_pct": {
+      "stone_faces": 54.39,
+      "ink_outlines_and_crevices": 9.24,
+      "packed_reddish_brown_dirt": 30.60,
+      "localized_forest_green_moss": 6.95
+    },
+    "pbr_channel_ranges": {
+      "height": { "min": 0.204, "p05": 0.227, "mean": 0.481, "p95": 0.855, "max": 0.898 },
+      "roughness": { "min": 0.616, "p05": 0.620, "mean": 0.794, "p95": 0.937, "max": 0.941 },
+      "metallic": { "min": 0.000, "max": 0.000 },
+      "ao": { "min": 0.000, "p05": 0.259, "mean": 0.678, "p95": 0.992, "max": 1.000 }
+    }
+  },
+  "deliverables": {
+    "material_graph": "stylized_flagstone_path_graph.json",
+    "reference_image": "reference/ref_flagstone_path.jpg",
+    "base_color": "base_color.png",
+    "height": "height.png",
+    "normal": "normal.png",
+    "roughness": "roughness.png",
+    "metallic": "metallic.png",
+    "ao": "ao.png",
+    "unity_mask_map": "mask_map.png",
+    "unreal_godot_orm": "orm.png",
+    "layered_psd": "stylized_flagstone_path_channels.psd",
+    "pbr_preview_sheet": "pbr_preview_sheet.png",
+    "seamless_check_sheet": "seamless_check_sheet.png"
+  },
+  "artistic_notes": [
+    "Completed 6 visual look-dev iterations (v1-v6 at 512x512) before baking final 1024x1024 production maps and layered 6-channel PSD.",
+    "Whole-slab FloodFill fracture selection ensures Voronoi diagonal cracks slice chosen horizontal 3x7 slabs cleanly edge-to-edge while preserving intact masonry courses without mid-brick dead-end notches.",
+    "Pre-bevel meandering valley erosion (dual crossed 1-octave low-frequency ridged Perlin channels blurred and combined with step-constant per-slab FloodFill random_gray) plus exact periodic EDT morphological opening eliminates slivers and curved bites, ensuring every broken stone-to-dirt edge receives a crisp angular 3D chiseled bevel cliff.",
+    "Top-left gouache chisel catchlights and bottom-right bevel shading use Transform2D shift-subtract broken up with dual-scale brush noise; dark comic-ink perimeter outlines use exact periodic outward EDT rings instead of blurry halos.",
+    "Localized velvety forest-green moss/grass tufts are restricted to a stone-edge proximity belt on the dirt side with feathery SlopeBlur(max) borders, subtle grass-tip flecks, tufted height relief, and matte 0.86 roughness."
+  ]
+}

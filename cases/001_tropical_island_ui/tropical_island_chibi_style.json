@@ -1,0 +1,173 @@
+{
+  "name": "tropical_island_chibi",
+  "description": "Calibrated Q-version Tropical Island casual RPG UI kit: warm driftwood wood outer frame, chunky antique-gold corner rivets, sandy-cream parchment interior, coral-vermilion folded scroll ribbon header, straddling terracotta close badge, sunlit golden-amber primary CTA, rich ocean-blue secondary CTA, and hybrid hand-painted tropical palm/treasure/gem AssetKit.",
+  "palette": {
+    "bg_primary": "#F6E8CE",
+    "bg_secondary": "#EBD7B4",
+    "surface_elevated": "#BA4424",
+    "frame_outer": "#A87042",
+    "frame_inner": "#F2BF44",
+    "frame_highlight": "#FFF6DC",
+    "accent_primary": "#F5BC38",
+    "accent_secondary": "#236AA8",
+    "accent_glow": "#FFE07A",
+    "text_primary": "#4A2E1A",
+    "text_secondary": "#6E4B2E",
+    "text_disabled": "#9C7E62",
+    "shadow_color": "#5A3820",
+    "danger": "#C64A2B",
+    "success": "#358A4C"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 22.0,
+    "outer_border_width": 7.5,
+    "inner_border_width": 2.0,
+    "inner_inset": 2.5,
+    "ornament": "rivets",
+    "ornament_size": 10.5,
+    "ink_outline_width": 2.4,
+    "ink_outline_color": "#5D3A24"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.48,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.05,
+    "gradient_bottom_shade": 0.05,
+    "seed": 7701
+  },
+  "lighting": {
+    "light_azimuth_deg": -130.0,
+    "light_elevation_deg": 58.0,
+    "bevel_width": 6.2,
+    "bevel_height": 2.0,
+    "bevel_profile": "pillow",
+    "metallic": 0.18,
+    "roughness": 0.42,
+    "specular_strength": 0.36,
+    "rim_light_strength": 0.54,
+    "inner_ao_strength": 0.16,
+    "outer_glow_radius": 5.0,
+    "outer_glow_strength": 0.08,
+    "drop_shadow_offset": [
+      0.0,
+      6.0
+    ],
+    "drop_shadow_blur": 10.0,
+    "drop_shadow_opacity": 0.28
+  },
+  "typography": {
+    "font_path": null,
+    "title_font_path": null,
+    "title_size": 26.0,
+    "body_size": 16.0,
+    "label_size": 13.0,
+    "text_shadow_offset": [
+      0.8,
+      1.4
+    ],
+    "text_outline_width": 1.15
+  },
+  "hierarchy": {
+    "hero_crown": "scroll_ribbon",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.25,
+    "subpanel_ink_scale": 0.0,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#825B3B",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.65
+  },
+  "asset_kit": {
+    "name": "tropical_island_chibi_kit",
+    "hero_crown": null,
+    "corner_tl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/corner_tl_palm.png",
+      "anchor": "top_left_outset",
+      "offset": [
+        -4.0,
+        -10.0
+      ],
+      "scale": 0.48,
+      "opacity": 1.0
+    },
+    "corner_tr": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/corner_tr_palm.png",
+      "anchor": "top_right_outset",
+      "offset": [
+        -22.0,
+        -10.0
+      ],
+      "scale": 0.48,
+      "opacity": 1.0
+    },
+    "corner_bl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/corner_bl_chest.png",
+      "anchor": "bottom_left_outset",
+      "offset": [
+        -4.0,
+        -8.0
+      ],
+      "scale": 0.54,
+      "opacity": 1.0
+    },
+    "corner_br": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/corner_br_pouch.png",
+      "anchor": "bottom_right_outset",
+      "offset": [
+        4.0,
+        -8.0
+      ],
+      "scale": 0.54,
+      "opacity": 1.0
+    },
+    "close_badge": null,
+    "footer_crest": null,
+    "icon_stamps": {
+      "blue_orb": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/icon_blue_orb.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "star_coin": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/icon_star_coin.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "amethyst": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/icon_amethyst.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "island_emblem": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/001_tropical_island_ui/asset_kit/icon_island_emblem.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.32,
+        "opacity": 1.0
+      }
+    }
+  }
+}

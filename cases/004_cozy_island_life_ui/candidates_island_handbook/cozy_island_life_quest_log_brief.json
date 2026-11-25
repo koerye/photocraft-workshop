@@ -1,0 +1,116 @@
+{
+  "archetype": "quest_log",
+  "title": "晴日手账 · 海岛日常委托",
+  "subtitle": "晴天 14:35 · 阳光海岸庭院",
+  "tabs": [
+    "全部委托",
+    "庭院手作",
+    "海岛伙伴",
+    "已完成"
+  ],
+  "active_tab": 0,
+  "tab_dots": [
+    1,
+    2
+  ],
+  "hero": {
+    "name": "木工台手作或庭院布置家具",
+    "subtitle": "晴日主线 · 阳光庭院",
+    "level_badge": "进行中",
+    "power_text": "奖励：海岛贝壳 ×500",
+    "stars": 4,
+    "max_stars": 5,
+    "emblem": "scroll",
+    "stamp_key": "icon_homestead"
+  },
+  "items": [
+    {
+      "name": "种子袋",
+      "rarity": "legendary",
+      "count": "×12",
+      "emblem": "star",
+      "description": null,
+      "stats": [],
+      "selected": false,
+      "stamp_key": "item_seed_sack"
+    },
+    {
+      "name": "海岛鲜奶",
+      "rarity": "rare",
+      "count": "×8",
+      "emblem": "elixir_gourd",
+      "description": null,
+      "stats": [],
+      "selected": false,
+      "stamp_key": "item_milk"
+    },
+    {
+      "name": "海景木窗",
+      "rarity": "epic",
+      "count": "×4",
+      "emblem": "scroll",
+      "description": null,
+      "stats": [],
+      "selected": false,
+      "stamp_key": "item_window"
+    }
+  ],
+  "stats": [],
+  "traits": [],
+  "quests": [
+    {
+      "title": "木工台手作或庭院布置家具",
+      "difficulty": "日常",
+      "summary": "",
+      "objective": "在庭院木工台制作橡木木板并摆放一件家具 (0/1)",
+      "progress": 0.35,
+      "progress_text": "",
+      "selected": false,
+      "emblem": "auto"
+    },
+    {
+      "title": "小蝴蝶要一个抱抱",
+      "difficulty": "伙伴",
+      "summary": "",
+      "objective": "在花田轻抚并拥抱 3 只阳光小蝴蝶 (0/3)",
+      "progress": 0.33,
+      "progress_text": "",
+      "selected": false,
+      "emblem": "auto"
+    },
+    {
+      "title": "品尝热腾腾的海岛料理",
+      "difficulty": "料理",
+      "summary": "",
+      "objective": "在木桌前按 [F] 享用新鲜海岛炖菜恢复体力 (1/1)",
+      "progress": 1.0,
+      "progress_text": "",
+      "selected": false,
+      "emblem": "auto"
+    },
+    {
+      "title": "修缮远岸灯塔海景木窗",
+      "difficulty": "探索",
+      "summary": "",
+      "objective": "收集松木原木与海景木窗修补灯塔小屋 (2/3)",
+      "progress": 0.67,
+      "progress_text": "",
+      "selected": false,
+      "emblem": "auto"
+    }
+  ],
+  "settings": [],
+  "actions": [
+    {
+      "label": "切换追踪",
+      "emphasis": "secondary"
+    },
+    {
+      "label": "前往木工台",
+      "emphasis": "primary"
+    }
+  ],
+  "footer_hint": null,
+  "canvas_width": 1060,
+  "canvas_height": 700
+}

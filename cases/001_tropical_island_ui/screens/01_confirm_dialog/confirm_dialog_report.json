@@ -1,0 +1,60 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "confirm_dialog",
+        "text": "提示",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "confirm_question",
+        "text": "确定要离开当前界面吗？",
+        "role": "label_subtitle",
+        "fg": "#4A2E1A",
+        "bg": "#FFF4D9",
+        "ratio": 11.311458,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "confirm_hint",
+        "text": "当前海岛探索进度已自动保存，随时可返回继续冒险。",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_cancel",
+        "text": "取消",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_confirm",
+        "text": "确定",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.233469,
+    "all_passed": true,
+    "warnings": []
+  }
+}

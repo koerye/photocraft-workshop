@@ -1,0 +1,190 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "skill_loadout_frame",
+        "text": "技能配置 1 · 剑猫",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "loc_badge",
+        "text": "青云镇 · 安全据点",
+        "role": "badge",
+        "fg": "#161418",
+        "bg": "#F4E5C6",
+        "ratio": 14.7030525,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "realm_badge",
+        "text": "练气一层 Lv.1",
+        "role": "badge",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "revive_badge",
+        "text": "复活币 0/2 · 城内 11 可领",
+        "role": "badge",
+        "fg": "#FFFDF5",
+        "bg": "#591E40",
+        "ratio": 12.241305,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "timer_badge",
+        "text": "00:03 · 可用点: 1",
+        "role": "badge",
+        "fg": "#FFFDF5",
+        "bg": "#1B689C",
+        "ratio": 5.8802023,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "wangye_stage",
+        "text": "王爷 · 剑猫",
+        "role": "hero_title",
+        "fg": "#161418",
+        "bg": "#FFF3CD",
+        "ratio": 16.519388,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "wangye_stage",
+        "text": "仙霞剑宗 · 神秘舞仙传闻",
+        "role": "hero_subtitle",
+        "fg": "#4B3B2E",
+        "bg": "#FFF3CD",
+        "ratio": 9.649585,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "wangye_stage",
+        "text": "练气一层",
+        "role": "hero_level",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "wangye_stage",
+        "text": "可用点: 1",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#111114EC",
+        "ratio": 18.508524,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hp_meter",
+        "text": "气血 500/500",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#B83A2E",
+        "ratio": 5.5992565,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "mp_meter",
+        "text": "灵力 100/100",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#2A727E",
+        "ratio": 5.4170074,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "xp_meter",
+        "text": "修为 0/100",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#946216",
+        "ratio": 5.1322684,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hotbar_div",
+        "text": "仙侠卷轴八式 (Q W E R / A S D F)",
+        "role": "divider_title",
+        "fg": "#161418",
+        "bg": "#F6E5B3",
+        "ratio": 14.622378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hint_div",
+        "text": "交互与操作提示",
+        "role": "divider_title",
+        "fg": "#161418",
+        "bg": "#F6E5B3",
+        "ratio": 14.622378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "npc_chatter_lbl",
+        "text": "按 [Enter] 与「虾仁」交谈（神秘舞仙）· 嘿道友，想看本尊仙霞一手吗？",
+        "role": "label_body",
+        "fg": "#161418",
+        "bg": "#FFFFEE",
+        "ratio": 18.120285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "controls_lbl",
+        "text": "[X] 攻击   [C] 跳跃   [V] 后跳   |   双击左键 · 疾跑",
+        "role": "label_caption",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_equip_2",
+        "text": "装备 2",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_confirm_loadout",
+        "text": "应用技能配置",
+        "role": "button",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1322684,
+    "all_passed": true,
+    "warnings": []
+  }
+}

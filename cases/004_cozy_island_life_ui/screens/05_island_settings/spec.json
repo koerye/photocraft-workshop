@@ -1,0 +1,362 @@
+{
+  "canvas_width": 860,
+  "canvas_height": 640,
+  "backdrop_color": "#33241A",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "st_outer_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 48.0,
+        "right": 56.0,
+        "bottom": 42.0,
+        "left": 56.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "st_main_frame",
+        "title": "海岛设置 · 偏好",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 16.0,
+            "right": 24.0,
+            "bottom": 18.0,
+            "left": 24.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "tab_bar",
+            "id": "st_tabs",
+            "tabs": [
+              "画面与天气",
+              "海浪音效",
+              "快捷操作"
+            ],
+            "active_index": 0,
+            "notification_dots": [],
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 38.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "panel",
+            "id": "st_card",
+            "title": null,
+            "panel_style": "section_card",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 14.0,
+                "right": 18.0,
+                "bottom": 14.0,
+                "left": 18.0
+              },
+              "gap": 12.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "divider",
+                "id": "st_d1",
+                "title": "海岛体验开关",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 20.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "st_t1",
+                "label": "海浪与椰林微风环境音",
+                "subtitle": "靠近海岸或树荫时动态柔和过渡白噪音",
+                "checked": true,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 52.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "st_t2",
+                "label": "动态晴雨与昼夜阳光光照",
+                "subtitle": "随游戏时间 14:35 自动切换日照色温与云影",
+                "checked": true,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 52.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "st_t3",
+                "label": "靠近掉落素材自动拾取",
+                "subtitle": "采木与拾石时自动归入底部 9 格海岛快捷栏",
+                "checked": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 52.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "divider",
+                "id": "st_d2",
+                "title": "音量与视角调节",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 20.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "slider",
+                "id": "st_s1",
+                "label": "海岛背景音乐音量",
+                "value": 0.82,
+                "value_text": "82%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 46.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "slider",
+                "id": "st_s2",
+                "label": "庭院俯视镜头缩放灵敏度",
+                "value": 0.65,
+                "value_text": "65%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 46.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ],
+            "skin": {
+              "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_section_card.svg"
+            }
+          },
+          {
+            "type": "row",
+            "id": "st_footer",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 46.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 12.0,
+              "align": "center",
+              "justify": "end",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "st_btn_reset",
+                "label": "恢复默认",
+                "variant": "secondary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 150.0
+                  },
+                  "height": {
+                    "fixed": 42.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "button",
+                "id": "st_btn_save",
+                "label": "保存偏好",
+                "variant": "primary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 176.0
+                  },
+                  "height": {
+                    "fixed": 44.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "skin": {
+          "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/cream_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

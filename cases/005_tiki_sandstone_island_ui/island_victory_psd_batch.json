@@ -1,0 +1,58 @@
+[
+  {
+    "cmd": "file.open",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/01_drop_shadow.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "01_drop_shadow"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/02_base_surface.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "02_base_surface"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/03_micro_texture.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "03_micro_texture"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/04_bevel_lighting.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "04_bevel_lighting"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/05_ornaments.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "05_ornaments"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/06_components_overlay.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "06_components_overlay"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/005_tiki_sandstone_island_ui/screens/06_level_victory/layers/07_typography.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "07_typography"
+  }
+]

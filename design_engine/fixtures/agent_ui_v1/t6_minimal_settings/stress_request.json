@@ -1,0 +1,374 @@
+{
+  "benchmark_id": "T6",
+  "variant": "stress",
+  "task": "create_ui",
+  "product_context": "极简扁平桌面工具-系统设置与偏好表单",
+  "screen_category": "form_settings",
+  "title": "极简扁平桌面工作站全局系统设置、性能配额与隐私偏好管理中心",
+  "subtitle": "显示与性能 · 配置渲染精度、界面缩放与本地缓存",
+  "project_id": "minimal_desktop_settings",
+  "seed": 202606,
+  "viewport": {
+    "name": "default_16x10",
+    "width": 1200,
+    "height": 760,
+    "scale": 1.0,
+    "input": "keyboard_mouse",
+    "safe_area": {
+      "top": 20.0,
+      "right": 20.0,
+      "bottom": 20.0,
+      "left": 20.0
+    }
+  },
+  "viewports": [
+    {
+      "name": "default_16x10",
+      "width": 1200,
+      "height": 760,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 20.0,
+        "right": 20.0,
+        "bottom": 20.0,
+        "left": 20.0
+      }
+    },
+    {
+      "name": "alt_4x3",
+      "width": 1024,
+      "height": 768,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 16.0,
+        "right": 16.0,
+        "bottom": 16.0,
+        "left": 16.0
+      }
+    }
+  ],
+  "source_ui": null,
+  "references": [
+    {
+      "image": "e:/YYeGame/Github/PhotoCraft/benchmarks/agent_ui_v1/references/ref_t6_minimalist_flat.png",
+      "role": "style",
+      "weight": 1.0,
+      "note": "极简扁平浅色设置页参考：纯净浅灰/纯白平面、1px细分割线、沉稳靛蓝强调、清晰珊瑚红校验错误态、零描边/零阴影/零装饰"
+    }
+  ],
+  "requirements": [
+    "极简扁平无描边风格，严格反装饰，依靠充足留白、对齐与 1px 细分割线建立清晰扫读层级",
+    "保留左侧分类导航（常规 / 显示与性能 / 快捷键 / 账户与隐私）与右侧无框表单区域（开关、分段选择、滑块、带校验错误态的输入框与顶部错误提示）",
+    "保留底部 恢复默认 与 保存更改 按钮，确保表单标签、说明文字与错误反馈高对比度可读"
+  ],
+  "forbidden": [
+    "重描边",
+    "卡通装饰",
+    "厚重边框",
+    "阴影堆叠"
+  ],
+  "output": [
+    "preview_png",
+    "ui_tree_json",
+    "layered_assets",
+    "qa_report"
+  ],
+  "content_items": [
+    {
+      "id": "nav_general",
+      "semantic_role": "nav_item",
+      "content": "常规工作区与默认启动行为配置项",
+      "data_binding": "settings.nav.general",
+      "required": true,
+      "importance": 0.65,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "left_nav",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "nav_display",
+      "semantic_role": "nav_item",
+      "content": "显示渲染精度与硬件图形性能优化",
+      "data_binding": "settings.nav.display",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "left_nav",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "nav_shortcuts",
+      "semantic_role": "nav_item",
+      "content": "自定义全局键盘快捷键与冲突检测",
+      "data_binding": "settings.nav.shortcuts",
+      "required": true,
+      "importance": 0.62,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "left_nav",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "nav_account",
+      "semantic_role": "nav_item",
+      "content": "企业级账户安全认证与本地隐私策略",
+      "data_binding": "settings.nav.account",
+      "required": true,
+      "importance": 0.62,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "left_nav",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "validation_alert",
+      "semantic_role": "validation_error",
+      "content": "表单校验失败（错误码 999）：本地缓存配额 99,999,999 MB 超出磁盘可用空间且目标路径不可写，请修正后再保存。",
+      "data_binding": "settings.form.validation_error",
+      "required": true,
+      "importance": 0.92,
+      "frequency": "medium",
+      "state": "error",
+      "interactions": [],
+      "preferred_group": "form_alerts",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "severity": "error",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "setting_gpu",
+      "semantic_role": "setting_toggle",
+      "content": "启用多显卡硬件 GPU 实时加速渲染与高帧率合成管线",
+      "data_binding": "settings.display.gpu_accel",
+      "required": true,
+      "importance": 0.8,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "toggle"
+      ],
+      "preferred_group": "form_fields",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "checked": true,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "setting_power",
+      "semantic_role": "setting_toggle",
+      "content": "自动检测电池状态并在后台闲置 CD 999s 后进入极致节能模式",
+      "data_binding": "settings.display.low_power",
+      "required": true,
+      "importance": 0.72,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "toggle"
+      ],
+      "preferred_group": "form_fields",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "checked": false,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "setting_theme",
+      "semantic_role": "setting_segmented",
+      "content": "全局极简界面外观主题与色彩空间偏好 · 浅色 / 深色 / 跟随系统",
+      "data_binding": "settings.display.theme",
+      "required": true,
+      "importance": 0.76,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "select"
+      ],
+      "preferred_group": "form_fields",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "options": [
+          "浅色",
+          "深色",
+          "跟随系统"
+        ],
+        "selected": "浅色",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "setting_scale",
+      "semantic_role": "setting_slider",
+      "content": "高分屏界面自适应缩放比例与缓存上限 · 999% / 99,999,999 MB",
+      "data_binding": "settings.display.ui_scale",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "drag"
+      ],
+      "preferred_group": "form_fields",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": 0.95,
+        "display": "999%",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "setting_cache_dir",
+      "semantic_role": "setting_input",
+      "content": "本地自动恢复快照与临时渲染缓存根目录 · Z:/enterprise/readonly/archive/99999999/cache",
+      "data_binding": "settings.display.cache_dir",
+      "required": true,
+      "importance": 0.86,
+      "frequency": "medium",
+      "state": "error",
+      "interactions": [
+        "type"
+      ],
+      "preferred_group": "form_fields",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": "Z:/enterprise/readonly/archive/99999999/cache",
+        "error_text": "路径不存在、权限不足或超过系统最大路径长度限制 (Lv.999)",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "action_reset",
+      "semantic_role": "secondary_action",
+      "content": "重置当前页面全部偏好配置并恢复出厂默认值",
+      "data_binding": "actions.reset_defaults",
+      "required": true,
+      "importance": 0.66,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "footer_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "secondary",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "action_save",
+      "semantic_role": "primary_action",
+      "content": "立即校验表单并保存全部系统设置与性能更改",
+      "data_binding": "actions.save_settings",
+      "required": true,
+      "importance": 0.95,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "footer_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "primary",
+        "stamp_key": null
+      }
+    }
+  ],
+  "stress_conditions": [
+    "long_cjk_labels_25_45_chars",
+    "missing_optional_icons",
+    "huge_numbers_99M_Lv999_CD999s"
+  ]
+}

@@ -1,0 +1,33 @@
+# Build outputs & Rust targets
+target/
+**/target/
+*.exe
+*.dll
+*.pdb
+*.rlib
+
+# Local runtime secrets & MCP tokens (NEVER commit!)
+.photocraft_mcp.token
+.env
+.env.*
+mcp_config.json
+PhotoCraftData/
+portable.txt
+
+# Python / Node / QA / OS caches
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+node_modules/
+dist/
+.qa/
+.pytest_cache/
+user-presets/
+.DS_Store
+Thumbs.db
+*.log
+
+# Ephemeral scratch & large raw benchmark dumps
+outputs/
+benchmarks/

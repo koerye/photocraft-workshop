@@ -1,0 +1,140 @@
+{
+  "canvas_width": 580,
+  "canvas_height": 384,
+  "backdrop_color": "#E4D7BE",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "screen_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 52.0,
+        "right": 56.0,
+        "bottom": 52.0,
+        "left": 56.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "confirm_dialog",
+        "title": "提示",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 10.0,
+            "right": 32.0,
+            "bottom": 22.0,
+            "left": 32.0
+          },
+          "gap": 16.0,
+          "align": "stretch",
+          "justify": "space_between"
+        },
+        "children": [
+          {
+            "type": "panel",
+            "id": "confirm_body_card",
+            "title": null,
+            "panel_style": "section_card",
+            "nine_slice": false,
+            "close_button": false,
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 18.0,
+                "right": 20.0,
+                "bottom": 18.0,
+                "left": 20.0
+              },
+              "gap": 12.0,
+              "align": "center",
+              "justify": "center"
+            },
+            "children": [
+              {
+                "type": "label",
+                "id": "confirm_question",
+                "text": "确定要离开当前界面吗？",
+                "role": "subtitle",
+                "align": "center",
+                "color_override": null,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 34.0
+                  }
+                }
+              },
+              {
+                "type": "label",
+                "id": "confirm_hint",
+                "text": "当前海岛探索进度已自动保存，随时可返回继续冒险。",
+                "role": "caption",
+                "align": "center",
+                "color_override": null,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 24.0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "confirm_actions",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 52.0
+              },
+              "gap": 24.0,
+              "align": "stretch",
+              "justify": "center"
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "btn_cancel",
+                "label": "取消",
+                "variant": "secondary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 168.0
+                  },
+                  "height": "fill"
+                }
+              },
+              {
+                "type": "button",
+                "id": "btn_confirm",
+                "label": "确定",
+                "variant": "primary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 168.0
+                  },
+                  "height": "fill"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

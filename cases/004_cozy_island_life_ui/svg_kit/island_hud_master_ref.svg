@@ -1,0 +1,1012 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 409" width="1024" height="409">
+  <defs>
+    <!-- Subtle Warm UI Shadows -->
+    <filter id="ui-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#4e2b11" flood-opacity="0.18"/>
+    </filter>
+    <filter id="gold-glow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.8" flood-color="#ffd21f" flood-opacity="0.6"/>
+    </filter>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16"/>
+    </filter>
+
+    <!-- Panel Cream & Bevel Gradients -->
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbf2"/>
+      <stop offset="18%" stop-color="#fef1dd"/>
+      <stop offset="78%" stop-color="#fae5c6"/>
+      <stop offset="100%" stop-color="#e8c79a"/>
+    </linearGradient>
+    <linearGradient id="menu-card-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="22%" stop-color="#fef3e0"/>
+      <stop offset="80%" stop-color="#f9e3c2"/>
+      <stop offset="100%" stop-color="#e9c79b"/>
+    </linearGradient>
+    <linearGradient id="cream-hotbar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4e2"/>
+      <stop offset="24%" stop-color="#fce3be"/>
+      <stop offset="78%" stop-color="#f6d5a6"/>
+      <stop offset="100%" stop-color="#e5ba83"/>
+    </linearGradient>
+    <linearGradient id="slot-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="68%" stop-color="#fdf4e6"/>
+      <stop offset="100%" stop-color="#f1dcc0"/>
+    </linearGradient>
+    <linearGradient id="slot-selected-border" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea3b"/>
+      <stop offset="50%" stop-color="#ffcb05"/>
+      <stop offset="100%" stop-color="#f09f00"/>
+    </linearGradient>
+    <linearGradient id="avatar-ring-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="55%" stop-color="#faecd4"/>
+      <stop offset="100%" stop-color="#e5c394"/>
+    </linearGradient>
+
+    <!-- Ocean Wave Gradients -->
+    <linearGradient id="ocean-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdfbff"/>
+      <stop offset="26%" stop-color="#6ee5f2"/>
+      <stop offset="68%" stop-color="#1cb7ce"/>
+      <stop offset="100%" stop-color="#0b87a0"/>
+    </linearGradient>
+    <linearGradient id="ocean-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#53dceb"/>
+      <stop offset="55%" stop-color="#17adc4"/>
+      <stop offset="100%" stop-color="#0a7f96"/>
+    </linearGradient>
+    <linearGradient id="ocean-foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cffcff"/>
+    </linearGradient>
+
+    <!-- Lush Tropical Palm Gradients -->
+    <linearGradient id="palm-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#d2f55a"/>
+      <stop offset="45%" stop-color="#90da3e"/>
+      <stop offset="100%" stop-color="#4ea826"/>
+    </linearGradient>
+    <linearGradient id="palm-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9fe043"/>
+      <stop offset="52%" stop-color="#61b92d"/>
+      <stop offset="100%" stop-color="#37851c"/>
+    </linearGradient>
+
+    <!-- Icon Gradients -->
+    <radialGradient id="sun-grad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff48f"/>
+      <stop offset="55%" stop-color="#ffc926"/>
+      <stop offset="100%" stop-color="#f2950e"/>
+    </radialGradient>
+    <linearGradient id="cloud-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#e3f6ff"/>
+      <stop offset="100%" stop-color="#87cef4"/>
+    </linearGradient>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2"/>
+      <stop offset="45%" stop-color="#ff629f"/>
+      <stop offset="100%" stop-color="#e03678"/>
+    </linearGradient>
+    <linearGradient id="sakura-petal" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffc1da"/>
+      <stop offset="52%" stop-color="#ff71a7"/>
+      <stop offset="100%" stop-color="#dd3d7c"/>
+    </linearGradient>
+    <linearGradient id="book-cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8f1ff"/>
+      <stop offset="52%" stop-color="#58ccf0"/>
+      <stop offset="100%" stop-color="#2ea2cb"/>
+    </linearGradient>
+    <linearGradient id="bag-leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08f"/>
+      <stop offset="46%" stop-color="#f3b04e"/>
+      <stop offset="100%" stop-color="#c97c28"/>
+    </linearGradient>
+    <linearGradient id="roof-coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff998a"/>
+      <stop offset="52%" stop-color="#f25e4e"/>
+      <stop offset="100%" stop-color="#c9392d"/>
+    </linearGradient>
+    <linearGradient id="gear-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3eaf2"/>
+      <stop offset="50%" stop-color="#b2becd"/>
+      <stop offset="100%" stop-color="#8090a6"/>
+    </linearGradient>
+    <linearGradient id="wood-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd994"/>
+      <stop offset="52%" stop-color="#eca652"/>
+      <stop offset="100%" stop-color="#c4762a"/>
+    </linearGradient>
+    <linearGradient id="wood-log" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edb36b"/>
+      <stop offset="55%" stop-color="#cb813a"/>
+      <stop offset="100%" stop-color="#9c5821"/>
+    </linearGradient>
+    <linearGradient id="sack-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6ae70"/>
+      <stop offset="52%" stop-color="#c48140"/>
+      <stop offset="100%" stop-color="#965622"/>
+    </linearGradient>
+    <linearGradient id="stone-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#dadbE2"/>
+      <stop offset="52%" stop-color="#afb2be"/>
+      <stop offset="100%" stop-color="#818492"/>
+    </linearGradient>
+    <linearGradient id="shell-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="52%" stop-color="#fde1c2"/>
+      <stop offset="100%" stop-color="#efb389"/>
+    </linearGradient>
+    <linearGradient id="starfish-grad" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffbe9e"/>
+      <stop offset="48%" stop-color="#fc8462"/>
+      <stop offset="100%" stop-color="#d95136"/>
+    </linearGradient>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d"/>
+      <stop offset="100%" stop-color="#f2a200"/>
+    </linearGradient>
+    <linearGradient id="bowl-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bf783a"/>
+      <stop offset="58%" stop-color="#8d4d1f"/>
+      <stop offset="100%" stop-color="#5e2e10"/>
+    </linearGradient>
+
+    <!-- Avatar Gradients & Clip -->
+    <clipPath id="avatar-clip">
+      <circle cx="106" cy="73" r="46"/>
+    </clipPath>
+    <radialGradient id="avatar-bg" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#fff8fd"/>
+      <stop offset="100%" stop-color="#e5dcf7"/>
+    </radialGradient>
+    <linearGradient id="hair-lavender" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6ecfc"/>
+      <stop offset="42%" stop-color="#e4d0f3"/>
+      <stop offset="82%" stop-color="#cbaee4"/>
+      <stop offset="100%" stop-color="#b492d2"/>
+    </linearGradient>
+    <linearGradient id="hair-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d2b6e8"/>
+      <stop offset="100%" stop-color="#a581c4"/>
+    </linearGradient>
+    <linearGradient id="skin-tone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3e8"/>
+      <stop offset="72%" stop-color="#fde3d0"/>
+      <stop offset="100%" stop-color="#f8c8b0"/>
+    </linearGradient>
+
+    <!-- Reusable Typography Styles -->
+    <style>
+      .ui-text {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+      .ui-label {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+      .ui-num {
+        font-family: 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        fill: #4a2511;
+        font-weight: 900;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- REGION 1: TOP-LEFT STATUS BAR (AVATAR + TIME + WEATHER + SEARCH)      -->
+  <!-- ===================================================================== -->
+  <g id="layer-top-left-status" filter="url(#ui-shadow)">
+
+    <!-- Lush Left Palm Canopy Behind Avatar -->
+    <g id="tl-palms-left" stroke="#2c631a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Big plump top arching frond -->
+      <path d="M 105,22 C 95,2 62,1 46,19 C 38,28 45,35 58,31 C 48,38 55,46 68,42 C 79,39 92,35 103,32 Z" fill="url(#palm-bright)"/>
+      <!-- Plump sweeping left frond -->
+      <path d="M 70,38 C 46,16 14,19 8,40 C 17,44 27,42 36,40 C 24,47 17,56 26,59 C 39,62 55,54 67,48 Z" fill="url(#palm-bright)"/>
+      <!-- Plump drooping lower-left frond -->
+      <path d="M 55,53 C 28,48 9,64 10,84 C 20,83 29,76 37,69 C 30,78 29,88 38,87 C 49,86 58,74 62,62 Z" fill="url(#palm-deep)"/>
+      <!-- Small lively green leaf peeking on top-right of avatar -->
+      <path d="M 152,47 C 165,31 187,30 200,45 C 188,49 175,51 159,52 Z" fill="url(#palm-bright)"/>
+      <!-- Soft golden-green veins -->
+      <path d="M 92,26 C 78,13 62,12 52,19" fill="none" stroke="#e8fc96" stroke-width="1.6" opacity="0.88"/>
+      <path d="M 62,42 C 44,29 25,29 14,38" fill="none" stroke="#e8fc96" stroke-width="1.6" opacity="0.88"/>
+      <path d="M 54,57 C 37,59 23,69 15,79" fill="none" stroke="#cef470" stroke-width="1.5" opacity="0.82"/>
+      <path d="M 162,46 C 174,40 184,39 193,43" fill="none" stroke="#e8fc96" stroke-width="1.4" opacity="0.85"/>
+    </g>
+
+    <!-- Lush Right Palm Canopy Behind Status Bar End -->
+    <g id="tl-palms-right" stroke="#2c631a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Top-left big arching frond -->
+      <path d="M 426,47 C 424,20 403,7 383,16 C 377,24 388,29 398,28 C 389,34 391,42 403,42 C 412,42 419,46 424,53 Z" fill="url(#palm-bright)"/>
+      <!-- Upper-right sweeping frond -->
+      <path d="M 424,50 C 433,24 456,19 472,35 C 464,41 454,41 446,40 C 456,45 462,53 454,57 C 443,59 433,55 426,56 Z" fill="url(#palm-bright)"/>
+      <!-- Lower-right drooping frond hugging right curve -->
+      <path d="M 432,54 C 455,51 471,65 467,83 C 458,80 451,72 444,67 C 450,77 449,85 441,84 C 433,81 428,70 426,59 Z" fill="url(#palm-deep)"/>
+      <!-- Veins -->
+      <path d="M 421,44 C 412,26 399,18 389,18" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.85"/>
+      <path d="M 429,47 C 441,33 454,29 465,35" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.85"/>
+      <path d="M 435,58 C 449,60 458,69 462,78" fill="none" stroke="#cef470" stroke-width="1.4" opacity="0.8"/>
+    </g>
+
+    <!-- Bottom Ocean Wave Ribbon Under Top-Left Bar -->
+    <g id="tl-ocean-wave">
+      <path d="M 52,96
+               C 38,91 32,79 44,78
+               C 51,78 52,86 47,89
+               C 38,82 24,90 26,104
+               C 28,118 45,123 68,123
+               C 85,123 97,121 114,121
+               C 140,121 158,115 182,114
+               L 422,114
+               C 441,114 453,106 454,95
+               L 446,96
+               C 439,102 428,104 415,104
+               L 150,104
+               C 120,108 84,110 52,96 Z"
+            fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Glossy white foam ridge -->
+      <path d="M 32,101 C 34,91 44,89 49,95 C 57,106 76,112 108,112 C 136,112 154,108 178,108 L 419,108 C 433,108 442,105 446,100"
+            fill="none" stroke="url(#ocean-foam)" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+      <path d="M 35,109 C 43,116 58,118 76,117" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+    </g>
+
+    <!-- Main Status Bar Pill -->
+    <g id="tl-time-bar">
+      <!-- Outer cream pill -->
+      <rect x="135" y="50" width="320" height="55" rx="27.5" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7"/>
+      <!-- Inner top sunlight highlight -->
+      <path d="M 164,53.8 L 424,53.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+      <!-- Soft curved separator line between weather area & search cap -->
+      <path d="M 384,51.5 C 397,52 401,62 401,77.5 C 401,93 397,103 384,103.5" fill="none" stroke="#c89f72" stroke-width="1.8" opacity="0.75"/>
+
+      <!-- Cute Rounded-Ray Sun Icon (cx=193, cy=77.5) -->
+      <g id="tl-sun-icon" transform="translate(193, 77.5)">
+        <g stroke="#f5a20a" stroke-width="3.2" stroke-linecap="round">
+          <line x1="0" y1="-16.5" x2="0" y2="-13.5"/>
+          <line x1="0" y1="16.5" x2="0" y2="13.5"/>
+          <line x1="-16.5" y1="0" x2="-13.5" y2="0"/>
+          <line x1="16.5" y1="0" x2="13.5" y2="0"/>
+          <line x1="-11.7" y1="-11.7" x2="-9.6" y2="-9.6"/>
+          <line x1="11.7" y1="-11.7" x2="9.6" y2="-9.6"/>
+          <line x1="-11.7" y1="11.7" x2="-9.6" y2="9.6"/>
+          <line x1="11.7" y1="11.7" x2="9.6" y2="9.6"/>
+        </g>
+        <circle cx="0" cy="0" r="10.2" fill="url(#sun-grad)" stroke="#e0890b" stroke-width="1.4"/>
+        <ellipse cx="-3" cy="-3.5" rx="3.4" ry="2.1" fill="#fffbe0" opacity="0.88" transform="rotate(-25 -3 -3.5)"/>
+      </g>
+
+      <!-- Time Text: 14:35 -->
+      <text x="215" y="86.5" class="ui-num" font-size="25" letter-spacing="0.2">14:35</text>
+
+      <!-- Subtle vertical divider -->
+      <line x1="293" y1="64" x2="293" y2="91" stroke="#cfb18a" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Partly Cloudy / Sunny Weather Icon -->
+      <g id="tl-weather-icon" transform="translate(322, 78.5)">
+        <!-- Warm sun peeking behind cloud -->
+        <g transform="translate(7.5, -7)">
+          <g stroke="#e6910a" stroke-width="1.7" stroke-linecap="round">
+            <line x1="0" y1="-11" x2="0" y2="-8.6"/>
+            <line x1="7.8" y1="-7.8" x2="6.2" y2="-6.2"/>
+            <line x1="11" y1="0" x2="8.6" y2="0"/>
+            <line x1="-7.8" y1="-7.8" x2="-6.2" y2="-6.2"/>
+          </g>
+          <circle cx="0" cy="0" r="6.8" fill="url(#sun-grad)" stroke="#d47c08" stroke-width="1.3"/>
+        </g>
+        <!-- Crisp fluffy cloud -->
+        <path d="M -9,10.5 L 10.5,10.5 C 15.2,10.5 18,7.3 18,3.6 C 18,-0.2 15,-3 11.2,-3 C 10.4,-7.8 6.2,-10.8 1.4,-10.3 C -2.8,-9.8 -5.9,-7 -6.6,-2.9 C -11.2,-2.7 -14.6,0.5 -14.6,4.5 C -14.6,8 -12.2,10.5 -9,10.5 Z"
+              fill="url(#cloud-grad)" stroke="#23668c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M -8,3 C -7.5,-1 -3.5,-5.5 1.8,-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.92"/>
+      </g>
+
+      <!-- Weather Label: 晴天 -->
+      <text x="345" y="84.8" class="ui-text" font-size="18.5">晴天</text>
+
+      <!-- Nested Search Button on Right -->
+      <g id="tl-search-btn">
+        <rect x="401" y="57.5" width="40" height="40" rx="11.5" fill="url(#slot-fill)" stroke="#8c5c2d" stroke-width="2"/>
+        <rect x="403" y="59.5" width="36" height="36" rx="9.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.78"/>
+        <!-- Bold Magnifying Glass -->
+        <circle cx="419" cy="75.5" r="7.4" fill="none" stroke="#5a3115" stroke-width="3.3"/>
+        <line x1="424.5" y1="81" x2="430.5" y2="87" stroke="#5a3115" stroke-width="3.8" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Circular Avatar Medallion (cx=106, cy=73) -->
+    <g id="tl-avatar">
+      <!-- Outer brown + cream bezel ring -->
+      <circle cx="106" cy="73" r="58.5" fill="url(#avatar-ring-grad)" stroke="#5a3115" stroke-width="3.1"/>
+      <path d="M 65,36 A 53,53 0 0,1 147,36" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+
+      <!-- Clipped Cute Pastel Chibi Girl Portrait -->
+      <g clip-path="url(#avatar-clip)">
+        <!-- Soft pastel backdrop -->
+        <circle cx="106" cy="73" r="46" fill="url(#avatar-bg)"/>
+
+        <!-- Back voluminous lavender hair -->
+        <path d="M 55,67 C 55,34 79,22 107,22 C 135,22 157,36 156,70 C 155,97 146,118 134,125 L 78,125 C 65,118 56,96 55,67 Z"
+              fill="url(#hair-lavender)" stroke="#8f6ea8" stroke-width="1.6"/>
+        <!-- Soft shaded inner back hair behind neck -->
+        <path d="M 73,90 L 140,90 L 136,122 L 77,122 Z" fill="url(#hair-shadow)" opacity="0.75"/>
+
+        <!-- Cute neckline & pastel ribbon collar -->
+        <path d="M 99,104 L 113,104 L 115,117 L 97,117 Z" fill="#f7c8ae"/>
+        <path d="M 80,122 C 85,111 94,109 106,112 C 118,109 127,111 132,122 Z" fill="#7bb6f0" stroke="#526ea3" stroke-width="1.5"/>
+        <path d="M 91,111 L 106,120 L 121,111" fill="none" stroke="#fff7d9" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Soft Chubby Chibi Face -->
+        <path d="M 76,72 C 76,53 89,45 106.5,45 C 124,45 137,53 137,72 C 137,92 125,107 106.5,107 C 88,107 76,92 76,72 Z"
+              fill="url(#skin-tone)" stroke="#a36c5e" stroke-width="1.4"/>
+        <!-- Subtle lavender hair-cast shadow on forehead -->
+        <path d="M 78,66 C 88,69 125,69 135,66 L 135,54 L 78,54 Z" fill="#d9b7e3" opacity="0.28"/>
+
+        <!-- Small ears peeking under side hair -->
+        <ellipse cx="75.5" cy="83" rx="3.8" ry="5" fill="#fbd7c2" stroke="#a36c5e" stroke-width="1.3"/>
+        <ellipse cx="137.5" cy="83" rx="3.8" ry="5" fill="#fbd7c2" stroke="#a36c5e" stroke-width="1.3"/>
+
+        <!-- Warm rosy blush cheeks (soft radial-like ovals + cute diagonal blush lines) -->
+        <ellipse cx="86" cy="89" rx="8.5" ry="5" fill="#ff94a8" opacity="0.52"/>
+        <ellipse cx="127" cy="89" rx="8.5" ry="5" fill="#ff94a8" opacity="0.52"/>
+        <path d="M 83,89.5 L 85,87.5 M 87,89.5 L 89,87.5 M 124,89.5 L 126,87.5 M 128,89.5 L 130,87.5"
+              stroke="#f26b87" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+
+        <!-- Gentle Happy Curved Closed Eyes (lower & wider, super cute!) -->
+        <path d="M 85.5,83.5 C 88,78 96,78 98.5,83.5" fill="none" stroke="#613328" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M 114.5,83.5 C 117,78 125,78 127.5,83.5" fill="none" stroke="#613328" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Tiny delicate lower eyelid glow -->
+        <path d="M 88,85.5 C 91,84 93,84 96,85.5 M 117,85.5 C 120,84 122,84 125,85.5"
+              fill="none" stroke="#f7a8b8" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+        <!-- Tiny happy eyebrows peeking near bangs -->
+        <path d="M 89,71 C 92,69.8 95,70 97,71 M 116,71 C 118,70 121,69.8 124,71"
+              fill="none" stroke="#8c679c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+
+        <!-- Cute Small Open Happy Smile Mouth -->
+        <path d="M 101,91.5 C 103.5,91 109.5,91 112,91.5 C 111.5,97.5 109,99.5 106.5,99.5 C 104,99.5 101.5,97.5 101,91.5 Z"
+              fill="#e06075" stroke="#8c3947" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M 103,96.8 C 105,95.2 108,95.2 110,96.8 C 108.8,98.8 104.2,98.8 103,96.8 Z" fill="#ffa3b3"/>
+
+        <!-- Fluffy Layered Pastel Lavender Bangs & Framing Locks -->
+        <path d="M 62,67 C 63,38 83,27 107,27 C 131,27 151,39 151,68
+                 C 150,86 144,104 137,114 C 132,107 134,94 136,78
+                 C 134,74 132,70 130,76 C 128,67 123,60 119,73
+                 C 116,65 112,59 109,72 C 106,62 102,60 99,73
+                 C 95,63 90,62 87,74 C 84,67 81,69 79,78
+                 C 80,93 83,106 77,114 C 69,103 63,86 62,67 Z"
+              fill="url(#hair-lavender)" stroke="#8b6aa6" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Delicate lavender strand lines inside bangs -->
+        <path d="M 92,48 C 91,56 90,63 89,70 M 106,44 C 106,53 105,62 104,69 M 122,48 C 124,56 125,63 126,70"
+              fill="none" stroke="#b694d4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+        <!-- Glossy anime halo highlight across bangs -->
+        <path d="M 81,46 C 95,40 119,40 133,47" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
+        <path d="M 87,53 C 98,49 116,49 127,53" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.58"/>
+        <circle cx="96" cy="44" r="1.8" fill="#ffffff" opacity="0.9"/>
+        <circle cx="118" cy="44.5" r="1.5" fill="#ffffff" opacity="0.85"/>
+
+        <!-- Lush White & Periwinkle Tropical Flower Hair Clip on Left -->
+        <g transform="translate(75, 58) rotate(-14) scale(1.12)">
+          <!-- Subtle dark indigo shadow backing -->
+          <circle cx="0" cy="1" r="13.5" fill="#2d2d70" opacity="0.26"/>
+          <!-- 5 plump flower petals -->
+          <g fill="#ffffff" stroke="#2c2e75" stroke-width="2" stroke-linejoin="round">
+            <ellipse cx="0" cy="-10.5" rx="6.5" ry="9.2"/>
+            <ellipse cx="10" cy="-3.2" rx="6.5" ry="9.2" transform="rotate(72 10 -3.2)"/>
+            <ellipse cx="6.2" cy="8.5" rx="6.5" ry="9.2" transform="rotate(144 6.2 8.5)"/>
+            <ellipse cx="-6.2" cy="8.5" rx="6.5" ry="9.2" transform="rotate(216 -6.2 8.5)"/>
+            <ellipse cx="-10" cy="-3.2" rx="6.5" ry="9.2" transform="rotate(288 -10 -3.2)"/>
+          </g>
+          <!-- Soft periwinkle blue inner blush on petals -->
+          <g fill="#7c8be8" opacity="0.62">
+            <ellipse cx="0" cy="-4.5" rx="2.9" ry="4.2"/>
+            <ellipse cx="4.3" cy="-1.4" rx="2.9" ry="4.2" transform="rotate(72 4.3 -1.4)"/>
+            <ellipse cx="2.6" cy="3.6" rx="2.9" ry="4.2" transform="rotate(144 2.6 3.6)"/>
+            <ellipse cx="-2.6" cy="3.6" rx="2.9" ry="4.2" transform="rotate(216 -2.6 3.6)"/>
+            <ellipse cx="-4.3" cy="-1.4" rx="2.9" ry="4.2" transform="rotate(288 -4.3 -1.4)"/>
+          </g>
+          <circle cx="0" cy="0" r="3.7" fill="#ffd233" stroke="#b3650a" stroke-width="1.2"/>
+        </g>
+      </g>
+
+      <!-- Clean inner portrait outline -->
+      <circle cx="106" cy="73" r="46" fill="none" stroke="#5a3115" stroke-width="2.6"/>
+    </g>
+  </g>
+
+
+  <!-- ===================================================================== -->
+  <!-- REGION 2: TOP-RIGHT MENU DOCK (6 SOFT PEBBLE CARDS ON OCEAN WAVE)     -->
+  <!-- ===================================================================== -->
+  <g id="layer-top-right-menu" filter="url(#ui-shadow)">
+
+    <!-- Small Palm Fronds Peeking on Far Left & Tiny Tip on Far Right -->
+    <g id="tr-palm-left" stroke="#2c631a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 541,74 C 525,58 503,63 499,80 C 509,81 517,79 525,78 C 516,85 513,93 522,94 C 531,94 538,87 542,81 Z" fill="url(#palm-bright)"/>
+      <path d="M 538,86 C 519,84 506,98 506,112 C 517,109 525,103 534,96 Z" fill="url(#palm-deep)"/>
+      <path d="M 534,76 C 521,69 510,70 504,77" fill="none" stroke="#e8fc96" stroke-width="1.4" opacity="0.88"/>
+      <!-- Tiny right-side palm tip behind Settings card -->
+      <path d="M 1006,86 C 1015,84 1022,91 1021,100 C 1014,99 1010,96 1005,94 Z" fill="url(#palm-bright)"/>
+    </g>
+
+    <!-- Bottom Ocean Wave Cradle Under All 6 Menu Buttons -->
+    <g id="tr-ocean-wave">
+      <path d="M 544,106
+               C 535,101 533,91 544,92
+               C 551,92 553,99 548,103
+               C 541,94 520,96 518,112
+               C 516,128 536,133 564,132
+               L 976,132
+               C 1005,132 1020,120 1018,103
+               C 1017,94 1007,94 1005,100
+               C 1009,105 1005,113 993,115
+               L 562,115
+               C 551,115 547,110 544,106 Z"
+            fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Glossy white foam ridge -->
+      <path d="M 523,111 C 526,100 538,99 544,106 C 552,117 566,121 588,121 L 972,121 C 993,121 1005,117 1012,106"
+            fill="none" stroke="url(#ocean-foam)" stroke-width="3.4" stroke-linecap="round" opacity="0.93"/>
+      <path d="M 529,121 C 539,127 554,128 576,127" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+    </g>
+
+    <!-- 6 Soft Pebble/Arch Menu Cards (softer warm brown outline + deeper bottom contact lip) -->
+    <!-- Card 1: 手册 (center x=578) -->
+    <g id="tr-btn-handbook">
+      <path d="M 538,87 C 537,51 545,25 578,25 C 611,25 619,51 618,87 C 617,108 607,117 578,117 C 549,117 539,108 538,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 547,107 C 555,115 566,117 578,117 C 590,117 601,115 609,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 552,35 C 562,28 594,28 604,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- Open 3D-Tilted Blue Handbook with Golden Star Bookmark -->
+      <g transform="translate(578, 60) rotate(-6)" filter="url(#soft-icon-shadow)">
+        <!-- Warm tan leather hard cover -->
+        <path d="M -27,18 L -22,-18 C -13,-22 -3,-19 0,-14 C 3,-19 13,-22 22,-18 L 27,18 C 15,14 5,16 0,21 C -5,16 -15,14 -27,18 Z"
+              fill="#d98e46" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Cream page stack -->
+        <path d="M -25,14 L -20,-19 C -12,-23 -3,-20 0,-15 C 3,-20 12,-23 20,-19 L 25,14 C 14,10 4,12 0,17 C -4,12 -14,10 -25,14 Z"
+              fill="#fff7e6" stroke="#5a3115" stroke-width="1.9" stroke-linejoin="round"/>
+        <!-- Sky-blue open pages -->
+        <path d="M -22,10 L -18,-18 C -10,-21 -3,-18 0,-13 C 3,-18 10,-21 18,-18 L 22,10 C 12,6 4,8 0,13 C -4,8 -12,6 -22,10 Z"
+              fill="url(#book-cover)" stroke="#1a5b7c" stroke-width="1.9" stroke-linejoin="round"/>
+        <line x1="0" y1="-13" x2="0" y2="13" stroke="#1a5b7c" stroke-width="1.6"/>
+        <path d="M -14,-10 L -6,-8 M 6,-8 L 14,-10 M -15,-2 L -6,0 M 6,0 L 15,-2" stroke="#d1f8ff" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+        <!-- Golden Star Bookmark Ribbon -->
+        <path d="M -6,-21 L 8,-21 L 9,2 L 1,-3.5 L -7,2 Z" fill="url(#spark-gold)" stroke="#6e3d0a" stroke-width="1.9" stroke-linejoin="round"/>
+        <polygon points="1,-17 2.8,-12.5 7.4,-12.2 3.8,-9.2 5,-4.7 1,-7.2 -3,-4.7 -1.8,-9.2 -5.4,-12.2 -0.8,-12.5"
+                 fill="#fffef2" stroke="#c97d00" stroke-width="0.9" stroke-linejoin="round"/>
+      </g>
+      <text x="578" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">手册</text>
+    </g>
+
+    <!-- Card 2: 背包 (center x=660) -->
+    <g id="tr-btn-bag">
+      <path d="M 621,87 C 620,51 628,25 660,25 C 692,25 700,51 699,87 C 698,108 688,117 660,117 C 632,117 622,108 621,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 630,107 C 638,115 648,117 660,117 C 672,117 682,115 690,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 634,35 C 644,28 676,28 686,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- Plump Cute Golden-Tan Backpack Icon -->
+      <g transform="translate(660, 61)" filter="url(#soft-icon-shadow)">
+        <!-- Top leather handle -->
+        <path d="M -9,-19 C -9,-27 9,-27 9,-19" fill="none" stroke="#5a3115" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M -7,-19 C -7,-25 7,-25 7,-19" fill="none" stroke="#f0ab4c" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Wide plump main backpack body -->
+        <path d="M -22,-11 C -22,-18 -14,-21 0,-21 C 14,-21 22,-18 22,-11 L 24,11 C 24,19 17,22 0,22 C -17,22 -24,19 -24,11 Z"
+              fill="url(#bag-leather)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Soft side pocket bulges -->
+        <path d="M -23,3 C -26,3 -26,15 -22,16 M 23,3 C 26,3 26,15 22,16" fill="none" stroke="#5a3115" stroke-width="2" stroke-linecap="round"/>
+        <!-- Smooth wide top flap -->
+        <path d="M -21,-9 C -21,-17 -13,-20 0,-20 C 13,-20 21,-17 21,-9 C 21,-1 13,2 0,2 C -13,2 -21,-1 -21,-9 Z"
+              fill="#ffdc86" stroke="#5a3115" stroke-width="2.1"/>
+        <!-- Lower front pouch seam -->
+        <path d="M -16,6 L 16,6 C 17,6 17,17 14,18 L -14,18 C -17,17 -17,6 -16,6 Z"
+              fill="#e9a143" stroke="#804518" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Cute subtle twin clasp tabs -->
+        <rect x="-13" y="-3" width="6" height="8" rx="2" fill="#ffe985" stroke="#5a3115" stroke-width="1.6"/>
+        <rect x="7" y="-3" width="6" height="8" rx="2" fill="#ffe985" stroke="#5a3115" stroke-width="1.6"/>
+        <!-- Glossy top highlight -->
+        <path d="M -11,-15 C -4,-17 4,-17 11,-15" fill="none" stroke="#fff9de" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+      </g>
+      <text x="660" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">背包</text>
+    </g>
+
+    <!-- Card 3: 家园 (center x=742) + Vibrant Red Notification Badge -->
+    <g id="tr-btn-home">
+      <path d="M 703,87 C 702,51 710,25 742,25 C 774,25 782,51 781,87 C 780,108 770,117 742,117 C 714,117 704,108 703,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 712,107 C 720,115 730,117 742,117 C 754,117 764,115 772,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 716,35 C 726,28 758,28 768,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- Cozy Cottage Icon -->
+      <g transform="translate(742, 62)" filter="url(#soft-icon-shadow)">
+        <!-- Chimney -->
+        <rect x="11" y="-20" width="7.5" height="13" rx="2" fill="#e5936a" stroke="#5a3115" stroke-width="2"/>
+        <!-- Cream cottage body -->
+        <path d="M -19,-2 L 19,-2 L 19,18 C 19,20 17,21 15,21 L -15,21 C -17,21 -19,20 -19,18 Z"
+              fill="#fff5e0" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Arched warm wood door -->
+        <path d="M -6.5,21 L -6.5,6.5 C -6.5,2.5 -3.5,0 0,0 C 3.5,0 6.5,2.5 6.5,6.5 L 6.5,21 Z"
+              fill="#c97736" stroke="#5a3115" stroke-width="2.1"/>
+        <circle cx="3.2" cy="11.5" r="1.3" fill="#ffe99c"/>
+        <!-- Soft Coral-Pink Pitched Roof -->
+        <path d="M -26,0 L -2,-22 C -0.8,-23.2 0.8,-23.2 2,-22 L 26,0 C 27.5,1.4 26,3.8 23.5,3.8 L -23.5,3.8 C -26,3.8 -27.5,1.4 -26,0 Z"
+              fill="url(#roof-coral)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Cute tiny polka/shine dots on roof -->
+        <circle cx="-7" cy="-9.5" r="2.1" fill="#ffe1dc" opacity="0.85"/>
+        <circle cx="5.5" cy="-5.5" r="1.7" fill="#ffe1dc" opacity="0.78"/>
+        <path d="M -14,-5.5 L -4,-14.5" stroke="#ffc7bf" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+      </g>
+      <!-- Clean Vibrant Red Notification Badge (!) -->
+      <g transform="translate(772, 36)">
+        <circle cx="0" cy="0" r="15" fill="#e82626"/>
+        <path d="M -8,-8 A 11.5,11.5 0 0,1 8,-8" fill="none" stroke="#ff7a7a" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+        <rect x="-2.2" y="-9" width="4.4" height="11" rx="2.2" fill="#ffffff"/>
+        <circle cx="0" cy="6.8" r="2.5" fill="#ffffff"/>
+      </g>
+      <text x="742" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">家园</text>
+    </g>
+
+    <!-- Card 4: 伙伴 (center x=824) -->
+    <g id="tr-btn-friends">
+      <path d="M 785,87 C 784,51 792,25 824,25 C 856,25 864,51 863,87 C 862,108 852,117 824,117 C 796,117 786,108 785,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 794,107 C 802,115 812,117 824,117 C 836,117 846,115 854,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 798,35 C 808,28 840,28 850,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- Glossy Double-Bordered Pink Heart Icon -->
+      <g transform="translate(824, 62)" filter="url(#soft-icon-shadow)">
+        <path d="M 0,20 C -5,16 -23.5,3.5 -23.5,-9 C -23.5,-18.5 -16,-23.5 -8,-23.5 C -3.5,-23.5 -0.5,-21 0,-18 C 0.5,-21 3.5,-23.5 8,-23.5 C 16,-23.5 23.5,-18.5 23.5,-9 C 23.5,3.5 5,16 0,20 Z"
+              fill="#ffffff" stroke="#5a3115" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M 0,14.5 C -4,11.5 -17.8,1.5 -17.8,-8.5 C -17.8,-14.5 -13,-18.3 -7.5,-18.3 C -3.6,-18.3 -1,-16 0,-13 C 1,-16 3.6,-18.3 7.5,-18.3 C 13,-18.3 17.8,-14.5 17.8,-8.5 C 17.8,1.5 4,11.5 0,14.5 Z"
+              fill="url(#pink-heart)"/>
+        <ellipse cx="-8" cy="-10" rx="4.4" ry="2.4" fill="#ffffff" opacity="0.75" transform="rotate(-30 -8 -10)"/>
+      </g>
+      <text x="824" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">伙伴</text>
+    </g>
+
+    <!-- Card 5: 装扮 (center x=903) -->
+    <g id="tr-btn-wardrobe">
+      <path d="M 865,87 C 864,51 872,25 903,25 C 934,25 942,51 941,87 C 940,108 930,117 903,117 C 876,117 866,108 865,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 874,107 C 882,115 891,117 903,117 C 915,117 924,115 932,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 878,35 C 888,28 918,28 928,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- Artist Palette + Neatly Tucked Teal Paintbrush -->
+      <g transform="translate(902, 62)" filter="url(#soft-icon-shadow)">
+        <path d="M -2,-20 C 14,-20 24,-9 22,5 C 20,16 10,12 7,17 C 4,22 -6,23 -15,17 C -24,10 -26,-3 -20,-13 C -15,-19 -9,-20 -2,-20 Z"
+              fill="url(#bag-leather)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Thumb hole -->
+        <ellipse cx="9" cy="7" rx="4.2" ry="3.2" fill="#fdf0da" stroke="#5a3115" stroke-width="1.8" transform="rotate(-15 9 7)"/>
+        <!-- Paint blobs -->
+        <circle cx="-11" cy="-8" r="4.2" fill="#ff5454" stroke="#821f1f" stroke-width="1"/>
+        <circle cx="0" cy="-12" r="4.2" fill="#ffe140" stroke="#997000" stroke-width="1"/>
+        <circle cx="-14" cy="3" r="4.2" fill="#46b6ff" stroke="#185a8c" stroke-width="1"/>
+        <circle cx="-5" cy="11" r="4" fill="#63d64b" stroke="#286e18" stroke-width="1"/>
+        <!-- Stubby cute teal-blue paintbrush tucked neatly inside right edge -->
+        <g transform="translate(13, -6) rotate(44)">
+          <rect x="-2.7" y="-10" width="5.4" height="13" rx="2.5" fill="#43b5e8" stroke="#1b4d6e" stroke-width="1.7"/>
+          <rect x="-2.4" y="2.5" width="4.8" height="2.8" fill="#e0e8f2" stroke="#4d5c6e" stroke-width="1.2"/>
+          <path d="M -2.5,5.3 C -3.6,9 0,12 0,12 C 0,12 3.6,9 2.5,5.3 Z" fill="#5a3115"/>
+        </g>
+      </g>
+      <text x="903" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">装扮</text>
+    </g>
+
+    <!-- Card 6: 设置 (center x=978) -->
+    <g id="tr-btn-settings">
+      <path d="M 941,87 C 940,51 948,25 978,25 C 1008,25 1016,51 1015,87 C 1014,108 1004,117 978,117 C 952,117 942,108 941,87 Z"
+            fill="url(#menu-card-fill)" stroke="#7a4923" stroke-width="2.3"/>
+      <path d="M 950,107 C 958,115 967,117 978,117 C 989,117 998,115 1006,107" fill="none" stroke="#542c12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 954,35 C 964,28 992,28 1002,35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+      <!-- 8-Tooth Metallic Gear Icon -->
+      <g transform="translate(978, 61)" filter="url(#soft-icon-shadow)">
+        <path d="M -5,-22 L 5,-22 L 7,-16.5 L 11,-14.8 L 16.5,-17.5 L 22,-12 L 19.3,-6.5 L 21,-2.5 L 26,-1 L 26,8 L 20.5,9.5 L 18.8,13.5 L 21.5,18.8 L 16,24.3 L 10.5,21.6 L 6.5,23.3 L 5,28 L -5,28 L -6.5,23.3 L -10.5,21.6 L -16,24.3 L -21.5,18.8 L -18.8,13.5 L -20.5,9.5 L -26,8 L -26,-1 L -21,-2.5 L -19.3,-6.5 L -22,-12 L -16.5,-17.5 L -11,-14.8 L -7,-16.5 Z"
+              transform="translate(0, -2.5) scale(0.84)"
+              fill="url(#gear-metal)" stroke="#404b59" stroke-width="2.7" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="8" fill="#fdf0da" stroke="#404b59" stroke-width="2.3"/>
+        <path d="M -9,-8 A 12,12 0 0,1 9,-8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+      </g>
+      <text x="978" y="106.5" text-anchor="middle" class="ui-label" font-size="16.5">设置</text>
+    </g>
+  </g>
+
+
+  <!-- ===================================================================== -->
+  <!-- REGION 3: LEFT QUEST TRACKER (2 QUEST PILLS + COLLAPSE CHEVRON TAB)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-quest-tracker" filter="url(#ui-shadow)">
+
+    <!-- Collapse Chevron Tab (tucked cleanly beneath Quest 2) -->
+    <g id="quest-collapse">
+      <path d="M 96,244 L 151,244 L 151,263 C 151,275 140,283 123.5,283 C 107,283 96,275 96,263 Z"
+            fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round"/>
+      <path d="M 114.5,261.5 L 123.5,270 L 132.5,261.5" fill="none" stroke="#4a2511" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Quest Pill 1: 木工台手作或庭院布置家具 (0/1) -->
+    <g id="quest-1">
+      <rect x="25" y="149" width="374" height="47" rx="23.5" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.6"/>
+      <path d="M 48,153 L 376,153" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+      <!-- Glossy 5-Petal Notched Sakura Flower Icon -->
+      <g transform="translate(64, 172.5)">
+        <g fill="url(#sakura-petal)" stroke="#8c1e4a" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z"/>
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(72)"/>
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(144)"/>
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(216)"/>
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(288)"/>
+        </g>
+        <circle cx="0" cy="0" r="4.6" fill="#ffd942" stroke="#b36500" stroke-width="1.3"/>
+        <circle cx="-1.3" cy="-1.2" r="1.4" fill="#fff9c4"/>
+      </g>
+      <text x="91" y="180" class="ui-text" font-size="19.2">木工台手作或庭院布置家具 (0/1)</text>
+    </g>
+
+    <!-- Quest Pill 2: 小蝴蝶要一个抱抱 (0/3) -->
+    <g id="quest-2">
+      <rect x="25" y="202" width="324" height="47" rx="23.5" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.6"/>
+      <path d="M 48,206 L 326,206" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+      <!-- Glossy Pink Heart Icon -->
+      <g transform="translate(64, 226.5)">
+        <path d="M 0,13.5 C -3.5,10.5 -15.5,1.5 -15.5,-6.5 C -15.5,-12.5 -11,-16 -6.2,-16 C -3,-16 -0.8,-14 0,-11.5 C 0.8,-14 3,-16 6.2,-16 C 11,-16 15.5,-12.5 15.5,-6.5 C 15.5,1.5 3.5,10.5 0,13.5 Z"
+              fill="url(#pink-heart)" stroke="#8c1e4a" stroke-width="1.9" stroke-linejoin="round"/>
+        <ellipse cx="-6.5" cy="-8" rx="3.4" ry="2" fill="#ffffff" opacity="0.78" transform="rotate(-28 -6.5 -8)"/>
+      </g>
+      <text x="91" y="233" class="ui-text" font-size="19.2">小蝴蝶要一个抱抱 (0/3)</text>
+    </g>
+  </g>
+
+
+  <!-- ===================================================================== -->
+  <!-- REGION 4: CENTER-RIGHT ACTION PROMPT SPEECH BUBBLE                    -->
+  <!-- ===================================================================== -->
+  <g id="layer-action-prompt" filter="url(#ui-shadow)">
+
+    <!-- 3 Chunky Tapered Golden Comic Burst Rays (Top-Right Shoulder) -->
+    <g id="prompt-rays" fill="url(#spark-gold)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round">
+      <!-- Top-left upright tapered ray -->
+      <path d="M 790,163 C 794,161 803,162 805,166 L 800,189 C 799,191.5 791.5,191 791,188 L 787,166 C 787,164.5 788.5,163.5 790,163 Z"/>
+      <!-- Middle diagonal tapered ray -->
+      <path d="M 817,171 C 821,170 828,175 828,179 L 812,196 C 810,198 805,194 806,191 L 814,173 C 815,171.6 816,171.2 817,171 Z"/>
+      <!-- Lower-right horizontal-tilted tapered ray -->
+      <path d="M 837,191 C 840,192.5 841,199.5 838.5,202 L 818,208 C 815.5,208.5 813.5,203 815.5,201 L 833.5,191.2 C 835,190.5 836,190.6 837,191 Z"/>
+    </g>
+
+    <!-- Speech Bubble Body with Soft Centered Bottom Pointer Tail -->
+    <g id="prompt-bubble">
+      <path d="M 464,191
+               L 786,191
+               A 27,27 0 0,1 813,218
+               A 27,27 0 0,1 786,245
+               L 637,245
+               Q 630,245 626.5,254.5
+               Q 624.5,259.2 622.5,254.5
+               Q 619,245 612,245
+               L 464,245
+               A 27,27 0 0,1 437,218
+               A 27,27 0 0,1 464,191 Z"
+            fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round"/>
+      <!-- Top sunlit rim highlight -->
+      <path d="M 464,194.8 L 786,194.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.86"/>
+
+      <!-- Steaming Bowl of Hot Dish Icon -->
+      <g id="prompt-bowl-icon" transform="translate(476, 219.5)">
+        <!-- Subtle white steam wisps -->
+        <path d="M -7,-15 C -9,-19 -5,-22 -7,-25 M 1,-17 C -1,-21 3,-24 1,-27 M 9,-14 C 7,-18 11,-21 9,-24"
+              fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+        <!-- Hearty golden rice / stew mound -->
+        <path d="M -18,-3 C -16,-14 -7,-17 0,-17 C 7,-17 16,-14 18,-3 Z" fill="#f9d67c" stroke="#6d3d14" stroke-width="1.8"/>
+        <!-- Rich toppings & bright green garnish -->
+        <circle cx="-8" cy="-7" r="3.6" fill="#df822c" stroke="#6d3d14" stroke-width="1"/>
+        <circle cx="3" cy="-10" r="4.1" fill="#ffeb9e" stroke="#8c5419" stroke-width="1"/>
+        <circle cx="9.5" cy="-6" r="3.2" fill="#cf5e2d" stroke="#6d3d14" stroke-width="1"/>
+        <circle cx="-1" cy="-6" r="2.8" fill="#fff4c4"/>
+        <ellipse cx="-3" cy="-12.5" rx="2.7" ry="1.6" fill="#65c234"/>
+        <ellipse cx="7" cy="-9" rx="2.4" ry="1.4" fill="#65c234" transform="rotate(-22 7 -9)"/>
+        <ellipse cx="-11" cy="-4.5" rx="2.2" ry="1.3" fill="#65c234"/>
+        <!-- Wide Warm Wooden/Clay Bowl -->
+        <path d="M -20,-4 L 20,-4 C 19.5,8.5 11.5,14.5 0,14.5 C -11.5,14.5 -19.5,8.5 -20,-4 Z"
+              fill="url(#bowl-brown)" stroke="#4a2511" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="-4" rx="20" ry="3.2" fill="#d98f4a" stroke="#4a2511" stroke-width="1.8"/>
+        <path d="M -14,2 C -6,6.2 6,6.2 14,2" fill="none" stroke="#e5a96c" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      </g>
+
+      <!-- Prompt Text -->
+      <text x="498" y="225.5" class="ui-text" font-size="19.5">【F】使用热腾腾的料理（G切换）</text>
+    </g>
+  </g>
+
+
+  <!-- ===================================================================== -->
+  <!-- REGION 5: BOTTOM HOTBAR / 9-SLOT INVENTORY DOCK                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-bottom-hotbar" filter="url(#ui-shadow)">
+
+    <!-- Lush Left Palm Fronds Peeking Above Hotbar -->
+    <g id="hb-palms-left" stroke="#2c631a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Big plump arching top-right frond -->
+      <path d="M 205,305 C 214,278 242,272 250,285 C 244,292 234,293 226,294 C 234,299 233,305 224,307 C 216,308 210,308 205,305 Z" fill="url(#palm-bright)"/>
+      <!-- Wide lush upper-left frond -->
+      <path d="M 212,306 C 196,283 171,284 166,299 C 175,302 183,300 190,299 C 180,306 177,313 186,315 C 196,316 205,311 212,306 Z" fill="url(#palm-bright)"/>
+      <!-- Lower left drooping leaf -->
+      <path d="M 201,316 C 179,308 161,317 161,334 C 174,332 187,327 199,322 Z" fill="url(#palm-deep)"/>
+      <!-- Soft veins -->
+      <path d="M 210,301 C 221,287 234,282 243,285" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.88"/>
+      <path d="M 204,304 C 191,294 179,292 171,298" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.85"/>
+    </g>
+
+    <!-- Sculpted Turquoise Ocean Wave Cradle (Double Left Crest + Base + Right Spiral Curl) -->
+    <g id="hb-ocean-wave">
+      <!-- Main ocean wave outer silhouette -->
+      <path d="M 136,348
+               C 138,325 158,314 178,324
+               C 191,330 195,342 192,354
+               L 852,354
+               C 855,334 873,326 890,335
+               C 902,341 906,352 901,360
+               C 912,354 924,361 924,376
+               C 924,394 900,402 868,400
+               L 158,400
+               C 120,400 100,384 102,366
+               C 104,352 118,346 129,351
+               C 121,359 125,368 136,366
+               C 141,365 140,356 136,348 Z"
+            fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- Left Splash Foam Swirls (Rich double crest) -->
+      <path d="M 142,346 C 145,326 164,321 177,330 C 183,335 184,342 180,348" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 108,366 C 110,354 122,351 130,356 C 123,365 131,375 145,378 C 155,379 165,379 175,379" fill="none" stroke="url(#ocean-foam)" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M 113,382 C 127,391 147,393 174,393 L 858,393 C 885,393 905,388 914,375"
+            fill="none" stroke="url(#ocean-foam)" stroke-width="3.4" stroke-linecap="round" opacity="0.92"/>
+      <!-- Extra dark teal inner wave shadow contour -->
+      <path d="M 118,389 C 134,396 154,397 180,397 L 855,397 C 884,397 905,392 916,381"
+            fill="none" stroke="#0d7a91" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- Right Playful Curling Wave Foam Spiral -->
+      <path d="M 858,352 C 862,337 878,333 889,340 C 896,345 896,354 890,359 C 884,364 876,359 879,351 C 881,346 887,347 886,352"
+            fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 898,365 C 908,360 918,366 917,375 C 916,383 905,388 891,387"
+            fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+    </g>
+
+    <!-- Main Cream Hotbar Pill Frame -->
+    <g id="hb-frame">
+      <rect x="196" y="300" width="676" height="89" rx="44.5" fill="url(#cream-hotbar)" stroke="#5a3115" stroke-width="2.9"/>
+      <path d="M 244,304.5 L 824,304.5" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+    </g>
+
+    <!-- Decorative Scallop Seashell & Chubby Coral Starfish (Bottom-Left Corner) -->
+    <g id="hb-shell-starfish">
+      <!-- Scallop Shell -->
+      <g transform="translate(179, 362) rotate(-18)">
+        <path d="M -9,26 L 9,26 L 13,18
+                 C 26,14 34,0 30,-14
+                 C 27,-23 19,-24 14,-20
+                 C 10,-27 3,-28 -1,-23
+                 C -5,-28 -13,-26 -16,-20
+                 C -22,-23 -29,-18 -30,-9
+                 C -32,3 -23,16 -13,18 Z"
+              fill="url(#shell-grad)" stroke="#7a3e22" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Soft peach fluted shading -->
+        <g fill="none" stroke="#e2a077" stroke-width="2" stroke-linecap="round">
+          <path d="M -5,20 L -20,-12"/>
+          <path d="M -2,20 L -9,-20"/>
+          <path d="M 2,20 L 4,-21"/>
+          <path d="M 5,20 L 17,-15"/>
+        </g>
+        <path d="M -19,-10 C -11,-19 8,-21 20,-11" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.78"/>
+      </g>
+
+      <!-- Chubby Rounded 5-Armed Coral Starfish -->
+      <g transform="translate(207, 381) rotate(12)">
+        <path d="M 0,-25
+                 C 4,-25 6.5,-13.5 9.5,-8.8
+                 C 15,-8.5 25,-8.2 26,-4.8
+                 C 27,-1.2 17,4 13,8
+                 C 14,13.5 17,22.5 13.8,24.8
+                 C 10.5,27 4,18 0,15
+                 C -4,18 -10.5,27 -13.8,24.8
+                 C -17,22.5 -14,13.5 -13,8
+                 C -17,4 -27,-1.2 -26,-4.8
+                 C -25,-8.2 -15,-8.5 -9.5,-8.8
+                 C -6.5,-13.5 -4,-25 0,-25 Z"
+              fill="url(#starfish-grad)" stroke="#7a2c1c" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Soft coral inner dots -->
+        <circle cx="0" cy="-1" r="2.8" fill="#ffe494"/>
+        <circle cx="0" cy="-11.5" r="1.9" fill="#ffe494"/>
+        <circle cx="10.5" cy="-3.5" r="1.9" fill="#ffe494"/>
+        <circle cx="-10.5" cy="-3.5" r="1.9" fill="#ffe494"/>
+        <circle cx="7" cy="9.5" r="1.9" fill="#ffe494"/>
+        <circle cx="-7" cy="9.5" r="1.9" fill="#ffe494"/>
+      </g>
+    </g>
+
+    <!-- ==================== 9 INVENTORY SLOTS ==================== -->
+    <!-- Slot 1 (ACTIVE / SELECTED - Rich Golden Frame): Smiling Seed Sack + Blue Gem -->
+    <g id="hb-slot-1">
+      <rect x="231" y="312" width="66" height="65" rx="15" fill="none" stroke="#e59a00" stroke-width="2" opacity="0.65"/>
+      <rect x="232.5" y="313.5" width="63" height="62" rx="14" fill="url(#slot-fill)" stroke="url(#slot-selected-border)" stroke-width="5.2"/>
+      <rect x="236" y="317" width="56" height="55" rx="10.5" fill="none" stroke="#ffe76b" stroke-width="1.3"/>
+      <!-- Plump Burlap Seed Sack Icon -->
+      <g transform="translate(263, 346)" filter="url(#soft-icon-shadow)">
+        <path d="M -9,-19 C -11,-24 -4,-26 -1,-22 C 2,-26 10,-24 9,-19 L 6,-14 L -6,-14 Z"
+              fill="#dc9e5d" stroke="#5a3115" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M -7,-14 C -17,-9 -22,3 -20,12 C -18,20 -9,21 0,21 C 9,21 18,20 20,12 C 22,3 17,-9 7,-14 Z"
+              fill="url(#sack-brown)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round"/>
+        <rect x="-8" y="-15.5" width="16" height="4.2" rx="2" fill="#f9cc70" stroke="#5a3115" stroke-width="1.7"/>
+        <!-- Cute tiny smiling stitched face -->
+        <circle cx="-4.5" cy="1" r="1.4" fill="#4a2511"/>
+        <circle cx="4.5" cy="1" r="1.4" fill="#4a2511"/>
+        <path d="M -4,5.5 C -1.5,8.2 1.5,8.2 4,5.5" fill="none" stroke="#4a2511" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M -12,-4 C -14,2 -14,8 -11,12" fill="none" stroke="#f7cf9c" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+        <!-- Sparkling cyan-white mineral gem tucked bottom-right -->
+        <g transform="translate(17, 17)">
+          <polygon points="0,-6 7,-1.5 4,5 -4,5 -7,-1.5" fill="#70f0ff" stroke="#16769c" stroke-width="1.4" stroke-linejoin="round"/>
+          <polygon points="0,-4.5 2.5,-1 0,2 -2.5,-1" fill="#ffffff" opacity="0.88"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Slot 2: Rugged Clustered Pile of Gray Stones -->
+    <g id="hb-slot-2">
+      <rect x="303" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="305.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(334, 347)" filter="url(#soft-icon-shadow)">
+        <!-- Big rugged central rock -->
+        <path d="M -15,6 L -17,-6 L -9,-16 L 1,-20 L 11,-15 L 17,-4 L 15,8 L 4,14 L -9,13 Z"
+              fill="url(#stone-grad)" stroke="#484a54" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Rock facet shading -->
+        <path d="M -9,-16 L -4,-4 L 9,-6 L 11,-15" fill="#d9dbe3" opacity="0.55"/>
+        <path d="M -4,-4 L 4,14 L 15,8 L 17,-4 L 9,-6 Z" fill="#8b8e9c" opacity="0.45"/>
+        <path d="M -10,-12 L -1,-16 L 7,-12" fill="none" stroke="#f4f5fa" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+        <!-- Front-left rounded pebble -->
+        <path d="M -20,8 C -20,2 -14,0 -8,2 C -3,4 -3,11 -8,14 C -14,16 -20,13 -20,8 Z"
+              fill="#b5b8c4" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Front-right rounded pebble -->
+        <path d="M 5,8 C 6,2 13,0 18,3 C 23,6 22,13 16,15 C 10,17 4,13 5,8 Z"
+              fill="#a3a6b4" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Small bottom-center stone -->
+        <ellipse cx="-1" cy="14" rx="7" ry="5" fill="#c3c5d0" stroke="#484a54" stroke-width="2"/>
+        <!-- Subtle rock speckles -->
+        <circle cx="-4" cy="-6" r="1.1" fill="#5e616e"/>
+        <circle cx="6" cy="-1" r="1.2" fill="#5e616e"/>
+        <circle cx="15" cy="9" r="1" fill="#5e616e"/>
+      </g>
+    </g>
+
+    <!-- Slot 3: Chunky Bundle of 3 Wooden Logs (End-Rings Facing Bottom-Left) -->
+    <g id="hb-slot-3">
+      <rect x="372" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="374.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(403, 345)" filter="url(#soft-icon-shadow)">
+        <!-- Lower-left log -->
+        <g transform="translate(-6, 0) rotate(-36)">
+          <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-log)" stroke="#5a3115" stroke-width="2.1"/>
+          <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#fbe2b8" stroke="#5a3115" stroke-width="1.8"/>
+          <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2"/>
+        </g>
+        <!-- Top nestled log -->
+        <g transform="translate(0, -8) rotate(-36)">
+          <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.1"/>
+          <line x1="-2" y1="-2" x2="12" y2="-2" stroke="#99541d" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#ffe9c7" stroke="#5a3115" stroke-width="1.8"/>
+          <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2"/>
+        </g>
+        <!-- Front-right lower log -->
+        <g transform="translate(7, 7) rotate(-36)">
+          <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-log)" stroke="#5a3115" stroke-width="2.1"/>
+          <line x1="-1" y1="1.8" x2="12" y2="1.8" stroke="#7a3e14" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#fbe2b8" stroke="#5a3115" stroke-width="1.8"/>
+          <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Slot 4: Milk Bottle (Warm Coral-Red Cap + Sky-Blue Label Band!) -->
+    <g id="hb-slot-4">
+      <rect x="441" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="443.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(472, 345)" filter="url(#soft-icon-shadow)">
+        <!-- Bottle Body -->
+        <path d="M -5.5,-16.5 L 5.5,-16.5 L 6,-7.5 C 11,-3.5 12,1.5 12,8.5 L 12,16.5 C 12,20 9,22 5,22 L -5,22 C -9,22 -12,20 -12,16.5 L -12,8.5 C -12,1.5 -11,-3.5 -6,-7.5 Z"
+              fill="#f8fbff" stroke="#3c4c5e" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Light blue milk shadow at bottom -->
+        <path d="M -10.5,14.5 L 10.5,14.5 L 10.5,16.8 C 10.5,19.2 8.5,20.5 5,20.5 L -5,20.5 C -8.5,20.5 -10.5,19.2 -10.5,16.8 Z" fill="#cde8fa"/>
+        <!-- Sky-Blue Milk Label Band -->
+        <path d="M -11,1.5 Q -5.5,-0.5 0,1.5 T 11,1.5 L 11,10.5 L -11,10.5 Z" fill="#5cc5f6" stroke="#2679a8" stroke-width="1.3"/>
+        <rect x="-6.5" y="4.8" width="13" height="2.8" rx="1.4" fill="#ffffff" opacity="0.9"/>
+        <!-- Warm Coral-Red Bottle Cap (matching original!) -->
+        <rect x="-7" y="-22" width="14" height="6.5" rx="2.4" fill="#de6349" stroke="#66271a" stroke-width="2"/>
+        <line x1="-4" y1="-20" x2="3" y2="-20" stroke="#ffb3a3" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- Glass vertical glint -->
+        <path d="M -7.5,-2.5 L -7.5,14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+      </g>
+    </g>
+
+    <!-- Slot 5: Horizontal Wooden Plank / Beam -->
+    <g id="hb-slot-5">
+      <rect x="510" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="512.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(541, 347)" filter="url(#soft-icon-shadow)">
+        <rect x="-21" y="-8.5" width="42" height="17" rx="4.5" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.2"/>
+        <path d="M -16,-5 L 16,-5" stroke="#fff3cf" stroke-width="1.9" stroke-linecap="round" opacity="0.88"/>
+        <path d="M -15,0.5 L -3,0.5 M 4,0.5 L 15,0.5 M -11,4.5 L 10,4.5" stroke="#a65f1f" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Slot 6: Wide Isometric Stone Block -->
+    <g id="hb-slot-6">
+      <rect x="579" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="581.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(610, 346)" filter="url(#soft-icon-shadow)">
+        <!-- Top diamond face (slightly wider low-angle cube) -->
+        <polygon points="0,-19 21,-8.5 0,2 -21,-8.5" fill="#d9dbe3" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Left face -->
+        <polygon points="-21,-8.5 0,2 0,20 -21,9.5" fill="#b7bac5" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Right shaded face -->
+        <polygon points="21,-8.5 0,2 0,20 21,9.5" fill="#9194a2" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Stone texture speckles -->
+        <circle cx="-4" cy="-10" r="1.2" fill="#7c808f"/>
+        <circle cx="6" cy="-7" r="1" fill="#7c808f"/>
+        <circle cx="-9" cy="6" r="1.3" fill="#6e7180"/>
+        <circle cx="9" cy="4" r="1.2" fill="#636675"/>
+        <path d="M 10,9 L 14,7" stroke="#636675" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Slot 7: Rounded L-Shaped Wooden Corner Block -->
+    <g id="hb-slot-7">
+      <rect x="648" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="650.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(679, 345)" filter="url(#soft-icon-shadow)">
+        <path d="M 2,-18.5 L 14,-18.5 C 17,-18.5 19.5,-16 19.5,-13 L 19.5,13.5 C 19.5,16.5 17,18.5 14,18.5 L -14,18.5 C -17,18.5 -19.5,16.5 -19.5,13.5 L -19.5,4 C -19.5,1 -17,-1 -14,-1 L -1,-1 L -1,-13 C -1,-16 0,-18.5 2,-18.5 Z"
+              fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M 3,-14.5 L 14,-14.5 M -14,3 L 2,3" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" opacity="0.84"/>
+      </g>
+    </g>
+
+    <!-- Slot 8: Wooden Ladder -->
+    <g id="hb-slot-8">
+      <rect x="717" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="719.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(748, 345)" filter="url(#soft-icon-shadow)">
+        <!-- 4 Horizontal Rungs -->
+        <rect x="-14" y="-15" width="28" height="5" rx="2" fill="#e59a45" stroke="#5a3115" stroke-width="1.9"/>
+        <rect x="-14" y="-5" width="28" height="5" rx="2" fill="#e59a45" stroke="#5a3115" stroke-width="1.9"/>
+        <rect x="-14" y="5" width="28" height="5" rx="2" fill="#e59a45" stroke="#5a3115" stroke-width="1.9"/>
+        <rect x="-14" y="15" width="28" height="5" rx="2" fill="#e59a45" stroke="#5a3115" stroke-width="1.9"/>
+        <!-- 2 Vertical Side Rails -->
+        <rect x="-17.5" y="-22" width="6.8" height="44" rx="3.4" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.1"/>
+        <rect x="10.7" y="-22" width="6.8" height="44" rx="3.4" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.1"/>
+        <line x1="-14.8" y1="-18" x2="-14.8" y2="18" stroke="#fff0c4" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+        <line x1="13.4" y1="-18" x2="13.4" y2="18" stroke="#fff0c4" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+      </g>
+    </g>
+
+    <!-- Slot 9: Symmetrical 4-Pane Cozy Sky-Blue Window -->
+    <g id="hb-slot-9">
+      <rect x="786" y="313" width="62" height="63" rx="14" fill="url(#slot-fill)" stroke="#caa57a" stroke-width="2.2"/>
+      <rect x="788.5" y="315.5" width="57" height="58" rx="11.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+      <g transform="translate(817, 345)" filter="url(#soft-icon-shadow)">
+        <!-- Clean Wooden Window Frame -->
+        <rect x="-20.5" y="-20.5" width="41" height="41" rx="4.5" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.3"/>
+        <path d="M -16,-17 L 16,-17" stroke="#fff2cc" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+        <!-- 4 Pale Sky-Blue Glass Panes -->
+        <g fill="#9be7ff" stroke="#5a3115" stroke-width="1.8">
+          <rect x="-15" y="-15" width="13" height="13" rx="1.5"/>
+          <rect x="2" y="-15" width="13" height="13" rx="1.5"/>
+          <rect x="-15" y="2" width="13" height="13" rx="1.5"/>
+          <rect x="2" y="2" width="13" height="13" rx="1.5"/>
+        </g>
+        <!-- Diagonal White Glass Reflections -->
+        <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88">
+          <line x1="-12" y1="-6" x2="-6" y2="-12"/>
+          <line x1="5" y1="-6" x2="11" y2="-12"/>
+          <line x1="-12" y1="11" x2="-6" y2="5"/>
+          <line x1="5" y1="11" x2="11" y2="5"/>
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

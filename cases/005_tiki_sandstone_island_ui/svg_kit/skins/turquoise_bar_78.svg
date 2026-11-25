@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="pb-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6692B"/>
+      <stop offset="100%" stop-color="#B13914"/>
+    </linearGradient>
+    <linearGradient id="pb-aqua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52E5FF"/>
+      <stop offset="46%" stop-color="#14BAFA"/>
+      <stop offset="100%" stop-color="#057AD0"/>
+    </linearGradient>
+  </defs>
+  <!-- Carved terracotta trough outer housing -->
+  <rect x="1" y="3" width="{{w-2}}" height="{{h-3}}" rx="9" fill="#89250D"/>
+  <rect x="1" y="1" width="{{w-2}}" height="{{h-4}}" rx="9" fill="url(#pb-frame)"/>
+  <!-- Recessed inner bed -->
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-10}}" rx="6" fill="#7D220D"/>
+  <rect x="4" y="5.5" width="{{w-8}}" height="{{h-11.5}}" rx="5" fill="#9E3314"/>
+  <!-- Full-height glossy turquoise progress fill -->
+  <rect x="5" y="4.5" width="{{w*0.760}}" height="{{h-11}}" rx="5" fill="url(#pb-aqua)"/>
+  <rect x="8" y="6" width="{{w*0.720}}" height="3.6" rx="1.8" fill="#BDF7FF" opacity="0.82"/>
+</svg>

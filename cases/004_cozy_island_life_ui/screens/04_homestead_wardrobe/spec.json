@@ -1,0 +1,760 @@
+{
+  "canvas_width": 1120,
+  "canvas_height": 720,
+  "backdrop_color": "#33241A",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "hm_outer_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 46.0,
+        "right": 62.0,
+        "bottom": 42.0,
+        "left": 62.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "hm_main_frame",
+        "title": "海岛家园 · 庭院工坊",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 16.0,
+            "right": 22.0,
+            "bottom": 18.0,
+            "left": 22.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "hm_status_row",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 36.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 10.0,
+              "align": "center",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "badge",
+                "id": "hm_b1",
+                "text": "晴天 14:35 · 阳光海岸",
+                "accent": "#FFE59E",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "badge",
+                "id": "hm_b2",
+                "text": "庭院等级 Lv.6",
+                "accent": "#B9F1FF",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "badge",
+                "id": "hm_b3",
+                "text": "伙伴好感：小蝴蝶 ★4",
+                "accent": "#FFD3E2",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "hm_split",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 16.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "column",
+                "id": "hm_left_col",
+                "layout": {
+                  "width": {
+                    "fixed": 324.0
+                  },
+                  "height": "fill",
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 12.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "hero_stage",
+                    "id": "hm_hero_avatar",
+                    "title": "岛主 · 小晴",
+                    "subtitle": "晴日花田小院 · 见习手作师",
+                    "level_badge": "Lv.12",
+                    "stars": 5,
+                    "max_stars": 5,
+                    "emblem": "star",
+                    "power_text": "舒适度：860",
+                    "stamp_key": "avatar_island_girl",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 266.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "hm_vitals_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 12.0,
+                        "right": 14.0,
+                        "bottom": 12.0,
+                        "left": 14.0
+                      },
+                      "gap": 10.0,
+                      "align": "stretch",
+                      "justify": "center",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "progress_bar",
+                        "id": "hm_bar_comfort",
+                        "value": 0.86,
+                        "label": "庭院舒适度 860/1000",
+                        "fill_style": "xp",
+                        "segments": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "progress_bar",
+                        "id": "hm_bar_stamina",
+                        "value": 0.92,
+                        "label": "料理体力 110/120",
+                        "fill_style": "health",
+                        "segments": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "progress_bar",
+                        "id": "hm_bar_breeze",
+                        "value": 0.78,
+                        "label": "海风愉悦度 78/100",
+                        "fill_style": "mana",
+                        "segments": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      }
+                    ],
+                    "skin": {
+                      "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_section_card.svg"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "column",
+                "id": "hm_right_col",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 12.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.5,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "divider",
+                    "id": "hm_div_bp",
+                    "title": "庭院功能与手作蓝图",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 22.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "hm_bp_card",
+                    "title": null,
+                    "panel_style": "recessed",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 12.0,
+                        "right": 12.0,
+                        "bottom": 12.0,
+                        "left": 12.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "grid",
+                        "id": "hm_grid",
+                        "columns": 3,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 12.0,
+                          "align": "stretch",
+                          "justify": "center",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "children": [
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g1",
+                            "rarity": "legendary",
+                            "badge": "新",
+                            "emblem": "shield",
+                            "label": "小屋翻新",
+                            "stamp_key": "icon_homestead",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          },
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g2",
+                            "rarity": "epic",
+                            "badge": "装扮",
+                            "emblem": "star",
+                            "label": "夏日调色盘",
+                            "stamp_key": "icon_wardrobe",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          },
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g3",
+                            "rarity": "rare",
+                            "badge": "好感",
+                            "emblem": "spirit_lotus",
+                            "label": "伙伴茶会",
+                            "stamp_key": "icon_companions",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          },
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g4",
+                            "rarity": "rare",
+                            "badge": "×4",
+                            "emblem": "crystal",
+                            "label": "海景木窗",
+                            "stamp_key": "item_window",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          },
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g5",
+                            "rarity": "rare",
+                            "badge": "×2",
+                            "emblem": "boot",
+                            "label": "手造木梯",
+                            "stamp_key": "item_ladder",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          },
+                          {
+                            "type": "icon_slot",
+                            "id": "hm_g6",
+                            "rarity": "rare",
+                            "badge": "×6",
+                            "emblem": "armor",
+                            "label": "转角原木桌",
+                            "stamp_key": "item_corner_wood",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "skin": {
+                      "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_recessed_card.svg"
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "hm_tip_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 78.0
+                      },
+                      "padding": {
+                        "top": 10.0,
+                        "right": 14.0,
+                        "bottom": 10.0,
+                        "left": 14.0
+                      },
+                      "gap": 4.0,
+                      "align": "stretch",
+                      "justify": "center",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "rich_text",
+                        "id": "hm_tip_rt",
+                        "align": "left",
+                        "spans": [
+                          {
+                            "text": "快捷提示：按 ",
+                            "bold": false
+                          },
+                          {
+                            "text": "F",
+                            "keycap": true,
+                            "color": "#4B2D18",
+                            "bold": true
+                          },
+                          {
+                            "text": " 使用热腾腾的料理，按 ",
+                            "bold": false
+                          },
+                          {
+                            "text": "G",
+                            "keycap": true,
+                            "color": "#127796",
+                            "bold": true
+                          },
+                          {
+                            "text": " 切换快捷食谱",
+                            "bold": false
+                          }
+                        ],
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "label",
+                        "id": "hm_tip_sub",
+                        "text": "布置 1 件手作原木家具即可完成今日庭院委托并解锁灯塔风铃图纸。",
+                        "role": "caption",
+                        "align": "left",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 20.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      }
+                    ],
+                    "skin": {
+                      "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_section_card.svg"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "hm_footer",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 46.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 12.0,
+              "align": "center",
+              "justify": "end",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "hm_btn_wardrobe",
+                "label": "更换装扮",
+                "variant": "secondary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 164.0
+                  },
+                  "height": {
+                    "fixed": 42.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "button",
+                "id": "hm_btn_place",
+                "label": "开始布置庭院",
+                "variant": "primary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 196.0
+                  },
+                  "height": {
+                    "fixed": 44.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "skin": {
+          "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/cream_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

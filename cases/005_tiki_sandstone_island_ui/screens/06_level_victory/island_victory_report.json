@@ -1,0 +1,90 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "vic_score_lbl",
+        "text": "本关得分",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_time_lbl",
+        "text": "通关用时：01:42",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_combo_lbl",
+        "text": "最高连击：×18",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_rank_lbl",
+        "text": "探险评级",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_rank_val",
+        "text": "S 级",
+        "role": "label_title",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "vic_rew1_name",
+        "text": "海岛金币",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_rew2_name",
+        "text": "深海晶石",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "vic_rew3_name",
+        "text": "图腾碎片",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.937193,
+    "all_passed": true,
+    "warnings": []
+  }
+}

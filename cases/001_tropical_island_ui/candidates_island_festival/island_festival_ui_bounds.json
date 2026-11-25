@@ -1,0 +1,258 @@
+{
+  "canvas_width": 1040,
+  "canvas_height": 760,
+  "nine_slice": {
+    "source_size": [
+      1040,
+      760
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.03269231,
+      0.044736844,
+      0.03269231,
+      0.05263158
+    ]
+  },
+  "components": [
+    {
+      "id": "screen_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1040.0,
+      "height": 760.0,
+      "interactive": false
+    },
+    {
+      "id": "main_dialog",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 50.0,
+      "width": 956.0,
+      "height": 682.0,
+      "interactive": false
+    },
+    {
+      "id": "main_tabs",
+      "kind": "tab_bar",
+      "x": 80.0,
+      "y": 129.0,
+      "width": 879.0,
+      "height": 40.0,
+      "interactive": true
+    },
+    {
+      "id": "guild_spotlight_split",
+      "kind": "row",
+      "x": 80.0,
+      "y": 181.0,
+      "width": 879.0,
+      "height": 426.0,
+      "interactive": false
+    },
+    {
+      "id": "hero_focal_stage",
+      "kind": "hero_stage",
+      "x": 80.0,
+      "y": 181.0,
+      "width": 290.0,
+      "height": 426.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_detail_card",
+      "kind": "panel",
+      "x": 388.0,
+      "y": 181.0,
+      "width": 571.0,
+      "height": 426.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_stat_hdr",
+      "kind": "divider",
+      "x": 411.0,
+      "y": 200.0,
+      "width": 525.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_lbl_0",
+      "kind": "label",
+      "x": 411.0,
+      "y": 234.0,
+      "width": 525.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_bar_0",
+      "kind": "progress_bar",
+      "x": 411.0,
+      "y": 262.0,
+      "width": 525.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_lbl_1",
+      "kind": "label",
+      "x": 411.0,
+      "y": 300.0,
+      "width": 525.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_bar_1",
+      "kind": "progress_bar",
+      "x": 411.0,
+      "y": 328.0,
+      "width": 525.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_lbl_2",
+      "kind": "label",
+      "x": 411.0,
+      "y": 366.0,
+      "width": 525.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_bar_2",
+      "kind": "progress_bar",
+      "x": 411.0,
+      "y": 394.0,
+      "width": 525.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_vault_hdr",
+      "kind": "divider",
+      "x": 411.0,
+      "y": 432.0,
+      "width": 525.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "guild_treasury_strip",
+      "kind": "row",
+      "x": 411.0,
+      "y": 466.0,
+      "width": 525.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "item_slot_0",
+      "kind": "icon_slot",
+      "x": 411.0,
+      "y": 468.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_1",
+      "kind": "icon_slot",
+      "x": 557.0,
+      "y": 468.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_2",
+      "kind": "icon_slot",
+      "x": 702.0,
+      "y": 468.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_3",
+      "kind": "icon_slot",
+      "x": 848.0,
+      "y": 468.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_hint",
+      "kind": "label",
+      "x": 80.0,
+      "y": 620.0,
+      "width": 879.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "footer_actions",
+      "kind": "row",
+      "x": 80.0,
+      "y": 650.0,
+      "width": 879.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "footer_btn_0",
+      "kind": "button",
+      "x": 447.0,
+      "y": 651.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_btn_1",
+      "kind": "button",
+      "x": 609.0,
+      "y": 651.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_btn_2",
+      "kind": "button",
+      "x": 771.0,
+      "y": 651.0,
+      "width": 188.0,
+      "height": 48.0,
+      "interactive": true
+    }
+  ]
+}

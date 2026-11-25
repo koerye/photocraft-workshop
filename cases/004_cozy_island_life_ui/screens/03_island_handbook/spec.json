@@ -1,0 +1,693 @@
+{
+  "canvas_width": 1120,
+  "canvas_height": 720,
+  "backdrop_color": "#33241A",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "hb_outer_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 46.0,
+        "right": 62.0,
+        "bottom": 42.0,
+        "left": 62.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "hb_main_frame",
+        "title": "晴日手账 · 海岛委托",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 16.0,
+            "right": 22.0,
+            "bottom": 18.0,
+            "left": 22.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "hb_split",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 16.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "column",
+                "id": "hb_left_col",
+                "layout": {
+                  "width": {
+                    "fixed": 400.0
+                  },
+                  "height": "fill",
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "tab_bar",
+                    "id": "hb_tabs",
+                    "tabs": [
+                      "全部 4",
+                      "进行中 3",
+                      "可领奖 1"
+                    ],
+                    "active_index": 0,
+                    "notification_dots": [
+                      2
+                    ],
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 38.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "hb_div_list",
+                    "title": "今日手账目录",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_q1",
+                    "title": "木工台手作或庭院布置家具",
+                    "subtitle": "阳光庭院 · 进度 0/1",
+                    "badge_text": "0/1",
+                    "emblem": "spirit_lotus",
+                    "stamp_key": "icon_blossom",
+                    "selected": true,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_q2",
+                    "title": "小蝴蝶要一个抱抱",
+                    "subtitle": "花田伙伴 · 进度 0/3",
+                    "badge_text": "0/3",
+                    "emblem": "star",
+                    "stamp_key": "icon_heart",
+                    "selected": false,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_q3",
+                    "title": "使用热腾腾的海岛料理",
+                    "subtitle": "庭院木桌 · 已完成",
+                    "badge_text": "领奖",
+                    "emblem": "elixir_gourd",
+                    "stamp_key": "icon_hot_dish",
+                    "selected": false,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_q4",
+                    "title": "修缮远岸灯塔海景木窗",
+                    "subtitle": "灯塔小岛 · 进度 2/3",
+                    "badge_text": "2/3",
+                    "emblem": "scroll",
+                    "stamp_key": "icon_handbook",
+                    "selected": false,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "panel",
+                "id": "hb_detail_card",
+                "title": null,
+                "panel_style": "section_card",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "padding": {
+                    "top": 16.0,
+                    "right": 18.0,
+                    "bottom": 16.0,
+                    "left": 18.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.4,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "label",
+                    "id": "hb_title",
+                    "text": "木工台手作或庭院布置家具",
+                    "role": "title",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 34.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "label",
+                    "id": "hb_meta",
+                    "text": "晴天 14:35  |  庭院日常委托  |  推荐先在木工台合成橡木木板",
+                    "role": "caption",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "label",
+                    "id": "hb_story1",
+                    "text": "暖融融的海风吹过花田小径，小屋前的草地正适合摆上一套原木桌椅。",
+                    "role": "body",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 22.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "label",
+                    "id": "hb_story2",
+                    "text": "用收集到的松木原木在木工台制作家具，就能让海岛小院焕然一新！",
+                    "role": "body",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 22.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "hb_div_steps",
+                    "title": "手账清单",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_s1",
+                    "title": "在背包确认松木原木与橡木木板充足",
+                    "subtitle": null,
+                    "badge_text": "已完成",
+                    "emblem": "staff",
+                    "stamp_key": "item_logs",
+                    "selected": false,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 46.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "hb_s2",
+                    "title": "前往木工台手作或庭院布置任意家具 (0/1)",
+                    "subtitle": null,
+                    "badge_text": "进行中",
+                    "emblem": "shield",
+                    "stamp_key": "icon_homestead",
+                    "selected": true,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 46.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "progress_bar",
+                    "id": "hb_prog",
+                    "value": 0.5,
+                    "label": "委托进度 1 / 2 (50%)",
+                    "fill_style": "xp",
+                    "segments": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 26.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "hb_div_rew",
+                    "title": "完成奖励",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "id": "hb_rewards_row",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 96.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 14.0,
+                      "align": "center",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "icon_slot",
+                        "id": "hb_r1",
+                        "rarity": "legendary",
+                        "badge": "×5",
+                        "emblem": "star",
+                        "label": "种子袋",
+                        "stamp_key": "item_seed_sack",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "hb_r2",
+                        "rarity": "rare",
+                        "badge": "×3",
+                        "emblem": "elixir_gourd",
+                        "label": "海岛鲜奶",
+                        "stamp_key": "item_milk",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "hb_r3",
+                        "rarity": "epic",
+                        "badge": "×2",
+                        "emblem": "crystal",
+                        "label": "海景木窗",
+                        "stamp_key": "item_window",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "id": "hb_actions",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 46.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 12.0,
+                      "align": "center",
+                      "justify": "end",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "id": "hb_btn_pin",
+                        "label": "取消追踪",
+                        "variant": "secondary",
+                        "state": "normal",
+                        "layout": {
+                          "width": {
+                            "fixed": 156.0
+                          },
+                          "height": {
+                            "fixed": 42.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "id": "hb_btn_go",
+                        "label": "前往木工台",
+                        "variant": "primary",
+                        "state": "normal",
+                        "layout": {
+                          "width": {
+                            "fixed": 176.0
+                          },
+                          "height": {
+                            "fixed": 44.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "skin": {
+                  "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_section_card.svg"
+                }
+              }
+            ]
+          }
+        ],
+        "skin": {
+          "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/cream_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

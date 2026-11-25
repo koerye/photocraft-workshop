@@ -1,0 +1,210 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "main_dialog",
+        "text": "王爷 · 剑猫",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[0]",
+        "text": "技能配置 1",
+        "role": "tab_active",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[1]",
+        "text": "装备 2",
+        "role": "tab_inactive",
+        "fg": "#4B3B2E",
+        "bg": "#F4E5C6",
+        "ratio": 8.588595,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[2]",
+        "text": "修为境界",
+        "role": "tab_inactive",
+        "fg": "#4B3B2E",
+        "bg": "#F4E5C6",
+        "ratio": 8.588595,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "main_tabs[3]",
+        "text": "城内传闻",
+        "role": "tab_inactive",
+        "fg": "#4B3B2E",
+        "bg": "#F4E5C6",
+        "ratio": 8.588595,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "王爷 · 剑猫",
+        "role": "hero_title",
+        "fg": "#161418",
+        "bg": "#FFF3CD",
+        "ratio": 16.519388,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "青云镇安全据点 · 仙霞剑宗弟子",
+        "role": "hero_subtitle",
+        "fg": "#4B3B2E",
+        "bg": "#FFF3CD",
+        "ratio": 9.649585,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "练气一层 Lv.1",
+        "role": "hero_level",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hero_focal_stage",
+        "text": "可用点: 1",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#111114EC",
+        "ratio": 18.508524,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "char_stat_div",
+        "text": "核心修为属性",
+        "role": "divider_title",
+        "fg": "#161418",
+        "bg": "#F6E5B3",
+        "ratio": 14.622378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "char_lbl_0",
+        "text": "气血 500/500",
+        "role": "label_caption",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "char_lbl_1",
+        "text": "灵力 100/100",
+        "role": "label_caption",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "char_lbl_2",
+        "text": "修为 0/100",
+        "role": "label_caption",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "char_eq_div",
+        "text": "本命装备",
+        "role": "divider_title",
+        "fg": "#161418",
+        "bg": "#F6E5B3",
+        "ratio": 14.622378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_0",
+        "text": "分 · Q",
+        "role": "slot_label",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_1",
+        "text": "燕 · W",
+        "role": "slot_label",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_2",
+        "text": "挑 · E",
+        "role": "slot_label",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_slot_3",
+        "text": "追 · R",
+        "role": "slot_label",
+        "fg": "#4B3B2E",
+        "bg": "#FFFFEE",
+        "ratio": 10.584726,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_btn_0",
+        "text": "装备 2",
+        "role": "button",
+        "fg": "#161418",
+        "bg": "#FFC834",
+        "ratio": 11.821242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "footer_btn_1",
+        "text": "保存配置",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#C9342D",
+        "ratio": 5.1389804,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1389804,
+    "all_passed": true,
+    "warnings": []
+  }
+}

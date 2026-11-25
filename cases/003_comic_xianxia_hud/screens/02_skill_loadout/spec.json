@@ -1,0 +1,123 @@
+{
+  "canvas_width": 980,
+  "canvas_height": 680,
+  "backdrop_color": "#111114",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "npc_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": { "top": 46.0, "right": 52.0, "bottom": 46.0, "left": 52.0 },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "npc_rumor_panel",
+        "title": "青云镇 · 城内传闻",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": { "top": 12.0, "right": 24.0, "bottom": 20.0, "left": 24.0 },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start"
+        },
+        "children": [
+          {
+            "type": "tab_bar",
+            "id": "town_tabs",
+            "tabs": ["城内八卦", "仙界特惠", "神秘舞仙"],
+            "active_index": 0,
+            "notification_dots": [0, 1],
+            "layout": { "width": "fill", "height": { "fixed": 42.0 } }
+          },
+          {
+            "type": "panel",
+            "id": "rumor_list_card",
+            "title": null,
+            "panel_style": "section_card",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": { "top": 14.0, "right": 16.0, "bottom": 14.0, "left": 16.0 },
+              "gap": 12.0,
+              "align": "stretch",
+              "justify": "start"
+            },
+            "children": [
+              {
+                "type": "list_item",
+                "id": "rumor_piaoxia",
+                "title": "小道消息：「飘霞仙」的正确念法",
+                "subtitle": "奴家偷偷告诉你：是从后山的鹿鹿鹿念才够味呢~ 嘻嘻！",
+                "badge_text": "八卦",
+                "selected": true,
+                "accent": "#E52842",
+                "emblem": "star",
+                "layout": { "width": "fill", "height": "fill", "weight": 1.0 }
+              },
+              {
+                "type": "list_item",
+                "id": "rumor_hair",
+                "title": "仙界爆款：「防秃生发」限时特惠！",
+                "subtitle": "瞧一瞧看一看啦！修仙炼丹不掉发，青云镇热卖中！",
+                "badge_text": "特惠",
+                "selected": false,
+                "accent": "#FFC834",
+                "emblem": "elixir_gourd",
+                "layout": { "width": "fill", "height": "fill", "weight": 1.0 }
+              },
+              {
+                "type": "list_item",
+                "id": "rumor_xiaren",
+                "title": "与「虾仁」交谈（神秘舞仙）",
+                "subtitle": "嘿道友，想看本尊仙霞一手吗？按 [Enter] 立即切磋！",
+                "badge_text": "互动",
+                "selected": false,
+                "accent": "#2AA3F4",
+                "emblem": "jade_sword",
+                "layout": { "width": "fill", "height": "fill", "weight": 1.0 }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "rumor_footer",
+            "layout": {
+              "width": "fill",
+              "height": { "fixed": 48.0 },
+              "gap": 14.0,
+              "align": "center",
+              "justify": "space_between"
+            },
+            "children": [
+              {
+                "type": "badge",
+                "id": "revive_footer_badge",
+                "text": "复活币 0/2 · 城内 11 可领",
+                "accent": "#591E40",
+                "layout": { "width": { "fixed": 260.0 }, "height": { "fixed": 38.0 } }
+              },
+              {
+                "type": "button",
+                "id": "btn_talk_xiaren",
+                "label": "按 Enter 交谈",
+                "variant": "primary",
+                "state": "normal",
+                "layout": { "width": { "fixed": 188.0 }, "height": { "fixed": 44.0 } }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

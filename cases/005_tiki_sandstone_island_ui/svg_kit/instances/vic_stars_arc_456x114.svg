@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456.00 114.00" width="456.00" height="114.00">
+  <defs>
+    <linearGradient id="vstar-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF066"/>
+      <stop offset="44%" stop-color="#FFB61A"/>
+      <stop offset="100%" stop-color="#E0630D"/>
+    </linearGradient>
+    <linearGradient id="vstar-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8350E"/>
+      <stop offset="100%" stop-color="#761F09"/>
+    </linearGradient>
+    <radialGradient id="vstar-aura" cx="50%" cy="54%" r="50%">
+      <stop offset="0%" stop-color="#FFF8BA" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#FFD452" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFD452" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Warm sunlit golden victory aura behind stars -->
+  <ellipse cx="228.00" cy="63.84" rx="209.76" ry="54.72" fill="url(#vstar-aura)"/>
+  <!-- Left Star (tilted -14 deg, sculpted arch) -->
+  <g transform="translate(114.00,68.40) rotate(-14) scale(2.35)">
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          transform="translate(0,3.2)" fill="url(#vstar-lip)"/>
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          fill="url(#vstar-face)"/>
+    <path d="M 0,-12 L 3.2,-4.6 L 11.2,-3.5 L 5.0,1.4 L -5.0,1.4 L -11.2,-3.5 L -3.2,-4.6 Z"
+          fill="#FFF8B8" opacity="0.68"/>
+  </g>
+  <!-- Right Star (tilted +14 deg, sculpted arch) -->
+  <g transform="translate(342.00,68.40) rotate(14) scale(2.35)">
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          transform="translate(0,3.2)" fill="url(#vstar-lip)"/>
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          fill="url(#vstar-face)"/>
+    <path d="M 0,-12 L 3.2,-4.6 L 11.2,-3.5 L 5.0,1.4 L -5.0,1.4 L -11.2,-3.5 L -3.2,-4.6 Z"
+          fill="#FFF8B8" opacity="0.68"/>
+  </g>
+  <!-- Giant Hero Center Star (elevated & regal!) -->
+  <g transform="translate(228.00,52.44) scale(2.88)">
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          transform="translate(0,3.4)" fill="url(#vstar-lip)"/>
+    <path d="M 0,-16 L 4.8,-5.8 L 16,-4.4 L 7.6,3.1 L 9.8,14.2 L 0,8.6 L -9.8,14.2 L -7.6,3.1 L -16,-4.4 L -4.8,-5.8 Z"
+          fill="url(#vstar-face)"/>
+    <path d="M 0,-12.5 L 3.3,-4.8 L 11.6,-3.6 L 5.2,1.6 L -5.2,1.6 L -11.6,-3.6 L -3.3,-4.8 Z"
+          fill="#FFFBE0" opacity="0.74"/>
+  </g>
+  <!-- Crisp 4-point warm cream victory sparkles -->
+  <path d="M 54.72,27.36 L 58.37,36.48 L 69.31,39.90 L 58.37,43.32 L 54.72,52.44 L 51.07,43.32 L 40.13,39.90 L 51.07,36.48 Z" fill="#FFFDF0" opacity="0.92"/>
+  <path d="M 401.28,27.36 L 404.93,36.48 L 415.87,39.90 L 404.93,43.32 L 401.28,52.44 L 397.63,43.32 L 386.69,39.90 L 397.63,36.48 Z" fill="#FFFDF0" opacity="0.92"/>
+  <circle cx="173.28" cy="18.24" r="3.4" fill="#FFFBE0" opacity="0.88"/>
+  <circle cx="282.72" cy="20.52" r="3.0" fill="#FFFBE0" opacity="0.88"/>
+</svg>

@@ -1,0 +1,1318 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#C5935E",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "stack",
+    "id": "cozy_island_hud_stage",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "hud_wood_backdrop",
+        "title": null,
+        "panel_style": "frameless",
+        "close_button": false,
+        "skin": {
+          "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/island_wood_backdrop.svg"
+        },
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": []
+      },
+      {
+        "type": "anchor_overlay",
+        "id": "cozy_island_hud_root",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 14.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 520.0
+            },
+            "height": {
+              "fixed": 138.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_status_cluster",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m1_back_palms_wave.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_status_sandwich",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "column",
+                      "id": "hud_status_pill_pos",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 28.0,
+                          "right": 28.0,
+                          "bottom": 28.0,
+                          "left": 88.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hud_status_pill",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m1_status_pill_content.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "id": "hud_avatar_pos",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 6.0,
+                          "right": 380.0,
+                          "bottom": 8.0,
+                          "left": 16.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hud_avatar_medallion",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m1_avatar_medallion.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 106.0,
+            "offset_y": 271.0,
+            "width": {
+              "fixed": 64.0
+            },
+            "height": {
+              "fixed": 38.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_quest_collapse_btn",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m2_collapse_chevron.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 18.0,
+            "offset_y": 146.0,
+            "width": {
+              "fixed": 444.0
+            },
+            "height": {
+              "fixed": 142.0
+            },
+            "node": {
+              "type": "column",
+              "id": "hud_quest_tracker",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 2.0,
+                "align": "start",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "hud_quest_1",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m2_quest_1.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.1628,
+                        "opacity": 1.0
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 444.0
+                    },
+                    "height": {
+                      "fixed": 68.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                },
+                {
+                  "type": "panel",
+                  "id": "hud_quest_2",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m2_quest_2.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.1628,
+                        "opacity": 1.0
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 372.0
+                    },
+                    "height": {
+                      "fixed": 68.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_right",
+            "offset_x": -14.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 596.0
+            },
+            "height": {
+              "fixed": 130.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_top_right_menu",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_dock_back_wave_palms.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_dock_sandwich",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "hud_dock_row",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 2.0,
+                          "right": 32.25,
+                          "bottom": 10.0,
+                          "left": 34.75
+                        },
+                        "gap": 2.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "dock_handbook",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_handbook.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_backpack",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_backpack.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_homestead",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_homestead.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_companions",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_companions.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_wardrobe",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_wardrobe.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_settings",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_settings.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "hud_dock_front_curls",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_dock_front_curls_and_alert.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1628,
+                            "opacity": 1.0
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "center",
+            "offset_x": 96.0,
+            "offset_y": 32.0,
+            "width": {
+              "fixed": 486.0
+            },
+            "height": {
+              "fixed": 108.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_interact_prompt",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m3_action_prompt_full.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "bottom_center",
+            "offset_x": 0.0,
+            "offset_y": -16.0,
+            "width": {
+              "fixed": 860.0
+            },
+            "height": {
+              "fixed": 136.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_bottom_hotbar",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_hotbar_back.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_hotbar_sandwich",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "hud_hotbar_slots",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 33.0,
+                          "right": 87.0,
+                          "bottom": 33.0,
+                          "left": 87.0
+                        },
+                        "gap": 7.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hb_1",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_1.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_2",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_2.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_3",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_3.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_4",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_4.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_5",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_5.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_6",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_6.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_7",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_7.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_8",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_8.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_9",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_slot_hb_9.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "hud_hotbar_front_curls",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_hud_full/m4_hotbar_front.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1628,
+                            "opacity": 1.0
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "rew_streak_title",
+        "text": "七日海岛探险签到 · 已连续签到 3 天",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day1_qty",
+        "text": "+100 金币",
+        "role": "label_body",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day2_qty",
+        "text": "+40 体力",
+        "role": "label_body",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day3_qty",
+        "text": "椰汁 ×5",
+        "role": "label_body",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day5_qty",
+        "text": "+25 海晶",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day6_qty",
+        "text": "藏宝图 ×2",
+        "role": "label_body",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day7_title",
+        "text": "海岛传奇宝藏袋",
+        "role": "label_title",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day7_desc1",
+        "text": "金币 ×1000 · 深海晶石 ×60",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rew_day7_desc2",
+        "text": "必得：随机传说遗物 ×1",
+        "role": "label_caption",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.937193,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104.00 30.00" width="104.00" height="30.00">
+  <defs>
+    <linearGradient id="aq-pill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35D7FF"/>
+      <stop offset="55%" stop-color="#0CA1EA"/>
+      <stop offset="100%" stop-color="#0570BA"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="100.00" height="24.00" rx="12" fill="#064A82"/>
+  <rect x="2" y="2" width="100.00" height="23.00" rx="12" fill="url(#aq-pill)"/>
+  <line x1="12" y1="5" x2="92.00" y2="5" stroke="#B6F6FF" stroke-width="2.2" stroke-linecap="round" opacity="0.80"/>
+  <text x="52.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" letter-spacing="1.0" fill="#05477D" stroke="#05477D" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill">超值宝袋</text>
+  <text x="52.0" y="13.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" letter-spacing="1.0" fill="#FFFDF7" stroke="#05477D" stroke-width="1.0" stroke-linejoin="round" paint-order="stroke fill">超值宝袋</text>
+</svg>

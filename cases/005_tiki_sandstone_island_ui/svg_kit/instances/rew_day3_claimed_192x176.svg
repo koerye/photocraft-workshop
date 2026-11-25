@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192.00 176.00" width="192.00" height="176.00">
+  <defs>
+    <linearGradient id="chk-disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3FE695"/>
+      <stop offset="55%" stop-color="#19B56B"/>
+      <stop offset="100%" stop-color="#0E844C"/>
+    </linearGradient>
+    <linearGradient id="chk-ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE666"/>
+      <stop offset="100%" stop-color="#E58910"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft warm translucent scrim over claimed card -->
+  <rect x="6" y="6" width="180.00" height="164.00" rx="11" fill="#8E3818" opacity="0.14"/>
+  <!-- Top-right crisp gold-rimmed jade checkmark medal -->
+  <g transform="translate(166.00,26)">
+    <circle cx="0" cy="3.5" r="19" fill="#7D240C" opacity="0.52"/>
+    <circle cx="0" cy="0" r="19" fill="url(#chk-ring)"/>
+    <circle cx="0" cy="0" r="15.2" fill="url(#chk-disc)"/>
+    <ellipse cx="0" cy="-7.8" rx="8.5" ry="3.2" fill="#C4FFE2" opacity="0.58"/>
+    <path d="M -7.0,0.6 L -2.0,5.8 L 8.0,-5.6" fill="none" stroke="#085932" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,1.6)"/>
+    <path d="M -7.0,0.6 L -2.0,5.8 L 8.0,-5.6" fill="none" stroke="#FFFDF5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

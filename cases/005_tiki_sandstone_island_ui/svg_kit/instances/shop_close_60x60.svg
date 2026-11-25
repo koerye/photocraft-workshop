@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60.00 60.00" width="60.00" height="60.00">
+  <defs>
+    <linearGradient id="close-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F27532"/>
+      <stop offset="55%" stop-color="#D95420"/>
+      <stop offset="100%" stop-color="#BA3B14"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="9" width="54.00" height="51.00" rx="11" fill="#471307" opacity="0.38"/>
+  <rect x="2" y="7" width="56.00" height="51.00" rx="11" fill="#8C250D"/>
+  <rect x="2" y="2" width="56.00" height="50.00" rx="11" fill="url(#close-face)"/>
+  <line x1="11" y1="5" x2="49.00" y2="5" stroke="#FFB566" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Carved notch on top-left -->
+  <polygon points="2,14 6,17 2,20" fill="#8C250D" opacity="0.65"/>
+  <!-- Debossed carved-into-clay X (catchlight below + recessed dark terracotta core) -->
+  <g stroke-linecap="round" stroke-width="5.6" fill="none">
+    <path d="M 19.20,18.00 L 40.80,38.40 M 40.80,18.00 L 19.20,38.40"
+          stroke="#FA9452" transform="translate(0,1.8)" opacity="0.72"/>
+    <path d="M 19.20,18.00 L 40.80,38.40 M 40.80,18.00 L 19.20,38.40"
+          stroke="#8E280F"/>
+  </g>
+</svg>

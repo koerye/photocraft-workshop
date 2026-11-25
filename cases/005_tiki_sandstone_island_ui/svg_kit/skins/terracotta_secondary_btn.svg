@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sec-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E78344"/>
+      <stop offset="52%" stop-color="#CE5F28"/>
+      <stop offset="100%" stop-color="#B0461A"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="{{w-8}}" height="{{h-10}}" rx="13" fill="#4B1709" opacity="0.30"/>
+  <rect x="3" y="8" width="{{w-6}}" height="{{h-10}}" rx="13" fill="#8B2D12"/>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-11}}" rx="13" fill="url(#sec-face)"/>
+  <line x1="15" y1="6" x2="{{w-15}}" y2="6" stroke="#FFB874" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
+  <polygon points="3,{{h*0.42}} 7.5,{{h*0.48}} 3,{{h*0.54}}" fill="#8B2D12" opacity="0.55"/>
+</svg>

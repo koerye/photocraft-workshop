@@ -1,0 +1,468 @@
+{
+  "benchmark_id": "T5",
+  "variant": "stress",
+  "task": "create_ui",
+  "product_context": "现代深色专业桌面软件-CraftAudio AI 编曲工作台",
+  "screen_category": "creative_workspace",
+  "title": "CraftAudio 专业多轨AI音乐编曲与智能混音母带处理桌面工作台压力测试",
+  "subtitle": "Neon_Drift_128bpm.cproj · 5 轨多音轨工程",
+  "project_id": "craftaudio_ai_daw",
+  "seed": 202605,
+  "viewport": {
+    "name": "default_desktop",
+    "width": 1440,
+    "height": 860,
+    "scale": 1.0,
+    "input": "keyboard_mouse",
+    "safe_area": {
+      "top": 8.0,
+      "right": 8.0,
+      "bottom": 8.0,
+      "left": 8.0
+    }
+  },
+  "viewports": [
+    {
+      "name": "default_desktop",
+      "width": 1440,
+      "height": 860,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 8.0,
+        "right": 8.0,
+        "bottom": 8.0,
+        "left": 8.0
+      }
+    },
+    {
+      "name": "alt_4x3",
+      "width": 1152,
+      "height": 864,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 8.0,
+        "right": 8.0,
+        "bottom": 8.0,
+        "left": 8.0
+      }
+    }
+  ],
+  "source_ui": null,
+  "references": [
+    {
+      "image": "e:/YYeGame/Github/PhotoCraft/benchmarks/agent_ui_v1/references/ref_t5_dark_pro_daw.png",
+      "role": "style",
+      "weight": 1.0,
+      "note": "现代深色专业DAW参考：多层炭黑表面、1px锐利分割线、电光蓝/薄荷绿/淡紫语义音轨色、主编曲时间轴占绝对主导、零游戏浮雕装饰"
+    }
+  ],
+  "requirements": [
+    "工作区优先：中央 5 轨编曲时间轴画布必须占据主视觉和最大面积，左右侧栏与顶部走带栏克制不喧宾夺主",
+    "保留顶部走带控制（128.0 BPM · 4/4 · 00:42.8 · Play/Record/AI 生成）、左侧 AI Stem 与乐器库、中央5条核心音轨、右侧轨道 FX/EQ 滑块与开关、底部状态/CPU栏",
+    "现代深色专业软件气质：炭黑分层底色、1px 细分割线、清晰等宽数字与轨道色区分，零游戏化边框或花哨装饰"
+  ],
+  "forbidden": [
+    "添加游戏化圆角描边或浮雕装饰",
+    "压缩中央多轨编曲画布占比",
+    "删减走带控制或5条核心音轨"
+  ],
+  "output": [
+    "preview_png",
+    "ui_tree_json",
+    "layered_assets",
+    "qa_report"
+  ],
+  "content_items": [
+    {
+      "id": "transport_readout",
+      "semantic_role": "transport_control",
+      "content": "999.9 BPM · 15/16 · 99:59:59.999 · Bar 99,999.4",
+      "data_binding": "daw.transport.clock",
+      "required": true,
+      "importance": 0.88,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "top_transport",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "transport_play",
+      "semantic_role": "transport_control",
+      "content": "全局同步回放引擎 Play (CD 999s)",
+      "data_binding": "daw.transport.play",
+      "required": true,
+      "importance": 0.86,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "top_transport",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "transport_record",
+      "semantic_role": "transport_control",
+      "content": "多通道高采样率无损录制 Record",
+      "data_binding": "daw.transport.record",
+      "required": true,
+      "importance": 0.8,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "top_transport",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "transport_ai_gen",
+      "semantic_role": "primary_action",
+      "content": "启动大模型全轨道AI智能编曲与变奏生成",
+      "data_binding": "daw.ai.generate_arrangement",
+      "required": true,
+      "importance": 0.95,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "top_transport",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "primary",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "browser_stems",
+      "semantic_role": "browser_panel",
+      "content": "AI多模态分轨乐器音色预设与智能和声变奏资源浏览器 (99,999项)",
+      "data_binding": "daw.browser.items",
+      "required": true,
+      "importance": 0.7,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "left_browser",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "track_01",
+      "semantic_role": "timeline_track",
+      "content": "01 · AI深度学习自动生成主旋律赛博模拟合成器主音轨道 Synth Lead Lv.999",
+      "data_binding": "daw.tracks[0]",
+      "required": true,
+      "importance": 0.96,
+      "frequency": "medium",
+      "state": "selected",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "timeline_canvas",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "color": "#38BDF8",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "track_02",
+      "semantic_role": "timeline_track",
+      "content": "02 · 双通道立体声高增益失真电吉他分解和弦连复段 Riff 轨道",
+      "data_binding": "daw.tracks[1]",
+      "required": true,
+      "importance": 0.9,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "timeline_canvas",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "color": "#34D399",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "track_03",
+      "semantic_role": "timeline_track",
+      "content": "03 · 超低频饱和谐波增强 808 Sub Bass 深度脉冲贝斯轨道",
+      "data_binding": "daw.tracks[2]",
+      "required": true,
+      "importance": 0.88,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "timeline_canvas",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "color": "#A78BFA",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "track_04",
+      "semantic_role": "timeline_track",
+      "content": "04 · 多层瞬态打击乐与电子切分律动鼓组 Percussion Loop 轨道",
+      "data_binding": "daw.tracks[3]",
+      "required": true,
+      "importance": 0.88,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "timeline_canvas",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "color": "#FBBF24",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "track_05",
+      "semantic_role": "timeline_track",
+      "content": "05 · AI多声部空气感女声主唱与空间混响伴唱和声 Vocal 轨道",
+      "data_binding": "daw.tracks[4]",
+      "required": true,
+      "importance": 0.86,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "timeline_canvas",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "color": "#FB7185",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_eq_curve",
+      "semantic_role": "inspector_control",
+      "content": "高精度十六段线性相位参量均衡器 Parametric EQ · 10Hz–48,000Hz",
+      "data_binding": "daw.selected_track.eq",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_gain",
+      "semantic_role": "setting_slider",
+      "content": "母线输出增益微调 +99.9 dB / 99,999,999",
+      "data_binding": "daw.selected_track.gain_db",
+      "required": true,
+      "importance": 0.72,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": 0.92,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_comp",
+      "semantic_role": "setting_slider",
+      "content": "多段总线动态压缩阈值比例 99.9%",
+      "data_binding": "daw.selected_track.compressor",
+      "required": true,
+      "importance": 0.7,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": 0.99,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_reverb",
+      "semantic_role": "setting_slider",
+      "content": "卷积大厅立体声空间混响湿度 99.9%",
+      "data_binding": "daw.selected_track.reverb",
+      "required": true,
+      "importance": 0.68,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": 0.99,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_ai_mix",
+      "semantic_role": "setting_toggle",
+      "content": "实时神经网络全轨动态平衡与相位对齐智能混音",
+      "data_binding": "daw.selected_track.ai_mix",
+      "required": true,
+      "importance": 0.74,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "checked": true,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "fx_sidechain",
+      "semantic_role": "setting_toggle",
+      "content": "自动识别底鼓瞬态触发多频段侧链压缩闪避效果",
+      "data_binding": "daw.selected_track.sidechain",
+      "required": true,
+      "importance": 0.66,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [],
+      "preferred_group": "right_inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "checked": true,
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "daw_status_bar",
+      "semantic_role": "status_bar",
+      "content": "192.0 kHz · 64-bit Float · Buffer 99,999,999 samples · CPU 99.9% | Master +99.9 dB",
+      "data_binding": "daw.engine.telemetry",
+      "required": true,
+      "importance": 0.45,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "bottom_status",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    }
+  ],
+  "stress_conditions": [
+    "long_cjk_labels_25_45_chars",
+    "missing_optional_icons",
+    "huge_numbers_99M_Lv999_CD999s"
+  ]
+}

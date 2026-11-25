@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160.00 34.00" width="160.00" height="34.00">
+  <defs>
+    <linearGradient id="gd-pill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE24D"/>
+      <stop offset="55%" stop-color="#F5A114"/>
+      <stop offset="100%" stop-color="#CE650A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="156.00" height="28.00" rx="11" fill="#8C280E"/>
+  <rect x="2" y="2" width="156.00" height="27.00" rx="11" fill="url(#gd-pill)"/>
+  <line x1="10" y1="5" x2="150.00" y2="5" stroke="#FFF7BE" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+  <text x="80.0" y="17.1" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" letter-spacing="1.0" fill="#7A220B" stroke="#7A220B" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke fill">再签 3 天解锁</text>
+  <text x="80.0" y="15.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" letter-spacing="1.0" fill="#FFFDF7" stroke="#7A220B" stroke-width="1.0" stroke-linejoin="round" paint-order="stroke fill">再签 3 天解锁</text>
+</svg>

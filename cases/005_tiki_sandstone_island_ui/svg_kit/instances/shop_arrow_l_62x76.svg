@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62.00 76.00" width="62.00" height="76.00">
+  <defs>
+    <linearGradient id="arr-l-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5CEAFF"/>
+      <stop offset="46%" stop-color="#14BAFF"/>
+      <stop offset="100%" stop-color="#057AD4"/>
+    </linearGradient>
+    <linearGradient id="arr-l-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#075DA8"/>
+      <stop offset="100%" stop-color="#043D75"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop shadow -->
+  <path d="M 48.36,12.16 Q 57.04,10.64 57.04,21.28 L 57.04,59.28 Q 57.04,69.92 48.36,68.40 L 9.92,46.36 Q 2.48,41.04 9.92,35.72 Z"
+        fill="#0B1628" opacity="0.48"/>
+  <!-- Chunky 3D deep ocean-blue extrusion lip -->
+  <path d="M 48.36,10.64 Q 57.04,9.12 57.04,19.76 L 57.04,57.76 Q 57.04,68.40 48.36,66.88 L 9.30,44.84 Q 1.86,39.52 9.30,34.20 Z"
+        fill="url(#arr-l-lip)"/>
+  <!-- Glossy electric turquoise arrow body -->
+  <path d="M 48.36,6.08 Q 57.04,4.56 57.04,15.20 L 57.04,53.20 Q 57.04,63.84 48.36,62.32 L 9.30,40.28 Q 1.86,34.96 9.30,29.64 Z"
+        fill="url(#arr-l-face)"/>
+  <!-- Bright aqua specular catchlight along top slope -->
+  <path d="M 13.64,31.92 L 48.36,10.64" stroke="#C6FAFF" stroke-width="4.2" stroke-linecap="round" opacity="0.88"/>
+  <ellipse cx="47.12" cy="19.76" rx="4.5" ry="9" fill="#B5F6FF" opacity="0.42"/>
+</svg>

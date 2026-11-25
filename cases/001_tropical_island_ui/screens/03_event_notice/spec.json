@@ -1,0 +1,311 @@
+{
+  "canvas_width": 960,
+  "canvas_height": 680,
+  "backdrop_color": "#E4D7BE",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "screen_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 52.0,
+        "right": 56.0,
+        "bottom": 52.0,
+        "left": 56.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "event_notice_dialog",
+        "title": "活动公告",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 10.0,
+            "right": 26.0,
+            "bottom": 22.0,
+            "left": 26.0
+          },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start"
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "event_body_split",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "gap": 18.0,
+              "align": "stretch",
+              "justify": "start"
+            },
+            "children": [
+              {
+                "type": "panel",
+                "id": "event_nav_card",
+                "title": null,
+                "panel_style": "section_card",
+                "nine_slice": false,
+                "close_button": false,
+                "layout": {
+                  "width": {
+                    "fixed": 248.0
+                  },
+                  "height": "fill",
+                  "padding": {
+                    "top": 12.0,
+                    "right": 12.0,
+                    "bottom": 12.0,
+                    "left": 12.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "list_item",
+                    "id": "ev_island_festival",
+                    "title": "海岛狂欢节",
+                    "subtitle": "限时兑换稀有道具",
+                    "badge_text": "活动",
+                    "action_label": null,
+                    "selected": true,
+                    "accent": "#C64A2B",
+                    "emblem": "star",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "weight": 1.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "ev_adventurer_rally",
+                    "title": "冒险家集结",
+                    "subtitle": "组队探索双倍积分",
+                    "badge_text": "组队",
+                    "action_label": null,
+                    "selected": false,
+                    "accent": "#236AA8",
+                    "emblem": "shield",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "weight": 1.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "ev_recharge_rebate",
+                    "title": "限时充值返利",
+                    "subtitle": "累充赠限定晶珠礼",
+                    "badge_text": "返利",
+                    "action_label": null,
+                    "selected": false,
+                    "accent": "#F5BC38",
+                    "emblem": "crystal",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "weight": 1.0
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "ev_mystery_treasure",
+                    "title": "神秘宝藏来袭",
+                    "subtitle": "沉船秘宝限时开启",
+                    "badge_text": "新",
+                    "action_label": null,
+                    "selected": false,
+                    "accent": "#358A4C",
+                    "emblem": "core",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "weight": 1.0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "column",
+                "id": "event_detail_col",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "gap": 14.0,
+                  "align": "stretch",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "hero_stage",
+                    "id": "island_festival_stage",
+                    "title": "海岛狂欢节",
+                    "subtitle": "椰风碧海嘉年华 · 赢取限定珍稀奖励",
+                    "level_badge": "热门活动",
+                    "stars": 5,
+                    "max_stars": 5,
+                    "emblem": "star",
+                    "power_text": "狂欢币兑换开启",
+                    "stamp_key": "island_emblem",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 266.0
+                      }
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "event_desc_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "nine_slice": false,
+                    "close_button": false,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 14.0,
+                        "right": 18.0,
+                        "bottom": 14.0,
+                        "left": 18.0
+                      },
+                      "gap": 12.0,
+                      "align": "stretch",
+                      "justify": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "divider",
+                        "id": "event_desc_div",
+                        "title": "活动说明",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 24.0
+                          }
+                        }
+                      },
+                      {
+                        "type": "label",
+                        "id": "event_desc_text",
+                        "text": "活动期间，参与各项玩法可获得「狂欢币」，兑换稀有道具和丰厚奖励！",
+                        "role": "body",
+                        "align": "left",
+                        "color_override": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          }
+                        }
+                      },
+                      {
+                        "type": "row",
+                        "id": "event_time_row",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 28.0
+                          },
+                          "gap": 10.0,
+                          "align": "center",
+                          "justify": "space_between"
+                        },
+                        "children": [
+                          {
+                            "type": "label",
+                            "id": "event_countdown",
+                            "text": "活动时间：06.01 00:00 - 06.15 23:59",
+                            "role": "caption",
+                            "align": "left",
+                            "color_override": null,
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill"
+                            }
+                          },
+                          {
+                            "type": "badge",
+                            "id": "event_days_badge",
+                            "text": "限时 15 天",
+                            "accent": "#236AA8",
+                            "layout": {
+                              "width": {
+                                "fixed": 94.0
+                              },
+                              "height": {
+                                "fixed": 26.0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "id": "event_cta_row",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 52.0
+                      },
+                      "gap": 14.0,
+                      "align": "stretch",
+                      "justify": "end"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "id": "btn_event_rules",
+                        "label": "玩法说明",
+                        "variant": "ghost",
+                        "state": "normal",
+                        "layout": {
+                          "width": {
+                            "fixed": 134.0
+                          },
+                          "height": "fill"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "id": "btn_go_festival",
+                        "label": "前往狂欢",
+                        "variant": "primary",
+                        "state": "normal",
+                        "layout": {
+                          "width": {
+                            "fixed": 196.0
+                          },
+                          "height": "fill"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

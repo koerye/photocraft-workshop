@@ -1,0 +1,138 @@
+{
+  "case_id": "001_tropical_island_ui",
+  "title": "Tropical Island Q-Version Game UI Kit (热带海岛Q版游戏UI套件)",
+  "pipeline": "Route C UI Design Director + StyleDNA v2 + Hybrid Hand-Painted AssetKit + PhotoCraft 7-Layer PSD",
+  "style_dna": {
+    "name": "tropical_island_chibi",
+    "file": "tropical_island_chibi_style.json",
+    "hero_crown": "scroll_ribbon",
+    "surface_kind": "parchment",
+    "ornament": "rivets",
+    "asset_kit_stamps": 8,
+    "nine_slice": {
+      "source_size": [180, 140],
+      "max_corner_channel_diff": 0,
+      "unity_border": [34, 40, 34, 34],
+      "godot_patch_margin": { "left": 34, "top": 34, "right": 34, "bottom": 40 },
+      "unreal_slate_margin": [34, 34, 34, 40]
+    },
+    "stress_sheet": {
+      "file": "tropical_island_stress_sheet.png",
+      "wcag_all_passed": true,
+      "wcag_min_ratio": 5.23,
+      "max_corner_channel_diff": 0
+    }
+  },
+  "stage1_design_director": {
+    "brief_file": "brief_island_festival.json",
+    "out_dir": "candidates_island_festival",
+    "comparison_sheet": "candidates_island_festival/island_festival_candidates_compare.png",
+    "recommended_index": 0,
+    "recommended_strategy": "主视觉聚焦构图 (hero_spotlight)",
+    "candidates": [
+      { "index": 0, "strategy": "hero_spotlight", "score": 100, "wcag_min_ratio": 5.13, "sibling_overlaps": 0, "primary_cta_count": 1 },
+      { "index": 1, "strategy": "interactive_split", "score": 100, "wcag_min_ratio": 5.13, "sibling_overlaps": 0, "primary_cta_count": 1 },
+      { "index": 2, "strategy": "top_banner_dashboard", "score": 100, "wcag_min_ratio": 5.13, "sibling_overlaps": 0, "primary_cta_count": 1 }
+    ]
+  },
+  "screens": [
+    {
+      "id": "01_confirm_dialog",
+      "title_zh": "提示",
+      "canvas": [580, 384],
+      "spec": "screens/01_confirm_dialog/spec.json",
+      "composite": "screens/01_confirm_dialog/confirm_dialog_composite.png",
+      "lint_json": "screens/01_confirm_dialog/lint.json",
+      "nine_slice_json": "screens/01_confirm_dialog/confirm_dialog_nine_slice.json",
+      "ui_bounds_json": "screens/01_confirm_dialog/confirm_dialog_ui_bounds.json",
+      "report_json": "screens/01_confirm_dialog/confirm_dialog_report.json",
+      "layers_dir": "screens/01_confirm_dialog/layers",
+      "lint_metrics": {
+        "overall_score": 94,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.23,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.78,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "02_reward_popup",
+      "title_zh": "恭喜获得",
+      "canvas": [640, 448],
+      "spec": "screens/02_reward_popup/spec.json",
+      "composite": "screens/02_reward_popup/reward_popup_composite.png",
+      "lint_json": "screens/02_reward_popup/lint.json",
+      "nine_slice_json": "screens/02_reward_popup/reward_popup_nine_slice.json",
+      "ui_bounds_json": "screens/02_reward_popup/reward_popup_ui_bounds.json",
+      "report_json": "screens/02_reward_popup/reward_popup_report.json",
+      "layers_dir": "screens/02_reward_popup/layers",
+      "lint_metrics": {
+        "overall_score": 94,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.23,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.73,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "03_event_notice",
+      "title_zh": "活动公告 · 海岛狂欢节",
+      "canvas": [960, 680],
+      "spec": "screens/03_event_notice/spec.json",
+      "composite": "screens/03_event_notice/event_notice_composite.png",
+      "lint_json": "screens/03_event_notice/lint.json",
+      "nine_slice_json": "screens/03_event_notice/event_notice_nine_slice.json",
+      "ui_bounds_json": "screens/03_event_notice/event_notice_ui_bounds.json",
+      "report_json": "screens/03_event_notice/event_notice_report.json",
+      "layers_dir": "screens/03_event_notice/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.23,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.48,
+        "subpanel_weight_attenuated": true
+      }
+    }
+  ],
+  "deliverables": {
+    "reference": "reference/ref_island_ui.jpg",
+    "asset_kit_contact_sheet": "asset_kit/asset_kit_contact_sheet.png",
+    "asset_kit_sprites": [
+      "asset_kit/corner_tl_palm.png",
+      "asset_kit/corner_tr_palm.png",
+      "asset_kit/corner_bl_chest.png",
+      "asset_kit/corner_br_pouch.png",
+      "asset_kit/icon_blue_orb.png",
+      "asset_kit/icon_star_coin.png",
+      "asset_kit/icon_amethyst.png",
+      "asset_kit/icon_island_emblem.png"
+    ],
+    "showcase_board": "tropical_island_ui_showcase.png",
+    "psd_7layers": {
+      "file": "tropical_island_event_7layers.psd",
+      "size": [960, 680],
+      "layer_count": 7,
+      "layers": [
+        "01_drop_shadow",
+        "02_base_surface",
+        "03_micro_texture",
+        "04_bevel_lighting",
+        "05_ornaments",
+        "06_components_overlay",
+        "07_typography"
+      ]
+    }
+  },
+  "visual_notes": [
+    "All 8 AssetKit sprites were hand-painted on pure white (#FFFFFF) with warm chestnut (#5D3A24) outlines, edge-connected flood-fill matted, defringed against white halos, and visually verified on checkerboard + dark-wood contact sheet.",
+    "All 4 corner stamps (palm fronds top-left/right, open treasure chest bottom-left, crystal pouch + starfish bottom-right) sit cleanly within canvas bounds with 0px clipping and zero obstruction of the straddling close badge or interactive text.",
+    "Color calibration: warm_trough_color tuned from #9E734E to #825B3B so progress bar text passes WCAG >= 5.23:1; palette.accent_secondary (#236AA8) drives ocean-blue badges and emblems, while craft-ui-composer routes light-theme ButtonVariant::Secondary to surface_elevated (#BA4424, WCAG 5.23:1), harmonizing with the coral-vermilion ScrollRibbon header without modifying Rust source.",
+    "Verified 7-layer PSD assembled via photocraft-cli (exact 7 pixel layers, 0 extra Layer 1, clean round-trip PNG render verified)."
+  ]
+}

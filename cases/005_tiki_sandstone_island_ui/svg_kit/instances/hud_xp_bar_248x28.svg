@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.00 28.00" width="248.00" height="28.00">
+  <defs>
+    <linearGradient id="pb-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6692B"/>
+      <stop offset="100%" stop-color="#B13914"/>
+    </linearGradient>
+    <linearGradient id="pb-aqua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52E5FF"/>
+      <stop offset="46%" stop-color="#14BAFA"/>
+      <stop offset="100%" stop-color="#057AD0"/>
+    </linearGradient>
+  </defs>
+  <!-- Carved terracotta trough outer housing -->
+  <rect x="1" y="3" width="246.00" height="25.00" rx="9" fill="#89250D"/>
+  <rect x="1" y="1" width="246.00" height="24.00" rx="9" fill="url(#pb-frame)"/>
+  <!-- Recessed inner bed -->
+  <rect x="4" y="4" width="240.00" height="18.00" rx="6" fill="#7D220D"/>
+  <rect x="4" y="5.5" width="240.00" height="16.50" rx="5" fill="#9E3314"/>
+  <!-- Full-height glossy turquoise progress fill -->
+  <rect x="5" y="4.5" width="188.48" height="17.00" rx="5" fill="url(#pb-aqua)"/>
+  <rect x="8" y="6" width="178.56" height="3.6" rx="1.8" fill="#BDF7FF" opacity="0.82"/>
+  <text x="124.0" y="14.4" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="12.0" font-weight="700" letter-spacing="0.5" fill="#05487A" stroke="#05487A" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke fill">EXP  78%</text>
+  <text x="124.0" y="13.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="12.0" font-weight="700" letter-spacing="0.5" fill="#FFFFFF" stroke="#05487A" stroke-width="1.0" stroke-linejoin="round" paint-order="stroke fill">EXP  78%</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="prof-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF7734"/>
+      <stop offset="52%" stop-color="#D4531F"/>
+      <stop offset="100%" stop-color="#B03A14"/>
+    </linearGradient>
+    <linearGradient id="prof-parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD8AE"/>
+      <stop offset="100%" stop-color="#F2AA78"/>
+    </linearGradient>
+    <pattern id="prof-mosaic" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <rect x="0" y="0" width="10" height="20" fill="#FFD426"/>
+      <rect x="10" y="0" width="10" height="20" fill="#18C4FF"/>
+    </pattern>
+    <clipPath id="ring-clip"><circle cx="48" cy="48" r="44"/></clipPath>
+  </defs>
+  <!-- Right status ribbon shadow & 3D extrusion -->
+  <rect x="64" y="19" width="{{w-68}}" height="{{h-26}}" rx="18" fill="#1F0B06" opacity="0.40"/>
+  <rect x="62" y="16" width="{{w-66}}" height="{{h-26}}" rx="18" fill="#8A260E"/>
+  <rect x="62" y="10" width="{{w-66}}" height="{{h-26}}" rx="18" fill="url(#prof-stone)"/>
+  <!-- Inner parchment nameplate panel -->
+  <rect x="78" y="16" width="{{w-90}}" height="{{h-38}}" rx="12" fill="url(#prof-parch)"/>
+  <line x1="88" y1="13" x2="{{w-24}}" y2="13" stroke="#FFBC6B" stroke-width="2.4" stroke-linecap="round" opacity="0.80"/>
+  <!-- Left circular gold-turquoise mosaic avatar frame -->
+  <circle cx="48" cy="53" r="45" fill="#1F0B06" opacity="0.42"/>
+  <circle cx="48" cy="51" r="45" fill="#8C260E"/>
+  <g clip-path="url(#ring-clip)">
+    <circle cx="48" cy="48" r="44" fill="url(#prof-mosaic)"/>
+  </g>
+  <!-- Warm sunlit interior medallion behind explorer portrait -->
+  <circle cx="48" cy="48" r="36" fill="#C44619"/>
+  <circle cx="48" cy="48" r="33.5" fill="#FFE6BD"/>
+</svg>

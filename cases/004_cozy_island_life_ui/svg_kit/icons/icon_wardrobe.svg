@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" width="62" height="62">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="bag-leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08f" />
+      <stop offset="46%" stop-color="#f3b04e" />
+      <stop offset="100%" stop-color="#c97c28" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(31.0, 30.0)" filter="url(#soft-icon-shadow)">
+    <path d="M -2,-20 C 14,-20 24,-9 22,5 C 20,16 10,12 7,17 C 4,22 -6,23 -15,17 C -24,10 -26,-3 -20,-13 C -15,-19 -9,-20 -2,-20 Z" fill="url(#bag-leather)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+    <ellipse cx="9" cy="7" rx="4.2" ry="3.2" fill="#fdf0da" stroke="#5a3115" stroke-width="1.8" transform="rotate(-15 9 7)" />
+    <circle cx="-11" cy="-8" r="4.2" fill="#ff5454" stroke="#821f1f" stroke-width="1" />
+    <circle cx="0" cy="-12" r="4.2" fill="#ffe140" stroke="#997000" stroke-width="1" />
+    <circle cx="-14" cy="3" r="4.2" fill="#46b6ff" stroke="#185a8c" stroke-width="1" />
+    <circle cx="-5" cy="11" r="4" fill="#63d64b" stroke="#286e18" stroke-width="1" />
+    <g transform="translate(13, -6) rotate(44)">
+      <rect x="-2.7" y="-10" width="5.4" height="13" rx="2.5" fill="#43b5e8" stroke="#1b4d6e" stroke-width="1.7" />
+      <rect x="-2.4" y="2.5" width="4.8" height="2.8" fill="#e0e8f2" stroke="#4d5c6e" stroke-width="1.2" />
+      <path d="M -2.5,5.3 C -3.6,9 0,12 0,12 C 0,12 3.6,9 2.5,5.3 Z" fill="#5a3115" />
+    </g>
+  </g>
+</svg>

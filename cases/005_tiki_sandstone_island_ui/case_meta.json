@@ -1,0 +1,215 @@
+{
+  "case_id": "005_tiki_sandstone_island_ui",
+  "title": "热带砂岩海岛探险 UI 六界面商业套件 (Tiki-Sandstone Island Adventure 6-Screen Commercial UI Kit)",
+  "category": "game_ui",
+  "created_at": "2026-11-25T17:28:00+08:00",
+  "updated_at": "2026-11-25T18:20:00+08:00",
+  "pipeline": "Reference-Calibrated StyleDNA + 46 Parametric CraftSVG Skins + 20 W3C-Decontaminated Painterly Assets + Native Rust craft-studio (resvg 0.48.1) + 6 Real 7-Layer PSDs",
+  "reference_image": "reference/user_reference_sandstone_ui.jpg",
+  "showcase_board": "tiki_island_6screens_showcase.png",
+  "showcase_board_3screens": "tiki_island_3screens_showcase.png",
+  "qa_sprites_board": "qa_all16_sprites_3backdrops.png",
+  "qa_bonus_sprites_board": "qa_bonus4_sprites_3backdrops.png",
+  "style_dna": {
+    "name": "tiki_sandstone_island",
+    "file": "tiki_sandstone_island_style.json",
+    "surface_kind": "parchment",
+    "svg_skins_count": 46,
+    "painterly_assets_count": 20,
+    "nine_slice": {
+      "source_size": [
+        180,
+        140
+      ],
+      "max_corner_channel_diff": 0,
+      "unity_border": [
+        28,
+        33,
+        28,
+        28
+      ],
+      "godot_patch_margin": {
+        "left": 28,
+        "top": 28,
+        "right": 28,
+        "bottom": 33
+      },
+      "unreal_slate_margin": [
+        28,
+        28,
+        28,
+        33
+      ]
+    },
+    "stress_sheet": {
+      "file": "tiki_sandstone_stress_sheet.png",
+      "wcag_all_passed": true,
+      "wcag_min_ratio": 5.05,
+      "max_corner_channel_diff": 0
+    }
+  },
+  "screens": [
+    {
+      "id": "01_island_main_hud",
+      "title_zh": "01 主界面 · 珊瑚海湾探险 HUD",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/01_island_main_hud/spec.json",
+      "composite": "screens/01_island_main_hud/island_main_hud_composite.png",
+      "lint_json": "screens/01_island_main_hud/lint.json",
+      "nine_slice_json": "screens/01_island_main_hud/island_main_hud_nine_slice.json",
+      "ui_bounds_json": "screens/01_island_main_hud/island_main_hud_ui_bounds.json",
+      "report_json": "screens/01_island_main_hud/island_main_hud_report.json",
+      "layers_dir": "screens/01_island_main_hud/layers",
+      "psd_file": "tiki_island_hud_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 5777.8,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 7.65,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.979,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "02_island_backpack",
+      "title_zh": "02 背包界面 · 探险背包",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/02_island_backpack/spec.json",
+      "composite": "screens/02_island_backpack/island_backpack_composite.png",
+      "lint_json": "screens/02_island_backpack/lint.json",
+      "nine_slice_json": "screens/02_island_backpack/island_backpack_nine_slice.json",
+      "ui_bounds_json": "screens/02_island_backpack/island_backpack_ui_bounds.json",
+      "report_json": "screens/02_island_backpack/island_backpack_report.json",
+      "layers_dir": "screens/02_island_backpack/layers",
+      "psd_file": "tiki_island_backpack_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 2096.6,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 7.65,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.972,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "03_island_settings",
+      "title_zh": "03 系统设置界面 · 卷轴设置",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/03_island_settings/spec.json",
+      "composite": "screens/03_island_settings/island_settings_composite.png",
+      "lint_json": "screens/03_island_settings/lint.json",
+      "nine_slice_json": "screens/03_island_settings/island_settings_nine_slice.json",
+      "ui_bounds_json": "screens/03_island_settings/island_settings_ui_bounds.json",
+      "report_json": "screens/03_island_settings/island_settings_report.json",
+      "layers_dir": "screens/03_island_settings/layers",
+      "psd_file": "tiki_island_settings_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 1724.7,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 7.65,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.956,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "04_island_shop",
+      "title_zh": "04 海岛商店 · 航海与宝藏特惠",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/04_island_shop/spec.json",
+      "composite": "screens/04_island_shop/island_shop_composite.png",
+      "lint_json": "screens/04_island_shop/lint.json",
+      "nine_slice_json": "screens/04_island_shop/island_shop_nine_slice.json",
+      "ui_bounds_json": "screens/04_island_shop/island_shop_ui_bounds.json",
+      "report_json": "screens/04_island_shop/island_shop_report.json",
+      "layers_dir": "screens/04_island_shop/layers",
+      "psd_file": "tiki_island_shop_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 2258.3,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 8.94,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.927,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "05_daily_reward",
+      "title_zh": "05 每日奖励 · 七日探险签到",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/05_daily_reward/spec.json",
+      "composite": "screens/05_daily_reward/island_reward_composite.png",
+      "lint_json": "screens/05_daily_reward/lint.json",
+      "nine_slice_json": "screens/05_daily_reward/island_reward_nine_slice.json",
+      "ui_bounds_json": "screens/05_daily_reward/island_reward_ui_bounds.json",
+      "report_json": "screens/05_daily_reward/island_reward_report.json",
+      "layers_dir": "screens/05_daily_reward/layers",
+      "psd_file": "tiki_island_reward_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 2137.1,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 8.94,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.946,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "06_level_victory",
+      "title_zh": "06 关卡星级结算 · 三星通关胜利",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/06_level_victory/spec.json",
+      "composite": "screens/06_level_victory/island_victory_composite.png",
+      "lint_json": "screens/06_level_victory/lint.json",
+      "nine_slice_json": "screens/06_level_victory/island_victory_nine_slice.json",
+      "ui_bounds_json": "screens/06_level_victory/island_victory_ui_bounds.json",
+      "report_json": "screens/06_level_victory/island_victory_report.json",
+      "layers_dir": "screens/06_level_victory/layers",
+      "psd_file": "tiki_island_victory_7layers.psd",
+      "psd_layers": 7,
+      "psd_size_kib": 1983.6,
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 8.94,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.971,
+        "subpanel_weight_attenuated": true
+      }
+    }
+  ]
+}

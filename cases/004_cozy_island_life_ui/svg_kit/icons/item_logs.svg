@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="wood-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd994" />
+      <stop offset="52%" stop-color="#eca652" />
+      <stop offset="100%" stop-color="#c4762a" />
+    </linearGradient>
+    <linearGradient id="wood-log" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edb36b" />
+      <stop offset="55%" stop-color="#cb813a" />
+      <stop offset="100%" stop-color="#9c5821" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(28.0, 29.0)" filter="url(#soft-icon-shadow)">
+    <g transform="translate(-6, 0) rotate(-36)">
+      <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-log)" stroke="#5a3115" stroke-width="2.1" />
+      <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#fbe2b8" stroke="#5a3115" stroke-width="1.8" />
+      <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2" />
+    </g>
+    <g transform="translate(0, -8) rotate(-36)">
+      <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-warm)" stroke="#5a3115" stroke-width="2.1" />
+      <line x1="-2" y1="-2" x2="12" y2="-2" stroke="#99541d" stroke-width="1.4" stroke-linecap="round" />
+      <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#ffe9c7" stroke="#5a3115" stroke-width="1.8" />
+      <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2" />
+    </g>
+    <g transform="translate(7, 7) rotate(-36)">
+      <rect x="-19" y="-7.2" width="38" height="14.4" rx="7.2" fill="url(#wood-log)" stroke="#5a3115" stroke-width="2.1" />
+      <line x1="-1" y1="1.8" x2="12" y2="1.8" stroke="#7a3e14" stroke-width="1.4" stroke-linecap="round" />
+      <ellipse cx="-12.5" cy="0" rx="4.5" ry="6.5" fill="#fbe2b8" stroke="#5a3115" stroke-width="1.8" />
+      <ellipse cx="-12.5" cy="0" rx="2" ry="2.8" fill="none" stroke="#b36d2d" stroke-width="1.2" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <defs>
+    <radialGradient id="sun-grad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff48f" />
+      <stop offset="55%" stop-color="#ffc926" />
+      <stop offset="100%" stop-color="#f2950e" />
+    </radialGradient>
+  </defs>
+  <g id="tl-sun-icon" transform="translate(22.0, 22.0)">
+    <g stroke="#f5a20a" stroke-width="3.2" stroke-linecap="round">
+      <line x1="0" y1="-16.5" x2="0" y2="-13.5" />
+      <line x1="0" y1="16.5" x2="0" y2="13.5" />
+      <line x1="-16.5" y1="0" x2="-13.5" y2="0" />
+      <line x1="16.5" y1="0" x2="13.5" y2="0" />
+      <line x1="-11.7" y1="-11.7" x2="-9.6" y2="-9.6" />
+      <line x1="11.7" y1="-11.7" x2="9.6" y2="-9.6" />
+      <line x1="-11.7" y1="11.7" x2="-9.6" y2="9.6" />
+      <line x1="11.7" y1="11.7" x2="9.6" y2="9.6" />
+    </g>
+    <circle cx="0" cy="0" r="10.2" fill="url(#sun-grad)" stroke="#e0890b" stroke-width="1.4" />
+    <ellipse cx="-3" cy="-3.5" rx="3.4" ry="2.1" fill="#fffbe0" opacity="0.88" transform="rotate(-25 -3 -3.5)" />
+  </g>
+</svg>

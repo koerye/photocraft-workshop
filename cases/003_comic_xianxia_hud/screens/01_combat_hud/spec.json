@@ -1,0 +1,282 @@
+{
+  "canvas_width": 1080,
+  "canvas_height": 700,
+  "backdrop_color": "#111114",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "hud_studio_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": { "top": 42.0, "right": 44.0, "bottom": 42.0, "left": 44.0 },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "skill_loadout_frame",
+        "title": "技能配置 1 · 剑猫",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": { "top": 12.0, "right": 24.0, "bottom": 20.0, "left": 24.0 },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start"
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "top_status_strip",
+            "layout": {
+              "width": "fill",
+              "height": { "fixed": 42.0 },
+              "gap": 10.0,
+              "align": "center",
+              "justify": "space_between"
+            },
+            "children": [
+              {
+                "type": "badge",
+                "id": "loc_badge",
+                "text": "青云镇 · 安全据点",
+                "accent": "#F4E5C6",
+                "layout": { "width": { "fixed": 210.0 }, "height": { "fixed": 34.0 } }
+              },
+              {
+                "type": "badge",
+                "id": "realm_badge",
+                "text": "练气一层 Lv.1",
+                "accent": "#FFC834",
+                "layout": { "width": { "fixed": 156.0 }, "height": { "fixed": 34.0 } }
+              },
+              {
+                "type": "badge",
+                "id": "revive_badge",
+                "text": "复活币 0/2 · 城内 11 可领",
+                "accent": "#591E40",
+                "layout": { "width": { "fixed": 250.0 }, "height": { "fixed": 34.0 } }
+              },
+              {
+                "type": "badge",
+                "id": "timer_badge",
+                "text": "00:03 · 可用点: 1",
+                "accent": "#2AA3F4",
+                "layout": { "width": { "fixed": 180.0 }, "height": { "fixed": 34.0 } }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "main_split",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "gap": 16.0,
+              "align": "stretch",
+              "justify": "start"
+            },
+            "children": [
+              {
+                "type": "column",
+                "id": "hero_col",
+                "layout": {
+                  "width": { "fixed": 320.0 },
+                  "height": "fill",
+                  "gap": 12.0,
+                  "align": "stretch",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "hero_stage",
+                    "id": "wangye_stage",
+                    "title": "王爷 · 剑猫",
+                    "subtitle": "仙霞剑宗 · 神秘舞仙传闻",
+                    "level_badge": "练气一层",
+                    "stars": 4,
+                    "max_stars": 5,
+                    "emblem": "jade_sword",
+                    "power_text": "可用点: 1",
+                    "stamp_key": "wangye_avatar",
+                    "layout": { "width": "fill", "height": { "fixed": 244.0 } }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "vitals_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": { "top": 12.0, "right": 14.0, "bottom": 12.0, "left": 14.0 },
+                      "gap": 10.0,
+                      "align": "stretch",
+                      "justify": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "progress_bar",
+                        "id": "hp_meter",
+                        "value": 1.0,
+                        "label": "气血 500/500",
+                        "fill_style": "health",
+                        "layout": { "width": "fill", "height": { "fixed": 28.0 } }
+                      },
+                      {
+                        "type": "progress_bar",
+                        "id": "mp_meter",
+                        "value": 1.0,
+                        "label": "灵力 100/100",
+                        "fill_style": "mana",
+                        "layout": { "width": "fill", "height": { "fixed": 28.0 } }
+                      },
+                      {
+                        "type": "progress_bar",
+                        "id": "xp_meter",
+                        "value": 0.12,
+                        "label": "修为 0/100",
+                        "fill_style": "xp",
+                        "layout": { "width": "fill", "height": { "fixed": 28.0 } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "column",
+                "id": "skills_col",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "gap": 12.0,
+                  "align": "stretch",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "skill_scroll_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "layout": {
+                      "width": "fill",
+                      "height": { "fixed": 258.0 },
+                      "padding": { "top": 12.0, "right": 16.0, "bottom": 12.0, "left": 16.0 },
+                      "gap": 10.0,
+                      "align": "stretch",
+                      "justify": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "divider",
+                        "id": "hotbar_div",
+                        "title": "仙侠卷轴八式 (Q W E R / A S D F)",
+                        "layout": { "width": "fill", "height": { "fixed": 26.0 } }
+                      },
+                      {
+                        "type": "grid",
+                        "id": "skill_orb_grid",
+                        "columns": 4,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "gap": 12.0,
+                          "align": "stretch",
+                          "justify": "center"
+                        },
+                        "children": [
+                          { "type": "icon_slot", "id": "slot_q", "rarity": "rare", "stamp_key": "skill_q_fen", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_w", "rarity": "rare", "stamp_key": "skill_w_yan", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_e", "rarity": "epic", "stamp_key": "skill_e_tiao", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_r", "rarity": "epic", "stamp_key": "skill_r_zhui", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_a", "rarity": "rare", "stamp_key": "skill_a_zhui2", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_s", "rarity": "rare", "stamp_key": "skill_s_hui", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_d", "rarity": "epic", "stamp_key": "skill_d_jing", "layout": { "width": "fill", "height": "fill" } },
+                          { "type": "icon_slot", "id": "slot_f", "rarity": "legendary", "stamp_key": "skill_f_wan", "layout": { "width": "fill", "height": "fill" } }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "chatter_controls_card",
+                    "title": null,
+                    "panel_style": "section_card",
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": { "top": 10.0, "right": 16.0, "bottom": 10.0, "left": 16.0 },
+                      "gap": 6.0,
+                      "align": "stretch",
+                      "justify": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "divider",
+                        "id": "hint_div",
+                        "title": "交互与操作提示",
+                        "layout": { "width": "fill", "height": { "fixed": 24.0 } }
+                      },
+                      {
+                        "type": "label",
+                        "id": "npc_chatter_lbl",
+                        "text": "按 [Enter] 与「虾仁」交谈（神秘舞仙）· 嘿道友，想看本尊仙霞一手吗？",
+                        "role": "body",
+                        "align": "left",
+                        "layout": { "width": "fill", "height": { "fixed": 24.0 } }
+                      },
+                      {
+                        "type": "label",
+                        "id": "controls_lbl",
+                        "text": "[X] 攻击   [C] 跳跃   [V] 后跳   |   双击左键 · 疾跑",
+                        "role": "caption",
+                        "align": "left",
+                        "layout": { "width": "fill", "height": { "fixed": 22.0 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "footer_actions",
+            "layout": {
+              "width": "fill",
+              "height": { "fixed": 48.0 },
+              "gap": 14.0,
+              "align": "center",
+              "justify": "end"
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "btn_equip_2",
+                "label": "装备 2",
+                "variant": "secondary",
+                "state": "normal",
+                "layout": { "width": { "fixed": 156.0 }, "height": { "fixed": 44.0 } }
+              },
+              {
+                "type": "button",
+                "id": "btn_confirm_loadout",
+                "label": "应用技能配置",
+                "variant": "primary",
+                "state": "normal",
+                "layout": { "width": { "fixed": 196.0 }, "height": { "fixed": 44.0 } }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

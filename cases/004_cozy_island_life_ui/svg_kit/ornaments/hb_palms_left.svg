@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99 71" width="99" height="71">
+  <defs>
+    <linearGradient id="palm-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#d2f55a" />
+      <stop offset="45%" stop-color="#90da3e" />
+      <stop offset="100%" stop-color="#4ea826" />
+    </linearGradient>
+    <linearGradient id="palm-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9fe043" />
+      <stop offset="52%" stop-color="#61b92d" />
+      <stop offset="100%" stop-color="#37851c" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-156.0, -268.0)">
+    <g id="hb-palms-left" stroke="#2c631a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 205,305 C 214,278 242,272 250,285 C 244,292 234,293 226,294 C 234,299 233,305 224,307 C 216,308 210,308 205,305 Z" fill="url(#palm-bright)" />
+      <path d="M 212,306 C 196,283 171,284 166,299 C 175,302 183,300 190,299 C 180,306 177,313 186,315 C 196,316 205,311 212,306 Z" fill="url(#palm-bright)" />
+      <path d="M 201,316 C 179,308 161,317 161,334 C 174,332 187,327 199,322 Z" fill="url(#palm-deep)" />
+      <path d="M 210,301 C 221,287 234,282 243,285" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.88" />
+      <path d="M 204,304 C 191,294 179,292 171,298" fill="none" stroke="#e8fc96" stroke-width="1.5" opacity="0.85" />
+    </g>
+  </g>
+</svg>

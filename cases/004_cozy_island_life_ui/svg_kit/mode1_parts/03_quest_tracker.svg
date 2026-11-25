@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 409" width="1024" height="409">
+  <defs>
+    <filter id="ui-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#4e2b11" flood-opacity="0.18" />
+    </filter>
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbf2" />
+      <stop offset="18%" stop-color="#fef1dd" />
+      <stop offset="78%" stop-color="#fae5c6" />
+      <stop offset="100%" stop-color="#e8c79a" />
+    </linearGradient>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2" />
+      <stop offset="45%" stop-color="#ff629f" />
+      <stop offset="100%" stop-color="#e03678" />
+    </linearGradient>
+    <linearGradient id="sakura-petal" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffc1da" />
+      <stop offset="52%" stop-color="#ff71a7" />
+      <stop offset="100%" stop-color="#dd3d7c" />
+    </linearGradient>
+    <style>
+.ui-text {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+</style>
+  </defs>
+  <g id="layer-quest-tracker" filter="url(#ui-shadow)">
+    <g id="quest-collapse">
+      <path d="M 96,244 L 151,244 L 151,263 C 151,275 140,283 123.5,283 C 107,283 96,275 96,263 Z" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round" />
+      <path d="M 114.5,261.5 L 123.5,270 L 132.5,261.5" fill="none" stroke="#4a2511" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="quest-1">
+      <rect x="25" y="149" width="374" height="47" rx="23.5" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.6" />
+      <path d="M 48,153 L 376,153" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+      <g transform="translate(64, 172.5)">
+        <g fill="url(#sakura-petal)" stroke="#8c1e4a" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" />
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(72)" />
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(144)" />
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(216)" />
+          <path d="M 0,-2 C -5,-6 -7,-14 -2.5,-16.5 C -1,-17.2 -0.3,-15.2 0,-14.3 C 0.3,-15.2 1,-17.2 2.5,-16.5 C 7,-14 5,-6 0,-2 Z" transform="rotate(288)" />
+        </g>
+        <circle cx="0" cy="0" r="4.6" fill="#ffd942" stroke="#b36500" stroke-width="1.3" />
+        <circle cx="-1.3" cy="-1.2" r="1.4" fill="#fff9c4" />
+      </g>
+      <text x="91" y="180" class="ui-text" font-size="19.2">木工台手作或庭院布置家具 (0/1)</text>
+    </g>
+    <g id="quest-2">
+      <rect x="25" y="202" width="324" height="47" rx="23.5" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.6" />
+      <path d="M 48,206 L 326,206" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+      <g transform="translate(64, 226.5)">
+        <path d="M 0,13.5 C -3.5,10.5 -15.5,1.5 -15.5,-6.5 C -15.5,-12.5 -11,-16 -6.2,-16 C -3,-16 -0.8,-14 0,-11.5 C 0.8,-14 3,-16 6.2,-16 C 11,-16 15.5,-12.5 15.5,-6.5 C 15.5,1.5 3.5,10.5 0,13.5 Z" fill="url(#pink-heart)" stroke="#8c1e4a" stroke-width="1.9" stroke-linejoin="round" />
+        <ellipse cx="-6.5" cy="-8" rx="3.4" ry="2" fill="#ffffff" opacity="0.78" transform="rotate(-28 -6.5 -8)" />
+      </g>
+      <text x="91" y="233" class="ui-text" font-size="19.2">小蝴蝶要一个抱抱 (0/3)</text>
+    </g>
+  </g>
+</svg>

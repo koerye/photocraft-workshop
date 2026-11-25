@@ -1,0 +1,122 @@
+{
+  "archetype": "guild",
+  "title": "活动公告 · 海岛狂欢节",
+  "subtitle": "活动时间：06.01 00:00 - 06.15 23:59  ·  夏日盛典开启",
+  "tabs": [
+    "海岛狂欢节",
+    "冒险家集结",
+    "限时充值返利",
+    "神秘宝藏来袭"
+  ],
+  "active_tab": 0,
+  "tab_dots": [
+    0,
+    3
+  ],
+  "hero": {
+    "name": "海岛狂欢节",
+    "subtitle": "夏日椰风嘉年华 · 收集狂欢币兑换稀有秘宝",
+    "level_badge": "限时活动",
+    "power_text": "狂欢币 1,280 / 2,000",
+    "stars": 5,
+    "max_stars": 5,
+    "emblem": "star",
+    "stamp_key": "island_emblem"
+  },
+  "items": [
+    {
+      "name": "碧海晶珠",
+      "rarity": "rare",
+      "count": "x300",
+      "emblem": "crystal",
+      "description": "蕴含深海潮汐能量的水晶宝珠，可兑换海岛限定外观。",
+      "stats": [
+        "狂欢兑换 +300"
+      ],
+      "selected": false,
+      "stamp_key": "blue_orb"
+    },
+    {
+      "name": "星芒金币",
+      "rarity": "legendary",
+      "count": "x5000",
+      "emblem": "star",
+      "description": "盛典流通的浮雕星辰金币，可在集市购买珍稀补给。",
+      "stats": [
+        "金币储备 +5,000"
+      ],
+      "selected": true,
+      "stamp_key": "star_coin"
+    },
+    {
+      "name": "秘境紫晶",
+      "rarity": "epic",
+      "count": "x10",
+      "emblem": "crystal",
+      "description": "沉船宝藏中发掘的高纯度紫晶，开启传说宝箱必备。",
+      "stats": [
+        "宝箱解锁 +10"
+      ],
+      "selected": false,
+      "stamp_key": "amethyst"
+    },
+    {
+      "name": "海岛徽章",
+      "rarity": "legendary",
+      "count": "限定",
+      "emblem": "star",
+      "description": "海岛狂欢节纪念徽章，佩戴后获得全队海风祝福。",
+      "stats": [
+        "狂欢加成 +20%"
+      ],
+      "selected": false,
+      "stamp_key": "island_emblem"
+    }
+  ],
+  "stats": [
+    {
+      "label": "狂欢热力值 · 全服盛典进度",
+      "value": 0.84,
+      "display": "热力  8,400 / 10,000",
+      "style": "health",
+      "segments": 10
+    },
+    {
+      "label": "狂欢币收集 · 兑换里程碑",
+      "value": 0.64,
+      "display": "狂欢币  1,280 / 2,000",
+      "style": "mana",
+      "segments": 8
+    },
+    {
+      "label": "每日打卡 · 海岛寻宝签章",
+      "value": 0.72,
+      "display": "已打卡  5 / 7 天",
+      "style": "xp",
+      "segments": 7
+    }
+  ],
+  "traits": [
+    "活动期间，参与各项玩法可获得「狂欢币」，兑换稀有道具和丰厚奖励！",
+    "活动时间：06.01 00:00 - 06.15 23:59 · 每日登录额外赠碧海晶珠与星芒金币。"
+  ],
+  "quests": [],
+  "settings": [],
+  "actions": [
+    {
+      "label": "活动规则",
+      "emphasis": "ghost"
+    },
+    {
+      "label": "兑换商店",
+      "emphasis": "secondary"
+    },
+    {
+      "label": "前往狂欢",
+      "emphasis": "primary"
+    }
+  ],
+  "footer_hint": "活动时间：06.01 00:00 - 06.15 23:59 · 活动结束后未兑换的狂欢币将自动折算金币。",
+  "canvas_width": 1040,
+  "canvas_height": 760
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 96" width="202" height="96">
+  <defs>
+    <linearGradient id="palm-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#d2f55a" />
+      <stop offset="45%" stop-color="#90da3e" />
+      <stop offset="100%" stop-color="#4ea826" />
+    </linearGradient>
+    <linearGradient id="palm-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9fe043" />
+      <stop offset="52%" stop-color="#61b92d" />
+      <stop offset="100%" stop-color="#37851c" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-3.0, 3.0)">
+    <g id="tl-palms-left" stroke="#2c631a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 105,22 C 95,2 62,1 46,19 C 38,28 45,35 58,31 C 48,38 55,46 68,42 C 79,39 92,35 103,32 Z" fill="url(#palm-bright)" />
+      <path d="M 70,38 C 46,16 14,19 8,40 C 17,44 27,42 36,40 C 24,47 17,56 26,59 C 39,62 55,54 67,48 Z" fill="url(#palm-bright)" />
+      <path d="M 55,53 C 28,48 9,64 10,84 C 20,83 29,76 37,69 C 30,78 29,88 38,87 C 49,86 58,74 62,62 Z" fill="url(#palm-deep)" />
+      <path d="M 152,47 C 165,31 187,30 200,45 C 188,49 175,51 159,52 Z" fill="url(#palm-bright)" />
+      <path d="M 92,26 C 78,13 62,12 52,19" fill="none" stroke="#e8fc96" stroke-width="1.6" opacity="0.88" />
+      <path d="M 62,42 C 44,29 25,29 14,38" fill="none" stroke="#e8fc96" stroke-width="1.6" opacity="0.88" />
+      <path d="M 54,57 C 37,59 23,69 15,79" fill="none" stroke="#cef470" stroke-width="1.5" opacity="0.82" />
+      <path d="M 162,46 C 174,40 184,39 193,43" fill="none" stroke="#e8fc96" stroke-width="1.4" opacity="0.85" />
+    </g>
+  </g>
+</svg>

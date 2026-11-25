@@ -1,0 +1,528 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ]
+  },
+  "components": [
+    {
+      "id": "tiki_island_shop_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_dusk_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_hero_crown",
+      "kind": "panel",
+      "x": 456.0,
+      "y": 4.0,
+      "width": 368.0,
+      "height": 192.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_parchment_scroll",
+      "kind": "panel",
+      "x": 138.0,
+      "y": 144.0,
+      "width": 1004.0,
+      "height": 536.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_arrow_prev",
+      "kind": "panel",
+      "x": 66.0,
+      "y": 376.0,
+      "width": 62.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_arrow_next",
+      "kind": "panel",
+      "x": 1152.0,
+      "y": 376.0,
+      "width": 62.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_header_plaque",
+      "kind": "panel",
+      "x": 468.0,
+      "y": 114.0,
+      "width": 344.0,
+      "height": 72.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_btn_close",
+      "kind": "panel",
+      "x": 1082.0,
+      "y": 122.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_tab_hot",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_tab_ship",
+      "kind": "panel",
+      "x": 300.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_tab_pack",
+      "kind": "panel",
+      "x": 416.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_tab_gem",
+      "kind": "panel",
+      "x": 532.0,
+      "y": 194.0,
+      "width": 106.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_gem_pill",
+      "kind": "panel",
+      "x": 772.0,
+      "y": 195.0,
+      "width": 156.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_gem_icon",
+      "kind": "panel",
+      "x": 768.0,
+      "y": 191.0,
+      "width": 40.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_gold_pill",
+      "kind": "panel",
+      "x": 942.0,
+      "y": 195.0,
+      "width": 162.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_gold_icon",
+      "kind": "panel",
+      "x": 938.0,
+      "y": 191.0,
+      "width": 44.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_featured_card",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 252.0,
+      "width": 310.0,
+      "height": 344.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_featured_sailboat",
+      "kind": "panel",
+      "x": 250.0,
+      "y": 274.0,
+      "width": 178.0,
+      "height": 182.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_sale_tag",
+      "kind": "panel",
+      "x": 176.0,
+      "y": 242.0,
+      "width": 122.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_hot_tag",
+      "kind": "panel",
+      "x": 394.0,
+      "y": 266.0,
+      "width": 86.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_title",
+      "kind": "label",
+      "x": 198.0,
+      "y": 460.0,
+      "width": 282.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_desc1",
+      "kind": "label",
+      "x": 198.0,
+      "y": 494.0,
+      "width": 282.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_desc2",
+      "kind": "label",
+      "x": 198.0,
+      "y": 518.0,
+      "width": 282.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_feat_btn_buy",
+      "kind": "panel",
+      "x": 244.0,
+      "y": 568.0,
+      "width": 190.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1",
+      "kind": "panel",
+      "x": 514.0,
+      "y": 252.0,
+      "width": 186.0,
+      "height": 344.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_pedestal",
+      "kind": "panel",
+      "x": 538.0,
+      "y": 282.0,
+      "width": 138.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_icon",
+      "kind": "panel",
+      "x": 553.0,
+      "y": 295.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_tag",
+      "kind": "panel",
+      "x": 555.0,
+      "y": 240.0,
+      "width": 104.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_title",
+      "kind": "label",
+      "x": 522.0,
+      "y": 428.0,
+      "width": 170.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_d1",
+      "kind": "label",
+      "x": 522.0,
+      "y": 458.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_d2",
+      "kind": "label",
+      "x": 522.0,
+      "y": 482.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_stars",
+      "kind": "panel",
+      "x": 559.0,
+      "y": 514.0,
+      "width": 96.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_1_btn_price",
+      "kind": "panel",
+      "x": 538.0,
+      "y": 570.0,
+      "width": 138.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2",
+      "kind": "panel",
+      "x": 717.0,
+      "y": 252.0,
+      "width": 186.0,
+      "height": 344.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_pedestal",
+      "kind": "panel",
+      "x": 741.0,
+      "y": 282.0,
+      "width": 138.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_icon",
+      "kind": "panel",
+      "x": 754.0,
+      "y": 292.0,
+      "width": 112.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_tag",
+      "kind": "panel",
+      "x": 758.0,
+      "y": 240.0,
+      "width": 104.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_title",
+      "kind": "label",
+      "x": 725.0,
+      "y": 428.0,
+      "width": 170.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_d1",
+      "kind": "label",
+      "x": 725.0,
+      "y": 458.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_d2",
+      "kind": "label",
+      "x": 725.0,
+      "y": 482.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_stars",
+      "kind": "panel",
+      "x": 762.0,
+      "y": 514.0,
+      "width": 96.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_2_btn_price",
+      "kind": "panel",
+      "x": 741.0,
+      "y": 570.0,
+      "width": 138.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3",
+      "kind": "panel",
+      "x": 920.0,
+      "y": 252.0,
+      "width": 186.0,
+      "height": 344.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_pedestal",
+      "kind": "panel",
+      "x": 944.0,
+      "y": 282.0,
+      "width": 138.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_icon",
+      "kind": "panel",
+      "x": 959.0,
+      "y": 295.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_tag",
+      "kind": "panel",
+      "x": 961.0,
+      "y": 240.0,
+      "width": 104.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_title",
+      "kind": "label",
+      "x": 928.0,
+      "y": 428.0,
+      "width": 170.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_d1",
+      "kind": "label",
+      "x": 928.0,
+      "y": 458.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_d2",
+      "kind": "label",
+      "x": 928.0,
+      "y": 482.0,
+      "width": 170.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_stars",
+      "kind": "panel",
+      "x": 965.0,
+      "y": 514.0,
+      "width": 96.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_card_3_btn_price",
+      "kind": "panel",
+      "x": 944.0,
+      "y": 570.0,
+      "width": 138.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_refresh_lbl",
+      "kind": "label",
+      "x": 184.0,
+      "y": 633.0,
+      "width": 240.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_carousel_dots",
+      "kind": "panel",
+      "x": 598.0,
+      "y": 633.0,
+      "width": 84.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "shop_page_lbl",
+      "kind": "label",
+      "x": 864.0,
+      "y": 633.0,
+      "width": 240.0,
+      "height": 22.0,
+      "interactive": false
+    }
+  ]
+}

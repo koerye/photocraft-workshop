@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="sack-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6ae70" />
+      <stop offset="52%" stop-color="#c48140" />
+      <stop offset="100%" stop-color="#965622" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(29.0, 31.0)" filter="url(#soft-icon-shadow)">
+    <path d="M -9,-19 C -11,-24 -4,-26 -1,-22 C 2,-26 10,-24 9,-19 L 6,-14 L -6,-14 Z" fill="#dc9e5d" stroke="#5a3115" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M -7,-14 C -17,-9 -22,3 -20,12 C -18,20 -9,21 0,21 C 9,21 18,20 20,12 C 22,3 17,-9 7,-14 Z" fill="url(#sack-brown)" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+    <rect x="-8" y="-15.5" width="16" height="4.2" rx="2" fill="#f9cc70" stroke="#5a3115" stroke-width="1.7" />
+    <circle cx="-4.5" cy="1" r="1.4" fill="#4a2511" />
+    <circle cx="4.5" cy="1" r="1.4" fill="#4a2511" />
+    <path d="M -4,5.5 C -1.5,8.2 1.5,8.2 4,5.5" fill="none" stroke="#4a2511" stroke-width="1.7" stroke-linecap="round" />
+    <path d="M -12,-4 C -14,2 -14,8 -11,12" fill="none" stroke="#f7cf9c" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+    <g transform="translate(17, 17)">
+      <polygon points="0,-6 7,-1.5 4,5 -4,5 -7,-1.5" fill="#70f0ff" stroke="#16769c" stroke-width="1.4" stroke-linejoin="round" />
+      <polygon points="0,-4.5 2.5,-1 0,2 -2.5,-1" fill="#ffffff" opacity="0.88" />
+    </g>
+  </g>
+</svg>

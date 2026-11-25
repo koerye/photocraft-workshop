@@ -1,0 +1,452 @@
+{
+  "name": "cozy_island_life",
+  "description": "Sunlit Cozy Island Life-Sim UI Theme v4 (晴日海岛物语 · SVG-Skinned Hybrid): warm biscuit-cream parchment panels (#FFF8EA / #F6E5C6), roasted-cocoa ink contours (#5C3820, 3px), biscuit-caramel outer frames (#E8C79A) with zero cold cyan glow, cerulean modal header plaques (#127796), honey-gold selection & CTA accents (#FFC838), vibrant alert red (#E82626), 22 modular vector SVG icons + 4 parametric SVG skins + 10 tropical palm/ocean-wave SVG ornaments + painterly portrait & modal corners.",
+  "palette": {
+    "bg_primary": "#FFF8EA",
+    "bg_secondary": "#F6E5C6",
+    "surface_elevated": "#127796",
+    "frame_outer": "#E8C79A",
+    "frame_inner": "#FFF8EA",
+    "frame_highlight": "#FFFDF6",
+    "accent_primary": "#FFC838",
+    "accent_secondary": "#1487A8",
+    "accent_glow": "#FFE885",
+    "text_primary": "#4A2511",
+    "text_secondary": "#724B2D",
+    "text_disabled": "#9E7E60",
+    "shadow_color": "#5C3820",
+    "danger": "#E82626",
+    "success": "#4EA826"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 24.0,
+    "outer_border_width": 7.0,
+    "inner_border_width": 2.2,
+    "inner_inset": 2.5,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#5C3820",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.28,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.05,
+    "seed": 4004
+  },
+  "lighting": {
+    "light_azimuth_deg": -125.0,
+    "light_elevation_deg": 62.0,
+    "bevel_width": 5.5,
+    "bevel_height": 1.8,
+    "bevel_profile": "pillow",
+    "metallic": 0.12,
+    "roughness": 0.4,
+    "specular_strength": 0.34,
+    "rim_light_strength": 0.56,
+    "inner_ao_strength": 0.14,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      4.0
+    ],
+    "drop_shadow_blur": 8.0,
+    "drop_shadow_opacity": 0.2
+  },
+  "typography": {
+    "font_path": null,
+    "title_font_path": null,
+    "title_size": 26.0,
+    "body_size": 16.0,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.6,
+      1.2
+    ],
+    "text_outline_width": 1.1
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.28,
+    "subpanel_ink_scale": 0.25,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#7D5636",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.65,
+    "visual_budget": {
+      "emphasis": 0.72,
+      "ornament": 0.35,
+      "boundary": 0.34,
+      "density": 0.5,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    }
+  },
+  "asset_kit": {
+    "name": "cozy_island_life_v4_svg_hybrid_kit",
+    "hero_crown": null,
+    "corner_tl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/corner_tl_palm_hibiscus.png",
+      "anchor": "top_left_outset",
+      "offset": [
+        -6.0,
+        -8.0
+      ],
+      "scale": 0.44,
+      "opacity": 1.0
+    },
+    "corner_tr": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/corner_tr_palm_sunlit.png",
+      "anchor": "top_right_outset",
+      "offset": [
+        -28.0,
+        -10.0
+      ],
+      "scale": 0.42,
+      "opacity": 1.0
+    },
+    "corner_bl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/corner_bl_wave_starfish.png",
+      "anchor": "bottom_left_outset",
+      "offset": [
+        -6.0,
+        -4.0
+      ],
+      "scale": 0.48,
+      "opacity": 1.0
+    },
+    "corner_br": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/corner_br_wave_shell.png",
+      "anchor": "bottom_right_outset",
+      "offset": [
+        6.0,
+        -4.0
+      ],
+      "scale": 0.48,
+      "opacity": 1.0
+    },
+    "close_badge": null,
+    "footer_crest": null,
+    "icon_stamps": {
+      "quest_collapse_chevron": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/ornaments/quest_collapse_chevron.svg",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      },
+      "avatar_island_girl_vector": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/icons/avatar_island_girl_vector.svg",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.16,
+        "opacity": 1.0
+      },
+      "icon_backpack": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_backpack.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_blossom": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_blossom.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_cloud_sun": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_cloud_sun.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_companions": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_companions.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_handbook": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_handbook.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_heart": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_heart.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_homestead": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_homestead.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_hot_dish": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_hot_dish.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_search": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_search.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_settings": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_settings.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_sun": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_sun.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_wardrobe": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/icon_wardrobe.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_corner_wood": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_corner_wood.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_ladder": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_ladder.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_logs": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_logs.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_milk": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_milk.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_pebbles": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_pebbles.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_plank": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_plank.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_seed_sack": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_seed_sack.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_stone_block": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_stone_block.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_window": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_painterly/item_window.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "avatar_island_girl": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/avatar_island_girl.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.16,
+        "opacity": 1.0
+      },
+      "v3_dock_back_wave_palms": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_dock_back_wave_palms.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_handbook": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_handbook.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_backpack": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_backpack.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_homestead": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_homestead.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_companions": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_companions.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_wardrobe": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_wardrobe.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      },
+      "v3_tab_settings": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/asset_kit/v3_dock/v3_tab_settings.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "opacity": 1.0,
+        "scale": 1.0
+      }
+    }
+  }
+}

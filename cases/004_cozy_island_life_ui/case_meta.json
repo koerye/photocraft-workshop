@@ -1,0 +1,227 @@
+{
+  "case_id": "004_cozy_island_life_ui",
+  "title": "晴日海岛物语 UI 主题全套套件 (Cozy Sunlit Island Life UI Theme)",
+  "pipeline": "Dual-Mode Modular SVG Skin + Single-Truth resvg 0.48 + StyleDNA v4 + Parametric SVG Skins + Hybrid Painterly Portrait + Auto-Layout 5 Screens + Dual Layered PSDs",
+  "hud_master": {
+    "canvas": [
+      1600,
+      900
+    ],
+    "composite_png": "cozy_island_hud_master_composite.png",
+    "transparent_png": "cozy_island_hud_master_transparent.png",
+    "reference_compare_png": "hud_reference_compare.png",
+    "hud_ui_bounds_json": "hud_ui_bounds.json",
+    "psd_7layers": {
+      "file": "cozy_island_hud_7layers.psd",
+      "size": [
+        1600,
+        900
+      ],
+      "layer_count": 7,
+      "layers": [
+        "01_晴日海岛实机场景底图",
+        "02_左上头像与天气胶囊",
+        "03_左侧任务追踪卡1",
+        "04_左侧任务追踪卡2与折叠钮",
+        "05_右上六宫功能导航栏",
+        "06_居中料理交互气泡",
+        "07_底部九格海岛快捷栏"
+      ]
+    }
+  },
+  "style_dna": {
+    "name": "cozy_island_life",
+    "file": "cozy_island_life_style.json",
+    "hero_crown": "cartoon_plaque",
+    "surface_kind": "parchment",
+    "ornament": "none",
+    "asset_kit_stamps": 28,
+    "nine_slice": {
+      "source_size": [
+        180,
+        140
+      ],
+      "max_corner_channel_diff": 0,
+      "unity_border": [
+        36,
+        41,
+        36,
+        36
+      ],
+      "godot_patch_margin": {
+        "left": 36,
+        "top": 36,
+        "right": 36,
+        "bottom": 41
+      },
+      "unreal_slate_margin": [
+        36,
+        36,
+        36,
+        41
+      ]
+    },
+    "stress_sheet": {
+      "file": "cozy_island_stress_sheet.png",
+      "wcag_all_passed": true,
+      "max_corner_channel_diff": 0
+    },
+    "version": "v4_svg_skin_woodgrain",
+    "svg_kit_files": 44,
+    "woodgrain_skins": [
+      "svg_kit/skins/island_wood_backdrop.svg",
+      "svg_kit/skins/cream_modal_frame.svg",
+      "svg_kit/skins/wood_recessed_card.svg",
+      "svg_kit/skins/wood_section_card.svg",
+      "svg_kit/skins/cream_biscuit_pill.svg",
+      "svg_kit/skins/cream_hotbar_frame.svg",
+      "svg_kit/skins/cream_speech_bubble.svg"
+    ]
+  },
+  "stage1_design_director": {
+    "brief_file": "brief_island_handbook.json",
+    "out_dir": "candidates_island_handbook",
+    "comparison_sheet": "candidates_island_handbook/cozy_island_life_quest_log_candidates_compare.png",
+    "recommended_index": 0
+  },
+  "screens": [
+    {
+      "id": "01_cozy_island_hud",
+      "title_zh": "晴日海岛实机 HUD (AnchorOverlay)",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/01_cozy_island_hud/spec.json",
+      "composite": "screens/01_cozy_island_hud/cozy_island_hud_composite.png",
+      "lint_json": "screens/01_cozy_island_hud/lint.json",
+      "nine_slice_json": "screens/01_cozy_island_hud/cozy_island_hud_nine_slice.json",
+      "ui_bounds_json": "screens/01_cozy_island_hud/cozy_island_hud_ui_bounds.json",
+      "report_json": "screens/01_cozy_island_hud/cozy_island_hud_report.json",
+      "layers_dir": "screens/01_cozy_island_hud/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 10.36,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.82,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "02_island_backpack",
+      "title_zh": "海岛背包 · 建造仓库",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/02_island_backpack/spec.json",
+      "composite": "screens/02_island_backpack/island_backpack_composite.png",
+      "lint_json": "screens/02_island_backpack/lint.json",
+      "nine_slice_json": "screens/02_island_backpack/island_backpack_nine_slice.json",
+      "ui_bounds_json": "screens/02_island_backpack/island_backpack_ui_bounds.json",
+      "report_json": "screens/02_island_backpack/island_backpack_report.json",
+      "layers_dir": "screens/02_island_backpack/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.02,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.5,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "03_island_handbook",
+      "title_zh": "晴日手账 · 海岛委托",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/03_island_handbook/spec.json",
+      "composite": "screens/03_island_handbook/island_handbook_composite.png",
+      "lint_json": "screens/03_island_handbook/lint.json",
+      "nine_slice_json": "screens/03_island_handbook/island_handbook_nine_slice.json",
+      "ui_bounds_json": "screens/03_island_handbook/island_handbook_ui_bounds.json",
+      "report_json": "screens/03_island_handbook/island_handbook_report.json",
+      "layers_dir": "screens/03_island_handbook/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.02,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.45,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "04_homestead_wardrobe",
+      "title_zh": "海岛家园 · 庭院工坊",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/04_homestead_wardrobe/spec.json",
+      "composite": "screens/04_homestead_wardrobe/homestead_wardrobe_composite.png",
+      "lint_json": "screens/04_homestead_wardrobe/lint.json",
+      "nine_slice_json": "screens/04_homestead_wardrobe/homestead_wardrobe_nine_slice.json",
+      "ui_bounds_json": "screens/04_homestead_wardrobe/homestead_wardrobe_ui_bounds.json",
+      "report_json": "screens/04_homestead_wardrobe/homestead_wardrobe_report.json",
+      "layers_dir": "screens/04_homestead_wardrobe/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.02,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.51,
+        "subpanel_weight_attenuated": true
+      }
+    },
+    {
+      "id": "05_island_settings",
+      "title_zh": "海岛设置 · 偏好",
+      "canvas": [
+        860,
+        640
+      ],
+      "spec": "screens/05_island_settings/spec.json",
+      "composite": "screens/05_island_settings/island_settings_composite.png",
+      "lint_json": "screens/05_island_settings/lint.json",
+      "nine_slice_json": "screens/05_island_settings/island_settings_nine_slice.json",
+      "ui_bounds_json": "screens/05_island_settings/island_settings_ui_bounds.json",
+      "report_json": "screens/05_island_settings/island_settings_report.json",
+      "layers_dir": "screens/05_island_settings/layers",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.02,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.58,
+        "subpanel_weight_attenuated": true
+      }
+    }
+  ],
+  "deliverables": {
+    "reference_scene": "reference/ref_island_in_game_scene.jpg",
+    "reference_sprites": "reference/ref_island_hud_sprites_rgba.png",
+    "asset_kit_contact_sheet": "asset_kit/asset_kit_contact_sheet.png",
+    "showcase_board": "cozy_island_theme_showcase.png",
+    "hud_psd_7layers": "cozy_island_hud_7layers.psd",
+    "backpack_psd_7layers": "cozy_island_backpack_7layers.psd",
+    "svg_hud_psd_5layers": "island_hud_svg_5layers.psd",
+    "hud_v1_vs_v4_compare": "hud_v1_vs_v4_svg_compare.png"
+  },
+  "mode1_svg": {
+    "master_svg": "svg_kit/island_hud_master_ref.svg",
+    "modular_parts_manifest": "svg_kit/mode1_parts/mode1_manifest.json",
+    "resvg_vs_chrome_ssim": 0.9889,
+    "split_dir": "svg_kit/mode1_split_out",
+    "psd_5layers": "island_hud_svg_5layers.psd",
+    "hud_v1_vs_v4_compare": "hud_v1_vs_v4_svg_compare.png"
+  }
+}

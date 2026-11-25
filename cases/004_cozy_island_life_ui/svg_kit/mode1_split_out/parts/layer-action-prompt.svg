@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="432 159 413 105" width="413" height="105">
+<defs>
+    <!-- Subtle Warm UI Shadows -->
+    <filter id="ui-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#4e2b11" flood-opacity="0.18"/>
+    </filter>
+    <filter id="gold-glow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.8" flood-color="#ffd21f" flood-opacity="0.6"/>
+    </filter>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16"/>
+    </filter>
+
+    <!-- Panel Cream & Bevel Gradients -->
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbf2"/>
+      <stop offset="18%" stop-color="#fef1dd"/>
+      <stop offset="78%" stop-color="#fae5c6"/>
+      <stop offset="100%" stop-color="#e8c79a"/>
+    </linearGradient>
+    <linearGradient id="menu-card-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="22%" stop-color="#fef3e0"/>
+      <stop offset="80%" stop-color="#f9e3c2"/>
+      <stop offset="100%" stop-color="#e9c79b"/>
+    </linearGradient>
+    <linearGradient id="cream-hotbar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4e2"/>
+      <stop offset="24%" stop-color="#fce3be"/>
+      <stop offset="78%" stop-color="#f6d5a6"/>
+      <stop offset="100%" stop-color="#e5ba83"/>
+    </linearGradient>
+    <linearGradient id="slot-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="68%" stop-color="#fdf4e6"/>
+      <stop offset="100%" stop-color="#f1dcc0"/>
+    </linearGradient>
+    <linearGradient id="slot-selected-border" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea3b"/>
+      <stop offset="50%" stop-color="#ffcb05"/>
+      <stop offset="100%" stop-color="#f09f00"/>
+    </linearGradient>
+    <linearGradient id="avatar-ring-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="55%" stop-color="#faecd4"/>
+      <stop offset="100%" stop-color="#e5c394"/>
+    </linearGradient>
+
+    <!-- Ocean Wave Gradients -->
+    <linearGradient id="ocean-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdfbff"/>
+      <stop offset="26%" stop-color="#6ee5f2"/>
+      <stop offset="68%" stop-color="#1cb7ce"/>
+      <stop offset="100%" stop-color="#0b87a0"/>
+    </linearGradient>
+    <linearGradient id="ocean-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#53dceb"/>
+      <stop offset="55%" stop-color="#17adc4"/>
+      <stop offset="100%" stop-color="#0a7f96"/>
+    </linearGradient>
+    <linearGradient id="ocean-foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cffcff"/>
+    </linearGradient>
+
+    <!-- Lush Tropical Palm Gradients -->
+    <linearGradient id="palm-bright" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#d2f55a"/>
+      <stop offset="45%" stop-color="#90da3e"/>
+      <stop offset="100%" stop-color="#4ea826"/>
+    </linearGradient>
+    <linearGradient id="palm-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#9fe043"/>
+      <stop offset="52%" stop-color="#61b92d"/>
+      <stop offset="100%" stop-color="#37851c"/>
+    </linearGradient>
+
+    <!-- Icon Gradients -->
+    <radialGradient id="sun-grad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff48f"/>
+      <stop offset="55%" stop-color="#ffc926"/>
+      <stop offset="100%" stop-color="#f2950e"/>
+    </radialGradient>
+    <linearGradient id="cloud-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#e3f6ff"/>
+      <stop offset="100%" stop-color="#87cef4"/>
+    </linearGradient>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2"/>
+      <stop offset="45%" stop-color="#ff629f"/>
+      <stop offset="100%" stop-color="#e03678"/>
+    </linearGradient>
+    <linearGradient id="sakura-petal" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffc1da"/>
+      <stop offset="52%" stop-color="#ff71a7"/>
+      <stop offset="100%" stop-color="#dd3d7c"/>
+    </linearGradient>
+    <linearGradient id="book-cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8f1ff"/>
+      <stop offset="52%" stop-color="#58ccf0"/>
+      <stop offset="100%" stop-color="#2ea2cb"/>
+    </linearGradient>
+    <linearGradient id="bag-leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08f"/>
+      <stop offset="46%" stop-color="#f3b04e"/>
+      <stop offset="100%" stop-color="#c97c28"/>
+    </linearGradient>
+    <linearGradient id="roof-coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff998a"/>
+      <stop offset="52%" stop-color="#f25e4e"/>
+      <stop offset="100%" stop-color="#c9392d"/>
+    </linearGradient>
+    <linearGradient id="gear-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3eaf2"/>
+      <stop offset="50%" stop-color="#b2becd"/>
+      <stop offset="100%" stop-color="#8090a6"/>
+    </linearGradient>
+    <linearGradient id="wood-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd994"/>
+      <stop offset="52%" stop-color="#eca652"/>
+      <stop offset="100%" stop-color="#c4762a"/>
+    </linearGradient>
+    <linearGradient id="wood-log" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edb36b"/>
+      <stop offset="55%" stop-color="#cb813a"/>
+      <stop offset="100%" stop-color="#9c5821"/>
+    </linearGradient>
+    <linearGradient id="sack-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6ae70"/>
+      <stop offset="52%" stop-color="#c48140"/>
+      <stop offset="100%" stop-color="#965622"/>
+    </linearGradient>
+    <linearGradient id="stone-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#dadbE2"/>
+      <stop offset="52%" stop-color="#afb2be"/>
+      <stop offset="100%" stop-color="#818492"/>
+    </linearGradient>
+    <linearGradient id="shell-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="52%" stop-color="#fde1c2"/>
+      <stop offset="100%" stop-color="#efb389"/>
+    </linearGradient>
+    <linearGradient id="starfish-grad" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffbe9e"/>
+      <stop offset="48%" stop-color="#fc8462"/>
+      <stop offset="100%" stop-color="#d95136"/>
+    </linearGradient>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d"/>
+      <stop offset="100%" stop-color="#f2a200"/>
+    </linearGradient>
+    <linearGradient id="bowl-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bf783a"/>
+      <stop offset="58%" stop-color="#8d4d1f"/>
+      <stop offset="100%" stop-color="#5e2e10"/>
+    </linearGradient>
+
+    <!-- Avatar Gradients & Clip -->
+    <clipPath id="avatar-clip">
+      <circle cx="106" cy="73" r="46"/>
+    </clipPath>
+    <radialGradient id="avatar-bg" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#fff8fd"/>
+      <stop offset="100%" stop-color="#e5dcf7"/>
+    </radialGradient>
+    <linearGradient id="hair-lavender" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6ecfc"/>
+      <stop offset="42%" stop-color="#e4d0f3"/>
+      <stop offset="82%" stop-color="#cbaee4"/>
+      <stop offset="100%" stop-color="#b492d2"/>
+    </linearGradient>
+    <linearGradient id="hair-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d2b6e8"/>
+      <stop offset="100%" stop-color="#a581c4"/>
+    </linearGradient>
+    <linearGradient id="skin-tone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3e8"/>
+      <stop offset="72%" stop-color="#fde3d0"/>
+      <stop offset="100%" stop-color="#f8c8b0"/>
+    </linearGradient>
+
+    <!-- Reusable Typography Styles -->
+    <style>
+      .ui-text {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+      .ui-label {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+      .ui-num {
+        font-family: 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        fill: #4a2511;
+        font-weight: 900;
+      }
+    </style>
+  </defs>
+<g id="layer-action-prompt" filter="url(#ui-shadow)">
+
+    <!-- 3 Chunky Tapered Golden Comic Burst Rays (Top-Right Shoulder) -->
+    <g id="prompt-rays" fill="url(#spark-gold)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round">
+      <!-- Top-left upright tapered ray -->
+      <path d="M 790,163 C 794,161 803,162 805,166 L 800,189 C 799,191.5 791.5,191 791,188 L 787,166 C 787,164.5 788.5,163.5 790,163 Z"/>
+      <!-- Middle diagonal tapered ray -->
+      <path d="M 817,171 C 821,170 828,175 828,179 L 812,196 C 810,198 805,194 806,191 L 814,173 C 815,171.6 816,171.2 817,171 Z"/>
+      <!-- Lower-right horizontal-tilted tapered ray -->
+      <path d="M 837,191 C 840,192.5 841,199.5 838.5,202 L 818,208 C 815.5,208.5 813.5,203 815.5,201 L 833.5,191.2 C 835,190.5 836,190.6 837,191 Z"/>
+    </g>
+
+    <!-- Speech Bubble Body with Soft Centered Bottom Pointer Tail -->
+    <g id="prompt-bubble">
+      <path d="M 464,191
+               L 786,191
+               A 27,27 0 0,1 813,218
+               A 27,27 0 0,1 786,245
+               L 637,245
+               Q 630,245 626.5,254.5
+               Q 624.5,259.2 622.5,254.5
+               Q 619,245 612,245
+               L 464,245
+               A 27,27 0 0,1 437,218
+               A 27,27 0 0,1 464,191 Z"
+            fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round"/>
+      <!-- Top sunlit rim highlight -->
+      <path d="M 464,194.8 L 786,194.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.86"/>
+
+      <!-- Steaming Bowl of Hot Dish Icon -->
+      <g id="prompt-bowl-icon" transform="translate(476, 219.5)">
+        <!-- Subtle white steam wisps -->
+        <path d="M -7,-15 C -9,-19 -5,-22 -7,-25 M 1,-17 C -1,-21 3,-24 1,-27 M 9,-14 C 7,-18 11,-21 9,-24"
+              fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+        <!-- Hearty golden rice / stew mound -->
+        <path d="M -18,-3 C -16,-14 -7,-17 0,-17 C 7,-17 16,-14 18,-3 Z" fill="#f9d67c" stroke="#6d3d14" stroke-width="1.8"/>
+        <!-- Rich toppings & bright green garnish -->
+        <circle cx="-8" cy="-7" r="3.6" fill="#df822c" stroke="#6d3d14" stroke-width="1"/>
+        <circle cx="3" cy="-10" r="4.1" fill="#ffeb9e" stroke="#8c5419" stroke-width="1"/>
+        <circle cx="9.5" cy="-6" r="3.2" fill="#cf5e2d" stroke="#6d3d14" stroke-width="1"/>
+        <circle cx="-1" cy="-6" r="2.8" fill="#fff4c4"/>
+        <ellipse cx="-3" cy="-12.5" rx="2.7" ry="1.6" fill="#65c234"/>
+        <ellipse cx="7" cy="-9" rx="2.4" ry="1.4" fill="#65c234" transform="rotate(-22 7 -9)"/>
+        <ellipse cx="-11" cy="-4.5" rx="2.2" ry="1.3" fill="#65c234"/>
+        <!-- Wide Warm Wooden/Clay Bowl -->
+        <path d="M -20,-4 L 20,-4 C 19.5,8.5 11.5,14.5 0,14.5 C -11.5,14.5 -19.5,8.5 -20,-4 Z"
+              fill="url(#bowl-brown)" stroke="#4a2511" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="-4" rx="20" ry="3.2" fill="#d98f4a" stroke="#4a2511" stroke-width="1.8"/>
+        <path d="M -14,2 C -6,6.2 6,6.2 14,2" fill="none" stroke="#e5a96c" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+      </g>
+
+      <!-- Prompt Text -->
+      <text x="498" y="225.5" class="ui-text" font-size="19.5">【F】使用热腾腾的料理（G切换）</text>
+    </g>
+  </g>
+</svg>

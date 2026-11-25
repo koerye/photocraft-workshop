@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 409" width="1024" height="409">
+  <defs>
+    <filter id="ui-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#4e2b11" flood-opacity="0.18" />
+    </filter>
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbf2" />
+      <stop offset="18%" stop-color="#fef1dd" />
+      <stop offset="78%" stop-color="#fae5c6" />
+      <stop offset="100%" stop-color="#e8c79a" />
+    </linearGradient>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d" />
+      <stop offset="100%" stop-color="#f2a200" />
+    </linearGradient>
+    <linearGradient id="bowl-brown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bf783a" />
+      <stop offset="58%" stop-color="#8d4d1f" />
+      <stop offset="100%" stop-color="#5e2e10" />
+    </linearGradient>
+    <style>
+.ui-text {
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        fill: #4a2511;
+        font-weight: 800;
+      }
+</style>
+  </defs>
+  <g id="layer-action-prompt" filter="url(#ui-shadow)">
+    <g id="prompt-rays" fill="url(#spark-gold)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M 790,163 C 794,161 803,162 805,166 L 800,189 C 799,191.5 791.5,191 791,188 L 787,166 C 787,164.5 788.5,163.5 790,163 Z" />
+      <path d="M 817,171 C 821,170 828,175 828,179 L 812,196 C 810,198 805,194 806,191 L 814,173 C 815,171.6 816,171.2 817,171 Z" />
+      <path d="M 837,191 C 840,192.5 841,199.5 838.5,202 L 818,208 C 815.5,208.5 813.5,203 815.5,201 L 833.5,191.2 C 835,190.5 836,190.6 837,191 Z" />
+    </g>
+    <g id="prompt-bubble">
+      <path d="M 464,191 L 786,191 A 27,27 0 0,1 813,218 A 27,27 0 0,1 786,245 L 637,245 Q 630,245 626.5,254.5 Q 624.5,259.2 622.5,254.5 Q 619,245 612,245 L 464,245 A 27,27 0 0,1 437,218 A 27,27 0 0,1 464,191 Z" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round" />
+      <path d="M 464,194.8 L 786,194.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.86" />
+      <g id="prompt-bowl-icon" transform="translate(476, 219.5)">
+        <path d="M -7,-15 C -9,-19 -5,-22 -7,-25 M 1,-17 C -1,-21 3,-24 1,-27 M 9,-14 C 7,-18 11,-21 9,-24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+        <path d="M -18,-3 C -16,-14 -7,-17 0,-17 C 7,-17 16,-14 18,-3 Z" fill="#f9d67c" stroke="#6d3d14" stroke-width="1.8" />
+        <circle cx="-8" cy="-7" r="3.6" fill="#df822c" stroke="#6d3d14" stroke-width="1" />
+        <circle cx="3" cy="-10" r="4.1" fill="#ffeb9e" stroke="#8c5419" stroke-width="1" />
+        <circle cx="9.5" cy="-6" r="3.2" fill="#cf5e2d" stroke="#6d3d14" stroke-width="1" />
+        <circle cx="-1" cy="-6" r="2.8" fill="#fff4c4" />
+        <ellipse cx="-3" cy="-12.5" rx="2.7" ry="1.6" fill="#65c234" />
+        <ellipse cx="7" cy="-9" rx="2.4" ry="1.4" fill="#65c234" transform="rotate(-22 7 -9)" />
+        <ellipse cx="-11" cy="-4.5" rx="2.2" ry="1.3" fill="#65c234" />
+        <path d="M -20,-4 L 20,-4 C 19.5,8.5 11.5,14.5 0,14.5 C -11.5,14.5 -19.5,8.5 -20,-4 Z" fill="url(#bowl-brown)" stroke="#4a2511" stroke-width="2.2" stroke-linejoin="round" />
+        <ellipse cx="0" cy="-4" rx="20" ry="3.2" fill="#d98f4a" stroke="#4a2511" stroke-width="1.8" />
+        <path d="M -14,2 C -6,6.2 6,6.2 14,2" fill="none" stroke="#e5a96c" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+      </g>
+      <text x="498" y="225.5" class="ui-text" font-size="19.5">【F】使用热腾腾的料理（G切换）</text>
+    </g>
+  </g>
+</svg>

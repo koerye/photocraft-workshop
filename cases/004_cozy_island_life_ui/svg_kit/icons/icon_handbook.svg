@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66" width="66" height="66">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="book-cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8f1ff" />
+      <stop offset="52%" stop-color="#58ccf0" />
+      <stop offset="100%" stop-color="#2ea2cb" />
+    </linearGradient>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d" />
+      <stop offset="100%" stop-color="#f2a200" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(33.0, 33.0) rotate(-6)" filter="url(#soft-icon-shadow)">
+    <path d="M -27,18 L -22,-18 C -13,-22 -3,-19 0,-14 C 3,-19 13,-22 22,-18 L 27,18 C 15,14 5,16 0,21 C -5,16 -15,14 -27,18 Z" fill="#d98e46" stroke="#5a3115" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -25,14 L -20,-19 C -12,-23 -3,-20 0,-15 C 3,-20 12,-23 20,-19 L 25,14 C 14,10 4,12 0,17 C -4,12 -14,10 -25,14 Z" fill="#fff7e6" stroke="#5a3115" stroke-width="1.9" stroke-linejoin="round" />
+    <path d="M -22,10 L -18,-18 C -10,-21 -3,-18 0,-13 C 3,-18 10,-21 18,-18 L 22,10 C 12,6 4,8 0,13 C -4,8 -12,6 -22,10 Z" fill="url(#book-cover)" stroke="#1a5b7c" stroke-width="1.9" stroke-linejoin="round" />
+    <line x1="0" y1="-13" x2="0" y2="13" stroke="#1a5b7c" stroke-width="1.6" />
+    <path d="M -14,-10 L -6,-8 M 6,-8 L 14,-10 M -15,-2 L -6,0 M 6,0 L 15,-2" stroke="#d1f8ff" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+    <path d="M -6,-21 L 8,-21 L 9,2 L 1,-3.5 L -7,2 Z" fill="url(#spark-gold)" stroke="#6e3d0a" stroke-width="1.9" stroke-linejoin="round" />
+    <polygon points="1,-17 2.8,-12.5 7.4,-12.2 3.8,-9.2 5,-4.7 1,-7.2 -3,-4.7 -1.8,-9.2 -5.4,-12.2 -0.8,-12.5" fill="#fffef2" stroke="#c97d00" stroke-width="0.9" stroke-linejoin="round" />
+  </g>
+</svg>

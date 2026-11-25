@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <pattern id="sel-mosaic" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect x="0" y="0" width="12" height="24" fill="#FFD626"/>
+      <rect x="12" y="0" width="12" height="24" fill="#18C4FF"/>
+    </pattern>
+    <radialGradient id="sel-glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="68%" stop-color="#FFE4A8"/>
+      <stop offset="100%" stop-color="#F7B779"/>
+    </radialGradient>
+    <clipPath id="sel-clip"><rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="16"/></clipPath>
+  </defs>
+  <!-- Extruded golden-terracotta bottom lip -->
+  <rect x="2" y="6" width="{{w-4}}" height="{{h-8}}" rx="16" fill="#A63A12"/>
+  <!-- Turquoise-Gold Mosaic Enamel Frame -->
+  <g clip-path="url(#sel-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" fill="url(#sel-mosaic)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="4" fill="#FFF7BA" opacity="0.52"/>
+  </g>
+  <!-- Bright sunlit hero slot interior -->
+  <rect x="8" y="8" width="{{w-16}}" height="{{h-18}}" rx="11" fill="url(#sel-glow)"/>
+  <rect x="8" y="8" width="{{w-16}}" height="{{h-18}}" rx="11" fill="none" stroke="#FFF9E0" stroke-width="2" opacity="0.85"/>
+</svg>

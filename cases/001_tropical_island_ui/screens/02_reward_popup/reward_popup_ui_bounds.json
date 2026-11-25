@@ -1,0 +1,132 @@
+{
+  "canvas_width": 640,
+  "canvas_height": 448,
+  "nine_slice": {
+    "source_size": [
+      640,
+      448
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.053125,
+      0.07589286,
+      0.053125,
+      0.08928572
+    ]
+  },
+  "components": [
+    {
+      "id": "screen_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 640.0,
+      "height": 448.0,
+      "interactive": false
+    },
+    {
+      "id": "reward_dialog",
+      "kind": "panel",
+      "x": 56.0,
+      "y": 52.0,
+      "width": 528.0,
+      "height": 344.0,
+      "interactive": false
+    },
+    {
+      "id": "reward_tray",
+      "kind": "panel",
+      "x": 100.0,
+      "y": 133.0,
+      "width": 439.0,
+      "height": 156.0,
+      "interactive": false
+    },
+    {
+      "id": "reward_slots_row",
+      "kind": "row",
+      "x": 123.0,
+      "y": 154.0,
+      "width": 393.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "reward_blue_orb",
+      "kind": "icon_slot",
+      "x": 123.0,
+      "y": 154.0,
+      "width": 115.0,
+      "height": 90.0,
+      "interactive": true
+    },
+    {
+      "id": "reward_star_coin",
+      "kind": "icon_slot",
+      "x": 262.0,
+      "y": 154.0,
+      "width": 115.0,
+      "height": 90.0,
+      "interactive": true
+    },
+    {
+      "id": "reward_amethyst",
+      "kind": "icon_slot",
+      "x": 401.0,
+      "y": 154.0,
+      "width": 115.0,
+      "height": 90.0,
+      "interactive": true
+    },
+    {
+      "id": "reward_caption",
+      "kind": "label",
+      "x": 123.0,
+      "y": 256.0,
+      "width": 393.0,
+      "height": 16.0,
+      "interactive": false
+    },
+    {
+      "id": "reward_footer",
+      "kind": "row",
+      "x": 100.0,
+      "y": 306.0,
+      "width": 439.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_claim",
+      "kind": "button",
+      "x": 215.0,
+      "y": 306.0,
+      "width": 210.0,
+      "height": 52.0,
+      "interactive": true
+    }
+  ]
+}

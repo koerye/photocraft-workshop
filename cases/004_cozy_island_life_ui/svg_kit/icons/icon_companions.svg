@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" width="62" height="62">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2" />
+      <stop offset="45%" stop-color="#ff629f" />
+      <stop offset="100%" stop-color="#e03678" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(31.0, 32.0)" filter="url(#soft-icon-shadow)">
+    <path d="M 0,20 C -5,16 -23.5,3.5 -23.5,-9 C -23.5,-18.5 -16,-23.5 -8,-23.5 C -3.5,-23.5 -0.5,-21 0,-18 C 0.5,-21 3.5,-23.5 8,-23.5 C 16,-23.5 23.5,-18.5 23.5,-9 C 23.5,3.5 5,16 0,20 Z" fill="#ffffff" stroke="#5a3115" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M 0,14.5 C -4,11.5 -17.8,1.5 -17.8,-8.5 C -17.8,-14.5 -13,-18.3 -7.5,-18.3 C -3.6,-18.3 -1,-16 0,-13 C 1,-16 3.6,-18.3 7.5,-18.3 C 13,-18.3 17.8,-14.5 17.8,-8.5 C 17.8,1.5 4,11.5 0,14.5 Z" fill="url(#pink-heart)" />
+    <ellipse cx="-8" cy="-10" rx="4.4" ry="2.4" fill="#ffffff" opacity="0.75" transform="rotate(-30 -8 -10)" />
+  </g>
+</svg>

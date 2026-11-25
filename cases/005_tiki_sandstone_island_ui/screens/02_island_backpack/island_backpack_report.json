@@ -1,0 +1,50 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "bp_item_title",
+        "text": "珊瑚图腾法杖",
+        "role": "label_title",
+        "fg": "#4A1808",
+        "bg": "#FFD3A4",
+        "ratio": 10.598096,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "bp_item_desc_1",
+        "text": "蕴含热带潮汐之力的彩绘图腾杖，可驱散海雾",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_item_desc_2",
+        "text": "并提升海岛寻宝与宝箱稀有掉落率 +25%。",
+        "role": "label_caption",
+        "fg": "#5C220E",
+        "bg": "#FFD3A4",
+        "ratio": 8.937193,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_stat_lbl",
+        "text": "耐久度 92/100",
+        "role": "label_caption",
+        "fg": "#6E2810",
+        "bg": "#FFD3A4",
+        "ratio": 7.652375,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.652375,
+    "all_passed": true,
+    "warnings": []
+  }
+}

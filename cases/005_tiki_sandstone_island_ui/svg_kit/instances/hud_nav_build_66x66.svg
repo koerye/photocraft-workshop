@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66.00 66.00" width="66.00" height="66.00">
+  <defs>
+    <linearGradient id="sq-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F47D36"/>
+      <stop offset="52%" stop-color="#DE5D23"/>
+      <stop offset="100%" stop-color="#BE4016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="58.00" height="56.00" rx="13" fill="#2A0C05" opacity="0.40"/>
+  <rect x="2" y="7" width="62.00" height="57.00" rx="13" fill="#8F280E"/>
+  <rect x="2" y="2" width="62.00" height="56.00" rx="13" fill="url(#sq-face)"/>
+  <line x1="12" y1="5.2" x2="54.00" y2="5.2" stroke="#FFBC6B" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="64.00,40.92 59.50,44.88 64.00,48.84" fill="#8F280E" opacity="0.65"/>
+  <!-- Subtle inset catchlight + recessed terracotta stamped icon -->
+  <g transform="translate(0,1.7)" opacity="0.72" fill="#FB9552" stroke="#FB9552">
+    <rect x="17.82" y="16.50" width="30.36" height="11" rx="4" stroke="none"/>
+    <rect x="29.04" y="23.10" width="9.5" height="22.44" rx="3.5" stroke="none"/>
+</g>
+  <g fill="#8F2910" stroke="#8F2910">
+    <rect x="17.82" y="16.50" width="30.36" height="11" rx="4" stroke="none"/>
+    <rect x="29.04" y="23.10" width="9.5" height="22.44" rx="3.5" stroke="none"/>
+</g>
+  
+</svg>

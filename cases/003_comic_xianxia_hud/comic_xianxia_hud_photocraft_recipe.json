@@ -1,0 +1,129 @@
+{
+  "name": "comic_xianxia_hud_10layers",
+  "width": 1600,
+  "height": 900,
+  "background": "transparent",
+  "commands": [
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/01_stage_backdrop.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "01_深色舞台背景"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/02_player_hero_hud.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "02_主角头像与血蓝条"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/03_location_and_realm.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "03_地点与境界标签"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/04_cultivation_and_revive.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "04_修为与复活币"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/05_timer_and_sys_buttons.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "05_计时器与系统按钮"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/06_top_right_shortcuts.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "06_技能配置与装备入口"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/07_npc_comic_bubbles.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "07_NPC漫画对白气泡"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/08_interact_prompt.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "08_交互提示栏"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/09_controls_hint_card.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "09_按键操作提示卡"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/layers/10_xianxia_scroll_hotbar.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "10_仙侠卷轴技能栏"
+      }
+    }
+  ],
+  "save": "e:/YYeGame/Github/PhotoCraft/cases/003_comic_xianxia_hud/comic_xianxia_hud_10layers.psd"
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <defs>
+    <filter id="soft-icon-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="0.9" flood-color="#5a3115" flood-opacity="0.16" />
+    </filter>
+  </defs>
+  <g transform="translate(28.0, 28.0)" filter="url(#soft-icon-shadow)">
+    <polygon points="0,-19 21,-8.5 0,2 -21,-8.5" fill="#d9dbe3" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round" />
+    <polygon points="-21,-8.5 0,2 0,20 -21,9.5" fill="#b7bac5" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round" />
+    <polygon points="21,-8.5 0,2 0,20 21,9.5" fill="#9194a2" stroke="#484a54" stroke-width="2.1" stroke-linejoin="round" />
+    <circle cx="-4" cy="-10" r="1.2" fill="#7c808f" />
+    <circle cx="6" cy="-7" r="1" fill="#7c808f" />
+    <circle cx="-9" cy="6" r="1.3" fill="#6e7180" />
+    <circle cx="9" cy="4" r="1.2" fill="#636675" />
+    <path d="M 10,9 L 14,7" stroke="#636675" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+</svg>

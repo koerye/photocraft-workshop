@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "photocraft": {
+      "command": "<REPO_ROOT>/photocraft/target/release/photocraft-cli.exe",
+      "args": [
+        "mcp",
+        "--bridge",
+        "127.0.0.1:27878",
+        "--control-token-file",
+        "<REPO_ROOT>/.photocraft_mcp.token"
+      ],
+      "env": {
+        "PHOTOCRAFT_CASES_DIR": "<REPO_ROOT>/cases"
+      }
+    }
+  }
+}

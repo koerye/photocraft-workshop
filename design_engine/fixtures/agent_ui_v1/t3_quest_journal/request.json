@@ -1,0 +1,478 @@
+{
+  "benchmark_id": "T3",
+  "variant": "normal",
+  "task": "create_ui",
+  "product_context": "温暖手绘冒险RPG-青云游记任务手账",
+  "screen_category": "quest_journal",
+  "title": "青云游记 · 任务手账",
+  "subtitle": "旅途纪事与风物见闻",
+  "project_id": "qingyun_travel_journal",
+  "seed": 202603,
+  "viewport": {
+    "name": "default_16x10",
+    "width": 1280,
+    "height": 800,
+    "scale": 1.0,
+    "input": "keyboard_mouse",
+    "safe_area": {
+      "top": 16.0,
+      "right": 16.0,
+      "bottom": 16.0,
+      "left": 16.0
+    }
+  },
+  "viewports": [
+    {
+      "name": "default_16x10",
+      "width": 1280,
+      "height": 800,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 16.0,
+        "right": 16.0,
+        "bottom": 16.0,
+        "left": 16.0
+      }
+    },
+    {
+      "name": "alt_4x3",
+      "width": 1024,
+      "height": 768,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 16.0,
+        "right": 16.0,
+        "bottom": 16.0,
+        "left": 16.0
+      }
+    }
+  ],
+  "source_ui": null,
+  "references": [
+    {
+      "image": "e:/YYeGame/Github/PhotoCraft/benchmarks/agent_ui_v1/references/ref_t3_warm_handpainted.png",
+      "role": "style",
+      "weight": 1.0,
+      "note": "温暖手绘羊皮纸手账参考：象牙水彩纸面、陶土棕手绘细分隔线、橄榄叶植物点缀、琥珀/朱红火漆完成印章、长文本书卷排版层级"
+    }
+  ],
+  "requirements": [
+    "清晰区分进行中任务与已完成归档任务状态（橄榄绿勾/火漆印记与柔和弱化排版）",
+    "长段中文剧情叙事有舒适行高、留白与明确标题/副标题/正文/阶段里程碑层级",
+    "保留阶段进度、奖励徽章与追踪/领取主次按钮，禁止使用粗黑漫画框或冷硬赛博线条"
+  ],
+  "forbidden": [
+    "删减剧情正文或阶段里程碑",
+    "使用高饱和霓虹或粗黑漫画描边",
+    "混淆进行中与已完成状态"
+  ],
+  "output": [
+    "preview_png",
+    "ui_tree_json",
+    "layered_assets",
+    "qa_report"
+  ],
+  "content_items": [
+    {
+      "id": "filter_all",
+      "semantic_role": "category_tab",
+      "content": "全部 12",
+      "data_binding": "journal.filters.all",
+      "required": true,
+      "importance": 0.62,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "filters",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "filter_active",
+      "semantic_role": "category_tab",
+      "content": "进行中 4",
+      "data_binding": "journal.filters.active",
+      "required": true,
+      "importance": 0.65,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "filters",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "filter_done",
+      "semantic_role": "category_tab",
+      "content": "已完成 8",
+      "data_binding": "journal.filters.completed",
+      "required": true,
+      "importance": 0.6,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "filters",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "quest_01",
+      "semantic_role": "quest_item",
+      "content": "雾林古碑的回响 · 主线 · 进度 2/3",
+      "data_binding": "quests.q01",
+      "required": true,
+      "importance": 0.92,
+      "frequency": "medium",
+      "state": "selected",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "quest_list",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "title": "雾林古碑的回响",
+        "tag": "主线",
+        "progress": 0.67,
+        "progress_text": "2/3",
+        "status": "in_progress"
+      }
+    },
+    {
+      "id": "quest_02",
+      "semantic_role": "quest_item",
+      "content": "采撷晨露青叶草 · 采风 · 2/5 株",
+      "data_binding": "quests.q02",
+      "required": true,
+      "importance": 0.76,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "quest_list",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "title": "采撷晨露青叶草",
+        "tag": "采风",
+        "progress": 0.4,
+        "progress_text": "2/5 株",
+        "status": "in_progress"
+      }
+    },
+    {
+      "id": "quest_03",
+      "semantic_role": "quest_item",
+      "content": "茶肆听书 · 旧城秘闻 · 已归档",
+      "data_binding": "quests.q03",
+      "required": true,
+      "importance": 0.58,
+      "frequency": "medium",
+      "state": "completed",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "quest_list",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "title": "茶肆听书 · 旧城秘闻",
+        "tag": "已归档",
+        "progress": 1.0,
+        "status": "completed",
+        "wax_seal": "印"
+      }
+    },
+    {
+      "id": "quest_04",
+      "semantic_role": "quest_item",
+      "content": "修补渡口木桥石阶 · 已归档",
+      "data_binding": "quests.q04",
+      "required": true,
+      "importance": 0.54,
+      "frequency": "medium",
+      "state": "completed",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "quest_list",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "title": "修补渡口木桥石阶",
+        "tag": "已归档",
+        "progress": 1.0,
+        "status": "completed",
+        "wax_seal": "完"
+      }
+    },
+    {
+      "id": "detail_chapter_title",
+      "semantic_role": "quest_detail",
+      "content": "雾林古碑的回响",
+      "data_binding": "selected_quest.title",
+      "required": true,
+      "importance": 0.95,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "quest_detail",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "subtitle": "青云山麓 · 第三日晴 | 主线委托 · 进行中"
+      }
+    },
+    {
+      "id": "detail_narrative",
+      "semantic_role": "quest_narrative",
+      "content": "晨雾未散之际，山径尽头的苔藓石碑隐约显出古老刻痕。据镇中老画师所言，碑文记载着百年前仙霞剑客留下的游历手记。若能集齐三处残拓，便可拼出秘境旧图。",
+      "data_binding": "selected_quest.narrative",
+      "required": true,
+      "importance": 0.86,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "quest_detail",
+      "minimum_size": [
+        360.0,
+        96.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "milestone_1",
+      "semantic_role": "quest_milestone",
+      "content": "向青云镇画师借取宣纸与松烟墨",
+      "data_binding": "selected_quest.milestones[0]",
+      "required": true,
+      "importance": 0.72,
+      "frequency": "medium",
+      "state": "completed",
+      "interactions": [],
+      "preferred_group": "milestones",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "milestone_2",
+      "semantic_role": "quest_milestone",
+      "content": "清理古碑表面青苔并辨识前段铭文",
+      "data_binding": "selected_quest.milestones[1]",
+      "required": true,
+      "importance": 0.72,
+      "frequency": "medium",
+      "state": "completed",
+      "interactions": [],
+      "preferred_group": "milestones",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "milestone_3",
+      "semantic_role": "quest_milestone",
+      "content": "寻访山腰旧亭，补拓最后一段残文 (0/1)",
+      "data_binding": "selected_quest.milestones[2]",
+      "required": true,
+      "importance": 0.84,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [],
+      "preferred_group": "milestones",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "progress_summary",
+      "semantic_role": "vital_meter",
+      "content": "章节完成度 2 / 3 (67%)",
+      "data_binding": "selected_quest.progress",
+      "required": true,
+      "importance": 0.75,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "milestones",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "value": 0.67,
+        "fill_style": "accent"
+      }
+    },
+    {
+      "id": "reward_1",
+      "semantic_role": "reward_badge",
+      "content": "琥珀灵钱 ×120",
+      "data_binding": "selected_quest.rewards[0]",
+      "required": true,
+      "importance": 0.68,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "rewards",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "rarity": "rare"
+      }
+    },
+    {
+      "id": "reward_2",
+      "semantic_role": "reward_badge",
+      "content": "青叶药札 ×3",
+      "data_binding": "selected_quest.rewards[1]",
+      "required": true,
+      "importance": 0.68,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "rewards",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "id": "reward_3",
+      "semantic_role": "reward_badge",
+      "content": "古碑残拓 ×1",
+      "data_binding": "selected_quest.rewards[2]",
+      "required": true,
+      "importance": 0.74,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "rewards",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "rarity": "epic"
+      }
+    },
+    {
+      "id": "action_pause_track",
+      "semantic_role": "secondary_action",
+      "content": "暂缓追踪",
+      "data_binding": "actions.untrack_quest",
+      "required": true,
+      "importance": 0.58,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "footer_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "secondary"
+      }
+    },
+    {
+      "id": "action_track_claim",
+      "semantic_role": "primary_action",
+      "content": "继续追踪 / 领取赏鉴",
+      "data_binding": "actions.track_or_claim",
+      "required": true,
+      "importance": 0.94,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "footer_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "primary"
+      }
+    }
+  ]
+}

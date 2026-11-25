@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182.00 48.00" width="182.00" height="48.00">
+  <defs>
+    <linearGradient id="pill-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D95D26"/>
+      <stop offset="55%" stop-color="#B94118"/>
+      <stop offset="100%" stop-color="#9A2E11"/>
+    </linearGradient>
+    <linearGradient id="pill-plus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3FE0FF"/>
+      <stop offset="100%" stop-color="#0789DF"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="10" width="162.00" height="36.00" rx="18" fill="#1F0B06" opacity="0.40"/>
+  <rect x="16" y="8" width="164.00" height="36.00" rx="18" fill="#7C210B"/>
+  <rect x="16" y="4" width="164.00" height="36.00" rx="18" fill="url(#pill-body)"/>
+  <!-- Inner recessed dark mahogany value trough -->
+  <rect x="24" y="9" width="126.00" height="26.00" rx="13" fill="#7D230E" opacity="0.72"/>
+  <line x1="32" y1="6.5" x2="150.00" y2="6.5" stroke="#FFA857" stroke-width="2.2" stroke-linecap="round" opacity="0.76"/>
+  <!-- Glossy turquoise + add button on right end -->
+  <circle cx="163.00" cy="23.04" r="13" fill="#04599E"/>
+  <circle cx="163.00" cy="21.12" r="12.5" fill="url(#pill-plus)"/>
+  <path d="M 158.00,21.12 L 168.00,21.12 M 163.00,15.84 L 163.00,26.40"
+        stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="92.0" y="24.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="18.0" font-weight="700" letter-spacing="0.4" fill="#5E1907" stroke="#5E1907" stroke-width="1.9" stroke-linejoin="round" paint-order="stroke fill">360</text>
+  <text x="92.0" y="22.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="18.0" font-weight="700" letter-spacing="0.4" fill="#FFFDF5" stroke="#5E1907" stroke-width="1.0" stroke-linejoin="round" paint-order="stroke fill">360</text>
+</svg>

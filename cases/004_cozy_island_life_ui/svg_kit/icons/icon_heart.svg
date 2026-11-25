@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <defs>
+    <linearGradient id="pink-heart" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#ffb0d2" />
+      <stop offset="45%" stop-color="#ff629f" />
+      <stop offset="100%" stop-color="#e03678" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(22.0, 23.0)">
+    <path d="M 0,13.5 C -3.5,10.5 -15.5,1.5 -15.5,-6.5 C -15.5,-12.5 -11,-16 -6.2,-16 C -3,-16 -0.8,-14 0,-11.5 C 0.8,-14 3,-16 6.2,-16 C 11,-16 15.5,-12.5 15.5,-6.5 C 15.5,1.5 3.5,10.5 0,13.5 Z" fill="url(#pink-heart)" stroke="#8c1e4a" stroke-width="1.9" stroke-linejoin="round" />
+    <ellipse cx="-6.5" cy="-8" rx="3.4" ry="2" fill="#ffffff" opacity="0.78" transform="rotate(-28 -6.5 -8)" />
+  </g>
+</svg>

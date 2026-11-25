@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256.00 62.00" width="256.00" height="62.00">
+  <defs>
+    <linearGradient id="cta-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F77F34"/>
+      <stop offset="45%" stop-color="#E25A20"/>
+      <stop offset="100%" stop-color="#C43D14"/>
+    </linearGradient>
+    <linearGradient id="cta-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E2D10"/>
+      <stop offset="100%" stop-color="#761C09"/>
+    </linearGradient>
+    <clipPath id="cta-clip">
+      <path d="
+        M 15,3
+        L 241.00,3
+        Q 253.00,3 253.00,15
+        L 253.00,44.00
+        Q 253.00,53.00 241.00,53.00
+        L 66.56,53.00 L 60.16,48.50 L 53.76,53.00
+        L 15,53.00
+        Q 3,53.00 3,44.00
+        L 3,15
+        Q 3,3 15,3 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="5" y="11" width="246.00" height="51.00" rx="14" fill="#3B1106" opacity="0.36"/>
+  <rect x="3" y="9" width="250.00" height="51.00" rx="14" fill="url(#cta-lip)"/>
+  <g clip-path="url(#cta-clip)">
+    <rect x="3" y="3" width="250.00" height="50.00" fill="url(#cta-face)"/>
+    <!-- Glossy sunlit golden-amber top bevel -->
+    <rect x="8" y="4.5" width="240.00" height="5.5" rx="3" fill="#FFC168" opacity="0.72"/>
+    <ellipse cx="128.00" cy="22.32" rx="92.16" ry="14.88" fill="#FFA252" opacity="0.28"/>
+    <!-- Carved right stone chip -->
+    <polygon points="253.00,22.32 247.50,26.04 253.00,29.76" fill="#8A250D" opacity="0.65"/>
+    <path d="M 16,45.00 L 23,40.00" stroke="#8A250D" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <text x="128.0" y="29.8" text-anchor="middle" dominant-baseline="central" font-family="STHupo, Microsoft YaHei" font-size="25.5" font-weight="700" letter-spacing="2.5" fill="#751E0A" stroke="#751E0A" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill">立即领取</text>
+  <text x="128.0" y="27.0" text-anchor="middle" dominant-baseline="central" font-family="STHupo, Microsoft YaHei" font-size="25.5" font-weight="700" letter-spacing="2.5" fill="#FFFDF7" stroke="#751E0A" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke fill">立即领取</text>
+</svg>

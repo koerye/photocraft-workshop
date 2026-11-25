@@ -1,0 +1,179 @@
+{
+  "canvas_width": 640,
+  "canvas_height": 448,
+  "backdrop_color": "#E4D7BE",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "screen_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 52.0,
+        "right": 56.0,
+        "bottom": 52.0,
+        "left": 56.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "reward_dialog",
+        "title": "恭喜获得",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": false,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 10.0,
+            "right": 28.0,
+            "bottom": 22.0,
+            "left": 28.0
+          },
+          "gap": 16.0,
+          "align": "stretch",
+          "justify": "space_between"
+        },
+        "children": [
+          {
+            "type": "panel",
+            "id": "reward_tray",
+            "title": null,
+            "panel_style": "section_card",
+            "nine_slice": false,
+            "close_button": false,
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 16.0,
+                "right": 18.0,
+                "bottom": 12.0,
+                "left": 18.0
+              },
+              "gap": 12.0,
+              "align": "center",
+              "justify": "center"
+            },
+            "children": [
+              {
+                "type": "row",
+                "id": "reward_slots_row",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 134.0
+                  },
+                  "gap": 24.0,
+                  "align": "center",
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "icon_slot",
+                    "id": "reward_blue_orb",
+                    "rarity": "rare",
+                    "badge": "x300",
+                    "emblem": "crystal",
+                    "label": "碧海晶珠",
+                    "stamp_key": "blue_orb",
+                    "layout": {
+                      "width": {
+                        "fixed": 116.0
+                      },
+                      "height": {
+                        "fixed": 128.0
+                      }
+                    }
+                  },
+                  {
+                    "type": "icon_slot",
+                    "id": "reward_star_coin",
+                    "rarity": "legendary",
+                    "badge": "x5000",
+                    "emblem": "star",
+                    "label": "星芒金币",
+                    "stamp_key": "star_coin",
+                    "layout": {
+                      "width": {
+                        "fixed": 116.0
+                      },
+                      "height": {
+                        "fixed": 128.0
+                      }
+                    }
+                  },
+                  {
+                    "type": "icon_slot",
+                    "id": "reward_amethyst",
+                    "rarity": "epic",
+                    "badge": "x10",
+                    "emblem": "crystal",
+                    "label": "秘境紫晶",
+                    "stamp_key": "amethyst",
+                    "layout": {
+                      "width": {
+                        "fixed": 116.0
+                      },
+                      "height": {
+                        "fixed": 128.0
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "id": "reward_caption",
+                "text": "海岛寻宝满载而归，点击领取即可存入行囊。",
+                "role": "caption",
+                "align": "center",
+                "color_override": null,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 24.0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "reward_footer",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 52.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "center"
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "btn_claim",
+                "label": "领取",
+                "variant": "primary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 210.0
+                  },
+                  "height": "fill"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="recessed-wood-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5DFB9"/>
+      <stop offset="48%" stop-color="#F0D5A8"/>
+      <stop offset="100%" stop-color="#E6C38E"/>
+    </linearGradient>
+    <linearGradient id="recessed-top-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A5628" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8A5628" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="recessed-plank-grain" width="360" height="192" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="360" height="64" fill="#F8E4C0" opacity="0.28"/>
+      <rect x="0" y="64" width="360" height="64" fill="#EBC99D" opacity="0.22"/>
+      <rect x="0" y="128" width="360" height="64" fill="#F4DBB2" opacity="0.25"/>
+      <line x1="0" y1="63.5" x2="360" y2="63.5" stroke="#B27C46" stroke-width="1.2" opacity="0.28"/>
+      <line x1="0" y1="65" x2="360" y2="65" stroke="#FFF6E2" stroke-width="1.1" opacity="0.45"/>
+      <line x1="0" y1="127.5" x2="360" y2="127.5" stroke="#B27C46" stroke-width="1.2" opacity="0.28"/>
+      <line x1="0" y1="129" x2="360" y2="129" stroke="#FFF6E2" stroke-width="1.1" opacity="0.45"/>
+      <line x1="0" y1="191.5" x2="360" y2="191.5" stroke="#B27C46" stroke-width="1.2" opacity="0.28"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,15 C 85,11 175,20 270,14 C 315,12 340,15 360,15" stroke="#A66D37" stroke-width="1.7" opacity="0.22"/>
+        <path d="M 0,34 C 75,39 165,28 250,35 C 305,39 335,34 360,34" stroke="#9A612E" stroke-width="2.0" opacity="0.19"/>
+        <path d="M 0,50 C 95,46 195,55 300,49 C 330,48 348,50 360,50" stroke="#B27942" stroke-width="1.5" opacity="0.20"/>
+        <path d="M 0,80 C 90,85 185,75 280,81 C 325,84 345,80 360,80" stroke="#9F6632" stroke-width="1.8" opacity="0.22"/>
+        <path d="M 0,99 C 80,94 170,104 265,98 C 318,95 342,99 360,99" stroke="#945B29" stroke-width="2.0" opacity="0.19"/>
+        <path d="M 0,115 C 110,119 220,110 360,115" stroke="#FFF4DC" stroke-width="1.4" opacity="0.34"/>
+        <path d="M 0,145 C 100,141 200,150 305,144 C 335,142 350,145 360,145" stroke="#A46B36" stroke-width="1.7" opacity="0.22"/>
+        <path d="M 0,165 C 85,170 180,159 275,166 C 322,169 345,165 360,165" stroke="#965D2B" stroke-width="2.0" opacity="0.19"/>
+      </g>
+    </pattern>
+    <clipPath id="recessed-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16" ry="16"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#recessed-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#recessed-wood-base)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#recessed-plank-grain)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="14" fill="url(#recessed-top-shadow)"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16" ry="16" fill="none" stroke="#BD8852" stroke-width="2.0"/>
+  <line x1="22" y1="{{h-3}}" x2="{{w-22}}" y2="{{h-3}}" stroke="#FFF9EA" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+  <g fill="#A8703C" stroke="#7A4C22" stroke-width="0.9" opacity="0.62">
+    <circle cx="12" cy="12" r="2.3"/><circle cx="{{w-12}}" cy="12" r="2.3"/>
+    <circle cx="12" cy="{{h-12}}" r="2.3"/><circle cx="{{w-12}}" cy="{{h-12}}" r="2.3"/>
+  </g>
+</svg>

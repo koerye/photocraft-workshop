@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 49" width="65" height="49">
+  <defs>
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbf2" />
+      <stop offset="18%" stop-color="#fef1dd" />
+      <stop offset="78%" stop-color="#fae5c6" />
+      <stop offset="100%" stop-color="#e8c79a" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-91.0, -239.0)">
+    <g id="quest-collapse">
+      <path d="M 96,244 L 151,244 L 151,263 C 151,275 140,283 123.5,283 C 107,283 96,275 96,263 Z" fill="url(#cream-panel)" stroke="#5a3115" stroke-width="2.7" stroke-linejoin="round" />
+      <path d="M 114.5,261.5 L 123.5,270 L 132.5,261.5" fill="none" stroke="#4a2511" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

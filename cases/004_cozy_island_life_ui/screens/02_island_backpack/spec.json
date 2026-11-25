@@ -1,0 +1,833 @@
+{
+  "canvas_width": 1120,
+  "canvas_height": 720,
+  "backdrop_color": "#33241A",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "bp_outer_margin",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 46.0,
+        "right": 62.0,
+        "bottom": 42.0,
+        "left": 62.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "bp_main_frame",
+        "title": "海岛背包 · 建造仓库",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 16.0,
+            "right": 22.0,
+            "bottom": 18.0,
+            "left": 22.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "bp_top_bar",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 40.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 10.0,
+              "align": "center",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "tab_bar",
+                "id": "bp_tabs",
+                "tabs": [
+                  "全部物品",
+                  "建造素材",
+                  "料理食材",
+                  "庭院家具"
+                ],
+                "active_index": 1,
+                "notification_dots": [
+                  1
+                ],
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 38.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.6,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "badge",
+                "id": "bp_shells",
+                "text": "贝壳 12,480",
+                "accent": "#FFE59E",
+                "layout": {
+                  "width": {
+                    "fixed": 126.0
+                  },
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "badge",
+                "id": "bp_dew",
+                "text": "海露 360",
+                "accent": "#B9F1FF",
+                "layout": {
+                  "width": {
+                    "fixed": 106.0
+                  },
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "badge",
+                "id": "bp_cap",
+                "text": "容量 9/36",
+                "accent": "#FFD9CB",
+                "layout": {
+                  "width": {
+                    "fixed": 104.0
+                  },
+                  "height": {
+                    "fixed": 34.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "bp_split",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 16.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "panel",
+                "id": "bp_grid_card",
+                "title": null,
+                "panel_style": "recessed",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "padding": {
+                    "top": 12.0,
+                    "right": 12.0,
+                    "bottom": 12.0,
+                    "left": 12.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.6,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "grid",
+                    "id": "bp_items_grid",
+                    "columns": 3,
+                    "layout": {
+                      "width": "fill",
+                      "height": "fill",
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 12.0,
+                      "align": "stretch",
+                      "justify": "center",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i1",
+                        "rarity": "legendary",
+                        "badge": "×12",
+                        "emblem": "star",
+                        "label": "海岛种子袋",
+                        "stamp_key": "item_seed_sack",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i2",
+                        "rarity": "common",
+                        "badge": "×48",
+                        "emblem": "ore",
+                        "label": "海岛圆石",
+                        "stamp_key": "item_pebbles",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i3",
+                        "rarity": "epic",
+                        "badge": "×35",
+                        "emblem": "staff",
+                        "label": "松木原木",
+                        "stamp_key": "item_logs",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i4",
+                        "rarity": "rare",
+                        "badge": "×8",
+                        "emblem": "elixir_gourd",
+                        "label": "海岛鲜奶",
+                        "stamp_key": "item_milk",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i5",
+                        "rarity": "rare",
+                        "badge": "×24",
+                        "emblem": "scroll",
+                        "label": "橡木木板",
+                        "stamp_key": "item_plank",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i6",
+                        "rarity": "common",
+                        "badge": "×18",
+                        "emblem": "ore",
+                        "label": "灰石砖块",
+                        "stamp_key": "item_stone_block",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i7",
+                        "rarity": "rare",
+                        "badge": "×6",
+                        "emblem": "armor",
+                        "label": "转角木构件",
+                        "stamp_key": "item_corner_wood",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i8",
+                        "rarity": "rare",
+                        "badge": "×2",
+                        "emblem": "boot",
+                        "label": "手造木梯",
+                        "stamp_key": "item_ladder",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "bp_i9",
+                        "rarity": "epic",
+                        "badge": "×4",
+                        "emblem": "crystal",
+                        "label": "海景木窗",
+                        "stamp_key": "item_window",
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        },
+                        "frame_style": "clean_cozy"
+                      }
+                    ]
+                  }
+                ],
+                "skin": {
+                  "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_recessed_card.svg"
+                }
+              },
+              {
+                "type": "panel",
+                "id": "bp_inspector",
+                "title": null,
+                "panel_style": "section_card",
+                "layout": {
+                  "width": {
+                    "fixed": 344.0
+                  },
+                  "height": "fill",
+                  "padding": {
+                    "top": 12.0,
+                    "right": 14.0,
+                    "bottom": 12.0,
+                    "left": 14.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                },
+                "children": [
+                  {
+                    "type": "hero_stage",
+                    "id": "bp_hero_item",
+                    "title": "松木原木",
+                    "subtitle": "晴日海岸伐木采得 · 精选木材",
+                    "level_badge": "建造素材",
+                    "stars": 4,
+                    "max_stars": 5,
+                    "emblem": "staff",
+                    "power_text": "库存：35 根",
+                    "stamp_key": "item_logs",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 206.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "bp_div_1",
+                    "title": "物品属性",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "bp_stats_box",
+                    "title": null,
+                    "panel_style": "hairline",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 54.0
+                      },
+                      "padding": {
+                        "top": 6.0,
+                        "right": 10.0,
+                        "bottom": 6.0,
+                        "left": 10.0
+                      },
+                      "gap": 3.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "bp_s1",
+                        "text": "耐久品质：优质  |  单价：18 贝壳",
+                        "role": "body",
+                        "align": "left",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 20.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      },
+                      {
+                        "type": "label",
+                        "id": "bp_s2",
+                        "text": "可合成：橡木木板、庭院木桌、手造木梯",
+                        "role": "caption",
+                        "align": "left",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 18.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "divider",
+                    "id": "bp_div_2",
+                    "title": "海岛手记",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 20.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "label",
+                    "id": "bp_desc_1",
+                    "text": "带着淡淡海风松香的温润原木，是木工台手作",
+                    "role": "body",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 21.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  },
+                  {
+                    "type": "label",
+                    "id": "bp_desc_2",
+                    "text": "与阳光庭院家具搭建最常用的基础建材。",
+                    "role": "body",
+                    "align": "left",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 21.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0
+                    }
+                  }
+                ],
+                "skin": {
+                  "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/wood_section_card.svg"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "bp_footer",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 46.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 12.0,
+              "align": "center",
+              "justify": "end",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "bp_btn_sort",
+                "label": "一键整理",
+                "variant": "ghost",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 140.0
+                  },
+                  "height": {
+                    "fixed": 42.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "button",
+                "id": "bp_btn_sell",
+                "label": "出售 (+180 贝壳)",
+                "variant": "secondary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 184.0
+                  },
+                  "height": {
+                    "fixed": 42.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "button",
+                "id": "bp_btn_equip",
+                "label": "放入快捷栏",
+                "variant": "primary",
+                "state": "normal",
+                "layout": {
+                  "width": {
+                    "fixed": 184.0
+                  },
+                  "height": {
+                    "fixed": 44.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "skin": {
+          "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/svg_kit/skins/cream_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

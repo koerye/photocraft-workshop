@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 55" width="439" height="55">
+  <defs>
+    <linearGradient id="ocean-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdfbff" />
+      <stop offset="26%" stop-color="#6ee5f2" />
+      <stop offset="68%" stop-color="#1cb7ce" />
+      <stop offset="100%" stop-color="#0b87a0" />
+    </linearGradient>
+    <linearGradient id="ocean-foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cffcff" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-20.0, -73.0)">
+    <g id="tl-ocean-wave">
+      <path d="M 52,96 C 38,91 32,79 44,78 C 51,78 52,86 47,89 C 38,82 24,90 26,104 C 28,118 45,123 68,123 C 85,123 97,121 114,121 C 140,121 158,115 182,114 L 422,114 C 441,114 453,106 454,95 L 446,96 C 439,102 428,104 415,104 L 150,104 C 120,108 84,110 52,96 Z" fill="url(#ocean-grad)" stroke="#0b5c6d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 32,101 C 34,91 44,89 49,95 C 57,106 76,112 108,112 C 136,112 154,108 178,108 L 419,108 C 433,108 442,105 446,100" fill="none" stroke="url(#ocean-foam)" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
+      <path d="M 35,109 C 43,116 58,118 76,117" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+    </g>
+  </g>
+</svg>

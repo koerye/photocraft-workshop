@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158.00 38.00" width="158.00" height="38.00">
+  <defs>
+    <linearGradient id="gd-pill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE24D"/>
+      <stop offset="55%" stop-color="#F5A114"/>
+      <stop offset="100%" stop-color="#CE650A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="154.00" height="32.00" rx="11" fill="#8C280E"/>
+  <rect x="2" y="2" width="154.00" height="31.00" rx="11" fill="url(#gd-pill)"/>
+  <line x1="10" y1="5" x2="148.00" y2="5" stroke="#FFF7BE" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+  <text x="79.0" y="19.2" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Impact, Microsoft YaHei" font-size="21.0" font-weight="700" letter-spacing="0.6" fill="#7A200B" stroke="#7A200B" stroke-width="2.3" stroke-linejoin="round" paint-order="stroke fill">18,650</text>
+  <text x="79.0" y="17.0" text-anchor="middle" dominant-baseline="central" font-family="Arial Black, Impact, Microsoft YaHei" font-size="21.0" font-weight="700" letter-spacing="0.6" fill="#FFFDF7" stroke="#7A200B" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke fill">18,650</text>
+</svg>

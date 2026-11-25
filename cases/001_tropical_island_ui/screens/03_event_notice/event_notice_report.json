@@ -1,0 +1,240 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "event_notice_dialog",
+        "text": "活动公告",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#BA4424",
+        "ratio": 5.233469,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ev_island_festival",
+        "text": "海岛狂欢节",
+        "role": "list_title",
+        "fg": "#4A2E1A",
+        "bg": "#F8E6B8",
+        "ratio": 10.019638,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_island_festival",
+        "text": "限时兑换稀有道具",
+        "role": "list_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F8E6B8",
+        "ratio": 6.276449,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_island_festival",
+        "text": "活动",
+        "role": "list_badge",
+        "fg": "#FFFDF5",
+        "bg": "#7F2F1C",
+        "ratio": 8.866115,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_adventurer_rally",
+        "text": "冒险家集结",
+        "role": "list_title",
+        "fg": "#4A2E1A",
+        "bg": "#F1E0C2",
+        "ratio": 9.535968,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_adventurer_rally",
+        "text": "组队探索双倍积分",
+        "role": "list_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F1E0C2",
+        "ratio": 5.973471,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_adventurer_rally",
+        "text": "组队",
+        "role": "list_badge",
+        "fg": "#FFFDF5",
+        "bg": "#236AA8",
+        "ratio": 5.5753875,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_recharge_rebate",
+        "text": "限时充值返利",
+        "role": "list_title",
+        "fg": "#4A2E1A",
+        "bg": "#F1E0C2",
+        "ratio": 9.535968,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_recharge_rebate",
+        "text": "累充赠限定晶珠礼",
+        "role": "list_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F1E0C2",
+        "ratio": 5.973471,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_recharge_rebate",
+        "text": "返利",
+        "role": "list_badge",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_mystery_treasure",
+        "text": "神秘宝藏来袭",
+        "role": "list_title",
+        "fg": "#4A2E1A",
+        "bg": "#F1E0C2",
+        "ratio": 9.535968,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_mystery_treasure",
+        "text": "沉船秘宝限时开启",
+        "role": "list_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F1E0C2",
+        "ratio": 5.973471,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ev_mystery_treasure",
+        "text": "新",
+        "role": "list_badge",
+        "fg": "#FFFDF5",
+        "bg": "#225831",
+        "ratio": 8.2211,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "island_festival_stage",
+        "text": "海岛狂欢节",
+        "role": "hero_title",
+        "fg": "#4A2E1A",
+        "bg": "#F8E7BF",
+        "ratio": 10.1208935,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "island_festival_stage",
+        "text": "椰风碧海嘉年华 · 赢取限定珍稀奖励",
+        "role": "hero_subtitle",
+        "fg": "#6E4B2E",
+        "bg": "#F8E7BF",
+        "ratio": 6.339877,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "island_festival_stage",
+        "text": "热门活动",
+        "role": "hero_level",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "island_festival_stage",
+        "text": "狂欢币兑换开启",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#5D3A24EC",
+        "ratio": 9.837481,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "event_desc_div",
+        "text": "活动说明",
+        "role": "divider_title",
+        "fg": "#4A2E1A",
+        "bg": "#EFD9A7",
+        "ratio": 8.930072,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "event_desc_text",
+        "text": "活动期间，参与各项玩法可获得「狂欢币」，兑换稀有道具和丰厚奖励！",
+        "role": "label_body",
+        "fg": "#4A2E1A",
+        "bg": "#FFF4D9",
+        "ratio": 11.311458,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "event_countdown",
+        "text": "活动时间：06.01 00:00 - 06.15 23:59",
+        "role": "label_caption",
+        "fg": "#6E4B2E",
+        "bg": "#FFF4D9",
+        "ratio": 7.085664,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "event_days_badge",
+        "text": "限时 15 天",
+        "role": "badge",
+        "fg": "#FFFDF5",
+        "bg": "#236AA8",
+        "ratio": 5.5753875,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_event_rules",
+        "text": "玩法说明",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#EDDAB8",
+        "ratio": 9.029263,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_go_festival",
+        "text": "前往狂欢",
+        "role": "button",
+        "fg": "#4A2E1A",
+        "bg": "#F5BC38",
+        "ratio": 7.1501017,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.233469,
+    "all_passed": true,
+    "warnings": []
+  }
+}

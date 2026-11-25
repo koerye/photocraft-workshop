@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="tab-act" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F27632"/>
+      <stop offset="55%" stop-color="#D75420"/>
+      <stop offset="100%" stop-color="#B83B14"/>
+    </linearGradient>
+    <clipPath id="tab-clip"><rect x="2" y="2" width="{{w-4}}" height="{{h-8}}" rx="11"/></clipPath>
+  </defs>
+  <rect x="2" y="6" width="{{w-4}}" height="{{h-8}}" rx="11" fill="#8C260E"/>
+  <g clip-path="url(#tab-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-8}}" fill="url(#tab-act)"/>
+    <!-- Signature turquoise enamel cap bar -->
+    <rect x="2" y="2" width="{{w-4}}" height="6.5" fill="#1BC5FF"/>
+    <rect x="12" y="3" width="{{w-24}}" height="2.2" rx="1" fill="#AEF5FF" opacity="0.78"/>
+  </g>
+</svg>

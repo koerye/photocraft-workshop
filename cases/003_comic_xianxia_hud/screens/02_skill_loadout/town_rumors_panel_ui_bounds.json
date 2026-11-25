@@ -1,0 +1,132 @@
+{
+  "canvas_width": 980,
+  "canvas_height": 680,
+  "nine_slice": {
+    "source_size": [
+      980,
+      680
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.03469388,
+      0.05,
+      0.03469388,
+      0.05882353
+    ]
+  },
+  "components": [
+    {
+      "id": "npc_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 980.0,
+      "height": 680.0,
+      "interactive": false
+    },
+    {
+      "id": "npc_rumor_panel",
+      "kind": "panel",
+      "x": 52.0,
+      "y": 46.0,
+      "width": 876.0,
+      "height": 588.0,
+      "interactive": false
+    },
+    {
+      "id": "town_tabs",
+      "kind": "tab_bar",
+      "x": 95.0,
+      "y": 132.0,
+      "width": 790.0,
+      "height": 42.0,
+      "interactive": true
+    },
+    {
+      "id": "rumor_list_card",
+      "kind": "panel",
+      "x": 95.0,
+      "y": 188.0,
+      "width": 790.0,
+      "height": 345.0,
+      "interactive": false
+    },
+    {
+      "id": "rumor_piaoxia",
+      "kind": "list_item",
+      "x": 116.0,
+      "y": 207.0,
+      "width": 748.0,
+      "height": 94.0,
+      "interactive": true
+    },
+    {
+      "id": "rumor_hair",
+      "kind": "list_item",
+      "x": 116.0,
+      "y": 313.0,
+      "width": 748.0,
+      "height": 94.0,
+      "interactive": true
+    },
+    {
+      "id": "rumor_xiaren",
+      "kind": "list_item",
+      "x": 116.0,
+      "y": 420.0,
+      "width": 748.0,
+      "height": 94.0,
+      "interactive": true
+    },
+    {
+      "id": "rumor_footer",
+      "kind": "row",
+      "x": 95.0,
+      "y": 547.0,
+      "width": 790.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "revive_footer_badge",
+      "kind": "badge",
+      "x": 95.0,
+      "y": 552.0,
+      "width": 260.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_talk_xiaren",
+      "kind": "button",
+      "x": 697.0,
+      "y": 549.0,
+      "width": 188.0,
+      "height": 44.0,
+      "interactive": true
+    }
+  ]
+}

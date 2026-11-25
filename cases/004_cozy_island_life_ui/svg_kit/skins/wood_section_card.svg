@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sec-wood-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="55%" stop-color="#FCF2DF"/>
+      <stop offset="100%" stop-color="#F5E1BE"/>
+    </linearGradient>
+    <pattern id="sec-birch-grain" width="320" height="128" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="63.5" x2="320" y2="63.5" stroke="#CCA06E" stroke-width="1.0" opacity="0.20"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,18 C 80,14 165,23 255,17 C 290,15 308,18 320,18" stroke="#BC8752" stroke-width="1.5" opacity="0.16"/>
+        <path d="M 0,42 C 95,46 190,37 285,43 C 304,44 314,42 320,42" stroke="#B27C48" stroke-width="1.7" opacity="0.14"/>
+        <path d="M 0,82 C 85,86 175,77 265,83 C 296,85 310,82 320,82" stroke="#BC8752" stroke-width="1.5" opacity="0.16"/>
+        <path d="M 0,108 C 100,104 205,113 300,107 C 312,106 317,108 320,108" stroke="#B07A46" stroke-width="1.7" opacity="0.14"/>
+        <path d="M 0,29 C 120,25 220,33 320,29" stroke="#FFFFFF" stroke-width="1.4" opacity="0.45"/>
+        <path d="M 0,94 C 120,90 230,98 320,94" stroke="#FFFFFF" stroke-width="1.4" opacity="0.42"/>
+      </g>
+    </pattern>
+    <clipPath id="sec-clip">
+      <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3}}" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sec-clip)">
+    <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3}}" fill="url(#sec-wood-base)"/>
+    <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3}}" fill="url(#sec-birch-grain)"/>
+  </g>
+  <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3}}" rx="14" ry="14" fill="none" stroke="#CFA16C" stroke-width="1.7"/>
+  <line x1="20" y1="3.8" x2="{{w-20}}" y2="3.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/>
+</svg>

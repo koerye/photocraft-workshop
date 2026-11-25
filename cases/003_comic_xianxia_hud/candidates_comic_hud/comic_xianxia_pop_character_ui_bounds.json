@@ -1,0 +1,240 @@
+{
+  "canvas_width": 980,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      980,
+      720
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 40
+    },
+    "unity_border": [
+      34,
+      40,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 40
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      40
+    ],
+    "unreal_slate_margin_uv": [
+      0.03469388,
+      0.047222223,
+      0.03469388,
+      0.055555556
+    ]
+  },
+  "components": [
+    {
+      "id": "screen_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 980.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "main_dialog",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 50.0,
+      "width": 896.0,
+      "height": 642.0,
+      "interactive": false
+    },
+    {
+      "id": "main_tabs",
+      "kind": "tab_bar",
+      "x": 83.0,
+      "y": 132.0,
+      "width": 814.0,
+      "height": 40.0,
+      "interactive": true
+    },
+    {
+      "id": "char_hero_split",
+      "kind": "row",
+      "x": 83.0,
+      "y": 184.0,
+      "width": 814.0,
+      "height": 411.0,
+      "interactive": false
+    },
+    {
+      "id": "hero_focal_stage",
+      "kind": "hero_stage",
+      "x": 83.0,
+      "y": 184.0,
+      "width": 304.0,
+      "height": 411.0,
+      "interactive": false
+    },
+    {
+      "id": "char_attr_card",
+      "kind": "panel",
+      "x": 405.0,
+      "y": 184.0,
+      "width": 492.0,
+      "height": 411.0,
+      "interactive": false
+    },
+    {
+      "id": "char_stat_div",
+      "kind": "divider",
+      "x": 428.0,
+      "y": 201.0,
+      "width": 446.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "char_lbl_0",
+      "kind": "label",
+      "x": 428.0,
+      "y": 233.0,
+      "width": 446.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "char_bar_0",
+      "kind": "progress_bar",
+      "x": 428.0,
+      "y": 259.0,
+      "width": 446.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "char_lbl_1",
+      "kind": "label",
+      "x": 428.0,
+      "y": 295.0,
+      "width": 446.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "char_bar_1",
+      "kind": "progress_bar",
+      "x": 428.0,
+      "y": 321.0,
+      "width": 446.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "char_lbl_2",
+      "kind": "label",
+      "x": 428.0,
+      "y": 357.0,
+      "width": 446.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "char_bar_2",
+      "kind": "progress_bar",
+      "x": 428.0,
+      "y": 383.0,
+      "width": 446.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "char_eq_div",
+      "kind": "divider",
+      "x": 428.0,
+      "y": 419.0,
+      "width": 446.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "char_equip_row",
+      "kind": "row",
+      "x": 428.0,
+      "y": 451.0,
+      "width": 446.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "item_slot_0",
+      "kind": "icon_slot",
+      "x": 428.0,
+      "y": 452.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_1",
+      "kind": "icon_slot",
+      "x": 547.0,
+      "y": 452.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_2",
+      "kind": "icon_slot",
+      "x": 667.0,
+      "y": 452.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "item_slot_3",
+      "kind": "icon_slot",
+      "x": 786.0,
+      "y": 452.0,
+      "width": 88.0,
+      "height": 102.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_actions",
+      "kind": "row",
+      "x": 83.0,
+      "y": 607.0,
+      "width": 814.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "footer_btn_0",
+      "kind": "button",
+      "x": 547.0,
+      "y": 608.0,
+      "width": 188.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "footer_btn_1",
+      "kind": "button",
+      "x": 749.0,
+      "y": 608.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": true
+    }
+  ]
+}

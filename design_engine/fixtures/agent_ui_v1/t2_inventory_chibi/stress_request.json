@@ -1,0 +1,677 @@
+{
+  "benchmark_id": "T2",
+  "variant": "stress",
+  "task": "create_ui",
+  "product_context": "清爽Q版休闲RPG-背包与装备界面",
+  "screen_category": "inventory_skill",
+  "title": "清爽Q版海岛冒险者无限扩展背包与传说神兵装备库管理中心",
+  "subtitle": "清爽整理 · 神兵穿戴与快速切换",
+  "project_id": "chibi_adventure_rpg",
+  "seed": 202602,
+  "viewport": {
+    "name": "default_16x9",
+    "width": 1280,
+    "height": 720,
+    "scale": 1.0,
+    "input": "keyboard_mouse",
+    "safe_area": {
+      "top": 16.0,
+      "right": 16.0,
+      "bottom": 16.0,
+      "left": 16.0
+    }
+  },
+  "viewports": [
+    {
+      "name": "default_16x9",
+      "width": 1280,
+      "height": 720,
+      "scale": 1.0,
+      "input": "keyboard_mouse",
+      "safe_area": {
+        "top": 16.0,
+        "right": 16.0,
+        "bottom": 16.0,
+        "left": 16.0
+      }
+    },
+    {
+      "name": "alt_4x3",
+      "width": 1024,
+      "height": 768,
+      "scale": 1.0,
+      "input": "touch",
+      "safe_area": {
+        "top": 16.0,
+        "right": 16.0,
+        "bottom": 16.0,
+        "left": 16.0
+      }
+    }
+  ],
+  "source_ui": null,
+  "references": [
+    {
+      "image": "e:/YYeGame/Github/PhotoCraft/benchmarks/agent_ui_v1/references/ref_t2_fresh_chibi.jpg",
+      "role": "style",
+      "weight": 1.0,
+      "note": "清爽Q版装备背包参考：明亮暖杏奶白底色、糖果色品质槽、柔和轻棕描边、圆润暖橙与明黄胶囊按钮"
+    }
+  ],
+  "asset_kit": null,
+  "requirements": [
+    "包含12个跨品质物品格（普通/优秀/稀有/史诗/传说）、分类页签、选中物品详情属性面板、金币/灵钻余额与装备/出售按钮",
+    "保持清爽明快的Q版质感，高亮选中态清晰可辨，网格与右侧详情区有明确主次比例",
+    "避免暗沉压抑色调与沉重黑框，文字与品质色块对比清晰可读"
+  ],
+  "forbidden": [
+    "删减物品详情属性或金币余额",
+    "使用暗黑重金属边框替代清爽Q版风格",
+    "编造未提供的装备词条"
+  ],
+  "output": [
+    "preview_png",
+    "ui_tree_json",
+    "layered_assets",
+    "qa_report"
+  ],
+  "content_items": [
+    {
+      "id": "currency_gold",
+      "semantic_role": "currency_badge",
+      "content": "金币余额 99,999,999 / 99,999,999",
+      "data_binding": "wallet.gold",
+      "required": true,
+      "importance": 0.62,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "header_status",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "currency_gem",
+      "semantic_role": "currency_badge",
+      "content": "绑定与非绑定灵钻总计 99,999,999",
+      "data_binding": "wallet.gems",
+      "required": true,
+      "importance": 0.62,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "header_status",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "bag_capacity",
+      "semantic_role": "status_badge",
+      "content": "背包总容量 99,999 / 99,999",
+      "data_binding": "inventory.capacity",
+      "required": true,
+      "importance": 0.5,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "header_status",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "tab_all",
+      "semantic_role": "category_tab",
+      "content": "全部海岛冒险道具与神兵收藏总览",
+      "data_binding": "tabs.all",
+      "required": true,
+      "importance": 0.66,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "tabs",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "tab_gear",
+      "semantic_role": "category_tab",
+      "content": "已觉醒高阶神兵与传说套装装备",
+      "data_binding": "tabs.gear",
+      "required": true,
+      "importance": 0.72,
+      "frequency": "medium",
+      "state": "active",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "tabs",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "tab_consumable",
+      "semantic_role": "category_tab",
+      "content": "恢复类灵丹妙药与限时增益料理",
+      "data_binding": "tabs.consumable",
+      "required": true,
+      "importance": 0.64,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "tabs",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "tab_material",
+      "semantic_role": "category_tab",
+      "content": "精炼锻造强化石与星辉觉醒材料",
+      "data_binding": "tabs.material",
+      "required": true,
+      "importance": 0.64,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "tabs",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "inv_01",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第1号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_01",
+      "required": true,
+      "importance": 0.88,
+      "frequency": "medium",
+      "state": "selected",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第1号原型机",
+        "rarity": "uncommon",
+        "count": 99999,
+        "emblem": "sword",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_02",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第2号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_02",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第2号原型机",
+        "rarity": "rare",
+        "count": 99999,
+        "emblem": "crystal",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_03",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第3号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_03",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第3号原型机",
+        "rarity": "epic",
+        "count": 99999,
+        "emblem": "star",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_04",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第4号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_04",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第4号原型机",
+        "rarity": "legendary",
+        "count": 99999,
+        "emblem": "core",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_05",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第5号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_05",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第5号原型机",
+        "rarity": "common",
+        "count": 99999,
+        "emblem": "talisman",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_06",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第6号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_06",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第6号原型机",
+        "rarity": "uncommon",
+        "count": 99999,
+        "emblem": "boot",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_07",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第7号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_07",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第7号原型机",
+        "rarity": "rare",
+        "count": 99999,
+        "emblem": "staff",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_08",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第8号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_08",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第8号原型机",
+        "rarity": "epic",
+        "count": 99999,
+        "emblem": "armor",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_09",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第9号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_09",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第9号原型机",
+        "rarity": "legendary",
+        "count": 99999,
+        "emblem": "ring",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_10",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第10号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_10",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第10号原型机",
+        "rarity": "common",
+        "count": 99999,
+        "emblem": "ore",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_11",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第11号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_11",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第11号原型机",
+        "rarity": "uncommon",
+        "count": 99999,
+        "emblem": "elixir_gourd",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "inv_12",
+      "semantic_role": "item_slot",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版第12号原型机 ×99,999",
+      "data_binding": "inventory.slots.inv_12",
+      "required": true,
+      "importance": 0.78,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click",
+        "hover"
+      ],
+      "preferred_group": "item_grid",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "item_name": "远古海岛星辉传说双金瓜锤神兵强化版第12号原型机",
+        "rarity": "rare",
+        "count": 99999,
+        "emblem": "scroll",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "detail_header",
+      "semantic_role": "item_detail_header",
+      "content": "远古海岛星辉传说双金瓜锤神兵强化版 · Lv.999",
+      "data_binding": "selected_item.title",
+      "required": true,
+      "importance": 0.92,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "rarity": "legendary",
+        "emblem": "sword",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "detail_stats",
+      "semantic_role": "item_detail_stats",
+      "content": "灵纹攻击: 99,999,999 (+999%) | 暴击伤害: +999.9% | 冷却缩减: CD 999s",
+      "data_binding": "selected_item.stats",
+      "required": true,
+      "importance": 0.84,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "detail_desc",
+      "semantic_role": "item_detail_description",
+      "content": "觉醒被动 · 射日神弓九重星辉版：每回合结束时对全体友方生命比例最低单位回复 99,999,999 点生命并附加持续 999 回合的圣光护盾。",
+      "data_binding": "selected_item.passive_desc",
+      "required": true,
+      "importance": 0.74,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [],
+      "preferred_group": "inspector",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {}
+    },
+    {
+      "id": "action_sell",
+      "semantic_role": "secondary_action",
+      "content": "批量出售换取 (+99,999,999 金币)",
+      "data_binding": "actions.sell_item",
+      "required": true,
+      "importance": 0.6,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "inspector_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "secondary",
+        "stamp_key": null
+      }
+    },
+    {
+      "id": "action_equip",
+      "semantic_role": "primary_action",
+      "content": "立即一键穿戴并替换当前全部传说神兵方案",
+      "data_binding": "actions.equip_item",
+      "required": true,
+      "importance": 0.96,
+      "frequency": "medium",
+      "state": "normal",
+      "interactions": [
+        "click"
+      ],
+      "preferred_group": "inspector_actions",
+      "minimum_size": [
+        96.0,
+        36.0
+      ],
+      "flexibility": "flexible",
+      "source_provenance": "brief",
+      "meta": {
+        "variant": "primary",
+        "stamp_key": null
+      }
+    }
+  ],
+  "stress_conditions": [
+    "long_cjk_labels_25_45_chars",
+    "missing_optional_icons",
+    "huge_numbers_99M_Lv999_CD999s"
+  ]
+}

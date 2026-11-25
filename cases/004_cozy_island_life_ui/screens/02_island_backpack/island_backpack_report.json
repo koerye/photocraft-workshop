@@ -1,0 +1,400 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "bp_main_frame",
+        "text": "海岛背包 · 建造仓库",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "bp_tabs[0]",
+        "text": "全部物品",
+        "role": "tab_inactive",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_tabs[1]",
+        "text": "建造素材",
+        "role": "tab_active",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_tabs[2]",
+        "text": "料理食材",
+        "role": "tab_inactive",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_tabs[3]",
+        "text": "庭院家具",
+        "role": "tab_inactive",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_shells",
+        "text": "贝壳 12,480",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#FFE59E",
+        "ratio": 10.840561,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_dew",
+        "text": "海露 360",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#B9F1FF",
+        "ratio": 10.927219,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_cap",
+        "text": "容量 9/36",
+        "role": "badge",
+        "fg": "#4A2511",
+        "bg": "#FFD9CB",
+        "ratio": 10.256155,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i1",
+        "text": "×12",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i1",
+        "text": "海岛种子袋",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i2",
+        "text": "×48",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i2",
+        "text": "海岛圆石",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i3",
+        "text": "×35",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i3",
+        "text": "松木原木",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i4",
+        "text": "×8",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i4",
+        "text": "海岛鲜奶",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i5",
+        "text": "×24",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i5",
+        "text": "橡木木板",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i6",
+        "text": "×18",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i6",
+        "text": "灰石砖块",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i7",
+        "text": "×6",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i7",
+        "text": "转角木构件",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i8",
+        "text": "×2",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i8",
+        "text": "手造木梯",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i9",
+        "text": "×4",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_i9",
+        "text": "海景木窗",
+        "role": "slot_label",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_hero_item",
+        "text": "松木原木",
+        "role": "hero_title",
+        "fg": "#4A2511",
+        "bg": "#FFF5D8",
+        "ratio": 12.343919,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "bp_hero_item",
+        "text": "晴日海岸伐木采得 · 精选木材",
+        "role": "hero_subtitle",
+        "fg": "#724B2D",
+        "bg": "#FFF5D8",
+        "ratio": 6.9948926,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_hero_item",
+        "text": "建造素材",
+        "role": "hero_level",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_hero_item",
+        "text": "库存：35 根",
+        "role": "hero_power",
+        "fg": "#FFFDF5",
+        "bg": "#5C3820EC",
+        "ratio": 10.100285,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_div_1",
+        "text": "物品属性",
+        "role": "divider_title",
+        "fg": "#4A2511",
+        "bg": "#F8E6B8",
+        "ratio": 10.871707,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_s1",
+        "text": "耐久品质：优质  |  单价：18 贝壳",
+        "role": "label_body",
+        "fg": "#4A2511",
+        "bg": "#F6E5C6",
+        "ratio": 10.833071,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_s2",
+        "text": "可合成：橡木木板、庭院木桌、手造木梯",
+        "role": "label_caption",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_div_2",
+        "text": "海岛手记",
+        "role": "divider_title",
+        "fg": "#4A2511",
+        "bg": "#F8E6B8",
+        "ratio": 10.871707,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_desc_1",
+        "text": "带着淡淡海风松香的温润原木，是木工台手作",
+        "role": "label_body",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_desc_2",
+        "text": "与阳光庭院家具搭建最常用的基础建材。",
+        "role": "label_body",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_sort",
+        "text": "一键整理",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#F7E8CC",
+        "ratio": 11.106535,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_sell",
+        "text": "出售 (+180 贝壳)",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_equip",
+        "text": "放入快捷栏",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.023476,
+    "all_passed": true,
+    "warnings": []
+  }
+}

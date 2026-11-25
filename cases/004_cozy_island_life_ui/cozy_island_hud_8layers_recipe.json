@@ -1,0 +1,91 @@
+[
+  {
+    "cmd": "file.new",
+    "width": 1600,
+    "height": 900,
+    "background": "transparent"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/01_晴日海岛实机场景底图.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "01_晴日海岛实机场景底图"
+  },
+  {
+    "cmd": "layer.select",
+    "index": 0
+  },
+  {
+    "cmd": "layer.delete"
+  },
+  {
+    "cmd": "layer.select",
+    "index": 0
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/02_左上头像与天气胶囊.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "02_左上头像与天气胶囊"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/03_左侧任务追踪卡1.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "03_左侧任务追踪卡1"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/04_左侧任务追踪卡2与折叠钮.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "04_左侧任务追踪卡2与折叠钮"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/05_右上六宫功能导航栏.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "05_右上六宫功能导航栏"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/06_居中料理交互气泡.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "06_居中料理交互气泡"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/07_底部九格海岛快捷栏.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "07_底部九格海岛快捷栏"
+  },
+  {
+    "cmd": "file.placeEmbedded",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/hud_master_layers/08_HUD安全框辅助线.png"
+  },
+  {
+    "cmd": "layer.renameLayer",
+    "name": "08_HUD安全框辅助线"
+  },
+  {
+    "cmd": "layer.setVisible",
+    "visible": false
+  },
+  {
+    "cmd": "file.saveAs",
+    "path": "e:/YYeGame/Github/PhotoCraft/cases/004_cozy_island_life_ui/cozy_island_hud_8layers.psd"
+  }
+]

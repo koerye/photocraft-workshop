@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66.00 66.00" width="66.00" height="66.00">
+  <defs>
+    <linearGradient id="sq-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F47D36"/>
+      <stop offset="52%" stop-color="#DE5D23"/>
+      <stop offset="100%" stop-color="#BE4016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="58.00" height="56.00" rx="13" fill="#2A0C05" opacity="0.40"/>
+  <rect x="2" y="7" width="62.00" height="57.00" rx="13" fill="#8F280E"/>
+  <rect x="2" y="2" width="62.00" height="56.00" rx="13" fill="url(#sq-face)"/>
+  <line x1="12" y1="5.2" x2="54.00" y2="5.2" stroke="#FFBC6B" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="64.00,40.92 59.50,44.88 64.00,48.84" fill="#8F280E" opacity="0.65"/>
+  <!-- Subtle inset catchlight + recessed terracotta stamped icon -->
+  <g transform="translate(0,1.7)" opacity="0.72" fill="#FB9552" stroke="#FB9552">
+    <path d="M 25.08,19.14 C 25.08,11.88 40.92,11.88 40.92,19.14" fill="none" stroke-width="4.2" stroke-linecap="round"/>
+    <rect x="17.16" y="19.14" width="31.68" height="26.40" rx="7" stroke="none"/>
+    <rect x="21.78" y="29.04" width="22.44" height="4.2" rx="2" fill="#E36226" stroke="none"/>
+    <rect x="30.36" y="27.06" width="6.5" height="9" rx="2" fill="#E36226" stroke="none"/>
+</g>
+  <g fill="#8F2910" stroke="#8F2910">
+    <path d="M 25.08,19.14 C 25.08,11.88 40.92,11.88 40.92,19.14" fill="none" stroke-width="4.2" stroke-linecap="round"/>
+    <rect x="17.16" y="19.14" width="31.68" height="26.40" rx="7" stroke="none"/>
+    <rect x="21.78" y="29.04" width="22.44" height="4.2" rx="2" fill="#E36226" stroke="none"/>
+    <rect x="30.36" y="27.06" width="6.5" height="9" rx="2" fill="#E36226" stroke="none"/>
+</g>
+  
+  <circle cx="57.00" cy="10" r="8.5" fill="#9E1A1F"/>
+  <circle cx="57.00" cy="9" r="7.5" fill="#FF3B47"/>
+  <circle cx="55.00" cy="6.8" r="2.2" fill="#FFADB3" opacity="0.85"/>
+
+</svg>

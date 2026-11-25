@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282.00 374.00" width="282.00" height="374.00">
+  <defs>
+    <pattern id="d7-mosaic" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect x="0" y="0" width="12" height="36" fill="#FFD326"/>
+      <rect x="12" y="0" width="12" height="36" fill="#18C2FF"/>
+      <rect x="24" y="0" width="12" height="36" fill="#F04552"/>
+    </pattern>
+    <linearGradient id="d7-bed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7DA"/>
+      <stop offset="50%" stop-color="#FFE0A6"/>
+      <stop offset="100%" stop-color="#F4B276"/>
+    </linearGradient>
+    <radialGradient id="d7-glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="60%" stop-color="#FFEA99" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFEA99" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="d7-clip"><rect x="3" y="3" width="276.00" height="365.00" rx="18"/></clipPath>
+  </defs>
+  <rect x="3" y="8" width="276.00" height="364.00" rx="18" fill="#9A2D10"/>
+  <g clip-path="url(#d7-clip)">
+    <rect x="3" y="3" width="276.00" height="365.00" fill="url(#d7-mosaic)"/>
+    <rect x="3" y="3" width="276.00" height="5" fill="#FFFAD0" opacity="0.58"/>
+  </g>
+  <rect x="11" y="11" width="260.00" height="349.00" rx="13" fill="url(#d7-bed)"/>
+  <ellipse cx="141.00" cy="157.08" rx="118.44" ry="119.68" fill="url(#d7-glow)"/>
+  <!-- Subtle golden decorative corner diamonds -->
+  <polygon points="24,24 29,19 34,24 29,29" fill="#F7A816" opacity="0.65"/>
+  <polygon points="248.00,24 253.00,19 258.00,24 253.00,29" fill="#F7A816" opacity="0.65"/>
+  <rect x="11" y="11" width="260.00" height="349.00" rx="13" fill="none" stroke="#FFF9E6" stroke-width="2" opacity="0.88"/>
+</svg>

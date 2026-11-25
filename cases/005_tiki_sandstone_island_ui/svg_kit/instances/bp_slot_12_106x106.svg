@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.00 106.00" width="106.00" height="106.00">
+  <defs>
+    <linearGradient id="slot-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D47442"/>
+      <stop offset="100%" stop-color="#EFA272"/>
+    </linearGradient>
+    <linearGradient id="slot-bed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E79868"/>
+      <stop offset="30%" stop-color="#F6BA8A"/>
+      <stop offset="100%" stop-color="#FFD6AC"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle bottom sunlit catchlight rim under recessed slot -->
+  <rect x="2" y="3" width="102.00" height="103.00" rx="15" fill="#FFE6C4" opacity="0.72"/>
+  <!-- Outer recessed stone bezel -->
+  <rect x="2" y="2" width="102.00" height="101.00" rx="15" fill="url(#slot-rim)"/>
+  <!-- Inner warm sand-parchment bed -->
+  <rect x="6" y="6" width="94.00" height="93.00" rx="11" fill="url(#slot-bed)"/>
+  <!-- Inner top recessed shadow -->
+  <path d="M 16,6.5 L 90.00,6.5" stroke="#B6552C" stroke-width="2.6" stroke-linecap="round" opacity="0.48"/>
+  <!-- Small carved stone corner nick -->
+  <polygon points="104.00,16 100.00,19 104.00,22" fill="#B6552C" opacity="0.42"/>
+  <path d="M 53,39 L 53,67 M 39,53 L 67,53" stroke="#C87549" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+</svg>
