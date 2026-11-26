@@ -17,7 +17,7 @@
      - 四方/单向无缝纹理分析修复、无缝热图全画布平铺与 100% 简体中文（`1832/1832`）。
 
 ## 当前可运行状态
-- **状态**：正式 Release 版 `photocraft.exe`（`271.91 MiB`）、`photocraft-cli.exe`（`85.75 MiB`，1,020 条命令）与 `craft-studio.exe`（`11.10 MiB`）全部构建、冒烟与实机 MCP 热载验证通过；`photocraft/`（`feat/agent-workshop` @ `40f90fb76`）与 `craft-i18n/`（`feat/agent-workshop-zh-hans` @ `52e7fa9c`）均已清洁提交本地分支（零脏文件，未推送远端）。
+- **状态**：正式 Release 版 `photocraft.exe`（`271.91 MiB`）、`photocraft-cli.exe`（`85.75 MiB`，1,020 条命令）与 `craft-studio.exe`（`11.10 MiB`）全部构建、冒烟与实机 MCP 热载验证通过；`photocraft/`（`feat/agent-workshop` @ `40f90fb76`）与 `craft-i18n/`（`feat/agent-workshop-zh-hans` @ `52e7fa9c`）均已清洁提交本地分支；独立整理版私有仓库已创建并推送至 `https://github.com/koerye/photocraft-workshop`（`PRIVATE`，分支 `main` @ `79199c1`，本地发布副本 `E:\YYeGame\Gemini\photocraft-workshop`）。
 - **本机环境**：Windows x64 | i9-14900KF | 64 GB RAM | RTX 4090 D (24 GB) | Rust `1.100.0` | VS 2022 MSVC。
 - **本机 Release 构建稳定性提示**：该 i9-14900KF 主机默认亲和度进行 ThinLTO Release 编译偶发 `rustc_driver.dll` `0xc0000005`；将 `cargo build --release -j 4` 绑定至 16 颗 E-core（`ProcessorAffinity = 0xFFFF0000`）可稳定零崩溃完成全量链接。
 
@@ -56,7 +56,32 @@ e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe --help
 9. `craft-studio/crates/{craft-ui-composer,craft-matgraph,craft-pbr-preview,craft-seamless}`：独立四大计算引擎（`clippy` 0 警告，30 单测全过）。
 10. `craft-i18n/locales/zh-hans/{photocraft.tsv,common.tsv}`：简体中文 `1832/1832 (100.00%)`。
 
-## 已验证功能与证据（最后验证：2026-11-25 19:21 +08:00）
+## 已验证功能与证据（最后验证：2026-11-26 18:48 +08:00）
+- **Perceptual Game UI Color Intelligence 引擎（M1 Hybrid `V1+V2` + 分步 `V3a` OKLCH 厚边 / `V3b` 自适应遮罩 + M2 4 题材提取/合成/留出验证 + `1×` 19–20px 最小描边外露宽度标定 + StyleDNA v2 检查器 + Case 009 正式升级，全部实测通过）**：
+  - **Rust 版本化内核（[color_intel.rs](file:///e:/YYeGame/Github/PhotoCraft/craft-studio/crates/craft-ui-composer/src/color_intel.rs) + `style_dna/layout/baker/linter` + `craft-studio color` CLI）**：新增 `color_policy_version: u8`（`0` 旧存档零改动，`2` 统一 `ResolvedControlStyle` 驱动 `layout/baker/linter` + 3 条 OKLCH 护栏）；落地分离色彩空间（`luma_srgb`/`relative_luminance_y`/OKLab/OKLCH/CSS Color 4 色域映射/`APCA-W3-0.0.98G-4g`）、连续圆环 `shade_oklch`、像素级 `inspect_glyph_legibility_pixels`（8 连通未覆盖描边缺口 + 固定包围盒内空隙/EDT + 诊断峰值隔离）、混合语义区域/纯 Rust 回退参考取色器（`color extract`）与加权二次代价确定性多窗变奏调色板合成器（`color synthesize`）。
+  - **PhotoCraft 桌面端风格 DNA 检查器（不重打包在用 `.exe`）**：在 `photocraft/crates/ui-egui/src/ui_studio/inspector.rs` 暴露「配色策略版本 / 明度架构 / 材质阴影曲线」控件及实时 OKLCH 护栏状态；已通过 `cargo check -p photocraft-ui-egui -p photocraft`、`cargo test -p photocraft-ui-egui --lib ui_studio`（**10/10 PASS**）、`xtask layers` / `panel-commands` / `i18n-report` 全门禁（零 `.exe` 覆盖）。
+  - **工程与零回归门禁**：`craft-studio` `cargo test --workspace` **57/57 PASS**、`cargo clippy --workspace --all-targets -- -D warnings` **0 警告**、Release `craft-studio.exe` 构建成功；旧归档 Case `005`（`02_island_backpack`，`color_policy_version=0`）重编 **`100/100`、WCAG `7.652:1` 恒等、`color_guardrails=null`**，除 `05_ornaments` 先前 Lanczos3 清晰度升级外其余 **6/7 图层 `MAE = 0.00000` 逐像素位等价**。
+  - **M1 同底复测 + 3 态进度 + 分步 `V3a/V3b` 实证（`benchmarks/ui_color_ablation_v1/m1_v3_out/`）**：同底 `1×` 下 `checklist_green/blue_13px` V1 净深墨 `p10=7.51–7.79`、`Open=33.2%–41.9%` 完胜 V2（`6.9%–17.2%`）；进度条 `0.12 / 0.50 / 0.92` 三态 V1 全达 `p10=5.05–7.75`、`low_run=0px`；`V3a` OKLCH 厚边（黄金 `-10.03°` 暖琥珀、杉木 `-14.66°` 肉桂红、青色 `+11.66°` 宝蓝青）与 `V3b` 日光海岸柔焦薄纱（外框中位亮度从旧暗罩 `0.334` 恢复至 `0.537`）双屏 `1×/2×` 均 `100/100`、`cg_ok=True`。
+  - **M2 四题材 A/B/C/D + 留出字号字体 + `1×` 19–20px 最小描边外露宽度标定（`benchmarks/ui_color_ablation_v2/`）**：混合语义区域取色明度架构命中 **`4/4`（0% 低置信、0 角色错配）** vs 纯 Rust 回退 `80%` 低置信且 `3/4` 角色互换；确定性合成 + 原生 Rust `v2` 渲染 4 题材全过（A 机甲 `100/100`、B 丛林 `100/100`、C 马戏团紫/红/奶油 3 变奏 `WCAG 6.77–7.51:1` 全过、D 晴日海岛 `100/100`）；留出 `13–22px` × 3 字体密集汉字实测证实 **`16–17px` 密集汉字三字体均应维持 V1 净深墨**；`1×` 19–20px 外露描边宽度扫描捕获 **`Microsoft YaHei Bold` 在 `1.15–1.35 px` 的相变拐点**（覆盖 `73% → 93%`、`p10 2.9 → 5.7–6.5`），细体 `YouYuan` 与超粗体 `STHupo` 在 `19–20px` 均应回退 V1 净深墨，并产出真 `1×` A–F 盲测短时阅读卡。
+  - **Case `009_peach_island_storybook_ui` 正式升级 `V3b` 并实机上屏**：32/32 CraftSVG 皮肤 0 警告、双屏 2K 均 `100/100`（WCAG `6.08` / `6.77:1`）、压测表 `WCAG PASS 4.81:1 / 0px 9-Slice`、2 份 2K 7 层 `.psd`（`8.8/8.9 MiB`）与 29 套 `@2x` Godot 包重建完成，并经 MCP `studio_case_open` 实时热载至 `photocraft.exe` 双屏截图目检通过。
+- **UI 清晰度引擎级根治（2× Retina HiDPI 烘焙 + 4096px SVG + 零二次重采样 + Lanczos3 缩图 + 2K 导出 & `@2x` Godot 包，实机 1:1 像素对比验收通过）**：
+  - **4 处根因一次修复**：
+    1. `craft-studio/crates/craft-ui-composer/src/asset_kit.rs`：`clamp_svg_raster_dims` 上限 `1024px → 4096px`（彻底消除大底板 SVG 被压缩再拉伸发糊）；`composite_stamp_into_layer` 新增 1:1 整数像素对齐直拷（消除 `resvg` 矢量的亚像素双线性二次模糊）+ 高清手绘 PNG 缩图自动走缓存 `FilterType::Lanczos3`（消除 4-tap 点采样糊边）；`svg_skin.rs` LRU 缓存扩至 `192 MiB`；`node_skin.rs` 新增 `composite_node_svg_skin_scaled` 让参数化模板在 2× 下等比保持描边与圆角。
+    2. `craft-studio/crates/craft-ui-composer/src/baker.rs` + `craft-studio-cli/src/ui_cli.rs`：`compile_ui_fast` 支持至 `2.0×`，新增 `compile_ui_scaled(spec, style, scale)` 与 CLI `--scale`（支持 `2.0` 真 2K `2560×1440` 7 层导出，同时保持逻辑 `ui_bounds.json` / `nine_slice.json` 为精确 1× 坐标）。
+    3. `photocraft/crates/ui-egui/src/ui_studio/{worker.rs,mod.rs}`：新增 `BakeQuality::FullRetina2x` 与 `desired_full_quality`，在 2K/4K/HiDPI 屏或缩放 `>1.05×` 时自动后台烘焙 `2.0×` 超清画布（拖拽时仍保持 `0.5×` 丝滑交互）。
+    4. `cases/009_peach_island_storybook_ui`：双屏重烘为真 2K `2560×1440`（2 份 2K 真 7 层 `.psd` `10.1 MiB`/`9.9 MiB`）+ `godot_pack/` 全部 28 套无字 9-Slice 皮肤升级为 **`@2x` 200% 分辨率**（附 2× 边距表与 Godot 4 `canvas_items` 防糊指南）。
+  - **验证证据**：`craft-studio` `cargo test --workspace` **50/50 PASS** + `clippy -- -D warnings` **0 警告** + Release `craft-studio.exe` 重编通过；`photocraft` `cargo test -p photocraft-ui-egui --lib ui_studio` **10/10 PASS**；E-core 增量构建 `photocraft.exe`（`craft-*` 全 `opt-level = 3`）并实机启动热载 Case 009 双屏，`2560×1392` 原生截屏 1:1 像素前后对比（`live_1to1_sharpness_before_vs_after.png`）清晰度质变。
+- **Part A + Part B（防退化商业 UI 工艺铁律固化 + Case `009_peach_island_storybook_ui` 晴日手账双屏套件，零重编译热载验收通过）**：
+  - 已在 `.agents/skills/game-ui-design/SKILL.md` 与 `AGENT_MANUAL.md` 固化「6 条防退化商业 UI 工艺铁律」（统一材质体量、严禁 DeepSeek/API/ms 工程调试文案泄露、弹窗强制全画布遮罩隔离、禁止 ≥40% 死白空地、Lint ≥95 + WCAG ALL PASS 硬门禁、≥2 轮视觉复查），确保后续任何对话不再产出退化的“白框套壳”UI。
+  - 新建并归档 `cases/009_peach_island_storybook_ui`（**`01_sunny_island_journal` 晴日手账·海岛委托** + **`02_xiaotao_heart_chat` 与小桃谈心重制版**，`1280×720`）：31 套参数化 CraftSVG 皮肤（`31/31 PASS`）、22 枚 W3C 去白边三底 QA 手绘素材、双屏原生 Rust `craft-studio.exe ui compile` 均为 **`100/100`、`0` 重叠、WCAG `6.08–6.77:1` ALL PASS**、压测表 `WCAG 5.25:1 ALL PASS` 且 `9-Slice 0px` 角误差；产出 **2 份真 7 层 `.psd`**（`3203.7 KiB` / `3173.0 KiB`）、**Godot 4 直塞切图包 `godot_pack/`**（28 套无字 9-Slice PNG 皮肤 + 25 透明素材 + `godot_stylebox_manifest.json` + `ui_bounds.json`）与 `case009_before_vs_after_compare.png` 2×2 对照板。
+  - 已通过 MCP `studio_case_open` 零重编译热载至实机 Release `photocraft.exe`（`01_sunny_island_journal` 74 节点 + `02_xiaotao_heart_chat` 67 节点）截屏目检确认，并登记至 `cases/index.json`（`next_case_number: 10`）与 `cases/README.md`。
+- **`craft-matgraph` v2 四原语内核 + Case `007` 正式升级 + 新版 Release `photocraft.exe` 实机验收通过**：
+  - 完整落地无损整数拓扑总线 `Value::Layout(Arc<TileLayoutBuf>)` 与 4 个纯 Rust 周期 Torus 雕刻/物理原语：`NodeOp::TileContactLayout`（共享边同曲线形变 + 不对称局部退让，0px 紧缝 36 砖 ID 零合并）、`NodeOp::PlanarChiselBevel`（非对称角切平面 + 三平面边楔零裁切台阶 + 亚像素 `smin_poly` 折棱）、`NodeOp::EdgeSeededFracture`（边界 V 口起裂 1–2 段折线 + 独立下沉倾角碎角）、`NodeOp::WindDriftBlend`（周期双缓冲顺风遮挡积沙传播，`H_final = H_stone + T` 无假 AO 黑环）；`craft-matgraph` 扩展至 **36 节点**（旧节点与预设 100% 兼容），`craft-pbr-preview` 支持双方向低掠斜光渲染，`craft-studio` 新增 `material bench` 基准命令。
+  - 工程门禁：`craft-studio` `cargo test --workspace` **50/50 PASS**、`cargo clippy --workspace --all-targets -- -D warnings` **0 警告**、`cargo build --release` 退出码 `0`；`photocraft` Release（`ProcessorAffinity = [IntPtr]::new([int64]4294901760)` 16 E-core 零崩溃链接）完成并已实机启动监听 `127.0.0.1:27878`。
+  - 1K 受控递进消融（`benchmarks/sd_material_ablation_v2/phase2_3/`）：`V0 (120n, 1097.8 ms)` → `V1b (34n, 537.4 ms)` → `V2 (46n, 528.9 ms)` → `V3 (75n, 888.1 ms，比 V0 快 19.1%)`；全量 `V3` 1K 跨周期平移复原（`+379,+625 px`）PSNR 达 **Height `103.57 dB` / Normal `104.81 dB` / BaseColor `101.14 dB`**，移相切砖 `analyze_seams` **`0.0 / 0.0`**。
+  - Case `007_stylized_desert_sandstone_tiles` 已升级为 v2 75 节点成品（8 张 1K PBR/引擎包 + 真 6 层 `.psd` `6193.5 KiB` + 展板），经新版 Release `photocraft.exe` MCP `studio_case_open` 实时上屏验证通过（7 滑杆可交互，512 预览 `224.2 ms`）。
+  - 经过 4 轮 512 视觉迭代后实烘 `1024×1024`（`eval_ms = 1,188.8 ms`）：6×6 紧缝手绘凿边砂岩方砖 + `SlopeBlur` 砖角缺口 + 稀疏连续斜向 V 槽裂纹与受光亮边 + 杏金风吹流沙软高度过渡/锐利笔触色遮罩 `HeightBlend`。
+  - 量化验收：BaseColor 无缝得分 **`0.0` (`seamless`)**、Height **`0.0174` (`seamless`)**；导出 6 通道 PBR + Unity `mask_map.png` + UE/Godot `orm.png` + 真 6 层 `.psd`（`9228.2 KiB`）+ `pbr_preview_sheet.png` + `reference_vs_generated_compare.png` + `seamless_check_sheet.png`；已通过 MCP `studio_case_open` 实时推入 Release `photocraft.exe` 材质节点工作室（120 节点、5 实时暴露参数：`sand_drift_amount`/`crack_amount`/`edge_chip_strength`/`normal_strength`/`stone_roughness`）截屏目检通过，并登记至 `cases/index.json` 与 `cases/README.md`。
 - **正式 Release 打包与 Git 分支收口（全部通过）**：
   - `photocraft\target\release\photocraft.exe`（`271.91 MiB`，已通过 MCP 实机启动并热载 Case `005` 全 6 屏验证）、`photocraft-cli.exe`（`85.75 MiB`，`--help`/`--version`/`commands` 1,020 条命令全 exit 0）、`craft-studio\target\release\craft-studio.exe`（`11.10 MiB`，exit 0）；`cargo xtask i18n-report` `en` & `zh-hans` 均 **`1832/1832 (100.00%)`**。
   - 本地清洁提交：`photocraft` `feat/agent-workshop` @ `40f90fb76`（65 文件）、`craft-i18n` `feat/agent-workshop-zh-hans` @ `52e7fa9c`（2 文件）；`xtask layers`（28 crates）、`xtask panel-commands`（0 违规）、`ui_studio`（10/10）、`studio_project`（2/2）、`server::tests`（14/14）全通过。
@@ -98,6 +123,6 @@ e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe --help
 - **PhotoCraft 全 LTO Release 包与 Git 提交**：暂未执行 Release 打包与分支提交。
 
 ## 下一步
-1. 当前桌面已运行 **正式 Release 版 `photocraft.exe`** 并实时展示 **Case `005_tiki_sandstone_island_ui` 六界面套件（`04_island_shop` 海岛商店）**，可直接在顶栏「案例库」一键切换全 6 屏查看与二次编辑，或打开任意 1 份真 7 层 `.psd` 在 PS 工作区精修。
-2. 如需将 `photocraft`（`feat/agent-workshop` @ `40f90fb76`）与 `craft-i18n`（`feat/agent-workshop-zh-hans` @ `52e7fa9c`）推送远端或打 Release 分发压缩包，告知目标即可直接执行。
-3. 游戏内实机验证（如 5 人真人盲评、Unity/Godot 导入 `ui_bounds.json` + 真实点击/拖拽/焦点交互冒烟）可在接入游戏客户端后补齐。
+1. 当前桌面已运行 **正式 Release 版 `photocraft.exe`** 并实时展示 **Case `009_peach_island_storybook_ui`（`02_xiaotao_heart_chat` 与小桃谈心重制版）**，可在顶栏「案例库」一键切换 `01_sunny_island_journal` / `02_xiaotao_heart_chat` 二次编辑，或直接将 `cases/009_peach_island_storybook_ui/godot_pack/` 拖入 Godot 4 工程使用。
+2. 如需将本轮新增的 `SKILL.md` / `AGENT_MANUAL.md` / Case `009` 与 `craft-matgraph` v2 同步推送至私有远端仓库 `https://github.com/koerye/photocraft-workshop`，告知即可一键增量同步。
+3. 游戏内实机交互冒烟（如在 Godot 4 中挂载 `godot_stylebox_manifest.json` 的 `StyleBoxTexture` 实测点击/滚动/打字输入与动画缓动）可在客户端项目打开后直接接入。

@@ -5,9 +5,10 @@
 
 use craft_ui_composer::{
     Align, AnchorItem, AnchorPoint, BubbleTail, ButtonVariant, Color, DockPane, Edges,
-    InteractionState, ItemRarity, Justify, LabelRole, LayoutProps, LayoutTree, PanelStyle,
-    ProgressStyle, SizeSpec, SlotEmblem, SlotFrameStyle, SplitDirection, StrokeGrammar, StyleDNA,
-    TextAlign, TextSpan, TrackClip, TrackClipStyle, UINode, UISpec,
+    InteractionState, ItemRarity, Justify, LabelRole, LayoutProps, LayoutTree, LuminanceKey,
+    MaterialShadowProfile, PanelStyle, ProgressStyle, SizeSpec, SlotEmblem, SlotFrameStyle,
+    SplitDirection, StrokeGrammar, StyleDNA, TextAlign, TextSpan, TrackClip, TrackClipStyle,
+    UINode, UISpec, evaluate_color_guardrails,
 };
 use egui::{
     CollapsingHeader, Color32, CornerRadius, Frame, Margin, RichText, ScrollArea, Slider, Stroke,
@@ -92,6 +93,7 @@ pub fn show_inspector(
                     show_widget_tab(ui, uniform_padding, spec, style, selected_path, layout, &mut out);
                 }
                 InspectorTab::StyleDna => {
+                    out.style_changed |= show_style_dna_color_policy_section(ui, style);
                     out.style_changed |= show_style_dna_v3_section(ui, style);
                     out.style_changed |= show_style_dna_editor(ui, style);
                 }
@@ -1665,6 +1667,113 @@ fn justify_zh(j: Justify) -> &'static str {
         Justify::Center => "居中 Center",
         Justify::End => "终点 End",
         Justify::SpaceBetween => "两端对齐 SpaceBetween",
+    }
+}
+
+fn show_style_dna_color_policy_section(ui: &mut egui::Ui, style: &mut StyleDNA) -> bool {
+    let mut ch = false;
+    CollapsingHeader::new(RichText::new("感知配色智能 (Color Intelligence v2)").strong().size(12.5))
+        .id_salt("ui_dna_color_intel_v2")
+        .default_open(true)
+        .show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.add_sized([76.0, 18.0], egui::Label::new(RichText::new("配色策略版本").size(11.5)));
+                let mut ver_choice = if style.hierarchy.color_policy_version >= 2 { 2_u8 } else { 0_u8 };
+                if dropdown_select(ui, 168.0, &mut ver_choice, &[0_u8, 2_u8], color_policy_version_zh) {
+                    style.hierarchy.color_policy_version = ver_choice;
+                    ch = true;
+                }
+            });
+
+            ui.horizontal(|ui| {
+                ui.add_sized([76.0, 18.0], egui::Label::new(RichText::new("明度架构").size(11.5)));
+                ch |= dropdown_select(
+                    ui,
+                    168.0,
+                    &mut style.hierarchy.luminance_key,
+                    &[
+                        None,
+                        Some(LuminanceKey::HighKeySunlit),
+                        Some(LuminanceKey::SplitChiaroscuro),
+                        Some(LuminanceKey::LowKeyLuminous),
+                    ],
+                    luminance_key_opt_zh,
+                );
+            });
+
+            ui.horizontal(|ui| {
+                ui.add_sized([76.0, 18.0], egui::Label::new(RichText::new("材质阴影曲线").size(11.5)));
+                ch |= dropdown_select(
+                    ui,
+                    168.0,
+                    &mut style.hierarchy.shadow_material,
+                    &[
+                        None,
+                        Some(MaterialShadowProfile::WoodCedar),
+                        Some(MaterialShadowProfile::CandyEnamel),
+                        Some(MaterialShadowProfile::ParchmentPaper),
+                        Some(MaterialShadowProfile::CyberMetal),
+                        Some(MaterialShadowProfile::GemGloss),
+                    ],
+                    shadow_material_opt_zh,
+                );
+            });
+
+            if style.uses_color_policy_v2() {
+                let cg = evaluate_color_guardrails(style, None);
+                if cg.all_passed() {
+                    ui.label(
+                        RichText::new(format!(
+                            "✓ OKLCH 护栏通过 · ΔL={:.2} · CTA ΔE={:.2}",
+                            cg.stage_anchor_delta_l, cg.primary_cta_delta_e_vs_stage
+                        ))
+                        .size(10.5)
+                        .color(Color32::from_rgb(0x88, 0xDF, 0x8A)),
+                    );
+                } else if let Some(first_warn) = cg.warnings.first() {
+                    ui.label(
+                        RichText::new(format!("⚠ {first_warn}"))
+                            .size(10.5)
+                            .color(Color32::from_rgb(0xFF, 0xC4, 0x70)),
+                    );
+                }
+            } else {
+                ui.label(
+                    RichText::new("当前为 v0 旧版兼容路径，切换至 v2 启用 Hybrid OKLCH 抗压暗。")
+                        .size(10.5)
+                        .color(Color32::from_rgb(0x96, 0xA0, 0xB2)),
+                );
+            }
+        });
+    ui.add_space(2.0);
+    ch
+}
+
+fn color_policy_version_zh(ver: u8) -> &'static str {
+    if ver >= 2 {
+        "v2 感知抗压暗 (Hybrid OKLCH)"
+    } else {
+        "v0 旧版兼容 (Legacy)"
+    }
+}
+
+fn luminance_key_opt_zh(k: Option<LuminanceKey>) -> &'static str {
+    match k {
+        None => "自动推断 Auto",
+        Some(LuminanceKey::HighKeySunlit) => "日光高调 HighKeySunlit",
+        Some(LuminanceKey::SplitChiaroscuro) => "明暗分离 SplitChiaroscuro",
+        Some(LuminanceKey::LowKeyLuminous) => "暗夜发光 LowKeyLuminous",
+    }
+}
+
+fn shadow_material_opt_zh(m: Option<MaterialShadowProfile>) -> &'static str {
+    match m {
+        None => "自动推断 Auto",
+        Some(MaterialShadowProfile::WoodCedar) => "杉木红褐 WoodCedar",
+        Some(MaterialShadowProfile::CandyEnamel) => "糖果珐琅 CandyEnamel",
+        Some(MaterialShadowProfile::ParchmentPaper) => "手绘羊皮 ParchmentPaper",
+        Some(MaterialShadowProfile::CyberMetal) => "机甲冷钢 CyberMetal",
+        Some(MaterialShadowProfile::GemGloss) => "宝石光泽 GemGloss",
     }
 }
 

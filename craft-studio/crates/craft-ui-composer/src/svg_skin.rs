@@ -16,8 +16,8 @@ use crate::verify::UiComponentBound;
 /// Hard safety limit on parametric SVG template size (16 KiB).
 pub const MAX_SVG_TEMPLATE_BYTES: usize = 16_384;
 
-/// Default maximum memory budget for the global SVG rasterization LRU cache (64 MiB).
-pub const DEFAULT_SVG_CACHE_MAX_BYTES: usize = 64 * 1024 * 1024;
+/// Default maximum memory budget for the global SVG rasterization LRU cache (192 MiB for 2K Retina UIs).
+pub const DEFAULT_SVG_CACHE_MAX_BYTES: usize = 192 * 1024 * 1024;
 
 /// Allowed W3C XML namespace URIs that are required by standard SVG documents
 /// and must not be mistaken for external network URLs.

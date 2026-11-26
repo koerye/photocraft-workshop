@@ -1,4 +1,6 @@
+pub mod drift;
 pub mod generators;
+pub mod masonry;
 pub mod pattern;
 pub mod pbr;
 pub mod sculpt;
@@ -177,6 +179,144 @@ pub fn evaluate_node(
                 *luma_random,
                 *rings,
                 mix_seed(*seed),
+            ))
+        }
+
+        NodeOp::TileContactLayout {
+            count_x,
+            count_y,
+            offset_stagger,
+            shared_edge_wobble,
+            shared_edge_freq,
+            contact_gap,
+            retreat_depth,
+            retreat_density,
+            bevel_width,
+            corner_round,
+            tilt_strength,
+            height_random,
+            grout_height,
+            offset_x,
+            offset_y,
+            seed,
+        } => Ok(masonry::eval_tile_contact_layout(
+            resolution,
+            *count_x,
+            *count_y,
+            *offset_stagger,
+            *shared_edge_wobble,
+            *shared_edge_freq,
+            *contact_gap,
+            *retreat_depth,
+            *retreat_density,
+            *bevel_width,
+            *corner_round,
+            *tilt_strength,
+            *height_random,
+            *grout_height,
+            *offset_x,
+            *offset_y,
+            mix_seed(*seed),
+        )),
+        NodeOp::PlanarChiselBevel {
+            chip_density,
+            max_corner_chips,
+            max_edge_chips,
+            chip_width,
+            chip_depth,
+            asymmetry,
+            ridge_softness,
+            irregularity,
+            compound_prob,
+            seed,
+        } => {
+            let layout_val = req("layout")?;
+            let layout = layout_val.as_layout().ok_or_else(|| MatGraphError::InvalidInputType {
+                node: node_id.to_string(),
+                input: "layout",
+                expected: "TileLayoutBuf (from TileContactLayout.layout)",
+            })?;
+            let height = req("height")?.as_gray();
+            Ok(masonry::eval_planar_chisel_bevel(
+                &layout,
+                &height,
+                *chip_density,
+                *max_corner_chips,
+                *max_edge_chips,
+                *chip_width,
+                *chip_depth,
+                *asymmetry,
+                *ridge_softness,
+                *irregularity,
+                *compound_prob,
+                mix_seed(*seed),
+            ))
+        }
+        NodeOp::EdgeSeededFracture {
+            crack_density,
+            crack_width,
+            crack_depth,
+            crack_length,
+            mouth_flare,
+            shard_density,
+            shard_size,
+            shard_sink,
+            shard_tilt,
+            seed,
+        } => {
+            let layout_val = req("layout")?;
+            let layout = layout_val.as_layout().ok_or_else(|| MatGraphError::InvalidInputType {
+                node: node_id.to_string(),
+                input: "layout",
+                expected: "TileLayoutBuf (from TileContactLayout.layout)",
+            })?;
+            let height = req("height")?.as_gray();
+            let damage_w = inputs.get("damage_weight").map(Value::as_gray);
+            Ok(masonry::eval_edge_seeded_fracture(
+                &layout,
+                &height,
+                damage_w.as_deref(),
+                *crack_density,
+                *crack_width,
+                *crack_depth,
+                *crack_length,
+                *mouth_flare,
+                *shard_density,
+                *shard_size,
+                *shard_sink,
+                *shard_tilt,
+                mix_seed(*seed),
+            ))
+        }
+        NodeOp::WindDriftBlend {
+            wind_angle_deg,
+            max_distance,
+            sand_elevation,
+            source_threshold,
+            decay_per_uv,
+            occlusion_block,
+            lateral_spread,
+            coverage_scale,
+            edge_crispness,
+            detail_strength,
+        } => {
+            let stone_h = req("stone_height")?.as_gray();
+            let sand_src = req("sand_source")?.as_gray();
+            let detail = inputs.get("sand_detail").map(Value::as_gray);
+            Ok(drift::eval_wind_drift_blend(
+                &stone_h,
+                &sand_src,
+                detail.as_deref(),
+                *wind_angle_deg,
+                *max_distance,
+                *sand_elevation,
+                *source_threshold,
+                *decay_per_uv,
+                *occlusion_block,
+                *lateral_spread,
+                *coverage_scale,
+                *edge_crispness,
+                *detail_strength,
             ))
         }
 

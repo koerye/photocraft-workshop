@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214.00 50.00" width="214.00" height="50.00">
+  <defs>
+    <linearGradient id="cta-t" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4BDDEE"/>
+      <stop offset="46%" stop-color="#16C1D6"/>
+      <stop offset="100%" stop-color="#00A0B8"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop shadow -->
+  <rect x="4" y="9" width="206.00" height="40.00" rx="22.00" fill="#2C160A" opacity="0.28"/>
+  <!-- Chunky 2.5D bottom lip (Rust OKLCH cool sapphire shift +11.66deg) -->
+  <rect x="3" y="7" width="208.00" height="41.00" rx="22.00" fill="#007E9A" stroke="#5C341A" stroke-width="3"/>
+  <!-- Main glossy body -->
+  <rect x="3" y="2.5" width="208.00" height="40.00" rx="21.50" fill="url(#cta-t)" stroke="#5C341A" stroke-width="3"/>
+  <!-- Crisp top specular highlight pill -->
+  <rect x="16" y="7" width="182.00" height="8" rx="4" fill="#C4FAFF" opacity="0.55"/>
+</svg>

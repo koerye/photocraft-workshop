@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="peach-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7EC"/>
+      <stop offset="58%" stop-color="#FFEBD2"/>
+      <stop offset="100%" stop-color="#FAD9B2"/>
+    </linearGradient>
+    <radialGradient id="portrait-halo" cx="50%" cy="34%" r="44%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="68%" stop-color="#FFE0E8"/>
+      <stop offset="100%" stop-color="#F7C2D0"/>
+    </radialGradient>
+  </defs>
+  <!-- 2.5D Warm wood-amber bottom lip -->
+  <rect x="3" y="8" width="{{w-6}}" height="{{h-10}}" rx="22" fill="#B67A44" stroke="#5C341A" stroke-width="2.8"/>
+  <!-- Main peach-cream companion card -->
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-11}}" rx="22" fill="url(#peach-card)" stroke="#5C341A" stroke-width="2.8"/>
+  <!-- Inner decorative stitched line -->
+  <rect x="9" y="9" width="{{w-18}}" height="{{h-23}}" rx="16" fill="none" stroke="#E0B17E" stroke-width="1.6" stroke-dasharray="6,5"/>
+  <!-- Sunlit pastel-blossom medallion circle behind 小桃 bust -->
+  <circle cx="{{w*0.5}}" cy="82" r="64" fill="url(#portrait-halo)" stroke="#5C341A" stroke-width="2.8"/>
+  <circle cx="{{w*0.5}}" cy="82" r="59" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.82"/>
+  <!-- Tiny floating sakura petals -->
+  <ellipse cx="44" cy="42" rx="6" ry="3.5" fill="#F99EB2" stroke="#5C341A" stroke-width="1.3" transform="rotate(-24 44 42)"/>
+  <ellipse cx="{{w-42}}" cy="52" rx="5.5" ry="3.2" fill="#F99EB2" stroke="#5C341A" stroke-width="1.3" transform="rotate(28 {{w-42}} 52)"/>
+  <ellipse cx="{{w-52}}" cy="126" rx="5" ry="3" fill="#FFB8C8" stroke="#5C341A" stroke-width="1.2" transform="rotate(-15 {{w-52}} 126)"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236.00 52.00" width="236.00" height="52.00">
+  <defs>
+    <linearGradient id="cta-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE578"/>
+      <stop offset="48%" stop-color="#FBC33E"/>
+      <stop offset="100%" stop-color="#E5931C"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="9" width="228.00" height="42.00" rx="22.88" fill="#2C160A" opacity="0.28"/>
+  <rect x="3" y="7" width="230.00" height="43.00" rx="22.88" fill="#B66B12" stroke="#5C341A" stroke-width="3"/>
+  <rect x="3" y="2.5" width="230.00" height="42.00" rx="22.36" fill="url(#cta-g)" stroke="#5C341A" stroke-width="3"/>
+  <rect x="16" y="7" width="204.00" height="8" rx="4" fill="#FFF9CF" opacity="0.68"/>
+  <text x="136.0" y="24.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="20.5" font-weight="700" letter-spacing="1.4" fill="#4A2610">前往木工台</text>
+</svg>

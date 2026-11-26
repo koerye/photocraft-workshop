@@ -22,6 +22,8 @@ pub enum BakeQuality {
     FastHalf,
     /// Full 1.0× sharp composite-only render, skipping 7 unused separated `RgbaImage` conversions.
     FullComposite,
+    /// Crisp 2.0× HiDPI/Retina supersampled composite render (e.g. `2560×1440` for `1280×720` specs).
+    FullRetina2x,
     /// Full 1.0× 7-layer + composite render, run only for `SingleLayer` view or export.
     FullAllLayers,
     /// 4-state & 9-slice stress verification sheet, run only when `StressSheet` view is active.
@@ -230,6 +232,10 @@ fn run_bake_payload(req: &BakeRequest) -> BakePayload {
         BakeQuality::FullComposite => match compile_ui_fast(&req.spec, &req.style, 1.0) {
             Ok(preview) => BakePayload::Fast(Box::new(preview)),
             Err(err) => BakePayload::Error(format!("UI 高清编译失败：{err}")),
+        },
+        BakeQuality::FullRetina2x => match compile_ui_fast(&req.spec, &req.style, 2.0) {
+            Ok(preview) => BakePayload::Fast(Box::new(preview)),
+            Err(err) => BakePayload::Error(format!("UI 2× 超清编译失败：{err}")),
         },
         BakeQuality::FullAllLayers => match compile_ui(&req.spec, &req.style) {
             Ok(outcome) => BakePayload::FullLayers(Box::new(outcome)),

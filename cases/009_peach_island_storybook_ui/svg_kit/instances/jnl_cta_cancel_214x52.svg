@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214.00 52.00" width="214.00" height="52.00">
+  <defs>
+    <linearGradient id="cta-t" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FC4D8"/>
+      <stop offset="46%" stop-color="#1496AC"/>
+      <stop offset="100%" stop-color="#0B6F84"/>
+    </linearGradient>
+  </defs>
+  <!-- Drop shadow -->
+  <rect x="4" y="9" width="206.00" height="42.00" rx="22.88" fill="#2C160A" opacity="0.28"/>
+  <!-- Chunky 2.5D bottom lip -->
+  <rect x="3" y="7" width="208.00" height="43.00" rx="22.88" fill="#084C5C" stroke="#5C341A" stroke-width="3"/>
+  <!-- Main glossy body -->
+  <rect x="3" y="2.5" width="208.00" height="42.00" rx="22.36" fill="url(#cta-t)" stroke="#5C341A" stroke-width="3"/>
+  <!-- Crisp top specular highlight pill -->
+  <rect x="16" y="7" width="182.00" height="8" rx="4" fill="#B2F6FF" opacity="0.48"/>
+  <text x="107.0" y="25.3" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="20.0" font-weight="700" letter-spacing="1.6" fill="#084C5C" stroke="#084C5C" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill">取消追踪</text>
+  <text x="107.0" y="23.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="20.0" font-weight="700" letter-spacing="1.6" fill="#FFFFFF" stroke="#084C5C" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke fill">取消追踪</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146.00 46.00" width="146.00" height="46.00">
+  <defs>
+    <linearGradient id="teal-tab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#51DFEE"/>
+      <stop offset="46%" stop-color="#22C3D6"/>
+      <stop offset="100%" stop-color="#00A2B9"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="6" width="140.00" height="38.00" rx="20.24" fill="#00809B" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="3" y="2.5" width="140.00" height="37.00" rx="19.32" fill="url(#teal-tab)" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="14" y="6.5" width="118.00" height="7" rx="3.5" fill="#C4FAFF" opacity="0.52"/>
+  <text x="73.0" y="23.1" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="19.0" font-weight="700" letter-spacing="0.8" fill="#084B59" stroke="#084B59" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill">全部 4</text>
+  <text x="73.0" y="21.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="19.0" font-weight="700" letter-spacing="0.8" fill="#FFFFFF" stroke="#084B59" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill">全部 4</text>
+</svg>

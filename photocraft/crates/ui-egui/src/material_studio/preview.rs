@@ -88,6 +88,7 @@ pub fn value_identity(val: &Value) -> usize {
     match val {
         Value::Gray(g) => Arc::as_ptr(g) as usize,
         Value::Color(c) => Arc::as_ptr(c) as usize,
+        Value::Layout(l) => Arc::as_ptr(l) as usize,
     }
 }
 
@@ -104,6 +105,7 @@ pub fn value_to_thumb_image(val: &Value, side: usize) -> ColorImage {
     match val {
         Value::Gray(g) => fill_thumb_gray(g, side, &mut pixels),
         Value::Color(c) => fill_thumb_color(c, side, &mut pixels),
+        Value::Layout(l) => fill_thumb_gray(&l.to_random_gray(), side, &mut pixels),
     }
     ColorImage {
         size: [side, side],
@@ -170,6 +172,9 @@ pub fn value_to_preview_image(val: &Value, tile_2x2: bool) -> ColorImage {
     match val {
         Value::Gray(g) => fill_tiled_gray(g, target_w, target_h, repeats, &mut pixels),
         Value::Color(c) => fill_tiled_color(c, target_w, target_h, repeats, &mut pixels),
+        Value::Layout(l) => {
+            fill_tiled_gray(&l.to_random_gray(), target_w, target_h, repeats, &mut pixels);
+        }
     }
     ColorImage {
         size: [target_w, target_h],
@@ -388,6 +393,7 @@ fn ensure_3d_texture(
         material_name: Some(mat.name.clone()),
         sphere_yaw_deg: state.yaw_deg,
         sphere_pitch_deg: state.pitch_deg,
+        ..PreviewOptions::default()
     };
 
     let rendered = match state.mode {

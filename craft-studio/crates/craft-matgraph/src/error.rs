@@ -18,6 +18,13 @@ pub enum MatGraphError {
     #[error("node `{node}` is missing required input `{input}`")]
     MissingInput { node: String, input: &'static str },
 
+    #[error("node `{node}` input `{input}` expects {expected}")]
+    InvalidInputType {
+        node: String,
+        input: &'static str,
+        expected: &'static str,
+    },
+
     #[error("cycle detected in material graph involving node `{0}`")]
     CycleDetected(String),
 

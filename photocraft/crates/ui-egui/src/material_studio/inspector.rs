@@ -546,10 +546,14 @@ fn edit_node_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         | NodeOp::LiveImage { .. } => edit_generator_op(ui, op),
 
         NodeOp::TileGenerator { .. }
+        | NodeOp::TileContactLayout { .. }
         | NodeOp::TileSampler { .. }
         | NodeOp::SplatterCircular { .. } => edit_pattern_op(ui, op),
 
-        NodeOp::DirectionalWarp { .. }
+        NodeOp::PlanarChiselBevel { .. }
+        | NodeOp::EdgeSeededFracture { .. }
+        | NodeOp::WindDriftBlend { .. }
+        | NodeOp::DirectionalWarp { .. }
         | NodeOp::MultiDirectionalWarp { .. }
         | NodeOp::SlopeBlur { .. }
         | NodeOp::Blur { .. }
@@ -733,6 +737,41 @@ fn edit_pattern_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
             ch |= slider_f32(ui, "亮度随机:", luma_random, 0.0, 0.8);
             ch |= seed_row(ui, seed);
         }
+        NodeOp::TileContactLayout {
+            count_x,
+            count_y,
+            offset_stagger,
+            shared_edge_wobble,
+            shared_edge_freq,
+            contact_gap,
+            retreat_depth,
+            retreat_density,
+            bevel_width,
+            corner_round,
+            tilt_strength,
+            height_random,
+            grout_height,
+            offset_x,
+            offset_y,
+            seed,
+        } => {
+            ch |= slider_u32(ui, "X 数量:", count_x, 1, 24);
+            ch |= slider_u32(ui, "Y 数量:", count_y, 1, 24);
+            ch |= slider_f32(ui, "错缝偏移:", offset_stagger, 0.0, 1.0);
+            ch |= slider_f32(ui, "共享边摆动:", shared_edge_wobble, 0.0, 0.12);
+            ch |= slider_f32(ui, "摆动频率:", shared_edge_freq, 0.5, 3.0);
+            ch |= slider_f32(ui, "紧缝半宽:", contact_gap, 0.0, 0.05);
+            ch |= slider_f32(ui, "局部退让深度:", retreat_depth, 0.0, 0.08);
+            ch |= slider_f32(ui, "局部退让密度:", retreat_density, 0.0, 1.0);
+            ch |= slider_f32(ui, "边缘倒角宽:", bevel_width, 0.004, 0.12);
+            ch |= slider_f32(ui, "角部圆角:", corner_round, 0.0, 0.06);
+            ch |= slider_f32(ui, "逐砖倾斜:", tilt_strength, 0.0, 0.16);
+            ch |= slider_f32(ui, "逐砖高低差:", height_random, 0.0, 0.25);
+            ch |= slider_f32(ui, "砖缝底高:", grout_height, 0.0, 0.45);
+            ch |= slider_f32(ui, "X 偏移:", offset_x, -1.0, 1.0);
+            ch |= slider_f32(ui, "Y 偏移:", offset_y, -1.0, 1.0);
+            ch |= seed_row(ui, seed);
+        }
         NodeOp::TileSampler {
             count_x,
             count_y,
@@ -791,6 +830,75 @@ fn edit_pattern_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
 fn edit_sculpt_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
     let mut ch = false;
     match op {
+        NodeOp::PlanarChiselBevel {
+            chip_density,
+            max_corner_chips,
+            max_edge_chips,
+            chip_width,
+            chip_depth,
+            asymmetry,
+            ridge_softness,
+            irregularity,
+            compound_prob,
+            seed,
+        } => {
+            ch |= slider_f32(ui, "活跃破损砖比例:", chip_density, 0.0, 1.0);
+            ch |= slider_u32(ui, "单砖最大角削数:", max_corner_chips, 0, 4);
+            ch |= slider_u32(ui, "单砖最大边削数:", max_edge_chips, 0, 4);
+            ch |= slider_f32(ui, "削面宽度:", chip_width, 0.03, 0.40);
+            ch |= slider_f32(ui, "削面深度:", chip_depth, 0.02, 0.55);
+            ch |= slider_f32(ui, "不对称度:", asymmetry, 0.0, 1.0);
+            ch |= slider_f32(ui, "折棱柔和度:", ridge_softness, 0.002, 0.04);
+            ch |= slider_f32(ui, "手凿不规则度:", irregularity, 0.0, 0.04);
+            ch |= slider_f32(ui, "复合二段倒角率:", compound_prob, 0.0, 1.0);
+            ch |= seed_row(ui, seed);
+        }
+        NodeOp::EdgeSeededFracture {
+            crack_density,
+            crack_width,
+            crack_depth,
+            crack_length,
+            mouth_flare,
+            shard_density,
+            shard_size,
+            shard_sink,
+            shard_tilt,
+            seed,
+        } => {
+            ch |= slider_f32(ui, "起裂砖比例:", crack_density, 0.0, 1.0);
+            ch |= slider_f32(ui, "裂纹半宽:", crack_width, 0.003, 0.035);
+            ch |= slider_f32(ui, "裂纹深度:", crack_depth, 0.02, 0.45);
+            ch |= slider_f32(ui, "裂纹长度:", crack_length, 0.15, 0.90);
+            ch |= slider_f32(ui, "边界V口张度:", mouth_flare, 0.0, 3.5);
+            ch |= slider_f32(ui, "碎角砖比例:", shard_density, 0.0, 1.0);
+            ch |= slider_f32(ui, "碎角尺寸:", shard_size, 0.16, 0.58);
+            ch |= slider_f32(ui, "碎角下沉:", shard_sink, 0.0, 0.18);
+            ch |= slider_f32(ui, "碎角倾角:", shard_tilt, 0.0, 0.22);
+            ch |= seed_row(ui, seed);
+        }
+        NodeOp::WindDriftBlend {
+            wind_angle_deg,
+            max_distance,
+            sand_elevation,
+            source_threshold,
+            decay_per_uv,
+            occlusion_block,
+            lateral_spread,
+            coverage_scale,
+            edge_crispness,
+            detail_strength,
+        } => {
+            ch |= slider_f32(ui, "风向角度 (°):", wind_angle_deg, 0.0, 360.0);
+            ch |= slider_f32(ui, "最大传播距:", max_distance, 0.02, 0.45);
+            ch |= slider_f32(ui, "沙面基准高:", sand_elevation, 0.35, 1.02);
+            ch |= slider_f32(ui, "供沙阈值:", source_threshold, 0.05, 0.85);
+            ch |= slider_f32(ui, "顺风衰减:", decay_per_uv, 0.1, 5.0);
+            ch |= slider_f32(ui, "高砖阻断:", occlusion_block, 0.0, 1.0);
+            ch |= slider_f32(ui, "侧向扩散:", lateral_spread, 0.0, 0.75);
+            ch |= slider_f32(ui, "覆盖厚度尺:", coverage_scale, 0.01, 0.20);
+            ch |= slider_f32(ui, "边缘锐利度:", edge_crispness, 0.0, 0.95);
+            ch |= slider_f32(ui, "沙纹细节:", detail_strength, 0.0, 0.10);
+        }
         NodeOp::DirectionalWarp {
             intensity,
             angle_deg,

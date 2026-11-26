@@ -168,6 +168,20 @@ const SLOTS_HEIGHT_BLEND: &[SlotMeta] = &[
     SlotMeta { key: "color_a", label: "色彩 A", required: false, color_hint: true },
     SlotMeta { key: "color_b", label: "色彩 B", required: false, color_hint: true },
 ];
+const SLOTS_PLANAR_CHISEL: &[SlotMeta] = &[
+    SlotMeta { key: "layout", label: "砖块拓扑", required: true, color_hint: false },
+    SlotMeta { key: "height", label: "石面高度", required: true, color_hint: false },
+];
+const SLOTS_EDGE_FRACTURE: &[SlotMeta] = &[
+    SlotMeta { key: "layout", label: "砖块拓扑", required: true, color_hint: false },
+    SlotMeta { key: "height", label: "雕刻高度", required: true, color_hint: false },
+    SlotMeta { key: "damage_weight", label: "破损权重", required: false, color_hint: false },
+];
+const SLOTS_WIND_DRIFT: &[SlotMeta] = &[
+    SlotMeta { key: "stone_height", label: "石面高度", required: true, color_hint: false },
+    SlotMeta { key: "sand_source", label: "供沙图", required: true, color_hint: false },
+    SlotMeta { key: "sand_detail", label: "沙纹细节", required: false, color_hint: false },
+];
 
 const PORTS_SINGLE_GRAY: &[PortMeta] = &[PortMeta {
     key: "out",
@@ -198,6 +212,30 @@ const PORTS_TILE_GEN: &[PortMeta] = &[
     PortMeta { key: "cell_id", label: "单元 ID", is_default: false, color_hint: false },
     PortMeta { key: "mask", label: "遮罩", is_default: false, color_hint: false },
 ];
+const PORTS_TILE_CONTACT: &[PortMeta] = &[
+    PortMeta { key: "height", label: "高度", is_default: true, color_hint: false },
+    PortMeta { key: "mask", label: "砖面遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "dist_to_edge", label: "边距", is_default: false, color_hint: false },
+    PortMeta { key: "random_gray", label: "砖随机灰", is_default: false, color_hint: false },
+    PortMeta { key: "random_slope", label: "砖斜面", is_default: false, color_hint: false },
+    PortMeta { key: "layout", label: "砖块拓扑", is_default: false, color_hint: false },
+];
+const PORTS_PLANAR_CHISEL: &[PortMeta] = &[
+    PortMeta { key: "height", label: "雕刻高度", is_default: true, color_hint: false },
+    PortMeta { key: "facet_mask", label: "削面遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "ridge_mask", label: "折棱高光", is_default: false, color_hint: false },
+];
+const PORTS_EDGE_FRACTURE: &[PortMeta] = &[
+    PortMeta { key: "height", label: "断口高度", is_default: true, color_hint: false },
+    PortMeta { key: "crack_mask", label: "裂纹遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "shard_mask", label: "碎角遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "lip_mask", label: "断口亮棱", is_default: false, color_hint: false },
+];
+const PORTS_WIND_DRIFT: &[PortMeta] = &[
+    PortMeta { key: "height", label: "最终高度", is_default: true, color_hint: false },
+    PortMeta { key: "sand_thickness", label: "沙厚", is_default: false, color_hint: false },
+    PortMeta { key: "sand_coverage", label: "沙覆盖率", is_default: false, color_hint: false },
+];
 const PORTS_FLOOD_FILL: &[PortMeta] = &[
     PortMeta { key: "random_gray", label: "随机灰度", is_default: true, color_hint: false },
     PortMeta { key: "gradient_x", label: "X 渐变", is_default: false, color_hint: false },
@@ -224,7 +262,11 @@ pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
         | NodeOp::ConstantColor { .. }
         | NodeOp::BitmapInput { .. }
         | NodeOp::LiveImage { .. }
-        | NodeOp::TileGenerator { .. } => SLOTS_EMPTY,
+        | NodeOp::TileGenerator { .. }
+        | NodeOp::TileContactLayout { .. } => SLOTS_EMPTY,
+        NodeOp::PlanarChiselBevel { .. } => SLOTS_PLANAR_CHISEL,
+        NodeOp::EdgeSeededFracture { .. } => SLOTS_EDGE_FRACTURE,
+        NodeOp::WindDriftBlend { .. } => SLOTS_WIND_DRIFT,
         NodeOp::TileSampler { .. } => SLOTS_TILE_SAMPLER,
         NodeOp::SplatterCircular { .. } => SLOTS_PATTERN_ONLY,
         NodeOp::DirectionalWarp { .. } | NodeOp::MultiDirectionalWarp { .. } => SLOTS_WARP,
@@ -255,6 +297,10 @@ pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
     match op {
         NodeOp::VoronoiCells { .. } => PORTS_VORONOI,
         NodeOp::TileGenerator { .. } => PORTS_TILE_GEN,
+        NodeOp::TileContactLayout { .. } => PORTS_TILE_CONTACT,
+        NodeOp::PlanarChiselBevel { .. } => PORTS_PLANAR_CHISEL,
+        NodeOp::EdgeSeededFracture { .. } => PORTS_EDGE_FRACTURE,
+        NodeOp::WindDriftBlend { .. } => PORTS_WIND_DRIFT,
         NodeOp::FloodFill { .. } => PORTS_FLOOD_FILL,
         NodeOp::HeightBlend { .. } => PORTS_HEIGHT_BLEND,
         NodeOp::ConstantColor { .. }
@@ -287,9 +333,13 @@ pub fn category_of(op: &NodeOp) -> NodeCategory {
         | NodeOp::ConstantColor { .. }
         | NodeOp::BitmapInput { .. } => NodeCategory::Generator,
         NodeOp::TileGenerator { .. }
+        | NodeOp::TileContactLayout { .. }
         | NodeOp::TileSampler { .. }
         | NodeOp::SplatterCircular { .. } => NodeCategory::Pattern,
-        NodeOp::DirectionalWarp { .. }
+        NodeOp::PlanarChiselBevel { .. }
+        | NodeOp::EdgeSeededFracture { .. }
+        | NodeOp::WindDriftBlend { .. }
+        | NodeOp::DirectionalWarp { .. }
         | NodeOp::MultiDirectionalWarp { .. }
         | NodeOp::SlopeBlur { .. }
         | NodeOp::Blur { .. }
@@ -327,8 +377,12 @@ pub fn op_title(op: &NodeOp) -> &'static str {
         NodeOp::BitmapInput { .. } => "位图输入",
         NodeOp::LiveImage { .. } => "PS 图像源",
         NodeOp::TileGenerator { .. } => "平铺生成器",
+        NodeOp::TileContactLayout { .. } => "共享边砖布局",
         NodeOp::TileSampler { .. } => "平铺采样器",
         NodeOp::SplatterCircular { .. } => "环形散布",
+        NodeOp::PlanarChiselBevel { .. } => "平面凿角",
+        NodeOp::EdgeSeededFracture { .. } => "边缘裂纹与碎角",
+        NodeOp::WindDriftBlend { .. } => "风吹积沙传播",
         NodeOp::DirectionalWarp { .. } => "方向扭曲",
         NodeOp::MultiDirectionalWarp { .. } => "多向扭曲",
         NodeOp::SlopeBlur { .. } => "斜坡模糊",
@@ -375,11 +429,15 @@ pub enum OpKind {
     ConstantGray,
     ConstantColor,
     BitmapInput,
-    // Pattern (3)
+    // Pattern (4)
     TileGenerator,
+    TileContactLayout,
     TileSampler,
     SplatterCircular,
-    // Sculpt (8)
+    // Sculpt (11)
+    PlanarChiselBevel,
+    EdgeSeededFracture,
+    WindDriftBlend,
     DirectionalWarp,
     MultiDirectionalWarp,
     SlopeBlur,
@@ -406,8 +464,8 @@ pub enum OpKind {
 }
 
 impl OpKind {
-    /// All 32 node kinds in catalog order.
-    pub const ALL: [OpKind; 32] = [
+    /// All 36 node kinds in catalog order.
+    pub const ALL: [OpKind; 36] = [
         OpKind::PerlinNoise,
         OpKind::VoronoiCells,
         OpKind::WhiteNoise,
@@ -417,8 +475,12 @@ impl OpKind {
         OpKind::ConstantColor,
         OpKind::BitmapInput,
         OpKind::TileGenerator,
+        OpKind::TileContactLayout,
         OpKind::TileSampler,
         OpKind::SplatterCircular,
+        OpKind::PlanarChiselBevel,
+        OpKind::EdgeSeededFracture,
+        OpKind::WindDriftBlend,
         OpKind::DirectionalWarp,
         OpKind::MultiDirectionalWarp,
         OpKind::SlopeBlur,
@@ -452,10 +514,16 @@ impl OpKind {
             | OpKind::ConstantGray
             | OpKind::ConstantColor
             | OpKind::BitmapInput => NodeCategory::Generator,
-            OpKind::TileGenerator | OpKind::TileSampler | OpKind::SplatterCircular => {
+            OpKind::TileGenerator
+            | OpKind::TileContactLayout
+            | OpKind::TileSampler
+            | OpKind::SplatterCircular => {
                 NodeCategory::Pattern
             }
-            OpKind::DirectionalWarp
+            OpKind::PlanarChiselBevel
+            | OpKind::EdgeSeededFracture
+            | OpKind::WindDriftBlend
+            | OpKind::DirectionalWarp
             | OpKind::MultiDirectionalWarp
             | OpKind::SlopeBlur
             | OpKind::Blur
@@ -490,8 +558,12 @@ impl OpKind {
             OpKind::ConstantColor => "单色色彩 (ConstantColor)",
             OpKind::BitmapInput => "位图输入 (BitmapInput)",
             OpKind::TileGenerator => "平铺生成器 (TileGenerator)",
+            OpKind::TileContactLayout => "共享边砖布局 (TileContactLayout)",
             OpKind::TileSampler => "平铺采样器 (TileSampler)",
             OpKind::SplatterCircular => "环形散布 (SplatterCircular)",
+            OpKind::PlanarChiselBevel => "平面凿角 (PlanarChiselBevel)",
+            OpKind::EdgeSeededFracture => "边缘裂纹与碎角 (EdgeSeededFracture)",
+            OpKind::WindDriftBlend => "风吹积沙传播 (WindDriftBlend)",
             OpKind::DirectionalWarp => "方向扭曲 (DirectionalWarp)",
             OpKind::MultiDirectionalWarp => "多向扭曲 (MultiDirectionalWarp)",
             OpKind::SlopeBlur => "斜坡模糊 (SlopeBlur)",
@@ -527,8 +599,12 @@ impl OpKind {
             OpKind::ConstantColor => "const_color",
             OpKind::BitmapInput => "bitmap",
             OpKind::TileGenerator => "tile_gen",
+            OpKind::TileContactLayout => "tile_contact",
             OpKind::TileSampler => "tile_sampler",
             OpKind::SplatterCircular => "splatter",
+            OpKind::PlanarChiselBevel => "planar_chisel",
+            OpKind::EdgeSeededFracture => "edge_fracture",
+            OpKind::WindDriftBlend => "wind_drift",
             OpKind::DirectionalWarp => "dir_warp",
             OpKind::MultiDirectionalWarp => "multi_warp",
             OpKind::SlopeBlur => "slope_blur",
@@ -604,6 +680,24 @@ impl OpKind {
                 shape: TileShape::Brick,
                 seed: 1,
             },
+            OpKind::TileContactLayout => NodeOp::TileContactLayout {
+                count_x: 6,
+                count_y: 6,
+                offset_stagger: 0.0,
+                shared_edge_wobble: 0.025,
+                shared_edge_freq: 1.0,
+                contact_gap: 0.0025,
+                retreat_depth: 0.018,
+                retreat_density: 0.38,
+                bevel_width: 0.022,
+                corner_round: 0.010,
+                tilt_strength: 0.045,
+                height_random: 0.06,
+                grout_height: 0.10,
+                offset_x: 0.0,
+                offset_y: 0.0,
+                seed: 1,
+            },
             OpKind::TileSampler => NodeOp::TileSampler {
                 count_x: 4,
                 count_y: 4,
@@ -629,6 +723,42 @@ impl OpKind {
                 luma_random: 0.1,
                 rings: 1,
                 seed: 1,
+            },
+            OpKind::PlanarChiselBevel => NodeOp::PlanarChiselBevel {
+                chip_density: 0.68,
+                max_corner_chips: 2,
+                max_edge_chips: 2,
+                chip_width: 0.16,
+                chip_depth: 0.24,
+                asymmetry: 0.72,
+                ridge_softness: 0.009,
+                irregularity: 0.008,
+                compound_prob: 0.40,
+                seed: 1,
+            },
+            OpKind::EdgeSeededFracture => NodeOp::EdgeSeededFracture {
+                crack_density: 0.36,
+                crack_width: 0.011,
+                crack_depth: 0.20,
+                crack_length: 0.58,
+                mouth_flare: 1.8,
+                shard_density: 0.26,
+                shard_size: 0.36,
+                shard_sink: 0.055,
+                shard_tilt: 0.085,
+                seed: 1,
+            },
+            OpKind::WindDriftBlend => NodeOp::WindDriftBlend {
+                wind_angle_deg: 35.0,
+                max_distance: 0.18,
+                sand_elevation: 0.87,
+                source_threshold: 0.34,
+                decay_per_uv: 1.45,
+                occlusion_block: 0.92,
+                lateral_spread: 0.30,
+                coverage_scale: 0.055,
+                edge_crispness: 0.68,
+                detail_strength: 0.025,
             },
             OpKind::DirectionalWarp => NodeOp::DirectionalWarp {
                 intensity: 0.04,

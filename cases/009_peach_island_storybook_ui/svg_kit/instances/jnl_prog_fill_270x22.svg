@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.00 22.00" width="270.00" height="22.00">
+  <defs>
+    <linearGradient id="prog-leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7CE052"/>
+      <stop offset="48%" stop-color="#48B236"/>
+      <stop offset="100%" stop-color="#2D8428"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="268.00" height="20.00" rx="10.56" fill="url(#prog-leaf)" stroke="#236120" stroke-width="1.6"/>
+  <rect x="8" y="3.5" width="254.00" height="5" rx="2.5" fill="#D4FFA8" opacity="0.58"/>
+</svg>

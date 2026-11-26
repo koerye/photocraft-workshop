@@ -3,7 +3,7 @@ use std::f32::consts::TAU;
 
 use rayon::prelude::*;
 
-use crate::buffer::{ColorBuf, GrayBuf, NodeOutput, Value};
+use crate::buffer::{ColorBuf, GrayBuf, NodeOutput, TileLayoutBuf, Value};
 use crate::graph::{BevelCornerMode, MultiWarpMode, SlopeBlurMode};
 use crate::math::{hash_u64, hash2_f32, periodic_edt_2d_pixels, smoothstep, torus_delta, wrap_i32};
 
@@ -193,6 +193,7 @@ pub fn eval_blur(input: &Value, radius: f32) -> NodeOutput {
     match input {
         Value::Gray(g) => NodeOutput::single(Value::gray(blur_gray(g, radius))),
         Value::Color(c) => NodeOutput::single(Value::color(blur_color(c, radius))),
+        Value::Layout(l) => NodeOutput::single(Value::gray(blur_gray(&l.to_random_gray(), radius))),
     }
 }
 
@@ -221,6 +222,14 @@ pub fn eval_directional_warp(
                 c.sample_uv(u + dx * offset, v + dy * offset)
             });
             NodeOutput::single(Value::color(out))
+        }
+        Value::Layout(l) => {
+            let g = l.to_random_gray();
+            let out = GrayBuf::from_fn(w, h, |x, y, u, v| {
+                let offset = warp.data[warp.idx(x, y)] - 0.5;
+                g.sample_uv(u + dx * offset, v + dy * offset)
+            });
+            NodeOutput::single(Value::gray(out))
         }
     }
 }
@@ -299,6 +308,10 @@ pub fn eval_multi_directional_warp(
                 acc
             });
             NodeOutput::single(Value::color(out))
+        }
+        Value::Layout(l) => {
+            let g = l.to_random_gray();
+            eval_multi_directional_warp(&Value::gray(g), warp, intensity, directions, mode, angle_offset_deg)
         }
     }
 }
@@ -428,6 +441,10 @@ pub fn eval_slope_blur(
                 acc
             });
             NodeOutput::single(Value::color(out))
+        }
+        Value::Layout(l) => {
+            let g = l.to_random_gray();
+            eval_slope_blur(&Value::gray(g), slope, intensity, samples, mode)
         }
     }
 }
@@ -856,6 +873,35 @@ pub fn eval_transform_2d(
                 c.sample_uv(rx, ry)
             });
             NodeOutput::single(Value::color(out))
+        }
+        Value::Layout(l) => {
+            // Strict nearest-neighbor periodic transform preserves lossless integer tile IDs!
+            let inv_w = 1.0 / w as f32;
+            let inv_h = 1.0 / h as f32;
+            let w_usize = w as usize;
+            let mut data = vec![crate::buffer::TileLayoutSample::default(); w_usize * (h as usize)];
+            data.par_chunks_mut(w_usize).enumerate().for_each(|(y, row)| {
+                let v = (y as f32 + 0.5) * inv_h;
+                for (x, dst) in row.iter_mut().enumerate() {
+                    let u = (x as f32 + 0.5) * inv_w;
+                    let cx = u - 0.5 - offset_x;
+                    let cy = v - 0.5 - offset_y;
+                    let rx = (cx * ca - cy * sa) * sx + 0.5;
+                    let ry = (cx * sa + cy * ca) * sy + 0.5;
+                    *dst = l.sample_nearest_uv(rx, ry);
+                }
+            });
+            NodeOutput::single(Value::layout(TileLayoutBuf {
+                width: w,
+                height: h,
+                count_x: l.count_x,
+                count_y: l.count_y,
+                offset_stagger: l.offset_stagger,
+                offset_x: l.offset_x - offset_x,
+                offset_y: l.offset_y - offset_y,
+                seed: l.seed,
+                data,
+            }))
         }
     }
 }

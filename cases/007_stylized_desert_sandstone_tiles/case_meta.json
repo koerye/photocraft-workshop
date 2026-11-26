@@ -1,0 +1,49 @@
+{
+  "case_id": "007_stylized_desert_sandstone_tiles",
+  "title": "沙漠风蚀手绘砂岩方砖 PBR (v2 四原语版)",
+  "category": "material",
+  "workspace": "material",
+  "created_at": "2026-11-26",
+  "engine_version": "craft-matgraph v2 (TileContactLayout + PlanarChiselBevel + EdgeSeededFracture + WindDriftBlend)",
+  "resolution": 1024,
+  "node_count": 75,
+  "exposed_params": [
+    "chisel_depth",
+    "crack_density",
+    "shard_density",
+    "normal_strength",
+    "roughness_base",
+    "sand_elevation",
+    "wind_angle"
+  ],
+  "deliverables": {
+    "material_graph": "stylized_desert_sandstone_tiles_graph.json",
+    "pbr_preview_sheet": "pbr_preview_sheet.png",
+    "reference_compare": "reference_vs_generated_compare.png",
+    "seamless_check": "seamless_check_sheet.png",
+    "psd": "stylized_desert_sandstone_tiles_6layers.psd",
+    "maps": [
+      "base_color.png",
+      "height.png",
+      "normal.png",
+      "roughness.png",
+      "metallic.png",
+      "ao.png",
+      "mask_map.png",
+      "orm.png"
+    ]
+  },
+  "verification": {
+    "cold_eval_ms_1k": 900.33,
+    "torus_shift_restore_psnr_db": {
+      "height": 103.57,
+      "normal": 104.81,
+      "base_color": 101.14
+    },
+    "shifted_interior_seam_score": {
+      "base_color": 0.0,
+      "height": 0.0
+    },
+    "psd_size_kib": 6193.5
+  }
+}

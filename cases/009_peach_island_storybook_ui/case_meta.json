@@ -1,0 +1,59 @@
+{
+  "case_id": "009_peach_island_storybook_ui",
+  "number": 9,
+  "title": "晴日手账 · 桃源海岛绘本 UI 双屏商业套件 (Peach Island Storybook 2-Screen Commercial UI Kit)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T13:12:00+08:00",
+  "pipeline": "game-ui-design SKILL v5 + Anti-Degradation Commercial UI Craft Gate (Unified #5C341A Storybook Ink + Cedar Plank/Hemp-Rope/Torn-Parchment CraftSVG + W3C 3-Backdrop QA Sprites + Full Focus Scrim + 7-Layer PSD + Godot 4 Drop-In Pack + Live MCP)",
+  "style_dna": {
+    "name": "peach_island_storybook",
+    "file": "peach_island_storybook_style.json",
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "surface_kind": "parchment",
+    "svg_skins_count": 32,
+    "painterly_assets_count": 22
+  },
+  "screens": [
+    {
+      "id": "01_sunny_island_journal",
+      "label": "01 · 晴日手账 · 海岛委托 (1280×720 · 商业标杆可编辑实装)",
+      "spec": "screens/01_sunny_island_journal/spec.json",
+      "composite": "screens/01_sunny_island_journal/sunny_island_journal_composite.png",
+      "psd": "01_sunny_island_journal_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_xiaotao_heart_chat",
+      "label": "02 · 与小桃谈心 · 桃源手账伴聊 (1280×720 · AAA 全遮罩零泄露重制版)",
+      "spec": "screens/02_xiaotao_heart_chat/spec.json",
+      "composite": "screens/02_xiaotao_heart_chat/xiaotao_heart_chat_composite.png",
+      "psd": "02_xiaotao_heart_chat_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "godot_pack": "godot_pack/",
+  "comparison_board": "case009_before_vs_after_compare.png",
+  "showcase_board": "case009_storybook_2screens_showcase.png",
+  "metrics": {
+    "screens_scores": {
+      "01_sunny_island_journal": 100,
+      "02_xiaotao_heart_chat": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 4.81,
+    "screen_wcag_min_ratios": {
+      "01_sunny_island_journal": 6.08,
+      "02_xiaotao_heart_chat": 6.77,
+      "stress_sheet": 4.81
+    },
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "painterly_assets": 22,
+    "svg_skins": 32,
+    "godot_nine_slice_skins": 29,
+    "psd_files": 2,
+    "psd_layers": 7
+  }
+}

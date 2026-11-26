@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="gear-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="100%" stop-color="#EED7B4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.54}}" r="{{w*0.43}}" fill="#B88E5E" stroke="#5C341A" stroke-width="2.4"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.48}}" r="{{w*0.43}}" fill="url(#gear-bg)" stroke="#5C341A" stroke-width="2.4"/>
+  <g transform="translate({{w*0.5}}, {{h*0.48}})" fill="#8C562C" stroke="#5C341A" stroke-width="1.5">
+    <rect x="-3" y="-12" width="6" height="24" rx="2"/>
+    <rect x="-12" y="-3" width="24" height="6" rx="2"/>
+    <rect x="-3" y="-12" width="6" height="24" rx="2" transform="rotate(45)"/>
+    <rect x="-3" y="-12" width="6" height="24" rx="2" transform="rotate(-45)"/>
+    <circle cx="0" cy="0" r="7.5" fill="#B67642"/>
+    <circle cx="0" cy="0" r="3.4" fill="#FFF8E8"/>
+  </g>
+</svg>

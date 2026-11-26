@@ -1,0 +1,1173 @@
+{
+  "name": "stylized_desert_sandstone_tiles",
+  "seed": 7007,
+  "resolution": 1024,
+  "exposed_params": {
+    "chisel_depth": {
+      "description": "PlanarChiselBevel cut depth (reuses cached TileContactLayout!)",
+      "type": "float",
+      "value": 0.27,
+      "min": 0.06,
+      "max": 0.45,
+      "bindings": [
+        {
+          "node_id": "chisel",
+          "field": "chip_depth",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "crack_density": {
+      "description": "Fraction of tiles with edge-seeded 1-2 segment stone fractures",
+      "type": "float",
+      "value": 0.38,
+      "min": 0.0,
+      "max": 0.85,
+      "bindings": [
+        {
+          "node_id": "fracture",
+          "field": "crack_density",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "shard_density": {
+      "description": "Fraction of tiles with detached sunken & tilted corner shards",
+      "type": "float",
+      "value": 0.26,
+      "min": 0.0,
+      "max": 0.7,
+      "bindings": [
+        {
+          "node_id": "fracture",
+          "field": "shard_density",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "normal_strength": {
+      "description": "OpenGL tangent-space normal relief depth",
+      "type": "float",
+      "value": 3.1,
+      "min": 0.8,
+      "max": 5.5,
+      "bindings": [
+        {
+          "node_id": "normal",
+          "field": "strength",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "roughness_base": {
+      "description": "Base matte sandstone roughness",
+      "type": "float",
+      "value": 0.66,
+      "min": 0.45,
+      "max": 0.88,
+      "bindings": [
+        {
+          "node_id": "stone_rough",
+          "field": "base_roughness",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "sand_elevation": {
+      "description": "WindDriftBlend peak sand elevation controlling burial vs hard rim blocking",
+      "type": "float",
+      "value": 0.862,
+      "min": 0.68,
+      "max": 0.98,
+      "bindings": [
+        {
+          "node_id": "wind_drift",
+          "field": "sand_elevation",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "wind_angle": {
+      "description": "Wind drift propagation direction in degrees",
+      "type": "float",
+      "value": -24.0,
+      "min": -180.0,
+      "max": 180.0,
+      "bindings": [
+        {
+          "node_id": "wind_drift",
+          "field": "wind_angle_deg",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "tiles",
+      "op": {
+        "op": "tile_contact_layout",
+        "count_x": 6,
+        "count_y": 6,
+        "offset_stagger": 0.0,
+        "shared_edge_wobble": 0.028,
+        "shared_edge_freq": 1.0,
+        "contact_gap": 0.002,
+        "retreat_depth": 0.0175,
+        "retreat_density": 0.38,
+        "bevel_width": 0.0115,
+        "corner_round": 0.0055,
+        "tilt_strength": 0.052,
+        "height_random": 0.095,
+        "grout_height": 0.1,
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "seed": 7001
+      }
+    },
+    {
+      "id": "grout_tight_mask",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "tiles.mask"
+      }
+    },
+    {
+      "id": "chisel",
+      "op": {
+        "op": "planar_chisel_bevel",
+        "chip_density": 0.72,
+        "max_corner_chips": 2,
+        "max_edge_chips": 2,
+        "chip_width": 0.19,
+        "chip_depth": 0.27,
+        "asymmetry": 0.82,
+        "ridge_softness": 0.0068,
+        "irregularity": 0.0075,
+        "compound_prob": 0.48,
+        "seed": 7033
+      },
+      "inputs": {
+        "layout": "tiles.layout",
+        "height": "tiles.height"
+      }
+    },
+    {
+      "id": "fracture",
+      "op": {
+        "op": "edge_seeded_fracture",
+        "crack_density": 0.38,
+        "crack_width": 0.0105,
+        "crack_depth": 0.22,
+        "crack_length": 0.56,
+        "mouth_flare": 1.9,
+        "shard_density": 0.26,
+        "shard_size": 0.38,
+        "shard_sink": 0.052,
+        "shard_tilt": 0.092,
+        "seed": 7213
+      },
+      "inputs": {
+        "layout": "tiles.layout",
+        "height": "chisel.height"
+      }
+    },
+    {
+      "id": "stone_wash_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3,
+        "scale_y": 5,
+        "octaves": 3,
+        "persistence": 0.45,
+        "lacunarity": 2.0,
+        "seed": 7307,
+        "ridged": false
+      }
+    },
+    {
+      "id": "stone_pores_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 44,
+        "scale_y": 44,
+        "octaves": 3,
+        "persistence": 0.45,
+        "lacunarity": 2.0,
+        "seed": 7321,
+        "ridged": false
+      }
+    },
+    {
+      "id": "stone_wash",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.16,
+        "angle_deg": 42.0
+      },
+      "inputs": {
+        "source": "stone_wash_raw",
+        "warp": "tiles.random_gray"
+      }
+    },
+    {
+      "id": "stone_h_wash",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.038
+      },
+      "inputs": {
+        "bg": "fracture.height",
+        "fg": "stone_wash",
+        "mask": "tiles.mask"
+      }
+    },
+    {
+      "id": "stone_height",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.018
+      },
+      "inputs": {
+        "bg": "stone_h_wash",
+        "fg": "stone_pores_raw",
+        "mask": "tiles.mask"
+      }
+    },
+    {
+      "id": "sand_src_a_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 2,
+        "scale_y": 2,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 7417,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_src_b_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3,
+        "scale_y": 3,
+        "octaves": 4,
+        "persistence": 0.55,
+        "lacunarity": 2.0,
+        "seed": 7459,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_warp_med_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 8,
+        "scale_y": 8,
+        "octaves": 4,
+        "persistence": 0.56,
+        "lacunarity": 2.0,
+        "seed": 7477,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_warp_fine_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 20,
+        "scale_y": 20,
+        "octaves": 3,
+        "persistence": 0.54,
+        "lacunarity": 2.0,
+        "seed": 7483,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_ripples_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 6,
+        "scale_y": 18,
+        "octaves": 3,
+        "persistence": 0.45,
+        "lacunarity": 2.0,
+        "seed": 7489,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_grain_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 60,
+        "scale_y": 60,
+        "octaves": 2,
+        "persistence": 0.48,
+        "lacunarity": 2.0,
+        "seed": 7499,
+        "ridged": false
+      }
+    },
+    {
+      "id": "sand_a_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.14,
+        "angle_deg": -28.0
+      },
+      "inputs": {
+        "source": "sand_src_a_raw",
+        "warp": "sand_src_b_raw"
+      }
+    },
+    {
+      "id": "sand_a_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.055,
+        "angle_deg": 46.0
+      },
+      "inputs": {
+        "source": "sand_a_w1",
+        "warp": "sand_warp_med_raw"
+      }
+    },
+    {
+      "id": "sand_a_w3",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.02,
+        "angle_deg": -18.0
+      },
+      "inputs": {
+        "source": "sand_a_w2",
+        "warp": "sand_warp_fine_raw"
+      }
+    },
+    {
+      "id": "sand_b_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.075,
+        "angle_deg": 24.0
+      },
+      "inputs": {
+        "source": "sand_src_b_raw",
+        "warp": "sand_warp_med_raw"
+      }
+    },
+    {
+      "id": "sand_b_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.024,
+        "angle_deg": -48.0
+      },
+      "inputs": {
+        "source": "sand_b_w1",
+        "warp": "sand_warp_fine_raw"
+      }
+    },
+    {
+      "id": "sand_primary",
+      "op": {
+        "op": "levels",
+        "in_low": 0.42,
+        "in_high": 0.72,
+        "gamma": 0.92,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "sand_a_w3"
+      }
+    },
+    {
+      "id": "sand_secondary",
+      "op": {
+        "op": "levels",
+        "in_low": 0.4,
+        "in_high": 0.7,
+        "gamma": 0.9,
+        "out_low": 0.0,
+        "out_high": 0.88
+      },
+      "inputs": {
+        "input": "sand_b_w2"
+      }
+    },
+    {
+      "id": "sand_source",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "sand_primary",
+        "fg": "sand_secondary"
+      }
+    },
+    {
+      "id": "sand_ripples_w",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.035,
+        "angle_deg": -24.0
+      },
+      "inputs": {
+        "source": "sand_ripples_raw",
+        "warp": "sand_warp_med_raw"
+      }
+    },
+    {
+      "id": "sand_lace_det",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.55
+      },
+      "inputs": {
+        "bg": "sand_warp_med_raw",
+        "fg": "sand_warp_fine_raw"
+      }
+    },
+    {
+      "id": "sand_detail",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.36
+      },
+      "inputs": {
+        "bg": "sand_lace_det",
+        "fg": "sand_ripples_w"
+      }
+    },
+    {
+      "id": "wind_drift",
+      "op": {
+        "op": "wind_drift_blend",
+        "wind_angle_deg": -24.0,
+        "max_distance": 0.16,
+        "sand_elevation": 0.862,
+        "source_threshold": 0.28,
+        "decay_per_uv": 1.35,
+        "occlusion_block": 0.9,
+        "lateral_spread": 0.32,
+        "coverage_scale": 0.036,
+        "edge_crispness": 0.84,
+        "detail_strength": 0.018
+      },
+      "inputs": {
+        "stone_height": "stone_height",
+        "sand_source": "sand_source",
+        "sand_detail": "sand_detail"
+      }
+    },
+    {
+      "id": "final_height",
+      "op": {
+        "op": "levels",
+        "in_low": 0.06,
+        "in_high": 0.96,
+        "gamma": 1.0,
+        "out_low": 0.05,
+        "out_high": 0.95
+      },
+      "inputs": {
+        "input": "wind_drift.height"
+      }
+    },
+    {
+      "id": "normal",
+      "op": {
+        "op": "height_to_normal",
+        "strength": 3.1,
+        "format": "opengl",
+        "detail_weight": 0.55
+      },
+      "inputs": {
+        "input": "final_height"
+      }
+    },
+    {
+      "id": "ao",
+      "op": {
+        "op": "height_to_ao",
+        "radius": 0.025,
+        "strength": 1.38,
+        "directions": 16,
+        "steps": 10
+      },
+      "inputs": {
+        "input": "final_height"
+      }
+    },
+    {
+      "id": "stone_curv",
+      "op": {
+        "op": "height_to_curvature",
+        "strength": 2.8,
+        "radius": 0.006
+      },
+      "inputs": {
+        "input": "stone_height"
+      }
+    },
+    {
+      "id": "tile_tilt_soft",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.34,
+        "out_high": 0.66
+      },
+      "inputs": {
+        "input": "tiles.random_slope"
+      }
+    },
+    {
+      "id": "stone_tone_a",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.48
+      },
+      "inputs": {
+        "bg": "tiles.random_gray",
+        "fg": "stone_wash"
+      }
+    },
+    {
+      "id": "stone_tone_driver",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.42
+      },
+      "inputs": {
+        "bg": "stone_tone_a",
+        "fg": "tile_tilt_soft"
+      }
+    },
+    {
+      "id": "stone_base_col",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.87,
+              0.706,
+              0.492,
+              1.0
+            ]
+          ],
+          [
+            0.32,
+            [
+              0.91,
+              0.774,
+              0.576,
+              1.0
+            ]
+          ],
+          [
+            0.68,
+            [
+              0.94,
+              0.826,
+              0.642,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.966,
+              0.868,
+              0.698,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "stone_tone_driver"
+      }
+    },
+    {
+      "id": "facet_exposed_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.916,
+          0.732,
+          0.478,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_faceted",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.46
+      },
+      "inputs": {
+        "bg": "stone_base_col",
+        "fg": "facet_exposed_col",
+        "mask": "chisel.facet_mask"
+      }
+    },
+    {
+      "id": "shard_tint_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.888,
+          0.706,
+          0.47,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_sharded",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.3
+      },
+      "inputs": {
+        "bg": "stone_col_faceted",
+        "fg": "shard_tint_col",
+        "mask": "fracture.shard_mask"
+      }
+    },
+    {
+      "id": "glaze_macro_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3,
+        "scale_y": 3,
+        "octaves": 4,
+        "persistence": 0.55,
+        "lacunarity": 2.0,
+        "seed": 7121,
+        "ridged": false
+      }
+    },
+    {
+      "id": "glaze_w1",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.085,
+        "angle_deg": -28.0
+      },
+      "inputs": {
+        "source": "glaze_macro_raw",
+        "warp": "sand_warp_med_raw"
+      }
+    },
+    {
+      "id": "glaze_w2",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.028,
+        "angle_deg": 64.0
+      },
+      "inputs": {
+        "source": "glaze_w1",
+        "warp": "sand_warp_fine_raw"
+      }
+    },
+    {
+      "id": "glaze_decoupled",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.075,
+        "angle_deg": 35.0
+      },
+      "inputs": {
+        "source": "glaze_w2",
+        "warp": "tiles.random_gray"
+      }
+    },
+    {
+      "id": "glaze_raw_mask",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.28,
+        "contrast": 0.94,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "glaze_decoupled"
+      }
+    },
+    {
+      "id": "glaze_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "glaze_raw_mask",
+        "fg": "tiles.mask"
+      }
+    },
+    {
+      "id": "glaze_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.912,
+          0.722,
+          0.464,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_glazed",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.62
+      },
+      "inputs": {
+        "bg": "stone_col_sharded",
+        "fg": "glaze_col",
+        "mask": "glaze_mask"
+      }
+    },
+    {
+      "id": "dusty_n_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 3,
+        "scale_y": 3,
+        "octaves": 3,
+        "persistence": 0.5,
+        "lacunarity": 2.0,
+        "seed": 7559,
+        "ridged": false
+      }
+    },
+    {
+      "id": "dusty_mask",
+      "op": {
+        "op": "histogram_scan",
+        "position": 0.085,
+        "contrast": 0.9,
+        "invert_position": false
+      },
+      "inputs": {
+        "input": "dusty_n_raw"
+      }
+    },
+    {
+      "id": "dusty_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.715,
+          0.618,
+          0.52,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_dusted",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.52
+      },
+      "inputs": {
+        "bg": "stone_col_glazed",
+        "fg": "dusty_col",
+        "mask": "dusty_mask"
+      }
+    },
+    {
+      "id": "curv_hi",
+      "op": {
+        "op": "levels",
+        "in_low": 0.56,
+        "in_high": 0.86,
+        "gamma": 0.88,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "stone_curv"
+      }
+    },
+    {
+      "id": "edge_hi_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.99,
+          0.935,
+          0.798,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_curv_hi",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.2
+      },
+      "inputs": {
+        "bg": "stone_col_dusted",
+        "fg": "edge_hi_col",
+        "mask": "curv_hi"
+      }
+    },
+    {
+      "id": "ridge_lip_union",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "chisel.ridge_mask",
+        "fg": "fracture.lip_mask"
+      }
+    },
+    {
+      "id": "stone_col_hi",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.48
+      },
+      "inputs": {
+        "bg": "stone_col_curv_hi",
+        "fg": "edge_hi_col",
+        "mask": "ridge_lip_union"
+      }
+    },
+    {
+      "id": "crack_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.64,
+          0.48,
+          0.312,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_cracked",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.7
+      },
+      "inputs": {
+        "bg": "stone_col_hi",
+        "fg": "crack_col",
+        "mask": "fracture.crack_mask"
+      }
+    },
+    {
+      "id": "grout_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.62,
+          0.462,
+          0.3,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "stone_col_grouted",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.74
+      },
+      "inputs": {
+        "bg": "stone_col_cracked",
+        "fg": "grout_col",
+        "mask": "grout_tight_mask"
+      }
+    },
+    {
+      "id": "sand_col_drive",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.16
+      },
+      "inputs": {
+        "bg": "wind_drift.sand_thickness",
+        "fg": "sand_detail"
+      }
+    },
+    {
+      "id": "sand_col",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.938,
+              0.762,
+              0.512,
+              1.0
+            ]
+          ],
+          [
+            0.38,
+            [
+              0.934,
+              0.736,
+              0.472,
+              1.0
+            ]
+          ],
+          [
+            0.75,
+            [
+              0.946,
+              0.75,
+              0.488,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.96,
+              0.778,
+              0.522,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "sand_col_drive"
+      }
+    },
+    {
+      "id": "col_before_ao",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "stone_col_grouted",
+        "fg": "sand_col",
+        "mask": "wind_drift.sand_coverage"
+      }
+    },
+    {
+      "id": "ao_warm_tint",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.61,
+              0.445,
+              0.275,
+              1.0
+            ]
+          ],
+          [
+            0.55,
+            [
+              0.89,
+              0.8,
+              0.685,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "ao"
+      }
+    },
+    {
+      "id": "base_color_final",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.34
+      },
+      "inputs": {
+        "bg": "col_before_ao",
+        "fg": "ao_warm_tint"
+      }
+    },
+    {
+      "id": "stone_rough",
+      "op": {
+        "op": "roughness_from_height",
+        "base_roughness": 0.66,
+        "variation": 0.15,
+        "invert": true,
+        "min_roughness": 0.52,
+        "max_roughness": 0.84
+      },
+      "inputs": {
+        "input": "stone_height"
+      }
+    },
+    {
+      "id": "stone_rough_worn",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 0.08
+      },
+      "inputs": {
+        "bg": "stone_rough",
+        "fg": "curv_hi"
+      }
+    },
+    {
+      "id": "facet_rough_val",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.78
+      }
+    },
+    {
+      "id": "stone_rough_chisel",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.45
+      },
+      "inputs": {
+        "bg": "stone_rough_worn",
+        "fg": "facet_rough_val",
+        "mask": "chisel.facet_mask"
+      }
+    },
+    {
+      "id": "crevice_union",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "grout_tight_mask",
+        "fg": "fracture.crack_mask"
+      }
+    },
+    {
+      "id": "rough_crevice_val",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.95
+      }
+    },
+    {
+      "id": "rough_stone_final",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 0.92
+      },
+      "inputs": {
+        "bg": "stone_rough_chisel",
+        "fg": "rough_crevice_val",
+        "mask": "crevice_union"
+      }
+    },
+    {
+      "id": "sand_rough",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.87,
+        "out_high": 0.94
+      },
+      "inputs": {
+        "input": "sand_grain_raw"
+      }
+    },
+    {
+      "id": "roughness_final",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "rough_stone_final",
+        "fg": "sand_rough",
+        "mask": "wind_drift.sand_coverage"
+      }
+    },
+    {
+      "id": "metallic_zero",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.0
+      }
+    }
+  ],
+  "outputs": {
+    "base_color": "base_color_final",
+    "height": "final_height",
+    "normal": "normal",
+    "roughness": "roughness_final",
+    "metallic": "metallic_zero",
+    "ao": "ao"
+  }
+}

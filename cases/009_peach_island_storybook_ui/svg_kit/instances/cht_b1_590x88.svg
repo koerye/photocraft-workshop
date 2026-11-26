@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590.00 88.00" width="590.00" height="88.00">
+  <defs>
+    <linearGradient id="bub-xt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="100%" stop-color="#FDE9C4"/>
+    </linearGradient>
+  </defs>
+  <!-- 2.5D Warm bottom lip -->
+  <rect x="14" y="7" width="573.00" height="79.00" rx="18" fill="#CCA26D" stroke="#7A4C23" stroke-width="2.2"/>
+  <!-- Main honey-cream bubble -->
+  <rect x="14" y="2.5" width="573.00" height="78.00" rx="18" fill="url(#bub-xt)" stroke="#6B3D1A" stroke-width="2.4"/>
+  <!-- Cute left speech tail seamlessly merged -->
+  <path d="M 15,24 L 3,32 L 15,40 Z" fill="#FEF4DE" stroke="#6B3D1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="14" y="22" width="5" height="20" fill="#FEF4DE"/>
+  <path d="M 28,6.5 L 568.00,6.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+</svg>

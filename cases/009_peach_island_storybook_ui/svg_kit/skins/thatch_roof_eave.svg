@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="straw-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE68C"/>
+      <stop offset="48%" stop-color="#F6C34C"/>
+      <stop offset="100%" stop-color="#D99028"/>
+    </linearGradient>
+    <linearGradient id="straw-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D48822"/>
+      <stop offset="100%" stop-color="#A65E18"/>
+    </linearGradient>
+  </defs>
+  <!-- Cast shadow onto cedar board -->
+  <path d="M 10,{{h-8}} L {{w-6}},{{h-14}} L {{w-16}},{{h-2}} L 16,{{h-1}} Z" fill="#4A240D" opacity="0.34"/>
+  <!-- Chunky lower straw overhang lip -->
+  <path d="M 10,{{h-16}} L 32,{{h-10}} L 56,{{h-16}} L 84,{{h-9}} L 112,{{h-15}} L 144,{{h-9}} L 176,{{h-15}} L 208,{{h-10}} L {{w-8}},{{h-18}} L {{w-14}},{{h-26}} L 16,{{h-24}} Z"
+        fill="url(#straw-lip)" stroke="#5C341A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main sloped straw roof bundle -->
+  <path d="M 38,10 Q {{w*0.5}},4 {{w-26}},18 L {{w-6}},{{h-22}} L {{w-28}},{{h-16}} L {{w-54}},{{h-22}} L {{w-84}},{{h-15}} L {{w-116}},{{h-22}} L {{w-148}},{{h-15}} L {{w-180}},{{h-22}} L 34,{{h-15}} L 8,{{h-22}} Z"
+        fill="url(#straw-top)" stroke="#5C341A" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Hand-drawn straw bundle flutes -->
+  <g stroke="#B8711D" stroke-width="2.2" stroke-linecap="round" opacity="0.82">
+    <line x1="56" y1="14" x2="36" y2="{{h-20}}"/>
+    <line x1="86" y1="13" x2="70" y2="{{h-18}}"/>
+    <line x1="118" y1="13" x2="108" y2="{{h-19}}"/>
+    <line x1="150" y1="15" x2="146" y2="{{h-18}}"/>
+    <line x1="180" y1="17" x2="184" y2="{{h-19}}"/>
+    <line x1="208" y1="20" x2="216" y2="{{h-20}}"/>
+  </g>
+  <!-- Sunlit golden highlight streaks -->
+  <path d="M 48,17 Q 108,12 186,20" fill="none" stroke="#FFF4BE" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+</svg>

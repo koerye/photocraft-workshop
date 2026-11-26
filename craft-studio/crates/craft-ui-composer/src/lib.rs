@@ -13,6 +13,7 @@
 pub mod asset_kit;
 pub mod baker;
 pub mod color;
+pub mod color_intel;
 pub mod craft_primitives;
 pub mod crowns_widgets;
 pub mod director;
@@ -34,8 +35,22 @@ pub use asset_kit::{AssetAnchor, AssetKit, SpriteStampSpec, composite_stamp_into
 pub use baker::{
     FastUiPreview, LayerBuffer, PhotoCraftLayerEntry, PhotoCraftLayerRecipe, RenderOutcome,
     RenderedLayers, bake_button_standalone, bake_panel_standalone, compile_ui, compile_ui_fast,
+    compile_ui_scaled,
 };
 pub use color::{Color, contrast_ratio};
+pub use color_intel::{
+    APCA_VERSION, ChromaEnergy, ColorGuardrailReport, ColorIntentSpec, ControlStyleKind,
+    ExtractedRoleColor, GamutMapResult, GlyphLegibilityReport, HarmonyPreference, LuminanceKey,
+    MaterialShadowProfile, Oklab, Oklch, PaletteSynthesisReport, PixelRect,
+    ReferenceExtractionReport, ResolvedControlStyle, SemanticColorRole, SemanticRegionSpec,
+    ShadingTrace, SynthesizedPaletteCandidate, apca_lc, chromatic_stroke_for_white_text,
+    detect_inner_screen_rect, evaluate_color_guardrails, extract_palette_from_image,
+    extract_palette_from_path, gamut_map_srgb, inspect_glyph_legibility_from_paths,
+    inspect_glyph_legibility_pixels, luma_srgb, oklab_delta_e,
+    relative_luminance_y, resolve_button_style_v2, resolve_control_style_v2,
+    resolve_progress_fill_v2, rgb_to_oklch, shade_oklch, srgb_to_oklab,
+    synthesize_palettes_from_intent, theme_chromatic_dark_ink,
+};
 pub use craft_primitives::{
     ContourPolicy, DEFAULT_DIECUT_CACHE_MAX_ENTRIES, DieCutCache, DieCutConstraints,
     DieCutTelemetry, EndAnchorSpec, InteractionModifiers, ResolvedContour, SandwichDockSkin,
@@ -67,7 +82,7 @@ pub use nineslice::{
 };
 pub use node_skin::{
     NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
-    composite_node_svg_skin,
+    composite_node_svg_skin, composite_node_svg_skin_scaled,
 };
 pub use presets::{
     builtin_styles, chibi_cartoon_pop, dark_fantasy_gold, list_presets, sample_dialog_spec,

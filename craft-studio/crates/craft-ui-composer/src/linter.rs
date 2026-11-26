@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::baker::{LayerBuffer, RenderOutcome, blend_over, compile_ui};
 use crate::color::Color;
+use crate::color_intel::{ColorGuardrailReport, evaluate_color_guardrails};
 use crate::craft_primitives::DieCutTelemetry;
 use crate::director::{
     LayoutCandidate, ScreenArchetype, UIBrief, canonical_brief, compose_candidates,
@@ -63,6 +64,9 @@ pub struct AestheticLintReport {
     /// Detailed per-node `ConstrainedDieCut` geometric invariant telemetry records.
     #[serde(default)]
     pub die_cut_telemetry: Vec<DieCutTelemetry>,
+    /// Perceptual OKLCH color guardrails audit (populated when `color_policy_version >= 2`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color_guardrails: Option<ColorGuardrailReport>,
     pub issues: Vec<AestheticIssue>,
 }
 
@@ -547,6 +551,33 @@ pub fn evaluate_aesthetics_with_telemetry(
         }
     }
 
+    // 9. Perceptual Color Guardrails (v2 only — zero impact on legacy color_policy_version == 0)
+    let color_guardrails = if style.uses_color_policy_v2() {
+        let cg = evaluate_color_guardrails(style, spec.backdrop_color);
+        if cg.all_passed() {
+            issues.push(AestheticIssue {
+                severity: LintSeverity::Pass,
+                code: "COLOR_GUARDRAILS_OK".to_owned(),
+                message: format!(
+                    "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL={:.2}，主按钮焦距 ΔE={:.2}）。",
+                    cg.stage_anchor_delta_l, cg.primary_cta_delta_e_vs_stage
+                ),
+            });
+        } else {
+            for w in &cg.warnings {
+                score -= 4;
+                issues.push(AestheticIssue {
+                    severity: LintSeverity::Warn,
+                    code: "COLOR_GUARDRAIL_WARN".to_owned(),
+                    message: w.clone(),
+                });
+            }
+        }
+        Some(cg)
+    } else {
+        None
+    };
+
     // Small aesthetic bonus for rich focal stage or out-of-bounds hero crown
     if metrics.has_hero_stage && score <= 98 {
         score = (score + 2).min(100);
@@ -567,6 +598,7 @@ pub fn evaluate_aesthetics_with_telemetry(
         die_cut_total,
         die_cut_fallbacks,
         die_cut_telemetry: die_cut_telemetry.to_vec(),
+        color_guardrails,
         issues,
     }
 }

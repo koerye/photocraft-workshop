@@ -1,0 +1,220 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "cht_npc_name",
+        "text": "小桃 · 桃源小岛向导",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top1_t",
+        "text": "今日海风闲聊",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top1_s",
+        "text": "聊聊岛上的新鲜事",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top2_t",
+        "text": "海边牵手漫步",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top2_s",
+        "text": "沿着沙滩吹吹海风",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top3_t",
+        "text": "拍张甜蜜合照",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top3_s",
+        "text": "留住晴日手账瞬间",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top4_t",
+        "text": "请她帮忙浇菜",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top4_s",
+        "text": "一起照料花田菜苗",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_hdr_title",
+        "text": "晴日午后 · 庭院闲话",
+        "role": "label_title",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "cht_mood_sub",
+        "text": "晴朗微风  ·  小桃正期待一顿金黄海鲷料理",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_who",
+        "text": "小桃  ·  14:48",
+        "role": "label_caption",
+        "fg": "#8F3F14",
+        "bg": "#FFF6E5",
+        "ratio": 6.7724195,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_l1",
+        "text": "肚子有点小馋呢……要是能去料理灶煎一条金黄海鲷，",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_l2",
+        "text": "再配一杯冰镇薄荷果茶，在海风里晒太阳就太幸福啦！",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_who",
+        "text": "我  ·  14:49",
+        "role": "label_caption",
+        "fg": "#155D6B",
+        "bg": "#FFF6E5",
+        "ratio": 6.9630604,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_l1",
+        "text": "刚在木工台整理好松木原木，等会儿就给你做海鲷料理，",
+        "role": "label_body",
+        "fg": "#1C454D",
+        "bg": "#FFF6E5",
+        "ratio": 9.744921,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_l2",
+        "text": "顺便一起去花田给小菜苗浇浇水吧！",
+        "role": "label_body",
+        "fg": "#1C454D",
+        "bg": "#FFF6E5",
+        "ratio": 9.744921,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_who",
+        "text": "小桃  ·  14:50",
+        "role": "label_caption",
+        "fg": "#8F3F14",
+        "bg": "#FFF6E5",
+        "ratio": 6.7724195,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_l1",
+        "text": "哇，真的吗！那我先去挑两片最新鲜的薄荷叶等你回来～",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_l2",
+        "text": "对了，合完影别忘了贴进咱们的《晴日手账》里哦！",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cht_input_placeholder",
+        "text": "写点想对小桃说的心里话吧……",
+        "role": "label_body",
+        "fg": "#6E4A2C",
+        "bg": "#FFF6E5",
+        "ratio": 7.303698,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 6.7724195,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -4,7 +4,7 @@ use clap::{Subcommand, ValueEnum};
 use craft_ui_composer::{
     AestheticLintReport, ButtonVariant, ContrastReport, ExportManifest, FiveScreenBenchmarkOutcome,
     InteractionState, NineSliceMetadata, ScreenArchetype, StyleDNA, UIBrief, UISpec,
-    bake_button_standalone, bake_panel_standalone, canonical_brief, compile_ui,
+    bake_button_standalone, bake_panel_standalone, canonical_brief, compile_ui, compile_ui_scaled,
     evaluate_aesthetics_with_telemetry, export_layered_output, list_presets,
     render_candidate_comparison_sheet, render_component_stress_sheet, render_dialog_showcase,
     render_five_screen_benchmark, sample_dialog_spec, style_by_name,
@@ -62,6 +62,9 @@ pub enum UiCmd {
         out_dir: PathBuf,
         #[arg(long, default_value = "ui_screen")]
         stem: String,
+        /// Optional HiDPI/Retina pixel multiplier (e.g. `2.0` for crisp 2560x1440 2K output; clamped to [0.5, 3.0]).
+        #[arg(long, default_value_t = 1.0)]
+        scale: f32,
     },
     /// Render the built-in full Game Dialog showcase + 7 layers + stress sheet for a StyleDNA.
     Showcase {
@@ -233,10 +236,11 @@ pub fn run_ui(cmd: UiCmd) -> Result<String, String> {
             spec,
             out_dir,
             stem,
+            scale,
         } => {
             let dna = load_style(&style)?;
             let ui_spec = UISpec::from_json_file(&spec).map_err(|e| e.to_string())?;
-            let outcome = compile_ui(&ui_spec, &dna).map_err(|e| e.to_string())?;
+            let outcome = compile_ui_scaled(&ui_spec, &dna, scale).map_err(|e| e.to_string())?;
             let manifest = export_layered_output(&outcome, &out_dir, &stem)
                 .map_err(|e| e.to_string())?;
             serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())

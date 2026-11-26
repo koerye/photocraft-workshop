@@ -2,8 +2,8 @@
   "schema_version": 1,
   "library_name": "PhotoCraft AI Art Case Library (AI 作品案例库)",
   "root_dir": "e:/YYeGame/Github/PhotoCraft/cases",
-  "next_case_number": 6,
-  "updated_at": "2026-11-25T18:20:00+08:00",
+  "next_case_number": 10,
+  "updated_at": "2026-11-26T18:50:00+08:00",
   "archival_policy": "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_<slug>/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
   "cases": [
     {
@@ -239,6 +239,88 @@
         "svg_skins": 46,
         "painterly_assets": 20,
         "psd_files": 6,
+        "psd_layers": 7
+      }
+    },
+    {
+      "id": "007_stylized_desert_sandstone_tiles",
+      "number": 7,
+      "title": "沙漠风蚀手绘砂岩方砖无缝 PBR 材质 (v2 四原语版 / Stylized Desert Sandstone Tiles)",
+      "category": "pbr_material",
+      "created_at": "2026-11-26T11:15:00+08:00",
+      "dir": "cases/007_stylized_desert_sandstone_tiles",
+      "meta": "cases/007_stylized_desert_sandstone_tiles/case_meta.json",
+      "reference": "cases/007_stylized_desert_sandstone_tiles/reference/reference_desert_sandstone.jpg",
+      "primary_preview": "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
+      "base_color": "cases/007_stylized_desert_sandstone_tiles/base_color.png",
+      "verification_sheets": [
+        "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
+        "cases/007_stylized_desert_sandstone_tiles/reference_vs_generated_compare.png",
+        "cases/007_stylized_desert_sandstone_tiles/seamless_check_sheet.png"
+      ],
+      "editable_sources": [
+        "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_graph.json"
+      ],
+      "engine_packs": [
+        "cases/007_stylized_desert_sandstone_tiles/mask_map.png",
+        "cases/007_stylized_desert_sandstone_tiles/orm.png"
+      ],
+      "layered_psd": "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_6layers.psd",
+      "metrics": {
+        "resolution": [
+          1024,
+          1024
+        ],
+        "engine_version": "craft-matgraph v2",
+        "node_count": 75,
+        "eval_ms_1024": 888.07,
+        "base_color_seam_score_shifted": 0.0,
+        "height_seam_score_shifted": 0.0,
+        "torus_shift_restore_psnr_db": 103.57,
+        "seamless_verdict": "seamless",
+        "psd_layers": 6
+      }
+    },
+    {
+      "id": "009_peach_island_storybook_ui",
+      "number": 9,
+      "title": "晴日手账 · 桃源海岛绘本 UI 双屏商业套件 (Peach Island Storybook 2-Screen Commercial UI Kit)",
+      "category": "game_ui",
+      "created_at": "2026-11-26T13:12:00+08:00",
+      "dir": "cases/009_peach_island_storybook_ui",
+      "meta": "cases/009_peach_island_storybook_ui/case_meta.json",
+      "reference": "cases/009_peach_island_storybook_ui/reference/ref_01_sunny_island_journal.jpg",
+      "primary_preview": "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
+      "verification_sheets": [
+        "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
+        "cases/009_peach_island_storybook_ui/case009_storybook_2screens_showcase.png",
+        "cases/009_peach_island_storybook_ui/qa_storybook_sprites_3backdrops.png",
+        "cases/009_peach_island_storybook_ui/peach_island_storybook_stress_sheet.png"
+      ],
+      "editable_sources": [
+        "cases/009_peach_island_storybook_ui/peach_island_storybook_style.json",
+        "cases/009_peach_island_storybook_ui/screens/01_sunny_island_journal/spec.json",
+        "cases/009_peach_island_storybook_ui/screens/02_xiaotao_heart_chat/spec.json"
+      ],
+      "godot_pack": "cases/009_peach_island_storybook_ui/godot_pack",
+      "layered_psd": "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
+      "layered_psds": [
+        "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
+        "cases/009_peach_island_storybook_ui/02_xiaotao_heart_chat_7layers.psd"
+      ],
+      "metrics": {
+        "screens_scores": {
+          "01_sunny_island_journal": 100,
+          "02_xiaotao_heart_chat": 100
+        },
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.25,
+        "sibling_overlaps": 0,
+        "nine_slice_max_corner_diff_px": 0,
+        "painterly_assets": 22,
+        "svg_skins": 31,
+        "godot_nine_slice_skins": 28,
+        "psd_files": 2,
         "psd_layers": 7
       }
     }

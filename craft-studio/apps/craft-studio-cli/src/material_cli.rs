@@ -2,10 +2,10 @@ use std::path::PathBuf;
 
 use clap::{Subcommand, ValueEnum};
 use craft_matgraph::{
-    EnginePack, MaterialEvalReport, MaterialExportManifest, MaterialGraph, ParamValue,
+    EnginePack, EvalCache, MaterialEvalReport, MaterialExportManifest, MaterialGraph, ParamValue,
     evaluate_graph, get_preset, preset_names,
 };
-use craft_pbr_preview::{PreviewOptions, save_pbr_sheet};
+use craft_pbr_preview::{PreviewOptions, render_pbr_tiled_plane, save_image_f32_png, save_pbr_sheet};
 use serde::Serialize;
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -70,9 +70,34 @@ pub enum MaterialCmd {
         resolution: Option<u32>,
         #[arg(long, default_value_t = 560)]
         sphere_size: u32,
+        /// Optional studio light azimuth rotation in degrees around +Y (default `0.0`).
+        #[arg(long, default_value_t = 0.0)]
+        light_azimuth: f32,
+        /// Optional key-light elevation override in degrees (e.g. `22.0` for raking grazing light).
+        #[arg(long)]
+        light_elevation: Option<f32>,
+        /// Linear studio exposure before ACES filmic tone mapping (default `1.18`).
+        #[arg(long, default_value_t = 1.18)]
+        exposure: f32,
+        /// Optional tiling factor on the oblique plane (`2.0` = 2×2, `3.0` = 3×3).
+        #[arg(long, default_value_t = 2.0)]
+        tiling_plane: f32,
+        /// Optional standalone high-res oblique GGX tiled plane PNG output path.
+        #[arg(long)]
+        plane_out: Option<PathBuf>,
+        /// Pixel size of standalone `--plane-out` image (square, default `768`).
+        #[arg(long, default_value_t = 768)]
+        plane_size: u32,
         /// Override exposed parameters as `name=value` (can be repeated).
         #[arg(long = "param")]
         params: Vec<String>,
+    },
+    /// Benchmark in-process cold evaluation AND per-exposed-param EvalCache hot-refresh timings.
+    Bench {
+        /// Path to a MaterialGraph JSON file, or a built-in preset name.
+        graph: String,
+        #[arg(long)]
+        resolution: Option<u32>,
     },
 }
 
@@ -229,6 +254,12 @@ pub fn run_material(cmd: MaterialCmd) -> Result<String, String> {
             out,
             resolution,
             sphere_size,
+            light_azimuth,
+            light_elevation,
+            exposure,
+            tiling_plane,
+            plane_out,
+            plane_size,
             params,
         } => {
             let g = load_graph(&graph, resolution, &params)?;
@@ -240,17 +271,109 @@ pub fn run_material(cmd: MaterialCmd) -> Result<String, String> {
             }
             let opts = PreviewOptions {
                 sphere_size,
+                tiling_plane,
+                exposure,
+                light_azimuth_deg: light_azimuth,
+                light_elevation_deg: light_elevation,
                 ..PreviewOptions::default()
             };
             save_pbr_sheet(&mat, &opts, &out).map_err(|e| e.to_string())?;
+            let plane_saved = if let Some(p_out) = plane_out {
+                if let Some(parent) = p_out.parent()
+                    && !parent.as_os_str().is_empty()
+                {
+                    std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                }
+                let plane_img = render_pbr_tiled_plane(&mat, plane_size, plane_size, &opts)
+                    .map_err(|e| e.to_string())?;
+                save_image_f32_png(&plane_img, &p_out).map_err(|e| e.to_string())?;
+                Some(p_out.display().to_string())
+            } else {
+                None
+            };
             #[derive(Serialize)]
             struct PreviewOut {
                 preview_sheet: String,
+                plane_out: Option<String>,
                 report: MaterialEvalReport,
             }
             serde_json::to_string_pretty(&PreviewOut {
                 preview_sheet: out.display().to_string(),
+                plane_out: plane_saved,
                 report,
+            })
+            .map_err(|e| e.to_string())
+        }
+        MaterialCmd::Bench { graph, resolution } => {
+            let base_g = load_graph(&graph, resolution, &[])?;
+            let mut cache = EvalCache::new();
+            let (_, cold_report) =
+                evaluate_graph(&base_g, Some(&mut cache)).map_err(|e| e.to_string())?;
+
+            #[derive(Serialize)]
+            struct ParamHotBench {
+                param: String,
+                hot_eval_ms: f64,
+                cache_hits: usize,
+                cache_misses: usize,
+                total_nodes: usize,
+            }
+
+            let mut hot_results = Vec::new();
+            let param_names: Vec<String> = base_g.exposed_params.keys().cloned().collect();
+            for name in param_names {
+                let mut g_mod = base_g.clone();
+                if let Some(ep) = g_mod.exposed_params.get(&name) {
+                    let next_val = match ep.value {
+                        ParamValue::Float { value } => {
+                            let lo = ep.min.unwrap_or(value - 1.0);
+                            let hi = ep.max.unwrap_or(value + 1.0);
+                            let step = ((hi - lo) * 0.15).max(0.01);
+                            let v2 = if value + step <= hi {
+                                value + step
+                            } else {
+                                (value - step).max(lo)
+                            };
+                            ParamValue::Float { value: v2 }
+                        }
+                        ParamValue::Int { value } => ParamValue::Int { value: value + 1 },
+                        ParamValue::Bool { value } => ParamValue::Bool { value: !value },
+                        ParamValue::Color { mut value } => {
+                            value[0] = (value[0] + 0.05).min(1.0);
+                            ParamValue::Color { value }
+                        }
+                    };
+                    let _ = g_mod.set_param(&name, next_val);
+                }
+                let (_, hot_rep) =
+                    evaluate_graph(&g_mod, Some(&mut cache)).map_err(|e| e.to_string())?;
+                hot_results.push(ParamHotBench {
+                    param: name,
+                    hot_eval_ms: hot_rep.stats.eval_ms,
+                    cache_hits: hot_rep.stats.cache_hits,
+                    cache_misses: hot_rep.stats.cache_misses,
+                    total_nodes: hot_rep.stats.total_nodes_evaluated,
+                });
+            }
+
+            #[derive(Serialize)]
+            struct BenchOut {
+                name: String,
+                resolution: u32,
+                node_count: usize,
+                cold_eval_ms: f64,
+                base_color_seam_score: f32,
+                height_seam_score: f32,
+                hot_params: Vec<ParamHotBench>,
+            }
+            serde_json::to_string_pretty(&BenchOut {
+                name: base_g.name,
+                resolution: base_g.resolution,
+                node_count: base_g.nodes.len(),
+                cold_eval_ms: cold_report.stats.eval_ms,
+                base_color_seam_score: cold_report.base_color_seam.overall_seam_score,
+                height_seam_score: cold_report.height_seam.overall_seam_score,
+                hot_params: hot_results,
             })
             .map_err(|e| e.to_string())
         }

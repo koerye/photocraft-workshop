@@ -1,3 +1,4 @@
+mod color_cli;
 mod material_cli;
 mod ui_cli;
 
@@ -47,6 +48,11 @@ enum Domain {
     Svg {
         #[command(subcommand)]
         cmd: SvgCmd,
+    },
+    /// Perceptual Game UI Color Intelligence (OKLCH shading, pixel glyph legibility, reference extraction, intent synthesis).
+    Color {
+        #[command(subcommand)]
+        cmd: color_cli::ColorCmd,
     },
 }
 
@@ -201,6 +207,7 @@ fn run(cli: Cli) -> Result<String, String> {
         Domain::Material { cmd } => material_cli::run_material(cmd),
         Domain::Ui { cmd } => ui_cli::run_ui(cmd),
         Domain::Svg { cmd } => run_svg(cmd),
+        Domain::Color { cmd } => color_cli::run_color(cmd),
     }
 }
 

@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::asset_kit::composite_stamp_into_layer;
 use crate::color::Color;
+use crate::color_intel::{ResolvedControlStyle, resolve_button_style_v2};
 use crate::craft_primitives::{
     ContourPolicy, DieCutTelemetry, SurfaceEdgeSpec, WidgetInteractionState,
     load_silhouette_override_alpha, render_craft_contour_surface, render_interaction_state_veil,
@@ -18,16 +19,17 @@ use crate::crowns_widgets::{
 use crate::error::{Result, UiComposerError};
 use crate::layout::{
     ContrastReport, LayoutNode, LayoutTree, Rect, best_text_on, effective_badge_colors,
-    effective_button_colors, effective_slot_badge_colors, effective_tab_colors,
-    effective_timeline_clip_colors, effective_timeline_header_bg, effective_timeline_lane_bg,
-    effective_title_colors, evaluate_contrast, label_font_size, measure_rich_text_spans,
-    panel_surface_color, panel_title_bar_height, progress_fill_color, progress_trough_color,
-    solve_layout,
+    effective_badge_style_v2, effective_button_colors, effective_progress_style_v2,
+    effective_progress_text_color, effective_slot_badge_colors, effective_tab_colors,
+    effective_tab_style_v2, effective_timeline_clip_colors, effective_timeline_header_bg,
+    effective_timeline_lane_bg, effective_title_colors, effective_title_style_v2,
+    evaluate_contrast, label_font_size, measure_rich_text_spans, panel_surface_color,
+    panel_title_bar_height, progress_fill_color, progress_trough_color, solve_layout,
 };
 use crate::nineslice::{NineSliceMetadata, compute_nine_slice_metadata};
 use crate::node_skin::{
     NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
-    composite_node_svg_skin,
+    composite_node_svg_skin_scaled,
 };
 use crate::sdf::{
     comic_wobble_delta, coverage, eval_bevel_height, eval_ornament, eval_slot_emblem, sd_diamond,
@@ -409,6 +411,14 @@ impl LayerStack {
 /// Compile a declarative `UISpec` using `StyleDNA` into a full 7-layer + composite render,
 /// deterministic Auto-Layout tree, WCAG contrast report, and 9-slice metadata.
 pub fn compile_ui(spec: &UISpec, style: &StyleDNA) -> Result<RenderOutcome> {
+    compile_ui_scaled(spec, style, 1.0)
+}
+
+/// Compile a declarative `UISpec` + `StyleDNA` into full 7-layer output at an explicit HiDPI/Retina
+/// pixel multiplier (`scale` in `[0.5, 3.0]`, e.g. `2.0` for crisp `2560×1440` 2K exports).
+/// Always solves and returns exact logical `1.0×` `layout`, `contrast`, and `nine_slice` metadata
+/// while rasterizing vector SVGs, typography, bevels, and sprites at full `scale×` sharpness.
+pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<RenderOutcome> {
     style.validate()?;
     if spec.canvas_width < 16 || spec.canvas_height < 16 {
         return Err(UiComposerError::InvalidDimensions {
@@ -418,27 +428,37 @@ pub fn compile_ui(spec: &UISpec, style: &StyleDNA) -> Result<RenderOutcome> {
         });
     }
 
+    let s = scale.clamp(0.5, 3.0);
     let fonts = FontEngine::from_typography(&style.typography, &style.name);
     let layout = solve_layout(spec, style, &fonts);
     let contrast = evaluate_contrast(spec, style);
-    let mut stack = LayerStack::new(spec.canvas_width, spec.canvas_height)?;
+
+    let (render_w, render_h, render_root, render_style) = if (s - 1.0).abs() < 0.01 {
+        (spec.canvas_width, spec.canvas_height, layout.root.clone(), style.clone())
+    } else {
+        let rw = ((spec.canvas_width as f32 * s).round() as u32).max(16);
+        let rh = ((spec.canvas_height as f32 * s).round() as u32).max(16);
+        (rw, rh, scale_layout_node(&layout.root, s), scale_style_for_preview(style, s))
+    };
+
+    let mut stack = LayerStack::new(render_w, render_h)?;
 
     if let Some(bg) = spec.backdrop_color {
-        render_backdrop(&mut stack.backdrop, bg, spec.backdrop_vignette, style);
+        render_backdrop(&mut stack.backdrop, bg, spec.backdrop_vignette, &render_style);
     }
 
     let root_bg = spec
         .backdrop_color
-        .unwrap_or(style.palette.bg_primary)
+        .unwrap_or(render_style.palette.bg_primary)
         .with_alpha(255);
     render_node_recursive(
         &spec.root,
-        &layout.root,
-        style,
+        &render_root,
+        &render_style,
         &fonts,
         root_bg,
         true,
-        1.0,
+        s,
         &mut stack,
     );
 
@@ -520,9 +540,10 @@ fn scale_style_for_preview(style: &StyleDNA, s: f32) -> StyleDNA {
     out
 }
 
-/// Fast composite-only UI bake for interactive editors (`scale` in `[0.25, 1.0]`).
+/// Fast composite-only UI bake for interactive editors (`scale` in `[0.25, 2.0]`, supporting `0.5×`
+/// live slider scrubbing, `1.0×` standard, and `2.0×` crisp HiDPI/Retina 2K previews).
 /// Always solves and returns exact `1.0×` `layout`, `contrast`, and `nine_slice` so selection
-/// boxes and hit-testing remain 100% pixel-accurate even during `0.5×` live slider scrubbing.
+/// boxes and hit-testing remain 100% pixel-accurate at any bake scale.
 pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<FastUiPreview> {
     style.validate()?;
     if spec.canvas_width < 16 || spec.canvas_height < 16 {
@@ -532,7 +553,7 @@ pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<Fa
             reason: "canvas must be at least 16x16".to_owned(),
         });
     }
-    let s = scale.clamp(0.25, 1.0);
+    let s = scale.clamp(0.25, 2.0);
     let fonts = FontEngine::from_typography(&style.typography, &style.name);
     let layout = solve_layout(spec, style, &fonts);
     let contrast = evaluate_contrast(spec, style);
@@ -822,7 +843,13 @@ fn render_node_recursive(
 
             if let Some(sk) = skin_ref {
                 if sk.has_svg_skin() {
-                    composite_node_svg_skin(&mut stack.base_surface, lnode.rect, sk, style);
+                    composite_node_svg_skin_scaled(
+                        &mut stack.base_surface,
+                        lnode.rect,
+                        sk,
+                        style,
+                        preview_scale,
+                    );
                 } else if sk.has_contour_policy() || sk.has_surface_edge() {
                     let policy = sk.contour.clone().unwrap_or(ContourPolicy::FixedRounded {
                         radius_px: style.geometry.corner_radius,
@@ -920,8 +947,13 @@ fn render_node_recursive(
             if has_svg_skin
                 && let Some(sk) = skin_ref
             {
-                svg_skin_rendered =
-                    composite_node_svg_skin(&mut stack.base_surface, lnode.rect, sk, style);
+                svg_skin_rendered = composite_node_svg_skin_scaled(
+                    &mut stack.base_surface,
+                    lnode.rect,
+                    sk,
+                    style,
+                    preview_scale,
+                );
             }
 
             let has_custom_9slice = skin_ref.is_some_and(NodeSkin::has_nine_slice_bg);
@@ -2985,17 +3017,31 @@ fn render_panel_title_banner(
             draw_plaque_gold_stud(stud_x, stud_y, 4.4, style, target);
         }
 
-        draw_styled_text_role(
-            &mut stack.typography,
-            fonts,
-            title,
-            plaque_rect.inset(1.0, 34.0, 1.0, 34.0),
-            style.typography.title_size,
-            title_fg,
-            TextAlign::Center,
-            style,
-            true,
-        );
+        if style.uses_color_policy_v2() {
+            let res_v2 = effective_title_style_v2(panel_bg, style);
+            draw_styled_text_v2(
+                &mut stack.typography,
+                fonts,
+                title,
+                plaque_rect.inset(1.0, 34.0, 1.0, 34.0),
+                style.typography.title_size,
+                &res_v2,
+                TextAlign::Center,
+                true,
+            );
+        } else {
+            draw_styled_text_role(
+                &mut stack.typography,
+                fonts,
+                title,
+                plaque_rect.inset(1.0, 34.0, 1.0, 34.0),
+                style.typography.title_size,
+                title_fg,
+                TextAlign::Center,
+                style,
+                true,
+            );
+        }
         return;
     }
 
@@ -3312,16 +3358,30 @@ fn render_button_separated(
         TextAlign::Right => eff_rect.inset(2.0, 14.0, 2.0, 12.0),
         TextAlign::Center => eff_rect.inset(2.0, 12.0, 2.0, 12.0),
     };
-    draw_styled_text(
-        &mut stack.typography,
-        fonts,
-        label,
-        text_rect,
-        style.typography.body_size,
-        text_col,
-        eff_align,
-        style,
-    );
+    if style.uses_color_policy_v2() {
+        let res_v2 = resolve_button_style_v2(variant, state, parent_bg, style);
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            label,
+            text_rect,
+            style.typography.body_size,
+            &res_v2,
+            eff_align,
+            false,
+        );
+    } else {
+        draw_styled_text(
+            &mut stack.typography,
+            fonts,
+            label,
+            text_rect,
+            style.typography.body_size,
+            text_col,
+            eff_align,
+            style,
+        );
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -3490,17 +3550,31 @@ fn render_progress_bar(
 
     // 4. Crisp centered readout label
     if let Some(text) = label {
-        let fg = best_text_on(trough_col.lerp(fill_col, 0.5), style);
-        draw_styled_text(
-            &mut stack.typography,
-            fonts,
-            text,
-            rect.inset(1.0, 8.0, 1.0, 8.0),
-            style.typography.label_size,
-            fg,
-            TextAlign::Center,
-            style,
-        );
+        if style.uses_color_policy_v2() {
+            let res_v2 = effective_progress_style_v2(fill_col, trough_col, style);
+            draw_styled_text_v2(
+                &mut stack.typography,
+                fonts,
+                text,
+                rect.inset(1.0, 8.0, 1.0, 8.0),
+                style.typography.label_size,
+                &res_v2,
+                TextAlign::Center,
+                false,
+            );
+        } else {
+            let fg = effective_progress_text_color(fill_col, trough_col, style);
+            draw_styled_text(
+                &mut stack.typography,
+                fonts,
+                text,
+                rect.inset(1.0, 8.0, 1.0, 8.0),
+                style.typography.label_size,
+                fg,
+                TextAlign::Center,
+                style,
+            );
+        }
     }
 }
 
@@ -4318,7 +4392,16 @@ fn render_button_with_primitives(
         return;
     }
 
-    let (body_col, text_col) = effective_button_colors(variant, legacy, parent_bg, style);
+    let v2_res = if style.uses_color_policy_v2() {
+        Some(resolve_button_style_v2(variant, legacy, parent_bg, style))
+    } else {
+        None
+    };
+    let (body_col, text_col) = if let Some(ref r) = v2_res {
+        (r.fill_mid, r.text_fg)
+    } else {
+        effective_button_colors(variant, legacy, parent_bg, style)
+    };
     let body_rect = Rect::new(rect.x, rect.y + mods.body_offset_y, rect.width, rect.height);
     let local_rect = Rect::new(0.0, 0.0, body_rect.width, body_rect.height);
     let policy = contour.cloned().unwrap_or(ContourPolicy::FixedRounded {
@@ -4329,12 +4412,18 @@ fn render_button_with_primitives(
         stack.die_cut_telemetry.push(resolved.telemetry.clone());
     }
 
+    let fallback_grad = if let Some(ref r) = v2_res {
+        [r.fill_top, r.fill_bot]
+    } else {
+        [body_col.brighten(0.10), body_col.darken(0.10)]
+    };
+
     render_craft_contour_surface(
         body_rect,
         &resolved,
         surface_edge,
         widget_state,
-        [body_col.brighten(0.10), body_col.darken(0.10)],
+        fallback_grad,
         style,
         &mut stack.drop_shadow,
         &mut stack.components_overlay,
@@ -4353,27 +4442,42 @@ fn render_button_with_primitives(
         TextAlign::Right => rect.inset(2.0, 14.0, 2.0, 12.0),
         TextAlign::Center => rect.inset(2.0, 12.0, 2.0, 12.0),
     };
-    let fg = if let Some(edge) = surface_edge
-        && let Some([_, bot]) = edge.fill_gradient
+    if let Some(ref r) = v2_res
+        && surface_edge.is_none()
     {
-        if crate::color::contrast_ratio(text_col, bot) >= 4.5 {
-            text_col
-        } else {
-            best_text_on(bot, style)
-        }
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            label,
+            text_rect,
+            style.typography.body_size,
+            r,
+            eff_align,
+            false,
+        );
     } else {
-        text_col
-    };
-    draw_styled_text(
-        &mut stack.typography,
-        fonts,
-        label,
-        text_rect,
-        style.typography.body_size,
-        fg,
-        eff_align,
-        style,
-    );
+        let fg = if let Some(edge) = surface_edge
+            && let Some([_, bot]) = edge.fill_gradient
+        {
+            if crate::color::contrast_ratio(text_col, bot) >= 4.5 {
+                text_col
+            } else {
+                best_text_on(bot, style)
+            }
+        } else {
+            text_col
+        };
+        draw_styled_text(
+            &mut stack.typography,
+            fonts,
+            label,
+            text_rect,
+            style.typography.body_size,
+            fg,
+            eff_align,
+            style,
+        );
+    }
 
     if let Some(ref cd_txt) = mods.cooldown_text {
         draw_styled_text(
@@ -4789,16 +4893,30 @@ fn render_tab_bar(
             );
         }
 
-        draw_styled_text(
-            &mut stack.typography,
-            fonts,
-            title,
-            t_rect.inset(2.0, 6.0, 3.0, 6.0),
-            style.typography.body_size * 0.96,
-            text_col,
-            TextAlign::Center,
-            style,
-        );
+        if style.uses_color_policy_v2() {
+            let res_v2 = effective_tab_style_v2(active, parent_bg, style);
+            draw_styled_text_v2(
+                &mut stack.typography,
+                fonts,
+                title,
+                t_rect.inset(2.0, 6.0, 3.0, 6.0),
+                style.typography.body_size * 0.96,
+                &res_v2,
+                TextAlign::Center,
+                false,
+            );
+        } else {
+            draw_styled_text(
+                &mut stack.typography,
+                fonts,
+                title,
+                t_rect.inset(2.0, 6.0, 3.0, 6.0),
+                style.typography.body_size * 0.96,
+                text_col,
+                TextAlign::Center,
+                style,
+            );
+        }
     }
 }
 
@@ -4902,6 +5020,21 @@ fn render_badge(
     parent_bg: Color,
     stack: &mut LayerStack,
 ) {
+    if style.uses_color_policy_v2() {
+        let res_v2 = effective_badge_style_v2(accent, parent_bg, style);
+        draw_mini_pill(rect, res_v2.fill_mid, res_v2.border, &mut stack.components_overlay);
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            text,
+            rect.inset(1.0, 8.0, 1.0, 8.0),
+            style.typography.label_size,
+            &res_v2,
+            TextAlign::Center,
+            false,
+        );
+        return;
+    }
     let (bg, border, fg) = effective_badge_colors(accent, parent_bg, style);
     draw_mini_pill(rect, bg, border, &mut stack.components_overlay);
     draw_styled_text(
@@ -5130,6 +5263,53 @@ pub(crate) fn draw_styled_text_role(
         TextDrawParams {
             size,
             color,
+            align,
+            shadow_offset: shadow_off,
+            shadow_color: shadow_col,
+            outline_width: outline_w,
+            outline_color: outline_col,
+        },
+        use_title_font,
+    );
+}
+
+/// Render text directly from a unified v2 [`ResolvedControlStyle`] (single source of truth
+/// shared identically with `layout` and `linter`).
+#[allow(clippy::too_many_arguments)]
+fn draw_styled_text_v2(
+    layer: &mut LayerBuffer,
+    fonts: &FontEngine,
+    text: &str,
+    rect: Rect,
+    size: f32,
+    res: &ResolvedControlStyle,
+    align: TextAlign,
+    use_title_font: bool,
+) {
+    let (outline_col, outline_w, shadow_col, shadow_off) = if let Some(sc) = res.text_stroke {
+        (
+            sc,
+            res.text_stroke_px,
+            sc.with_alpha(230),
+            [0.0, res.text_shadow_dy],
+        )
+    } else {
+        // Clean Hybrid V1 dark-ink or clean white-on-dark: zero muddy stroke/halo!
+        (Color::TRANSPARENT, 0.0, Color::TRANSPARENT, [0.0, 0.0])
+    };
+
+    fonts.draw_line_into_with_role(
+        &mut layer.pixels,
+        layer.width,
+        layer.height,
+        text,
+        rect.x,
+        rect.y,
+        rect.width,
+        rect.height,
+        TextDrawParams {
+            size,
+            color: res.text_fg,
             align,
             shadow_offset: shadow_off,
             shadow_color: shadow_col,

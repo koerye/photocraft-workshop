@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180.00 50.00" width="180.00" height="50.00">
+  <defs>
+    <linearGradient id="cta-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4D1"/>
+      <stop offset="48%" stop-color="#FCD54A"/>
+      <stop offset="100%" stop-color="#E3B300"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="9" width="172.00" height="40.00" rx="22.00" fill="#2C160A" opacity="0.28"/>
+  <rect x="3" y="7" width="174.00" height="41.00" rx="22.00" fill="#C59100" stroke="#5C341A" stroke-width="3"/>
+  <rect x="3" y="2.5" width="174.00" height="40.00" rx="21.50" fill="url(#cta-g)" stroke="#5C341A" stroke-width="3"/>
+  <rect x="16" y="7" width="148.00" height="8" rx="4" fill="#FFFBE0" opacity="0.74"/>
+  <text x="108.0" y="23.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="19.5" font-weight="700" letter-spacing="1.4" fill="#4A2610">发送心意</text>
+</svg>

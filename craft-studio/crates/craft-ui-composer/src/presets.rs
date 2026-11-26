@@ -374,6 +374,9 @@ pub fn xianxia_chibi() -> StyleDNA {
             target_whitespace_min: 0.16,
             target_whitespace_max: 0.62,
             visual_budget: VisualBudget::default(),
+            color_policy_version: 0,
+            luminance_key: None,
+            shadow_material: None,
         },
         asset_kit: AssetKit::default(),
     }
@@ -462,6 +465,9 @@ pub fn wuxia_ink() -> StyleDNA {
             target_whitespace_min: 0.16,
             target_whitespace_max: 0.62,
             visual_budget: VisualBudget::default(),
+            color_policy_version: 0,
+            luminance_key: None,
+            shadow_material: None,
         },
         asset_kit: AssetKit::default(),
     }
@@ -550,6 +556,9 @@ pub fn vintage_emerald_rpg() -> StyleDNA {
             target_whitespace_min: 0.16,
             target_whitespace_max: 0.62,
             visual_budget: VisualBudget::default(),
+            color_policy_version: 0,
+            luminance_key: None,
+            shadow_material: None,
         },
         asset_kit: AssetKit::default(),
     }
@@ -638,6 +647,9 @@ pub fn chibi_cartoon_pop() -> StyleDNA {
             target_whitespace_min: 0.16,
             target_whitespace_max: 0.62,
             visual_budget: VisualBudget::default(),
+            color_policy_version: 0,
+            luminance_key: None,
+            shadow_material: None,
         },
         asset_kit: AssetKit::default(),
     }

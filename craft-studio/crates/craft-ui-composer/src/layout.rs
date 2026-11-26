@@ -125,6 +125,15 @@ pub struct ContrastCheck {
     pub ratio: f32,
     pub required_ratio: f32,
     pub passed: bool,
+    /// Optional calibrated chromatic stroke color (populated under `color_policy_version >= 2`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stroke_color: Option<Color>,
+    /// Contrast between glyph face `fg` and `stroke_color` (reported separately from solid `ratio`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stroke_contrast_ratio: Option<f32>,
+    /// Policy branch tag from `ResolvedControlStyle` (audit trail).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub policy_branch: Option<String>,
 }
 
 /// Aggregated WCAG contrast report across all text nodes in a `UISpec`.
@@ -1189,15 +1198,16 @@ pub fn evaluate_contrast(spec: &UISpec, style: &StyleDNA) -> ContrastReport {
     let mut min_ratio = 21.0_f32;
     let mut warnings = Vec::new();
     for chk in &checks {
-        if chk.ratio < min_ratio {
-            min_ratio = chk.ratio;
+        let eff_ratio = chk.stroke_contrast_ratio.unwrap_or(chk.ratio);
+        if eff_ratio < min_ratio {
+            min_ratio = eff_ratio;
         }
         if !chk.passed {
             warnings.push(format!(
                 "WCAG contrast warning on `{}` ({}): {:.2}:1 < {:.1}:1 (fg={}, bg={})",
                 chk.node_id,
                 chk.role,
-                chk.ratio,
+                eff_ratio,
                 chk.required_ratio,
                 chk.fg.to_hex(),
                 chk.bg.to_hex()
@@ -1247,8 +1257,13 @@ fn collect_contrast_checks(
                     |c| c.over(parent_bg),
                 );
             if let Some(title_text) = title {
-                let (header_bg, fg) = effective_title_colors(panel_surface, style);
-                push_check(id, title_text, "panel_title", fg, header_bg, 3.0, out);
+                if style.uses_color_policy_v2() {
+                    let res = effective_title_style_v2(panel_surface, style);
+                    push_check_v2(id, title_text, "panel_title", &res, 3.0, out);
+                } else {
+                    let (header_bg, fg) = effective_title_colors(panel_surface, style);
+                    push_check(id, title_text, "panel_title", fg, header_bg, 3.0, out);
+                }
             }
             for ch in children {
                 collect_contrast_checks(ch, panel_surface, style, out);
@@ -1264,19 +1279,6 @@ fn collect_contrast_checks(
             ..
         } => {
             let eff_legacy = widget_state.map_or(*state, |ws| ws.to_legacy());
-            let (base_bg, base_fg) = effective_button_colors(*variant, eff_legacy, parent_bg, style);
-            let (bg, fg) = if let Some(edge) = surface_edge
-                && let Some([_, bot]) = edge.fill_gradient
-            {
-                let fg_eff = if contrast_ratio(base_fg, bot) >= 4.5 {
-                    base_fg
-                } else {
-                    best_text_on(bot, style)
-                };
-                (bot, fg_eff)
-            } else {
-                (base_bg, base_fg)
-            };
             // Disabled / Cooldown controls are exempt from strict 4.5:1 per WCAG 2.1 SC 1.4.3,
             // though we still report them with a generous 2.2:1 legibility floor.
             let req = if eff_legacy == InteractionState::Disabled {
@@ -1284,7 +1286,26 @@ fn collect_contrast_checks(
             } else {
                 4.5
             };
-            push_check(id, label, "button", fg, bg, req, out);
+            if style.uses_color_policy_v2() && surface_edge.is_none() {
+                let res =
+                    crate::color_intel::resolve_button_style_v2(*variant, eff_legacy, parent_bg, style);
+                push_check_v2(id, label, "button", &res, req, out);
+            } else {
+                let (base_bg, base_fg) = effective_button_colors(*variant, eff_legacy, parent_bg, style);
+                let (bg, fg) = if let Some(edge) = surface_edge
+                    && let Some([_, bot]) = edge.fill_gradient
+                {
+                    let fg_eff = if contrast_ratio(base_fg, bot) >= 4.5 {
+                        base_fg
+                    } else {
+                        best_text_on(bot, style)
+                    };
+                    (bot, fg_eff)
+                } else {
+                    (base_bg, base_fg)
+                };
+                push_check(id, label, "button", fg, bg, req, out);
+            }
         }
         UINode::ProgressBar {
             id,
@@ -1295,12 +1316,17 @@ fn collect_contrast_checks(
             if let Some(text) = label {
                 let fill = progress_fill_color(*fill_style, style);
                 let trough = progress_trough_color(parent_bg, style);
-                let fg = best_text_on(trough.lerp(fill, 0.5), style);
-                // Check against both trough and filled region, reporting the tighter ratio.
-                let r_trough = contrast_ratio(fg, trough);
-                let r_fill = contrast_ratio(fg, fill);
-                let worst_bg = if r_fill < r_trough { fill } else { trough };
-                push_check(id, text, "progress_label", fg, worst_bg, 4.5, out);
+                if style.uses_color_policy_v2() {
+                    let res = effective_progress_style_v2(fill, trough, style);
+                    push_check_v2(id, text, "progress_label", &res, 4.5, out);
+                } else {
+                    let fg = effective_progress_text_color(fill, trough, style);
+                    // Check against both trough and filled region, reporting the tighter ratio.
+                    let r_trough = contrast_ratio(fg, trough);
+                    let r_fill = contrast_ratio(fg, fill);
+                    let worst_bg = if r_fill < r_trough { fill } else { trough };
+                    push_check(id, text, "progress_label", fg, worst_bg, 4.5, out);
+                }
             }
         }
         UINode::IconSlot {
@@ -1351,23 +1377,40 @@ fn collect_contrast_checks(
         } => {
             for (idx, t) in tabs.iter().enumerate() {
                 let active = idx == *active_index;
-                let (bg, fg) = effective_tab_colors(active, parent_bg, style);
-                push_check(
-                    &format!("{id}[{idx}]"),
-                    t,
-                    if active { "tab_active" } else { "tab_inactive" },
-                    fg,
-                    bg,
-                    4.5,
-                    out,
-                );
+                if style.uses_color_policy_v2() {
+                    let res = effective_tab_style_v2(active, parent_bg, style);
+                    push_check_v2(
+                        &format!("{id}[{idx}]"),
+                        t,
+                        if active { "tab_active" } else { "tab_inactive" },
+                        &res,
+                        4.5,
+                        out,
+                    );
+                } else {
+                    let (bg, fg) = effective_tab_colors(active, parent_bg, style);
+                    push_check(
+                        &format!("{id}[{idx}]"),
+                        t,
+                        if active { "tab_active" } else { "tab_inactive" },
+                        fg,
+                        bg,
+                        4.5,
+                        out,
+                    );
+                }
             }
         }
         UINode::Badge {
             id, text, accent, ..
         } => {
-            let (bg, _border, fg) = effective_badge_colors(*accent, parent_bg, style);
-            push_check(id, text, "badge", fg, bg, 4.5, out);
+            if style.uses_color_policy_v2() {
+                let res = effective_badge_style_v2(*accent, parent_bg, style);
+                push_check_v2(id, text, "badge", &res, 4.5, out);
+            } else {
+                let (bg, _border, fg) = effective_badge_colors(*accent, parent_bg, style);
+                push_check(id, text, "badge", fg, bg, 4.5, out);
+            }
         }
         UINode::Label {
             id,
@@ -1684,6 +1727,36 @@ fn push_check(
         ratio,
         required_ratio,
         passed: ratio >= required_ratio,
+        stroke_color: None,
+        stroke_contrast_ratio: None,
+        policy_branch: None,
+    });
+}
+
+fn push_check_v2(
+    node_id: &str,
+    text: &str,
+    role: &str,
+    res: &crate::color_intel::ResolvedControlStyle,
+    required_ratio: f32,
+    out: &mut Vec<ContrastCheck>,
+) {
+    let ratio = contrast_ratio(res.text_fg, res.fill_mid);
+    let stroke_cr = res.text_stroke.map(|sc| contrast_ratio(res.text_fg, sc));
+    let passed = ratio >= required_ratio
+        || stroke_cr.is_some_and(|sc_r| sc_r >= 4.5 && res.text_stroke_px >= 2.0);
+    out.push(ContrastCheck {
+        node_id: node_id.to_owned(),
+        text: text.to_owned(),
+        role: role.to_owned(),
+        fg: res.text_fg,
+        bg: res.fill_mid,
+        ratio,
+        required_ratio,
+        passed,
+        stroke_color: res.text_stroke,
+        stroke_contrast_ratio: stroke_cr,
+        policy_branch: Some(res.policy_branch.clone()),
     });
 }
 
@@ -1717,8 +1790,177 @@ pub fn best_text_on(bg: Color, style: &StyleDNA) -> Color {
     }
 }
 
+/// Unified v2 style resolver for a `Panel` title plaque (shared by `layout`, `baker`, and `linter`).
+pub fn effective_title_style_v2(
+    panel_surface: Color,
+    style: &StyleDNA,
+) -> crate::color_intel::ResolvedControlStyle {
+    let raw = style.palette.surface_elevated.over(panel_surface);
+    crate::color_intel::resolve_control_style_v2(
+        crate::color_intel::ControlStyleKind::TitlePlaque,
+        raw,
+        style.typography.title_size,
+        true,
+        InteractionState::Normal,
+        style,
+    )
+}
+
+/// Unified v2 style resolver for an active or inactive `TabBar` tab.
+pub fn effective_tab_style_v2(
+    active: bool,
+    parent_bg: Color,
+    style: &StyleDNA,
+) -> crate::color_intel::ResolvedControlStyle {
+    let (kind, raw, prefer_white) = if active {
+        (
+            crate::color_intel::ControlStyleKind::TabActive,
+            style.palette.surface_elevated.over(parent_bg),
+            true,
+        )
+    } else {
+        (
+            crate::color_intel::ControlStyleKind::TabInactive,
+            style.palette.bg_secondary.over(parent_bg),
+            false,
+        )
+    };
+    crate::color_intel::resolve_control_style_v2(
+        kind,
+        raw,
+        style.typography.body_size * 0.96,
+        prefer_white,
+        InteractionState::Normal,
+        style,
+    )
+}
+
+/// Unified v2 style resolver for a `Badge` (preserves bright pastel/jewel fill with clean dark chromatic ink).
+pub fn effective_badge_style_v2(
+    accent: Option<Color>,
+    parent_bg: Color,
+    style: &StyleDNA,
+) -> crate::color_intel::ResolvedControlStyle {
+    let raw = accent.unwrap_or(style.palette.surface_elevated).over(parent_bg);
+    crate::color_intel::resolve_control_style_v2(
+        crate::color_intel::ControlStyleKind::BadgeStatus,
+        raw,
+        style.typography.label_size,
+        false,
+        InteractionState::Normal,
+        style,
+    )
+}
+
+/// Unified v2 style resolver for `ProgressBar` overlay text across both filled and unfilled regions.
+///
+/// - When both fill and trough share bright luminance (e.g. sunlit green bar on warm sand trough),
+///   resolves to clean unstroked dark chromatic ink (`v2_progress_clean_dark`, Hybrid V1).
+/// - When both share dark luminance, resolves to clean unstroked warm white (`v2_progress_clean_white`).
+/// - Only when fill and trough span opposite luminance polarities (or midtone vermilion where no
+///   unstroked ink clears 4.5:1 across both halves) does it apply a calibrated chromatic stroke.
+pub fn effective_progress_style_v2(
+    fill: Color,
+    trough: Color,
+    style: &StyleDNA,
+) -> crate::color_intel::ResolvedControlStyle {
+    let dark_ink = crate::color_intel::theme_chromatic_dark_ink(fill, style);
+    let light_ink = Color::rgb(255, 253, 246);
+    let dark_fill = contrast_ratio(dark_ink, fill);
+    let dark_trough = contrast_ratio(dark_ink, trough);
+    let dark_worst = dark_fill.min(dark_trough);
+
+    let light_fill = contrast_ratio(light_ink, fill);
+    let light_trough = contrast_ratio(light_ink, trough);
+    let light_worst = light_fill.min(light_trough);
+
+    let worst_bg_dark = if dark_fill < dark_trough { fill } else { trough };
+    let worst_bg_light = if light_fill < light_trough { fill } else { trough };
+    let (thick_lip, lip_trace) = crate::color_intel::shade_oklch(
+        fill,
+        -0.18,
+        style.effective_shadow_material(),
+        0.35,
+    );
+
+    if dark_worst >= 4.5 && dark_worst >= light_worst {
+        crate::color_intel::ResolvedControlStyle {
+            kind: crate::color_intel::ControlStyleKind::ProgressBar,
+            fill_top: fill,
+            fill_mid: worst_bg_dark,
+            fill_bot: trough,
+            thick_lip,
+            border: thick_lip,
+            text_fg: dark_ink,
+            text_stroke: None,
+            text_stroke_px: 0.0,
+            text_shadow_dy: 0.0,
+            fallback_dark_ink: dark_ink,
+            solid_wcag_med: (dark_fill + dark_trough) * 0.5,
+            solid_wcag_worst: dark_worst,
+            apca_lc_med: crate::color_intel::apca_lc(dark_ink, worst_bg_dark),
+            policy_branch: "v2_progress_clean_dark".to_owned(),
+            lip_trace,
+        }
+    } else if light_worst >= 4.5 {
+        crate::color_intel::ResolvedControlStyle {
+            kind: crate::color_intel::ControlStyleKind::ProgressBar,
+            fill_top: fill,
+            fill_mid: worst_bg_light,
+            fill_bot: trough,
+            thick_lip,
+            border: thick_lip,
+            text_fg: light_ink,
+            text_stroke: None,
+            text_stroke_px: 0.0,
+            text_shadow_dy: 0.0,
+            fallback_dark_ink: dark_ink,
+            solid_wcag_med: (light_fill + light_trough) * 0.5,
+            solid_wcag_worst: light_worst,
+            apca_lc_med: crate::color_intel::apca_lc(light_ink, worst_bg_light),
+            policy_branch: "v2_progress_clean_white".to_owned(),
+            lip_trace,
+        }
+    } else {
+        // Cross-polarity progress bar (e.g. bright fill over dark trough or midtone crimson):
+        // apply crisp calibrated dark-espresso chromatic stroke around white digits so both halves read clearly.
+        let stroke_col = Color::rgb(34, 22, 16);
+        let sw = (style.typography.label_size * 0.14).clamp(2.0, 4.0);
+        crate::color_intel::ResolvedControlStyle {
+            kind: crate::color_intel::ControlStyleKind::ProgressBar,
+            fill_top: fill,
+            fill_mid: worst_bg_light,
+            fill_bot: trough,
+            thick_lip,
+            border: thick_lip,
+            text_fg: light_ink,
+            text_stroke: Some(stroke_col),
+            text_stroke_px: sw,
+            text_shadow_dy: 1.0,
+            fallback_dark_ink: dark_ink,
+            solid_wcag_med: (light_fill + light_trough) * 0.5,
+            solid_wcag_worst: light_worst,
+            apca_lc_med: crate::color_intel::apca_lc(light_ink, worst_bg_light),
+            policy_branch: "v2_progress_cross_polarity_stroked".to_owned(),
+            lip_trace,
+        }
+    }
+}
+
+/// Resolve `ProgressBar` overlay label ink cleanly across both filled and unfilled regions.
+pub fn effective_progress_text_color(fill: Color, trough: Color, style: &StyleDNA) -> Color {
+    if !style.uses_color_policy_v2() {
+        return best_text_on(trough.lerp(fill, 0.5), style);
+    }
+    effective_progress_style_v2(fill, trough, style).text_fg
+}
+
 /// Resolve effective header plaque `(bg, fg)` for a `Panel` title bar.
 pub fn effective_title_colors(panel_surface: Color, style: &StyleDNA) -> (Color, Color) {
+    if style.uses_color_policy_v2() {
+        let res = effective_title_style_v2(panel_surface, style);
+        return (res.fill_mid, res.text_fg);
+    }
     let bg = style.palette.surface_elevated.over(panel_surface);
     let fg = if style.is_light_theme() {
         best_text_on(bg, style)
@@ -1730,6 +1972,10 @@ pub fn effective_title_colors(panel_surface: Color, style: &StyleDNA) -> (Color,
 
 /// Resolve effective `(bg, fg)` for an active or inactive `TabBar` tab.
 pub fn effective_tab_colors(active: bool, parent_bg: Color, style: &StyleDNA) -> (Color, Color) {
+    if style.uses_color_policy_v2() {
+        let res = effective_tab_style_v2(active, parent_bg, style);
+        return (res.fill_mid, res.text_fg);
+    }
     let bg = if active {
         style.palette.surface_elevated.over(parent_bg)
     } else {
@@ -1765,6 +2011,22 @@ pub fn effective_slot_badge_colors(parent_bg: Color, style: &StyleDNA) -> (Color
 pub fn progress_trough_color(parent_bg: Color, style: &StyleDNA) -> Color {
     if let Some(custom) = style.hierarchy.warm_trough_color {
         return custom.over(parent_bg);
+    }
+    if style.uses_color_policy_v2() {
+        return match style.effective_luminance_key() {
+            // Sunlit sand-cream trough keeps cross-color progress labels cleanly legible with dark ink across 0..100%!
+            crate::color_intel::LuminanceKey::HighKeySunlit => Color::rgb(232, 214, 184),
+            crate::color_intel::LuminanceKey::SplitChiaroscuro => Color::rgb(218, 200, 170),
+            crate::color_intel::LuminanceKey::LowKeyLuminous => {
+                crate::color_intel::shade_oklch(
+                    style.palette.bg_secondary.over(parent_bg),
+                    -0.12,
+                    style.effective_shadow_material(),
+                    -0.25,
+                )
+                .0
+            }
+        };
     }
     if style.is_light_theme() {
         // Warm toasted caramel-umber trough (softer & warmer than harsh dark gray, WCAG >= 5.4:1 with ivory text).
@@ -1845,6 +2107,10 @@ pub fn effective_button_colors(
     parent_bg: Color,
     style: &StyleDNA,
 ) -> (Color, Color) {
+    if style.uses_color_policy_v2() {
+        let res = crate::color_intel::resolve_button_style_v2(variant, state, parent_bg, style);
+        return (res.fill_mid, res.text_fg);
+    }
     if style.is_light_theme() {
         let base_surface = match variant {
             ButtonVariant::Primary => {
@@ -1932,6 +2198,10 @@ pub fn effective_badge_colors(
     parent_bg: Color,
     style: &StyleDNA,
 ) -> (Color, Color, Color) {
+    if style.uses_color_policy_v2() {
+        let res = effective_badge_style_v2(accent, parent_bg, style);
+        return (res.fill_mid, res.border, res.text_fg);
+    }
     let base = accent.unwrap_or(style.palette.surface_elevated);
     if style.is_light_theme() {
         let lum = base.relative_luminance();
@@ -1966,6 +2236,9 @@ pub fn effective_badge_colors(
 
 /// Semantic jewel-toned fill color for `ProgressBar` (rich depth + WCAG >= 4.5:1 legibility).
 pub fn progress_fill_color(fill_style: ProgressStyle, style: &StyleDNA) -> Color {
+    if style.uses_color_policy_v2() {
+        return crate::color_intel::resolve_progress_fill_v2(fill_style, style);
+    }
     if style.is_light_theme() {
         return match fill_style {
             ProgressStyle::Health => Color::rgb(184, 58, 46), // Cinnabar Vermilion

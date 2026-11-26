@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1148.00 616.00" width="1148.00" height="616.00">
+  <defs>
+    <linearGradient id="cedar-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCB874"/>
+      <stop offset="16%" stop-color="#E29B58"/>
+      <stop offset="82%" stop-color="#C87A3B"/>
+      <stop offset="100%" stop-color="#AE5620"/>
+    </linearGradient>
+    <linearGradient id="parchment-cav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9EC"/>
+      <stop offset="55%" stop-color="#FDF2DC"/>
+      <stop offset="100%" stop-color="#F6E5C5"/>
+    </linearGradient>
+    <linearGradient id="ocean-strip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE2EE" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#5AC4DA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#35A2BE" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="rope-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D9A6"/>
+      <stop offset="52%" stop-color="#D8AA6B"/>
+      <stop offset="100%" stop-color="#A6743D"/>
+    </linearGradient>
+    <clipPath id="inner-cav-clip">
+      <rect x="26" y="26" width="1096.00" height="564.00" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Grounded soft ambient drop shadow -->
+  <rect x="10" y="14" width="1132.00" height="602.00" rx="28" fill="#1D120A" opacity="0.34"/>
+
+  <!-- 2.5D Bottom cedar thickness lip (Rust OKLCH wood-cedar shade_oklch) -->
+  <rect x="4" y="10" width="1140.00" height="604.00" rx="26" fill="#984516" stroke="#5C341A" stroke-width="3.5"/>
+
+  <!-- Main hand-carved cedar wood board -->
+  <rect x="4" y="4" width="1140.00" height="600.00" rx="26" fill="url(#cedar-outer)" stroke="#5C341A" stroke-width="3.5"/>
+
+  <!-- Sunlit top & left wood bevel highlight -->
+  <path d="M 30,9 L 1118.00,9" stroke="#F4BE82" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 9,30 L 9,576.00" stroke="#EBAD6C" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Subtle hand-drawn wood plank seams & warm grain strokes -->
+  <line x1="250" y1="5" x2="250" y2="26" stroke="#6E3B19" stroke-width="2.2" opacity="0.65"/>
+  <line x1="898.00" y1="5" x2="898.00" y2="26" stroke="#6E3B19" stroke-width="2.2" opacity="0.65"/>
+  <line x1="340" y1="588.00" x2="340" y2="604.00" stroke="#6E3B19" stroke-width="2.2" opacity="0.65"/>
+  <line x1="808.00" y1="588.00" x2="808.00" y2="604.00" stroke="#6E3B19" stroke-width="2.2" opacity="0.65"/>
+  <path d="M 62,15 Q 140,12 215,16" fill="none" stroke="#8F4F23" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 933.00,15 Q 1008.00,18 1086.00,14" fill="none" stroke="#8F4F23" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 15,140 Q 12,240 16,350" fill="none" stroke="#8F4F23" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 1133.00,170 Q 1136.00,280 1132.00,390" fill="none" stroke="#8F4F23" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Recessed warm cream parchment cavity -->
+  <rect x="24" y="24" width="1100.00" height="568.00" rx="20" fill="#8C4E22" stroke="#5C341A" stroke-width="2.8"/>
+  <g clip-path="url(#inner-cav-clip)">
+    <rect x="26" y="26" width="1096.00" height="564.00" fill="url(#parchment-cav)"/>
+    <!-- Subtle top wood-beam cast shadow onto parchment -->
+    <rect x="26" y="26" width="1096.00" height="16" fill="#B5753C" opacity="0.16"/>
+    <!-- Subtle sunlit cream glow in upper-left -->
+    <ellipse cx="260" cy="180" rx="280" ry="180" fill="#FFFDF6" opacity="0.52"/>
+    <!-- Decorative coastal ocean wave band peeking at very bottom (signature Image 2 detail!) -->
+    <path d="M 26,552.00 Q 140,536.00 260,554.00 T 510,550.00 T 760,556.00 T 1010,548.00 L 1122.00,554.00 L 1122.00,590.00 L 26,590.00 Z" fill="url(#ocean-strip)"/>
+    <path d="M 26,562.00 Q 160,548.00 300,564.00 T 590,561.00 T 880,566.00 L 1122.00,562.00 L 1122.00,590.00 L 26,590.00 Z" fill="#BCECF5" opacity="0.48"/>
+    <path d="M 76,560.00 Q 130,551.00 195,561.00" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+    <path d="M 390,563.00 Q 455,554.00 520,564.00" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
+  </g>
+  <!-- Crisp inner recessed frame ink stroke -->
+  <rect x="26" y="26" width="1096.00" height="564.00" rx="18" fill="none" stroke="#5C341A" stroke-width="2.5"/>
+
+  <!-- Top-left & Top-right Twin Hemp Rope Lashings (wrapping upper beam like Image 2!) -->
+  <g stroke="#5C341A" stroke-width="2.4" stroke-linejoin="round">
+    <!-- Left-center rope wrap -->
+    <rect x="284" y="1" width="14" height="31" rx="6" fill="url(#rope-grad)"/>
+    <rect x="296" y="1" width="13" height="31" rx="6" fill="url(#rope-grad)"/>
+    <path d="M 288,30 Q 290,46 284,54" fill="none" stroke="#D8AA6B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 288,30 Q 290,46 284,54" fill="none" stroke="#5C341A" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Right-center rope wrap -->
+    <rect x="838.00" y="1" width="13" height="31" rx="6" fill="url(#rope-grad)"/>
+    <rect x="850.00" y="1" width="14" height="31" rx="6" fill="url(#rope-grad)"/>
+    <path d="M 858.00,30 Q 856.00,44 862.00,52" fill="none" stroke="#D8AA6B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 858.00,30 Q 856.00,44 862.00,52" fill="none" stroke="#5C341A" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Outer corner rope bands (TR, BL, BR) -->
+    <rect x="1106.00" y="20" width="38" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(35 1124.00 26)"/>
+    <rect x="6" y="578.00" width="36" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(38 24 584.00)"/>
+    <rect x="1106.00" y="578.00" width="36" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(-38 1124.00 584.00)"/>
+  </g>
+</svg>

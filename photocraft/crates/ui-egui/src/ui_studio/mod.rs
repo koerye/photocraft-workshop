@@ -120,6 +120,7 @@ pub struct UiStudioState {
     // In-place reused GPU textures & lazy 7-layer / stress caches
     composite_rev: u64,
     composite_is_full: bool,
+    composite_scale: f32,
     composite_tex: Option<TextureHandle>,
     checker_tex: Option<TextureHandle>,
 
@@ -178,6 +179,7 @@ impl Default for UiStudioState {
             last_bake_is_fast: false,
             composite_rev: 0,
             composite_is_full: false,
+            composite_scale: 0.0,
             composite_tex: None,
             checker_tex: None,
             full_outcome: None,
@@ -469,11 +471,33 @@ impl UiStudioState {
         self.poll_worker_results(ctx);
     }
 
-    /// Run a single composite-only 1.0× bake on the very first visible frame so first-open and
-    /// screenshots are immediately sharp without uploading 7 unused layer textures.
+    /// Choose `FullRetina2x` (`2.0×`) on HiDPI/2K/4K viewports or zoomed-in canvases so `1280×720`
+    /// specs render razor-sharp (`2560×1440`) alongside native egui chrome with zero bilinear blur.
+    fn desired_full_quality(&self, ctx: &egui::Context) -> BakeQuality {
+        if self.spec.canvas_width > 1920 || self.spec.canvas_height > 1200 {
+            return BakeQuality::FullComposite;
+        }
+        let ppp = ctx.pixels_per_point().max(1.0);
+        let phys_scale = self.camera.zoom * ppp;
+        let phys_win_w = ctx.input(|i| i.viewport_rect().width()) * ppp;
+        if phys_scale > 1.05 || ppp > 1.05 || phys_win_w > 1600.0 {
+            BakeQuality::FullRetina2x
+        } else {
+            BakeQuality::FullComposite
+        }
+    }
+
+    /// Run a single composite-only crisp bake (`2.0×` on HiDPI/2K screens, `1.0×` otherwise) on the
+    /// very first visible frame so first-open and screenshots are immediately razor-sharp.
     fn bake_cold_init_sync(&mut self, ctx: &egui::Context) {
         let start = Instant::now();
-        match compile_ui_fast(&self.spec, &self.style, 1.0) {
+        let target_q = self.desired_full_quality(ctx);
+        let bake_scale = if target_q == BakeQuality::FullRetina2x {
+            2.0
+        } else {
+            1.0
+        };
+        match compile_ui_fast(&self.spec, &self.style, bake_scale) {
             Ok(preview) => {
                 let elapsed_ms = start.elapsed().as_secs_f32() * 1000.0;
                 upload_or_update_texture(
@@ -496,6 +520,7 @@ impl UiStudioState {
                 self.lint = Some(lint);
                 self.composite_rev = self.doc_rev;
                 self.composite_is_full = true;
+                self.composite_scale = preview.scale;
                 self.last_bake_ms = elapsed_ms;
                 self.last_bake_is_fast = false;
                 self.last_error = None;
@@ -548,9 +573,11 @@ impl UiStudioState {
         let is_full_quality = !matches!(res.quality, BakeQuality::FastHalf);
         match res.payload {
             BakePayload::Fast(preview) => {
-                let is_full = is_full_quality && (preview.scale - 1.0).abs() < 0.01;
+                let is_full = is_full_quality && preview.scale >= 0.99;
                 let improves = res.rev > self.composite_rev
-                    || (res.rev == self.composite_rev && (is_full || !self.composite_is_full));
+                    || (res.rev == self.composite_rev
+                        && (preview.scale > self.composite_scale + 0.05
+                            || (is_full && !self.composite_is_full)));
                 if improves {
                     upload_or_update_texture(
                         ctx,
@@ -562,6 +589,7 @@ impl UiStudioState {
                     );
                     self.composite_rev = res.rev;
                     self.composite_is_full = is_full;
+                    self.composite_scale = preview.scale;
                     self.last_bake_ms = res.elapsed_ms;
                     self.last_bake_is_fast = !is_full;
                     self.last_error = None;
@@ -569,7 +597,9 @@ impl UiStudioState {
             }
             BakePayload::FullLayers(outcome) => {
                 if res.rev >= self.layers_rev {
-                    if res.rev >= self.composite_rev {
+                    if res.rev > self.composite_rev
+                        || (res.rev == self.composite_rev && self.composite_scale <= 1.05)
+                    {
                         upload_or_update_texture(
                             ctx,
                             &mut self.composite_tex,
@@ -580,6 +610,7 @@ impl UiStudioState {
                         );
                         self.composite_rev = res.rev;
                         self.composite_is_full = true;
+                        self.composite_scale = 1.0;
                     }
                     self.full_outcome = Some(*outcome);
                     self.layers_rev = res.rev;
@@ -640,7 +671,15 @@ impl UiStudioState {
     }
 
     fn schedule_main_canvas_bake(&mut self, ctx: &egui::Context, dragging: bool) {
-        let needs_pixels = self.composite_rev < self.doc_rev || !self.composite_is_full;
+        let target_quality = self.desired_full_quality(ctx);
+        let target_scale = if target_quality == BakeQuality::FullRetina2x {
+            2.0
+        } else {
+            1.0
+        };
+        let needs_pixels = self.composite_rev < self.doc_rev
+            || !self.composite_is_full
+            || self.composite_scale + 0.05 < target_scale;
         if !needs_pixels {
             self.pending_full_upgrade_at = None;
             return;
@@ -654,11 +693,11 @@ impl UiStudioState {
 
         if need_full {
             self.pending_full_upgrade_at = None;
-            let already_full = self.submitted_main
-                == Some((self.doc_rev, BakeQuality::FullComposite))
-                || self.submitted_main == Some((self.doc_rev, BakeQuality::FullAllLayers));
+            let already_full = self.submitted_main == Some((self.doc_rev, target_quality))
+                || (target_quality == BakeQuality::FullComposite
+                    && self.submitted_main == Some((self.doc_rev, BakeQuality::FullAllLayers)));
             if !already_full {
-                self.submit_worker_job(ctx, self.doc_rev, BakeQuality::FullComposite);
+                self.submit_worker_job(ctx, self.doc_rev, target_quality);
             }
         } else {
             if self.pending_full_upgrade_at.is_none() {
@@ -734,7 +773,10 @@ impl UiStudioState {
                 self.submitted_stress = Some(rev);
                 self.submitted_main = None;
             }
-            BakeQuality::FastHalf | BakeQuality::FullComposite | BakeQuality::FullAllLayers => {
+            BakeQuality::FastHalf
+            | BakeQuality::FullComposite
+            | BakeQuality::FullRetina2x
+            | BakeQuality::FullAllLayers => {
                 self.submitted_main = Some((rev, quality));
                 self.submitted_stress = None;
             }
@@ -765,6 +807,10 @@ impl UiStudioState {
             BakeQuality::FullComposite => match compile_ui_fast(&self.spec, &self.style, 1.0) {
                 Ok(p) => BakePayload::Fast(Box::new(p)),
                 Err(e) => BakePayload::Error(format!("UI 高清编译失败：{e}")),
+            },
+            BakeQuality::FullRetina2x => match compile_ui_fast(&self.spec, &self.style, 2.0) {
+                Ok(p) => BakePayload::Fast(Box::new(p)),
+                Err(e) => BakePayload::Error(format!("UI 2× 超清编译失败：{e}")),
             },
             BakeQuality::FullAllLayers => match compile_ui(&self.spec, &self.style) {
                 Ok(o) => BakePayload::FullLayers(Box::new(o)),

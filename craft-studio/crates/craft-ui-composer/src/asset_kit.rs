@@ -185,21 +185,65 @@ fn clamp_svg_raster_dims(w: f32, h: f32) -> (u32, u32) {
     let mut rw = w.max(1.0);
     let mut rh = h.max(1.0);
     let max_d = rw.max(rh);
-    if max_d > 1024.0 {
-        let s = 1024.0 / max_d;
+    if max_d > 4096.0 {
+        let s = 4096.0 / max_d;
         rw *= s;
         rh *= s;
     }
     let min_d = rw.min(rh);
     if min_d < 16.0 {
-        let s = (16.0 / min_d).min(1024.0 / rw.max(rh).max(1.0));
+        let s = (16.0 / min_d).min(4096.0 / rw.max(rh).max(1.0));
         rw *= s;
         rh *= s;
     }
     (
-        (rw.round() as u32).clamp(16, 1024),
-        (rh.round() as u32).clamp(16, 1024),
+        (rw.round() as u32).clamp(16, 4096),
+        (rh.round() as u32).clamp(16, 4096),
     )
+}
+
+type ResizedPngCacheMap = HashMap<(u64, u32, u32), Arc<RgbaImage>>;
+
+fn resized_png_cache() -> &'static Mutex<ResizedPngCacheMap> {
+    static CACHE: OnceLock<Mutex<ResizedPngCacheMap>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn lanczos_downscale_cached(
+    key_path: Option<&str>,
+    src: &RgbaImage,
+    rw: u32,
+    rh: u32,
+) -> Arc<RgbaImage> {
+    let key = key_path.map(|p| {
+        let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+        for b in p.as_bytes() {
+            h ^= u64::from(*b);
+            h = h.wrapping_mul(0x0100_0000_01b3);
+        }
+        (h, rw, rh)
+    });
+    if let Some(k) = key
+        && let Ok(guard) = resized_png_cache().lock()
+        && let Some(hit) = guard.get(&k)
+    {
+        return Arc::clone(hit);
+    }
+    let resized = Arc::new(image::imageops::resize(
+        src,
+        rw,
+        rh,
+        image::imageops::FilterType::Lanczos3,
+    ));
+    if let Some(k) = key
+        && let Ok(mut guard) = resized_png_cache().lock()
+    {
+        if guard.len() >= 128 {
+            guard.clear();
+        }
+        guard.insert(k, Arc::clone(&resized));
+    }
+    resized
 }
 
 /// Reusable hybrid sprite/PS-painted AssetKit attached to a `StyleDNA`.
@@ -436,6 +480,15 @@ pub fn composite_stamp_into_layer(
         }
         let (dw, dh, dx, dy) =
             compute_stamp_placement(host_rect, stamp, sw as f32, sh as f32, preview_scale);
+        // High-quality Lanczos3 downsampling when shrinking painted PNG sprites (> 1.12x shrink)
+        // prevents 4-tap point-bilinear pixel skipping and outline muddiness.
+        let rw = (dw.round() as u32).clamp(1, 4096);
+        let rh = (dh.round() as u32).clamp(1, 4096);
+        let img = if (sw as f32 > dw * 1.12 || sh as f32 > dh * 1.12) && rw < sw && rh < sh {
+            lanczos_downscale_cached(stamp.path.as_deref(), &img, rw, rh)
+        } else {
+            img
+        };
         (img, dw, dh, dx, dy)
     };
 
@@ -445,11 +498,45 @@ pub fn composite_stamp_into_layer(
         return false;
     }
 
+    let opacity = stamp.opacity.clamp(0.0, 1.0);
+
+    // Exact 1:1 integer-snapped pixel blit for freshly rasterized SVGs and Lanczos3-matched PNGs:
+    // eliminates subpixel bilinear double-resampling blur on crisp vector ink strokes & glyphs!
+    if (dst_w - sw as f32).abs() <= 1.0 && (dst_h - sh as f32).abs() <= 1.0 {
+        let ox = dst_x.round() as i32;
+        let oy = dst_y.round() as i32;
+        let tw = target.width as i32;
+        let th = target.height as i32;
+        let x0 = ox.max(0);
+        let y0 = oy.max(0);
+        let x1 = (ox + sw as i32).min(tw);
+        let y1 = (oy + sh as i32).min(th);
+        for py in y0..y1 {
+            let sy = (py - oy) as u32;
+            let dst_row = (py as u32 * target.width) as usize;
+            for px in x0..x1 {
+                let sx = (px - ox) as u32;
+                let p = img.get_pixel(sx, sy).0;
+                let a = (f32::from(p[3]) / 255.0) * opacity;
+                if a > 1e-4 {
+                    let sample = [
+                        f32::from(p[0]) / 255.0,
+                        f32::from(p[1]) / 255.0,
+                        f32::from(p[2]) / 255.0,
+                        a,
+                    ];
+                    let idx = dst_row + px as usize;
+                    target.pixels[idx] = blend_over(sample, target.pixels[idx]);
+                }
+            }
+        }
+        return true;
+    }
+
     let x0 = (dst_x.floor() as i32).max(0) as u32;
     let y0 = (dst_y.floor() as i32).max(0) as u32;
     let x1 = ((dst_x + dst_w).ceil() as i32).clamp(0, target.width as i32) as u32;
     let y1 = ((dst_y + dst_h).ceil() as i32).clamp(0, target.height as i32) as u32;
-    let opacity = stamp.opacity.clamp(0.0, 1.0);
 
     for py in y0..y1 {
         let v = ((py as f32 + 0.5 - dst_y) / dst_h.max(1e-4)).clamp(0.0, 1.0);

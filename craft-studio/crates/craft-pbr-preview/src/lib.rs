@@ -58,6 +58,13 @@ pub struct PreviewOptions {
     /// Interactive vertical sphere pitch in degrees (default `0.0`).
     #[serde(default)]
     pub sphere_pitch_deg: f32,
+    /// Optional studio directional lighting azimuth rotation in degrees around `+Y` (default `0.0`).
+    /// Used for dual-angle oblique raking-light PBR inspection; `0.0` preserves exact calibrated rig.
+    #[serde(default)]
+    pub light_azimuth_deg: f32,
+    /// Optional key-light elevation override in degrees (`5..=80`, `None` keeps calibrated studio rig).
+    #[serde(default)]
+    pub light_elevation_deg: Option<f32>,
 }
 
 const fn default_sphere_size() -> u32 {
@@ -91,6 +98,8 @@ impl Default for PreviewOptions {
             material_name: None,
             sphere_yaw_deg: 0.0,
             sphere_pitch_deg: 0.0,
+            light_azimuth_deg: 0.0,
+            light_elevation_deg: None,
         }
     }
 }

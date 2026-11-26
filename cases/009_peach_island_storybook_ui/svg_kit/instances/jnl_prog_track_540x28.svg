@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540.00 28.00" width="540.00" height="28.00">
+  <defs>
+    <linearGradient id="prog-trough" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#764F2E"/>
+      <stop offset="50%" stop-color="#8C623D"/>
+      <stop offset="100%" stop-color="#9E734B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="536.00" height="24.00" rx="12.88" fill="url(#prog-trough)" stroke="#5C341A" stroke-width="2.4"/>
+  <rect x="5" y="5" width="530.00" height="4" rx="2" fill="#523219" opacity="0.45"/>
+</svg>

@@ -1,0 +1,287 @@
+{
+  "name": "peach_island_storybook",
+  "description": "Peach Island Storybook Hand-Painted UI Theme (晴日手账 · 桃源海岛绘本木框风格): Unified warm espresso comic ink outlines (#5C341A), hand-carved cedar wood-plank modal boards with hemp-rope corner lashings & golden straw thatch eaves, hand-torn ivory parchment journal pages (#FFFBF0 -> #F9ECCF), sunlit coastal ocean-teal (#1496AC) + honey-gold (#FBC33E) + forest-leaf (#48B236) + glossy coral (#E84B3C) 2.5D tactile controls, and full coastal backdrop scrim isolation.",
+  "palette": {
+    "bg_primary": "#FFF6E5",
+    "bg_secondary": "#F8E9CE",
+    "surface_elevated": "#22C3D6",
+    "frame_outer": "#E29B58",
+    "frame_inner": "#FFFBF0",
+    "frame_highlight": "#FCB874",
+    "accent_primary": "#FCD54A",
+    "accent_secondary": "#16C1D6",
+    "accent_glow": "#8CE8F5",
+    "text_primary": "#4A2610",
+    "text_secondary": "#6E411E",
+    "text_disabled": "#9A7452",
+    "shadow_color": "#3C200D",
+    "danger": "#E84B3C",
+    "success": "#7ED04C"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 20.0,
+    "outer_border_width": 6.0,
+    "inner_border_width": 2.5,
+    "inner_inset": 4.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#5C341A",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.16,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.06,
+    "seed": 9009
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 68.0,
+    "bevel_width": 4.5,
+    "bevel_height": 2.0,
+    "bevel_profile": "round",
+    "metallic": 0.06,
+    "roughness": 0.45,
+    "specular_strength": 0.35,
+    "rim_light_strength": 0.55,
+    "inner_ao_strength": 0.14,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      5.0
+    ],
+    "drop_shadow_blur": 9.0,
+    "drop_shadow_opacity": 0.28
+  },
+  "typography": {
+    "font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_size": 22.0,
+    "body_size": 16.0,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.4,
+    "subpanel_ink_scale": 0.7,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#EBD6B7",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.85,
+    "visual_budget": {
+      "emphasis": 0.78,
+      "ornament": 0.48,
+      "boundary": 0.4,
+      "density": 0.55,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel"
+  },
+  "asset_kit": {
+    "name": "peach_island_storybook_kit_v1",
+    "hero_crown": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/crest_palm_hibiscus_wave.png",
+      "anchor": "top_straddle",
+      "offset": [
+        0.0,
+        -30.0
+      ],
+      "scale": 0.52,
+      "opacity": 1.0
+    },
+    "corner_tl": null,
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": null,
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/svg_kit/skins/close_btn_coral.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        10.0,
+        -10.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "footer_crest": null,
+    "icon_stamps": {
+      "icon_hibiscus": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_hibiscus.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_heart": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_heart.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_seafood_stew": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_seafood_stew.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_journal_book": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_journal_book.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_seed_bag": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_seed_bag.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_milk_bottle": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_milk_bottle.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_wood_window": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_wood_window.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_pine_logs": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_pine_logs.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_cottage": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_cottage.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_starfish": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_starfish.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gift_box": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_gift_box.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_hammer": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_hammer.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_palm_mini": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_palm_mini.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_camera": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_camera.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_watering_can": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_watering_can.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_teacup": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/009_peach_island_storybook_ui/asset_kit/icon_teacup.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

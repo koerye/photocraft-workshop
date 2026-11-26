@@ -6,7 +6,7 @@ use rayon::prelude::*;
 
 use crate::{PreviewOptions, Result};
 use crate::math3d::{Vec3, smoothstep};
-use crate::pbr::{sample_material_parallax, shade_pbr_linear, tonemap_to_srgb};
+use crate::pbr::{sample_material_parallax, shade_pbr_linear_rotated, tonemap_to_srgb};
 
 /// Render a supersampled (2×2 MSAA) 3D Cook-Torrance GGX Lit PBR Sphere on a calibrated studio
 /// backdrop with soft drop shadow, tangent-space normal mapping, and parallax micro-relief.
@@ -136,7 +136,15 @@ fn trace_sphere_scene(
                 + n * sample.normal_ts.z)
                 .normalize();
 
-            return shade_pbr_linear(&sample, world_n, n, view_dir, opts.exposure);
+            return shade_pbr_linear_rotated(
+                &sample,
+                world_n,
+                n,
+                view_dir,
+                opts.exposure,
+                opts.light_azimuth_deg,
+                opts.light_elevation_deg,
+            );
         }
     }
 
@@ -257,7 +265,15 @@ pub fn render_pbr_tiled_plane(
                     // Subtle soft studio spotlight falloff only at extreme far edges
                     let dist = (hit.x * hit.x + hit.z * hit.z).sqrt();
                     let vignette = 1.0 - 0.14 * smoothstep(1.8, 3.8, dist);
-                    shade_pbr_linear(&sample, world_n, geom_n, view_dir, opts.exposure * vignette)
+                    shade_pbr_linear_rotated(
+                        &sample,
+                        world_n,
+                        geom_n,
+                        view_dir,
+                        opts.exposure * vignette,
+                        opts.light_azimuth_deg,
+                        opts.light_elevation_deg,
+                    )
                 } else {
                     Vec3::new(0.02, 0.022, 0.028) * opts.exposure
                 };

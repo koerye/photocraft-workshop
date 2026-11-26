@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476.00 82.00" width="476.00" height="82.00">
+  <defs>
+    <linearGradient id="plaque-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBB771"/>
+      <stop offset="28%" stop-color="#E19A55"/>
+      <stop offset="82%" stop-color="#C77938"/>
+      <stop offset="100%" stop-color="#AD541C"/>
+    </linearGradient>
+    <linearGradient id="plaque-inlay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E19A55"/>
+      <stop offset="100%" stop-color="#C77938"/>
+    </linearGradient>
+    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76CF4E"/>
+      <stop offset="100%" stop-color="#3A9632"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle leaf tufts peeking behind left & right edges -->
+  <path d="M 18,30 Q 2,14 22,6 Q 44,12 46,30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.6"/>
+  <path d="M 458.00,30 Q 474.00,14 454.00,6 Q 432.00,12 430.00,30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.6"/>
+
+  <!-- Grounded cast shadow -->
+  <path d="M 28,22 Q 238.00,12 448.00,22 Q 464.00,45.92 448.00,80.00 Q 238.00,72.00 28,80.00 Q 12,45.92 28,22 Z"
+        fill="#2C1406" opacity="0.34"/>
+
+  <!-- 2.5D Bottom carved wood thickness (Rust OKLCH wood-cedar) -->
+  <path d="M 24,18 Q 238.00,8 452.00,18 Q 468.00,45.10 452.00,77.00 Q 238.00,69.00 24,77.00 Q 8,45.10 24,18 Z"
+        fill="#964314" stroke="#5C341A" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Main gently arched hand-carved cedar signboard -->
+  <path d="M 24,13 Q 238.00,3 452.00,13 Q 468.00,41.00 452.00,71.00 Q 238.00,63.00 24,71.00 Q 8,41.00 24,13 Z"
+        fill="url(#plaque-wood)" stroke="#5C341A" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Inner carved warm inset channel -->
+  <path d="M 38,20 Q 238.00,12 438.00,20 Q 452.00,41.00 438.00,64.00 Q 238.00,57.00 38,64.00 Q 24,41.00 38,20 Z"
+        fill="url(#plaque-inlay)" stroke="#7D4118" stroke-width="1.8" opacity="0.88"/>
+
+  <!-- Sunlit upper carved rim highlight -->
+  <path d="M 36,15 Q 238.00,6 440.00,15" fill="none" stroke="#F8CB8B" stroke-width="3.2" stroke-linecap="round" opacity="0.84"/>
+
+  <!-- Carved wood corner pegs -->
+  <circle cx="34" cy="39.36" r="4.5" fill="#F2C07A" stroke="#5C341A" stroke-width="2"/>
+  <circle cx="442.00" cy="39.36" r="4.5" fill="#F2C07A" stroke="#5C341A" stroke-width="2"/>
+
+  <!-- Signature small wave curl crest centered at bottom edge (from Image 2!) -->
+  <path d="M 208.00,70.00 Q 228.00,56.00 244.00,69.00 Q 256.00,62.00 268.00,71.00 Q 238.00,79.00 208.00,70.00 Z"
+        fill="#53CBE0" stroke="#5C341A" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M 220.00,68.00 Q 234.00,62.00 248.00,69.00" fill="none" stroke="#E9FAFD" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="238.0" y="38.4" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="30.0" font-weight="700" letter-spacing="2.2" fill="#5C341A" stroke="#5C341A" stroke-width="3.8" stroke-linejoin="round" paint-order="stroke fill">晴日手账 · 海岛委托</text>
+  <text x="238.0" y="36.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="30.0" font-weight="700" letter-spacing="2.2" fill="#FFFDF5" stroke="#5C341A" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill">晴日手账 · 海岛委托</text>
+</svg>

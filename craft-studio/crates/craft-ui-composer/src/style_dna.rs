@@ -184,6 +184,17 @@ pub struct VisualHierarchyRules {
     /// Visual restraint, ornament suppression, boundary softness, and outer comic halo budget (StyleDNA v3).
     #[serde(default)]
     pub visual_budget: VisualBudget,
+    /// Color resolution policy version:
+    /// - `0` (default): Legacy behavior preserved identically for all archived `cases/001..008`.
+    /// - `2`: Unified perceptual OKLCH shading + Hybrid V1+V2 legibility policy (zero forced `darken(0.24..0.58)`).
+    #[serde(default)]
+    pub color_policy_version: u8,
+    /// Explicit three-state luminance architecture (`HighKeySunlit`, `SplitChiaroscuro`, `LowKeyLuminous`).
+    #[serde(default)]
+    pub luminance_key: Option<crate::color_intel::LuminanceKey>,
+    /// Explicit OKLCH hue-shift shadow material family (`WoodCedar`, `CandyEnamel`, `ParchmentPaper`, `CyberMetal`, `GemGloss`).
+    #[serde(default)]
+    pub shadow_material: Option<crate::color_intel::MaterialShadowProfile>,
 }
 
 const fn default_subpanel_border_scale() -> f32 {
@@ -225,6 +236,9 @@ impl Default for VisualHierarchyRules {
             target_whitespace_min: default_whitespace_min(),
             target_whitespace_max: default_whitespace_max(),
             visual_budget: VisualBudget::default(),
+            color_policy_version: 0,
+            luminance_key: None,
+            shadow_material: None,
         }
     }
 }
@@ -410,6 +424,64 @@ impl StyleDNA {
                 _ => Color::rgb(61, 52, 43),
             }
         })
+    }
+
+    /// Returns `true` when this `StyleDNA` explicitly opts into the v2 perceptual color policy
+    /// (`color_policy_version >= 2`). Legacy styles (`0` or missing field) remain 100% untouched.
+    #[inline]
+    pub fn uses_color_policy_v2(&self) -> bool {
+        self.hierarchy.color_policy_version >= 2
+    }
+
+    /// Resolve the three-state game UI luminance architecture for v2 shading & adaptive scrims.
+    #[inline]
+    pub fn effective_luminance_key(&self) -> crate::color_intel::LuminanceKey {
+        if let Some(explicit) = self.hierarchy.luminance_key {
+            return explicit;
+        }
+        let stage_l = self.palette.bg_primary.relative_luminance();
+        let anchor_l = self.palette.frame_outer.relative_luminance();
+        if stage_l >= 0.42 {
+            if anchor_l < 0.14 {
+                crate::color_intel::LuminanceKey::SplitChiaroscuro
+            } else {
+                crate::color_intel::LuminanceKey::HighKeySunlit
+            }
+        } else {
+            crate::color_intel::LuminanceKey::LowKeyLuminous
+        }
+    }
+
+    /// Resolve the default material hue-shift profile for `shade_oklch`.
+    #[inline]
+    pub fn effective_shadow_material(&self) -> crate::color_intel::MaterialShadowProfile {
+        if let Some(explicit) = self.hierarchy.shadow_material {
+            return explicit;
+        }
+        if self.lighting.metallic >= 0.55 {
+            crate::color_intel::MaterialShadowProfile::CyberMetal
+        } else if self.is_light_theme() {
+            if self.lighting.specular_strength >= 0.45 {
+                crate::color_intel::MaterialShadowProfile::CandyEnamel
+            } else {
+                crate::color_intel::MaterialShadowProfile::ParchmentPaper
+            }
+        } else {
+            crate::color_intel::MaterialShadowProfile::GemGloss
+        }
+    }
+
+    /// Recommended role-driven adaptive modal backdrop scrim `(r, g, b, alpha)` for `V3b`.
+    #[inline]
+    pub fn recommended_adaptive_scrim(&self) -> Color {
+        match self.effective_luminance_key() {
+            // Sunlit high-key cozy modal: subtle warm coastal cream veil, never a gloomy black mask!
+            crate::color_intel::LuminanceKey::HighKeySunlit => Color::rgba(255, 248, 232, 34),
+            // Split chiaroscuro (dark world + bright stage): warm deep-umber vignette framing.
+            crate::color_intel::LuminanceKey::SplitChiaroscuro => Color::rgba(28, 22, 18, 96),
+            // Low-key luminous dark sci-fi / fantasy: deep chromatic midnight focus veil.
+            crate::color_intel::LuminanceKey::LowKeyLuminous => Color::rgba(12, 16, 28, 132),
+        }
     }
 
     /// Load a `StyleDNA` JSON file from disk and validate its parameters.

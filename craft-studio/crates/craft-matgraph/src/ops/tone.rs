@@ -56,6 +56,7 @@ pub fn eval_levels(
                 data,
             }))
         }
+        Value::Layout(l) => eval_levels(&Value::gray(l.to_random_gray()), in_low, in_high, gamma, out_low, out_high),
     }
 }
 
@@ -140,6 +141,7 @@ pub fn eval_invert(input: &Value) -> NodeOutput {
                 data,
             }))
         }
+        Value::Layout(l) => eval_invert(&Value::gray(l.to_random_gray())),
     }
 }
 
@@ -419,5 +421,6 @@ pub fn eval_sharpen(input: &Value, intensity: f32) -> NodeOutput {
                 data,
             }))
         }
+        Value::Layout(l) => eval_sharpen(&Value::gray(l.to_random_gray()), intensity),
     }
 }

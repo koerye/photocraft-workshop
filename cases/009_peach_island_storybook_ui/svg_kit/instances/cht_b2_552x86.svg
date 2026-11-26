@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552.00 86.00" width="552.00" height="86.00">
+  <defs>
+    <linearGradient id="bub-pl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2FCFC"/>
+      <stop offset="100%" stop-color="#D7F2F5"/>
+    </linearGradient>
+  </defs>
+  <!-- 2.5D Coastal bottom lip -->
+  <rect x="3" y="7" width="535.00" height="77.00" rx="18" fill="#8CC5CE" stroke="#366E78" stroke-width="2.2"/>
+  <!-- Main seafoam bubble -->
+  <rect x="3" y="2.5" width="535.00" height="76.00" rx="18" fill="url(#bub-pl)" stroke="#2F6B75" stroke-width="2.4"/>
+  <!-- Cute right speech tail seamlessly merged -->
+  <path d="M 537.00,22 L 549.00,30 L 537.00,38 Z" fill="#E4F7F9" stroke="#2F6B75" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="533.00" y="20" width="5" height="20" fill="#E4F7F9"/>
+  <path d="M 18,6.5 L 524.00,6.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.86"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162.00 26.00" width="162.00" height="26.00">
+  <defs>
+    <linearGradient id="aff-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE684"/>
+      <stop offset="100%" stop-color="#F2B43A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="158.00" height="20.50" rx="11.96" fill="#B6721B" stroke="#5C341A" stroke-width="2.2"/>
+  <rect x="2" y="1.5" width="158.00" height="20.00" rx="11.96" fill="url(#aff-g)" stroke="#5C341A" stroke-width="2.2"/>
+  <path d="M 14,5 L 148.00,5" stroke="#FFF9D6" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
+  <text x="81.0" y="12.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="13.8" font-weight="700" letter-spacing="0.6" fill="#4A2610">Lv.5 桃源挚友</text>
+</svg>

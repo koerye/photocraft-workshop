@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466.00 94.00" width="466.00" height="94.00">
+  <defs>
+    <linearGradient id="qsel-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="52%" stop-color="#FFF1B6"/>
+      <stop offset="100%" stop-color="#FDE391"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm amber glow outer halo -->
+  <rect x="1" y="2" width="464.00" height="92.00" rx="18" fill="#F2B138" opacity="0.32"/>
+  <!-- 2.5D bottom amber thickness -->
+  <rect x="3" y="7" width="460.00" height="85.00" rx="16" fill="#C97F1E" stroke="#854916" stroke-width="2.6"/>
+  <!-- Main sunlit butter-gold card -->
+  <rect x="3" y="3" width="460.00" height="84.00" rx="16" fill="url(#qsel-fill)" stroke="#9A5618" stroke-width="2.8"/>
+  <!-- Inner warm crisp rim -->
+  <rect x="7" y="7" width="452.00" height="76.00" rx="12" fill="none" stroke="#FFFDF2" stroke-width="2" opacity="0.88"/>
+</svg>

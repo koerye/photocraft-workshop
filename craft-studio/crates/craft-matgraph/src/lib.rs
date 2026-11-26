@@ -9,7 +9,7 @@ pub mod math;
 pub mod ops;
 pub mod presets;
 
-pub use buffer::{ColorBuf, GrayBuf, NodeOutput, Value};
+pub use buffer::{ColorBuf, EMPTY_TILE_ID, GrayBuf, NodeOutput, TileLayoutBuf, TileLayoutSample, Value};
 pub use error::{MatGraphError, Result};
 pub use eval::{
     EnginePack, EvalCache, EvalStats, ExternalAssetMap, ExternalImageAsset, MaterialEvalReport,
@@ -435,5 +435,495 @@ mod tests {
         let json = g.to_json_pretty().unwrap_or_else(|e| unreachable!("ser: {e}"));
         g = MaterialGraph::from_json(&json).unwrap_or_else(|e| unreachable!("de: {e}"));
         assert_eq!(g.nodes.len(), 3);
+    }
+
+    #[test]
+    fn tile_contact_layout_zero_gap_preserves_distinct_ids_and_exact_torus_shift_restore() {
+        let res = 128u32;
+        let dx_px = 37i32;
+        let dy_px = 61i32;
+        let make_graph = |ox: f32, oy: f32, contact_gap: f32| MaterialGraph {
+            name: "tile_contact_invariance".to_string(),
+            seed: 7007,
+            resolution: res,
+            exposed_params: Default::default(),
+            nodes: vec![
+                NodeDef::new(
+                    "tiles",
+                    NodeOp::TileContactLayout {
+                        count_x: 6,
+                        count_y: 6,
+                        offset_stagger: 0.0,
+                        shared_edge_wobble: 0.028,
+                        shared_edge_freq: 1.0,
+                        contact_gap,
+                        retreat_depth: 0.016,
+                        retreat_density: 0.42,
+                        bevel_width: 0.024,
+                        corner_round: 0.010,
+                        tilt_strength: 0.045,
+                        height_random: 0.06,
+                        grout_height: 0.10,
+                        offset_x: ox,
+                        offset_y: oy,
+                        seed: 101,
+                    },
+                ),
+                NodeDef::new(
+                    "chisel",
+                    NodeOp::PlanarChiselBevel {
+                        chip_density: 0.72,
+                        max_corner_chips: 2,
+                        max_edge_chips: 2,
+                        chip_width: 0.17,
+                        chip_depth: 0.24,
+                        asymmetry: 0.75,
+                        ridge_softness: 0.008,
+                        irregularity: 0.008,
+                        compound_prob: 0.45,
+                        seed: 202,
+                    },
+                )
+                .with_input("layout", "tiles.layout")
+                .with_input("height", "tiles.height"),
+            ],
+            outputs: PbrOutputMap {
+                height: Some(InputRef::port("chisel", "height")),
+                roughness: Some(InputRef::port("chisel", "facet_mask")),
+                ao: Some(InputRef::port("chisel", "ridge_mask")),
+                ..Default::default()
+            },
+        };
+
+        // 1. Even with contact_gap == 0.0, all 36 integer tile IDs remain distinct & non-merged!
+        let g_zero = make_graph(0.0, 0.0, 0.0);
+        let (_, _, outs_zero) = evaluate_graph_with_nodes(&g_zero, None, false)
+            .unwrap_or_else(|e| unreachable!("zero gap eval: {e}"));
+        let lay_zero = outs_zero
+            .get("tiles")
+            .and_then(|o| o.resolve("tiles", Some("layout")).ok())
+            .and_then(Value::as_layout)
+            .unwrap_or_else(|| unreachable!("layout missing"));
+        let mut seen = std::collections::HashSet::new();
+        for s in &lay_zero.data {
+            assert_ne!(s.tile_id, EMPTY_TILE_ID);
+            seen.insert(s.tile_id);
+        }
+        assert_eq!(seen.len(), 36, "all 6x6 integer tile IDs must remain distinct at 0px gap");
+
+        // 2. Exact Torus shift-and-restore invariance across shared seams AND chiseled tile corners!
+        let g_base = make_graph(0.0, 0.0, 0.0025);
+        let g_shift = make_graph(dx_px as f32 / res as f32, dy_px as f32 / res as f32, 0.0025);
+
+        let (m_base, rep_base, outs_base) = evaluate_graph_with_nodes(&g_base, None, false)
+            .unwrap_or_else(|e| unreachable!("base eval: {e}"));
+        let (m_shift, rep_shift, outs_shift) = evaluate_graph_with_nodes(&g_shift, None, false)
+            .unwrap_or_else(|e| unreachable!("shift eval: {e}"));
+
+        // On `g_shift`, the canvas border cuts directly through chiseled tile interiors & across
+        // shared joints — verify both strict Torus continuity (`rep_shift`) AND exact shift-and-restore!
+        assert!(
+            rep_shift.height_seam.overall_seam_score < 0.12,
+            "shifted interior wrap seam score too high: {} (base joint-on-border score: {})",
+            rep_shift.height_seam.overall_seam_score,
+            rep_base.height_seam.overall_seam_score
+        );
+
+        let lay_base = outs_base["tiles"]
+            .resolve("tiles", Some("layout"))
+            .ok()
+            .and_then(Value::as_layout)
+            .unwrap_or_else(|| unreachable!("base layout"));
+        let lay_shift = outs_shift["tiles"]
+            .resolve("tiles", Some("layout"))
+            .ok()
+            .and_then(Value::as_layout)
+            .unwrap_or_else(|| unreachable!("shift layout"));
+        let pre_chisel = outs_base["tiles"]
+            .resolve("tiles", Some("height"))
+            .unwrap_or_else(|e| unreachable!("pre_chisel: {e}"))
+            .as_gray();
+
+        let mut max_h_err = 0.0f32;
+        let mut max_f_err = 0.0f32;
+        let mut id_mismatches = 0usize;
+        let mut chiseled_px = 0usize;
+
+        for y in 0..res {
+            for x in 0..res {
+                // Shifted pixel (x, y) evaluates at UV (u + dx/res, v + dy/res) = base pixel (x + dx, y + dy)
+                let bx = (x as i32 + dx_px).rem_euclid(res as i32) as u32;
+                let by = (y as i32 + dy_px).rem_euclid(res as i32) as u32;
+                let i_shift = (y * res + x) as usize;
+                let i_base = (by * res + bx) as usize;
+
+                if lay_shift.data[i_shift].tile_id != lay_base.data[i_base].tile_id {
+                    id_mismatches += 1;
+                }
+                max_h_err = max_h_err.max((m_shift.height.data[i_shift] - m_base.height.data[i_base]).abs());
+                max_f_err = max_f_err.max((m_shift.roughness.data[i_shift] - m_base.roughness.data[i_base]).abs());
+
+                // Chisel must only carve downward (never add positive bump above upstream stone height!)
+                assert!(
+                    m_base.height.data[i_base] <= pre_chisel.data[i_base] + 1e-4,
+                    "chisel raised height above upstream stone"
+                );
+                if m_base.roughness.data[i_base] > 0.5 {
+                    chiseled_px += 1;
+                }
+            }
+        }
+        assert_eq!(id_mismatches, 0, "tile_id must be bitwise invariant across Torus shift-and-restore");
+        assert!(max_h_err < 1e-4, "chiseled height shift-and-restore error too high: {max_h_err}");
+        assert!(max_f_err < 1e-4, "facet_mask shift-and-restore error too high: {max_f_err}");
+        assert!(chiseled_px > 250 && chiseled_px < (res * res) as usize / 2, "expected sparse realistic chisel coverage, got {chiseled_px} px");
+    }
+
+    #[test]
+    fn eval_cache_reuses_tile_contact_layout_when_chisel_param_changes() {
+        let mut exposed = std::collections::BTreeMap::new();
+        exposed.insert(
+            "chisel_depth".to_string(),
+            ExposedParam {
+                description: "Chisel bevel depth".to_string(),
+                value: ParamValue::Float { value: 0.22 },
+                min: Some(0.05),
+                max: Some(0.45),
+                bindings: vec![ParamBinding {
+                    node_id: "chisel".to_string(),
+                    field: "chip_depth".to_string(),
+                    scale: 1.0,
+                    bias: 0.0,
+                }],
+            },
+        );
+        let mut g = MaterialGraph {
+            name: "chisel_cache_test".to_string(),
+            seed: 9,
+            resolution: 64,
+            exposed_params: exposed,
+            nodes: vec![
+                NodeDef::new(
+                    "tiles",
+                    NodeOp::TileContactLayout {
+                        count_x: 6,
+                        count_y: 6,
+                        offset_stagger: 0.0,
+                        shared_edge_wobble: 0.025,
+                        shared_edge_freq: 1.0,
+                        contact_gap: 0.0025,
+                        retreat_depth: 0.016,
+                        retreat_density: 0.38,
+                        bevel_width: 0.022,
+                        corner_round: 0.010,
+                        tilt_strength: 0.045,
+                        height_random: 0.06,
+                        grout_height: 0.10,
+                        offset_x: 0.0,
+                        offset_y: 0.0,
+                        seed: 1,
+                    },
+                ),
+                NodeDef::new(
+                    "chisel",
+                    NodeOp::PlanarChiselBevel {
+                        chip_density: 0.68,
+                        max_corner_chips: 2,
+                        max_edge_chips: 2,
+                        chip_width: 0.16,
+                        chip_depth: 0.22,
+                        asymmetry: 0.72,
+                        ridge_softness: 0.008,
+                        irregularity: 0.008,
+                        compound_prob: 0.40,
+                        seed: 2,
+                    },
+                )
+                .with_input("layout", "tiles.layout")
+                .with_input("height", "tiles.height"),
+            ],
+            outputs: PbrOutputMap {
+                height: Some(InputRef::node("chisel")),
+                ..Default::default()
+            },
+        };
+
+        let mut cache = EvalCache::new();
+        let (_, r1) = evaluate_graph(&g, Some(&mut cache)).unwrap_or_else(|e| unreachable!("r1: {e}"));
+        assert_eq!(r1.stats.cache_misses, 2);
+
+        // Changing chisel_depth MUST hit cached TileContactLayout (`tiles`) and recompute ONLY `chisel`!
+        g.set_param("chisel_depth", ParamValue::Float { value: 0.34 })
+            .unwrap_or_else(|e| unreachable!("set_param: {e}"));
+        let (_, r2) = evaluate_graph(&g, Some(&mut cache)).unwrap_or_else(|e| unreachable!("r2: {e}"));
+        assert_eq!(r2.stats.cache_hits, 1, "TileContactLayout must remain cached");
+        assert_eq!(r2.stats.cache_misses, 1, "only PlanarChiselBevel should recompute");
+    }
+
+    #[test]
+    fn edge_seeded_fracture_torus_shift_restore_and_cache_reuse() {
+        let res = 128u32;
+        let dx_px = 41i32;
+        let dy_px = 53i32;
+
+        let make_g = |ox: f32, oy: f32, crack_depth: f32| {
+            let mut exposed = std::collections::BTreeMap::new();
+            exposed.insert(
+                "crack_depth".to_string(),
+                ExposedParam {
+                    description: "Crack depth".to_string(),
+                    value: ParamValue::Float { value: crack_depth },
+                    min: Some(0.05),
+                    max: Some(0.45),
+                    bindings: vec![ParamBinding {
+                        node_id: "fracture".to_string(),
+                        field: "crack_depth".to_string(),
+                        scale: 1.0,
+                        bias: 0.0,
+                    }],
+                },
+            );
+            MaterialGraph {
+                name: "fracture_invariance".to_string(),
+                seed: 7007,
+                resolution: res,
+                exposed_params: exposed,
+                nodes: vec![
+                    NodeDef::new(
+                        "tiles",
+                        NodeOp::TileContactLayout {
+                            count_x: 6,
+                            count_y: 6,
+                            offset_stagger: 0.0,
+                            shared_edge_wobble: 0.026,
+                            shared_edge_freq: 1.0,
+                            contact_gap: 0.0020,
+                            retreat_depth: 0.016,
+                            retreat_density: 0.38,
+                            bevel_width: 0.012,
+                            corner_round: 0.006,
+                            tilt_strength: 0.048,
+                            height_random: 0.06,
+                            grout_height: 0.10,
+                            offset_x: ox,
+                            offset_y: oy,
+                            seed: 101,
+                        },
+                    ),
+                    NodeDef::new(
+                        "chisel",
+                        NodeOp::PlanarChiselBevel {
+                            chip_density: 0.70,
+                            max_corner_chips: 2,
+                            max_edge_chips: 2,
+                            chip_width: 0.18,
+                            chip_depth: 0.25,
+                            asymmetry: 0.80,
+                            ridge_softness: 0.007,
+                            irregularity: 0.007,
+                            compound_prob: 0.45,
+                            seed: 202,
+                        },
+                    )
+                    .with_input("layout", "tiles.layout")
+                    .with_input("height", "tiles.height"),
+                    NodeDef::new(
+                        "fracture",
+                        NodeOp::EdgeSeededFracture {
+                            crack_density: 0.42,
+                            crack_width: 0.012,
+                            crack_depth,
+                            crack_length: 0.60,
+                            mouth_flare: 1.9,
+                            shard_density: 0.30,
+                            shard_size: 0.38,
+                            shard_sink: 0.06,
+                            shard_tilt: 0.09,
+                            seed: 303,
+                        },
+                    )
+                    .with_input("layout", "tiles.layout")
+                    .with_input("height", "chisel.height"),
+                ],
+                outputs: PbrOutputMap {
+                    height: Some(InputRef::port("fracture", "height")),
+                    roughness: Some(InputRef::port("fracture", "crack_mask")),
+                    metallic: Some(InputRef::port("fracture", "shard_mask")),
+                    ao: Some(InputRef::port("fracture", "lip_mask")),
+                    ..Default::default()
+                },
+            }
+        };
+
+        let mut g_base = make_g(0.0, 0.0, 0.22);
+        let g_shift = make_g(dx_px as f32 / res as f32, dy_px as f32 / res as f32, 0.22);
+
+        let mut cache = EvalCache::new();
+        let (m_base, r1) = evaluate_graph(&g_base, Some(&mut cache))
+            .unwrap_or_else(|e| unreachable!("base eval: {e}"));
+        assert_eq!(r1.stats.cache_misses, 3);
+
+        // Tweaking crack_depth MUST hit cached TileContactLayout AND PlanarChiselBevel!
+        g_base
+            .set_param("crack_depth", ParamValue::Float { value: 0.32 })
+            .unwrap_or_else(|e| unreachable!("set_param: {e}"));
+        let (_, r2) = evaluate_graph(&g_base, Some(&mut cache))
+            .unwrap_or_else(|e| unreachable!("hot eval: {e}"));
+        assert_eq!(r2.stats.cache_hits, 2, "layout + chisel must stay cached");
+        assert_eq!(r2.stats.cache_misses, 1, "only fracture should recompute");
+
+        let (m_shift, _) =
+            evaluate_graph(&g_shift, None).unwrap_or_else(|e| unreachable!("shift eval: {e}"));
+
+        let mut max_h_err = 0.0f32;
+        let mut max_c_err = 0.0f32;
+        let mut max_s_err = 0.0f32;
+        let mut crack_px = 0usize;
+        let mut shard_px = 0usize;
+
+        for y in 0..res {
+            for x in 0..res {
+                let bx = (x as i32 + dx_px).rem_euclid(res as i32) as u32;
+                let by = (y as i32 + dy_px).rem_euclid(res as i32) as u32;
+                let i_s = (y * res + x) as usize;
+                let i_b = (by * res + bx) as usize;
+
+                max_h_err = max_h_err.max((m_shift.height.data[i_s] - m_base.height.data[i_b]).abs());
+                max_c_err = max_c_err.max((m_shift.roughness.data[i_s] - m_base.roughness.data[i_b]).abs());
+                max_s_err = max_s_err.max((m_shift.metallic.data[i_s] - m_base.metallic.data[i_b]).abs());
+
+                if m_base.roughness.data[i_b] > 0.35 {
+                    crack_px += 1;
+                }
+                if m_base.metallic.data[i_b] > 0.5 {
+                    shard_px += 1;
+                }
+            }
+        }
+        assert!(max_h_err < 1e-4, "fracture height shift-restore error: {max_h_err}");
+        assert!(max_c_err < 1e-4, "crack_mask shift-restore error: {max_c_err}");
+        assert!(max_s_err < 1e-4, "shard_mask shift-restore error: {max_s_err}");
+        assert!(crack_px > 60 && crack_px < 4000, "expected sparse cracks, got {crack_px} px");
+        assert!(shard_px > 200 && shard_px < 5000, "expected sparse corner shards, got {shard_px} px");
+    }
+
+    #[test]
+    fn wind_drift_blend_occlusion_and_exact_torus_shift_restore() {
+        let res = 64u32;
+        // Build a synthetic stone terrain with:
+        // - Low flat floor `h = 0.25`
+        // - Tall vertical stone wall at `x in 24..30` (`h = 0.92`) blocking wind blowing +X (`0 deg`)
+        // - Upwind sand source ONLY at `x in 8..14, y in 20..44` (`sand = 1.0`, `sand_elev = 0.65 < wall 0.92`)
+        // - Un-supplied low trench at `y in 0..8` (far from sand source -> MUST remain 0.0 sand!)
+        let mut h_data = vec![0.25f32; (res * res) as usize];
+        let mut s_data = vec![0.0f32; (res * res) as usize];
+        for y in 0..res {
+            for x in 0..res {
+                let i = (y * res + x) as usize;
+                if (24..30).contains(&x) {
+                    h_data[i] = 0.92;
+                }
+                if (8..14).contains(&x) && (22..42).contains(&y) {
+                    s_data[i] = 1.0;
+                }
+            }
+        }
+        let stone = GrayBuf { width: res, height: res, data: h_data };
+        let source = GrayBuf { width: res, height: res, data: s_data };
+
+        let out = crate::ops::drift::eval_wind_drift_blend(
+            &stone,
+            &source,
+            None,
+            0.0,   // wind blowing strictly +X
+            0.35,  // max distance ~22 px (enough to cross x=24..30 IF wall didn't block!)
+            0.65,  // sand elevation 0.65 < wall 0.92 -> MUST be blocked by wall!
+            0.30,
+            0.60,
+            0.98,  // strong barrier occlusion
+            0.15,
+            0.06,
+            0.60,
+            0.0,
+        );
+        let thick = out
+            .resolve("drift", Some("sand_thickness"))
+            .unwrap_or_else(|e| unreachable!("thick: {e}"))
+            .as_gray();
+        let cov = out
+            .resolve("drift", Some("sand_coverage"))
+            .unwrap_or_else(|e| unreachable!("cov: {e}"))
+            .as_gray();
+
+        // 1. Downwind BEFORE the wall (x=18, y=32) MUST receive drifted sand!
+        assert!(
+            cov.data[(32 * res + 18) as usize] > 0.5,
+            "expected downwind sand drift before wall, got {}",
+            cov.data[(32 * res + 18) as usize]
+        );
+        // 2. Sheltered behind the tall wall (x=34, y=32) MUST be blocked (`cov == 0`)!
+        assert!(
+            cov.data[(32 * res + 34) as usize] < 0.02,
+            "tall wall should block low sand from crossing downwind, got {}",
+            cov.data[(32 * res + 34) as usize]
+        );
+        // 3. Un-supplied low trench (x=18, y=4) MUST stay completely sand-free (`thick == 0`)!
+        assert_eq!(
+            thick.data[(4 * res + 18) as usize],
+            0.0,
+            "un-supplied low terrain must stay 100% sand-free"
+        );
+
+        // 4. Exact integer shift-and-restore Torus invariance test!
+        let dx = 19i32;
+        let dy = 27i32;
+        let shift_buf = |b: &GrayBuf| GrayBuf {
+            width: res,
+            height: res,
+            data: (0..res)
+                .flat_map(|y| {
+                    (0..res).map(move |x| {
+                        let sx = (x as i32 + dx).rem_euclid(res as i32) as u32;
+                        let sy = (y as i32 + dy).rem_euclid(res as i32) as u32;
+                        b.data[(sy * res + sx) as usize]
+                    })
+                })
+                .collect(),
+        };
+        let out_s = crate::ops::drift::eval_wind_drift_blend(
+            &shift_buf(&stone),
+            &shift_buf(&source),
+            None,
+            0.0,
+            0.35,
+            0.65,
+            0.30,
+            0.60,
+            0.98,
+            0.15,
+            0.06,
+            0.60,
+            0.0,
+        );
+        let h_base = out
+            .resolve("drift", Some("height"))
+            .unwrap_or_else(|e| unreachable!("h: {e}"))
+            .as_gray();
+        let h_shift = out_s
+            .resolve("drift", Some("height"))
+            .unwrap_or_else(|e| unreachable!("hs: {e}"))
+            .as_gray();
+
+        let mut max_err = 0.0f32;
+        for y in 0..res {
+            for x in 0..res {
+                let bx = (x as i32 + dx).rem_euclid(res as i32) as u32;
+                let by = (y as i32 + dy).rem_euclid(res as i32) as u32;
+                max_err = max_err.max(
+                    (h_shift.data[(y * res + x) as usize] - h_base.data[(by * res + bx) as usize]).abs(),
+                );
+            }
+        }
+        assert!(max_err < 1e-6, "WindDriftBlend shift-restore error: {max_err}");
     }
 }

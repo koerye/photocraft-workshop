@@ -385,6 +385,114 @@ const fn default_contrast_hb() -> f32 {
 const fn default_detail_weight() -> f32 {
     0.65
 }
+const fn default_shared_wobble() -> f32 {
+    0.025
+}
+const fn default_contact_gap() -> f32 {
+    0.0025
+}
+const fn default_retreat_depth() -> f32 {
+    0.018
+}
+const fn default_retreat_density() -> f32 {
+    0.38
+}
+const fn default_contact_bevel() -> f32 {
+    0.022
+}
+const fn default_corner_round() -> f32 {
+    0.010
+}
+const fn default_tile_tilt() -> f32 {
+    0.045
+}
+const fn default_height_random() -> f32 {
+    0.06
+}
+const fn default_grout_height() -> f32 {
+    0.10
+}
+const fn default_chisel_density() -> f32 {
+    0.68
+}
+const fn default_corner_chips() -> u32 {
+    2
+}
+const fn default_edge_chips() -> u32 {
+    2
+}
+const fn default_chisel_width() -> f32 {
+    0.16
+}
+const fn default_chisel_depth() -> f32 {
+    0.24
+}
+const fn default_chisel_asym() -> f32 {
+    0.72
+}
+const fn default_ridge_softness() -> f32 {
+    0.009
+}
+const fn default_facet_irregularity() -> f32 {
+    0.008
+}
+const fn default_compound_prob() -> f32 {
+    0.40
+}
+const fn default_crack_density() -> f32 {
+    0.36
+}
+const fn default_crack_width() -> f32 {
+    0.011
+}
+const fn default_crack_depth() -> f32 {
+    0.20
+}
+const fn default_crack_length() -> f32 {
+    0.58
+}
+const fn default_mouth_flare() -> f32 {
+    1.8
+}
+const fn default_shard_density() -> f32 {
+    0.26
+}
+const fn default_shard_size() -> f32 {
+    0.36
+}
+const fn default_shard_sink() -> f32 {
+    0.055
+}
+const fn default_shard_tilt() -> f32 {
+    0.085
+}
+const fn default_wind_angle() -> f32 {
+    35.0
+}
+const fn default_drift_dist() -> f32 {
+    0.18
+}
+const fn default_sand_elev() -> f32 {
+    0.87
+}
+const fn default_source_thresh() -> f32 {
+    0.34
+}
+const fn default_drift_decay() -> f32 {
+    1.45
+}
+const fn default_occlusion_block() -> f32 {
+    0.92
+}
+const fn default_lateral_spread() -> f32 {
+    0.30
+}
+const fn default_cov_scale() -> f32 {
+    0.055
+}
+const fn default_edge_crisp() -> f32 {
+    0.68
+}
 
 /// Complete catalog of 32 Substance-Designer-class procedural nodes (all 100% periodic on Torus).
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -549,6 +657,132 @@ pub enum NodeOp {
         rings: u32,
         #[serde(default)]
         seed: u64,
+    },
+
+    /// Analytic periodic shared-edge masonry layout generator with stable integer tile IDs
+    /// (completely decoupled from height/luma competition), shared-edge smooth deformation,
+    /// razor-tight contact stretches with sparse asymmetric local retreats, and per-tile planar tilt.
+    ///
+    /// Multi-port outputs: `height` (default), `mask`, `dist_to_edge`, `random_gray`,
+    /// `random_slope`, `layout` (lossless `TileLayoutBuf`).
+    TileContactLayout {
+        #[serde(default = "default_tile_count")]
+        count_x: u32,
+        #[serde(default = "default_tile_count")]
+        count_y: u32,
+        #[serde(default)]
+        offset_stagger: f32,
+        #[serde(default = "default_shared_wobble")]
+        shared_edge_wobble: f32,
+        #[serde(default = "default_one")]
+        shared_edge_freq: f32,
+        #[serde(default = "default_contact_gap")]
+        contact_gap: f32,
+        #[serde(default = "default_retreat_depth")]
+        retreat_depth: f32,
+        #[serde(default = "default_retreat_density")]
+        retreat_density: f32,
+        #[serde(default = "default_contact_bevel")]
+        bevel_width: f32,
+        #[serde(default = "default_corner_round")]
+        corner_round: f32,
+        #[serde(default = "default_tile_tilt")]
+        tilt_strength: f32,
+        #[serde(default = "default_height_random")]
+        height_random: f32,
+        #[serde(default = "default_grout_height")]
+        grout_height: f32,
+        #[serde(default)]
+        offset_x: f32,
+        #[serde(default)]
+        offset_y: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// ZBrush `TrimDynamic`-class asymmetric planar chisel bevels and corner wedge facets.
+    /// Consumes `layout` (`TileLayoutBuf`) + `height` (`Gray`), constructing inclined chisel planes
+    /// in unwrapped tile-local coordinates via anti-aliased `min(H, plane)` whose cheek planes exit
+    /// naturally above `H` (zero clip-mask height steps!).
+    ///
+    /// Multi-port outputs: `height` (default), `facet_mask`, `ridge_mask`.
+    PlanarChiselBevel {
+        #[serde(default = "default_chisel_density")]
+        chip_density: f32,
+        #[serde(default = "default_corner_chips")]
+        max_corner_chips: u32,
+        #[serde(default = "default_edge_chips")]
+        max_edge_chips: u32,
+        #[serde(default = "default_chisel_width")]
+        chip_width: f32,
+        #[serde(default = "default_chisel_depth")]
+        chip_depth: f32,
+        #[serde(default = "default_chisel_asym")]
+        asymmetry: f32,
+        #[serde(default = "default_ridge_softness")]
+        ridge_softness: f32,
+        #[serde(default = "default_facet_irregularity")]
+        irregularity: f32,
+        #[serde(default = "default_compound_prob")]
+        compound_prob: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Edge-seeded local stone fractures (1–2 segment polylines starting at tile boundaries with
+    /// widened entry V-mouth and tapered zero-width tip, max 1 primary crack per damaged brick)
+    /// plus independent detached corner shards (secant cut with independent sink, tilt, and lips).
+    ///
+    /// Inputs: `layout` (`TileLayoutBuf`), `height` (`Gray`), optional `damage_weight` (`Gray`).
+    /// Multi-port outputs: `height` (default), `crack_mask`, `shard_mask`, `lip_mask`.
+    EdgeSeededFracture {
+        #[serde(default = "default_crack_density")]
+        crack_density: f32,
+        #[serde(default = "default_crack_width")]
+        crack_width: f32,
+        #[serde(default = "default_crack_depth")]
+        crack_depth: f32,
+        #[serde(default = "default_crack_length")]
+        crack_length: f32,
+        #[serde(default = "default_mouth_flare")]
+        mouth_flare: f32,
+        #[serde(default = "default_shard_density")]
+        shard_density: f32,
+        #[serde(default = "default_shard_size")]
+        shard_size: f32,
+        #[serde(default = "default_shard_sink")]
+        shard_sink: f32,
+        #[serde(default = "default_shard_tilt")]
+        shard_tilt: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Physically directional downwind-occluded sand/snow/dust drift propagation on periodic Torus.
+    /// Propagates candidate sand elevation `S` from macro upwind `sand_source` along `wind_angle_deg`,
+    /// blocking incoming rays against taller `stone_height` barriers (forming crisp upwind hard edges)
+    /// and decaying smoothly downwind (forming soft feathered tails). Un-supplied low crevices remain clean.
+    ///
+    /// Inputs: `stone_height` (`Gray`), `sand_source` (`Gray`), optional `sand_detail` (`Gray`).
+    /// Multi-port outputs: `height` (default, `H_stone + T`), `sand_thickness`, `sand_coverage`.
+    WindDriftBlend {
+        #[serde(default = "default_wind_angle")]
+        wind_angle_deg: f32,
+        #[serde(default = "default_drift_dist")]
+        max_distance: f32,
+        #[serde(default = "default_sand_elev")]
+        sand_elevation: f32,
+        #[serde(default = "default_source_thresh")]
+        source_threshold: f32,
+        #[serde(default = "default_drift_decay")]
+        decay_per_uv: f32,
+        #[serde(default = "default_occlusion_block")]
+        occlusion_block: f32,
+        #[serde(default = "default_lateral_spread")]
+        lateral_spread: f32,
+        #[serde(default = "default_cov_scale")]
+        coverage_scale: f32,
+        #[serde(default = "default_edge_crisp")]
+        edge_crispness: f32,
+        #[serde(default)]
+        detail_strength: f32,
     },
 
     // ===== Sculpt & Deform =====

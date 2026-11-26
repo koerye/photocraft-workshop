@@ -1,0 +1,70 @@
+{
+  "steps": [
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "BaseColor"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:\\YYeGame\\Github\\PhotoCraft\\cases\\007_stylized_desert_sandstone_tiles\\normal.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "Normal"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:\\YYeGame\\Github\\PhotoCraft\\cases\\007_stylized_desert_sandstone_tiles\\height.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "Height"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:\\YYeGame\\Github\\PhotoCraft\\cases\\007_stylized_desert_sandstone_tiles\\roughness.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "Roughness"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:\\YYeGame\\Github\\PhotoCraft\\cases\\007_stylized_desert_sandstone_tiles\\ao.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "AO"
+      }
+    },
+    {
+      "command": "file.placeEmbedded",
+      "params": {
+        "path": "e:\\YYeGame\\Github\\PhotoCraft\\cases\\007_stylized_desert_sandstone_tiles\\metallic.png"
+      }
+    },
+    {
+      "command": "layer.renameLayer",
+      "params": {
+        "name": "Metallic"
+      }
+    }
+  ]
+}

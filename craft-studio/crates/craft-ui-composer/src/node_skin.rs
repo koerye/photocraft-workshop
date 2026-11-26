@@ -288,12 +288,28 @@ pub fn composite_node_svg_skin(
     skin: &NodeSkin,
     style: &StyleDNA,
 ) -> bool {
+    composite_node_svg_skin_scaled(target, rect, skin, style, 1.0)
+}
+
+/// HiDPI-aware parametric SVG skin compositor: evaluates `{{w}}/{{h}}` at logical dimensions
+/// (`rect / preview_scale`) so stroke widths, bevels, and corner radii scale proportionally,
+/// while rasterizing at full physical `(rect.width, rect.height)` pixels via `resvg`.
+pub fn composite_node_svg_skin_scaled(
+    target: &mut LayerBuffer,
+    rect: Rect,
+    skin: &NodeSkin,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> bool {
     if rect.width < 2.0 || rect.height < 2.0 {
         return false;
     }
     let Some(template) = skin.resolve_svg_template() else {
         return false;
     };
+    let ps = preview_scale.clamp(0.25, 3.0);
+    let logical_w = (rect.width / ps).max(1.0);
+    let logical_h = (rect.height / ps).max(1.0);
     let mut tokens = svg_skin::palette_svg_tokens(style);
     if let Some(bg) = skin.bg_override {
         tokens.insert("bg".to_owned(), bg.to_hex());
@@ -303,22 +319,28 @@ pub fn composite_node_svg_skin(
         tokens.insert("ink".to_owned(), hex.clone());
         tokens.insert("bevel".to_owned(), hex);
     }
-    let Ok(resolved_svg) = svg_skin::eval_svg_template(&template, rect.width, rect.height, &tokens)
+    let Ok(resolved_svg) = svg_skin::eval_svg_template(&template, logical_w, logical_h, &tokens)
     else {
         return false;
     };
 
     let vb = svg_skin::parse_svg_viewbox(&resolved_svg)
-        .unwrap_or([0.0, 0.0, rect.width, rect.height]);
+        .unwrap_or([0.0, 0.0, logical_w, logical_h]);
     let has_bleed = vb[0] < -0.01
         || vb[1] < -0.01
-        || vb[2] > rect.width + 0.5
-        || vb[3] > rect.height + 0.5;
+        || vb[2] > logical_w + 0.5
+        || vb[3] > logical_h + 0.5;
 
     let (raster_w, raster_h, dst_rect) = if has_bleed {
-        let rw = (vb[2].round() as u32).clamp(1, 4096);
-        let rh = (vb[3].round() as u32).clamp(1, 4096);
-        (rw, rh, Rect::new(rect.x + vb[0], rect.y + vb[1], vb[2], vb[3]))
+        let bw = vb[2] * ps;
+        let bh = vb[3] * ps;
+        let rw = (bw.round() as u32).clamp(1, 4096);
+        let rh = (bh.round() as u32).clamp(1, 4096);
+        (
+            rw,
+            rh,
+            Rect::new(rect.x + vb[0] * ps, rect.y + vb[1] * ps, bw, bh),
+        )
     } else {
         let rw = (rect.width.round() as u32).clamp(1, 4096);
         let rh = (rect.height.round() as u32).clamp(1, 4096);

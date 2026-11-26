@@ -1,0 +1,180 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "jnl_q1_title",
+        "text": "木工台手作或庭院布置家具",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q1_sub",
+        "text": "阳光庭院 · 进度 0/1",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q2_title",
+        "text": "小桃想要一个拥抱",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q2_sub",
+        "text": "花田伙伴 · 进度 0/3",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q3_title",
+        "text": "品尝热腾腾的海岛料理",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q3_sub",
+        "text": "庭院木桌 · 已完成",
+        "role": "label_caption",
+        "fg": "#246B2F",
+        "bg": "#FFF6E5",
+        "ratio": 6.0779414,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q4_title",
+        "text": "修缮远岸灯塔海景木窗",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_q4_sub",
+        "text": "灯塔小岛 · 进度 2/3",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_det_title",
+        "text": "木工台手作或庭院布置家具",
+        "role": "label_title",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_meta_text",
+        "text": "晴天 14:35   |   庭院日常委托   |   推荐先在木工台合成橡木木板",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFF6E5",
+        "ratio": 8.025766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_desc_1",
+        "text": "暖融融的海风吹过花田小径，小屋前的草地正适合摆上一套原木桌椅。",
+        "role": "label_body",
+        "fg": "#4E2A12",
+        "bg": "#FFF6E5",
+        "ratio": 11.759242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_desc_2",
+        "text": "用收集到的松木原木在木工台制作家具，就能让海岛小院焕然一新！",
+        "role": "label_body",
+        "fg": "#4E2A12",
+        "bg": "#FFF6E5",
+        "ratio": 11.759242,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_chk1_lbl",
+        "text": "在背包确认松木原木与橡木木板充足",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_chk2_lbl",
+        "text": "前往木工台手作或庭院布置任意家具 (0/1)",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_rw1_name",
+        "text": "种子袋",
+        "role": "label_caption",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_rw2_name",
+        "text": "海岛鲜奶",
+        "role": "label_caption",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jnl_rw3_name",
+        "text": "海景木窗",
+        "role": "label_caption",
+        "fg": "#4A2610",
+        "bg": "#FFF6E5",
+        "ratio": 12.415624,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 6.0779414,
+    "all_passed": true,
+    "warnings": []
+  }
+}

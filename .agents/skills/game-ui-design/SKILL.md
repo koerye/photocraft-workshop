@@ -130,15 +130,51 @@ python -m design_engine run `
 ```
 Runs the 7-stage pipeline: signal normalizer (`brief.normalized.json`) -> OpenCV/LAB Reference Interpreter (`reference_evidence.json` + `StyleDNA` with `StrokeGrammar` & `VisualBudget`) -> visual-independent `UI-IR` -> 6 Universal Macro Space Families (`ModalDialog`, `SplitInspector`, `EdgeAnchoredHUD`, `DockWorkspace`, `ScrollForm`, `CardDeck`) -> Rust render + anti-office-form CV audit -> anonymized blind A/B boards (`qa/blind_compare_{AB,BA}.png`) + single-shot `repair_once` -> `cases/design_memory.json` tracking.
 
-## Mandatory Visual Inspection & Quality Gates
+## Mandatory Visual Inspection & Anti-Regression Commercial Craft Gates (ZERO SHORTCUTS)
 
-Always inspect rendered sheets (`qa_*_3backdrops.png`, `*_candidates_compare.png`, `*_five_screen_benchmark.png`, `*_composite.png`, `*_stress_sheet.png`) with `read_file` before delivery:
-1. **Aesthetic Linter Gate (`*_lint.json` / `ui lint`)**: `overall_score >= 90` (`100` target on production screens), `sibling_overlaps == 0`, `wcag_all_passed == true` (`>= 4.5:1`), `primary_cta_count <= 1`, `subpanel_weight_attenuated == true`.
-2. **Visual Hierarchy & Edge QA**: outer `HeroFrame`/crown anchors the screen; nested `SectionCard`s stay calm with crisp whitespace; focal stage immediately draws the eye; zero text clipping; zero white-matte halos across all 3 QA backdrops.
-3. **9-Slice Exactness Gate**: `max_corner_channel_diff == 0` under 2.5× wide / 2.2× tall / 1.8×1.6 modal stretch.
-4. **Structured Engine & PhotoCraft PSD Handoff**:
-   - **7 Separated RGBA Layers** (`layers/01_drop_shadow.png` .. `07_typography.png`) + **`*_photocraft_recipe.json`** -> assemble into a real multi-layer `.psd` via `photocraft-cli run` (`file.placeEmbedded` + `layer.renameLayer`).
-   - **`*_ui_bounds.json`** (`id`, `kind`, pixel `rect`, `interactive`, 9-slice border) + **`*_nine_slice.json`** (`unity_border`, `godot_patch_margin`, `unreal_slate_margin`).
+> **CRITICAL ANTI-REGRESSION LAW**: Any future AI conversation MUST reject "white web form + 4 corner stickers" shortcuts. Passing `craft-studio ui compile` with exit code 0 is NEVER equivalent to commercial UI quality!
+
+### The 6 Unbreakable Anti-Degradation Rules (Instant Reject If Violated)
+1. **ZERO "White Form + Stickers" Shelling**: NEVER reuse a generic white/cream modal box + default CSS/flat pills and merely slap 4 flowers/shells onto the corners. Every modal frame, wooden/stone header plaque, tab, card, list item, progress bar, toggle, slider, button, and icon slot MUST share **ONE unified ink outline weight & hue**, **ONE directional 2.5D bottom lip (`SurfaceEdgeSpec`)**, **ONE scene key-light direction**, and warm tactile surface fills authored via dedicated parametric `CraftSVG` templates (`svg_kit/skins/*.svg`)!
+2. **ZERO Engineering / Debug Text Leaks Inside Game UI**: NEVER put LLM provider names, latencies, model IDs, or developer jargon (`DeepSeek 已连接 (701ms)`, `API`, `deepseek-chat`, `FPS`, `Token`, `JSON`, `v7.0`) into player-facing game UI headers, footers, or chat bars. All text must be 100% diegetic in-world copy; developer/AI settings belong tucked behind a subtle themed gear icon or inside a dedicated System Settings tab.
+3. **Role-Driven Adaptive Modal Backdrop Scrim & Zero HUD Collisions**: NEVER blindly slap a dark grey-black `rgba(15,24,34,0.60)` scrim onto sunlit high-key cozy/storybook modals! Match the modal scrim to the screen's `LuminanceKey`:
+   - `HighKeySunlit` (cozy/coastal/storybook): soft atmospheric bokeh (`~2.2px` blur) + subtle sunlit cream veil (`rgba(255,248,232,0.14–0.18)`) + localized contact drop shadow right behind the modal frame.
+   - `SplitChiaroscuro` (dark world + bright reading stage, e.g. Jungle Card / Sci-Fi Mecha): warm deep-umber/navy framing vignette (`rgba(28,22,18,0.38)`).
+   - `LowKeyLuminous` (atmospheric dark RPG/sci-fi): deep chromatic midnight veil (`rgba(12,16,28,0.52)`).
+   Corner ornaments MUST anchor structurally to the modal frame with **ZERO collision or overlap** against underlying HUD hotbars or top-bar icons.
+4. **ZERO Empty 60% White Wastelands**: Conversational, companion-chat, narrative, and detail screens MUST compose intentional game-grade visual hierarchy (e.g., 2-column split with character bust portrait + affinity hearts + diegetic topic bookmarks on the left, warm parchment dialogue bubbles + tactile quill input bar + chunky 2.5D action buttons on the right — NEVER a giant empty white rectangle with one tiny 12px line of text!).
+5. **Hard Quantitative Delivery Gate (No Exceptions)**:
+   - `overall_score >= 95` (**`100/100`** required for flagship screens — NEVER deliver `72/100`!),
+   - `wcag_all_passed == true` (text contrast `>= 4.5:1`; NEVER deliver white text glowing/blurred over bright neon pink/cyan pills!),
+   - `sibling_overlaps == 0`, `primary_cta_count <= 1`, `max_corner_channel_diff == 0` under 9-slice stretch,
+   - Every painterly sprite MUST pass the **3-Backdrop W3C Decontamination QA (`#FFFFFF` / `#12141E` / actual UI fill)** with zero white halo or dark outline chew.
+6. **Mandatory ≥2-Round Side-by-Side Reference Visual Critique Loop**: Always open rendered `*_composite.png`, `qa_*_3backdrops.png`, and a **1:1 side-by-side Reference vs Generated comparison board** via `read_file`. Critique outline weight, title-plaque mass, typography scale hierarchy, empty space, ornament grounding, and contrast ruthlessly, execute at least 1 dedicated polish round, and re-verify before delivery!
+
+### Structured Engine & PhotoCraft PSD Handoff
+- **7 Separated RGBA Layers** (`layers/01_drop_shadow.png` .. `07_typography.png`) + **`*_photocraft_recipe.json`** -> assemble into a real multi-layer `.psd` via `photocraft-cli run` (`file.placeEmbedded` + `layer.renameLayer`).
+- **`*_ui_bounds.json`** (`id`, `kind`, pixel `rect`, `interactive`, 9-slice border) + **`*_nine_slice.json`** (`unity_border`, `godot_patch_margin`, `unreal_slate_margin`).
+- **Godot / Unity Drop-In Pack (`godot_pack/` or `engine_pack/`)**: export clean cropped 9-slice panel textures + individual transparent widget skins & sprites alongside `ui_bounds.json` & `nine_slice.json` so game engines can drop them straight into `StyleBoxTexture` / `NinePatchRect` without re-slicing!
+
+## Perceptual Game UI Color Intelligence (`color_policy_version: 2`, Anti-Darkening Law)
+
+> **NEVER darken game UI fills (`darken(0.24..0.58)`) just to pass flat web WCAG 4.5:1 on white text, and NEVER darken 2.5D thick edges via naive sRGB channel scaling (`* (1 - k)`), which destroys ~30% OKLCH chroma and turns gold/cedar muddy olive!**
+
+1. **Always Opt Into `color_policy_version: 2` for New Themes**:
+   - Set `"color_policy_version": 2`, `"luminance_key": "high_key_sunlit" | "split_chiaroscuro" | "low_key_luminous"`, and `"shadow_material": "wood_cedar" | "candy_enamel" | "parchment_paper" | "cyber_metal" | "gem_gloss"` inside `StyleDNA.hierarchy`. (Legacy `0` / missing field remains 100% backward-compatible for archived cases `001..008`.)
+   - Unified `ResolvedControlStyle` drives `layout`, `baker`, and `linter` identically + activates 3 perceptual color guardrails (`reading_hierarchy`, `visible_chroma_budget`, `interactive_focus`).
+2. **Use Deterministic Rust `craft-studio color` CLI Tools (Zero Guessing)**:
+   - **Reference Extraction (Hybrid Agent Regions + Rust OKLab)**:
+     `craft-studio color extract --image <ref.png> [--regions <regions.json>]` — ALWAYS annotate semantic regions (`backdrop`, `anchor`, `stage`, `accent_primary`, `accent_secondary`, `rarity`) as an Agent instead of relying on global dominant-color histograms or pure-Rust fallback (which swaps Stage vs Anchor on 3/4 commercial genres!).
+   - **Intent-Driven OKLCH Palette Synthesis (with Multi-Modal Variants)**:
+     `craft-studio color synthesize --intent <intent.json>` — generates ranked 6-role OKLCH palettes, equidistant rarity ramps, and WCAG-safe velvet/cream multi-modal variants (`variant_surface_hues`).
+   - **Continuous OKLCH Hue-Shifted Thick Edges & States (`V3a`)**:
+     `craft-studio color shade --hex <HEX> --delta-l <f32> --material <profile> --temp <f32>` — derives warm amber/crimson shadows on gold/cedar, cool sapphire shadows on teal/cyan, plus Hover/Pressed states with full `ShadingTrace` gamut-clipping telemetry.
+   - **Real-Pixel Glyph & Stroke Legibility Audit (`1×` Device Scale Mandatory!)**:
+     `craft-studio color inspect-glyph --bg <bg.png> --face <face.png> --final <final.png> --fg <HEX> --font-px <px> --outer-stroke-px <px> --shadow-dy <px>` — reports per-pixel solid WCAG/APCA quantiles, contiguous low-contrast runs, 8-connected uncovered stroke perimeter gaps, and fixed-bbox inner-counter open ratio (`diag_darkest_peak` is diagnostic ONLY, NEVER a pass gate!).
+3. **Hybrid `V1+V2` Typography Policy (Empirically Verified Across `1×`/`2×` & 3 CJK Fonts)**:
+   - **Compact `12–15px` status pills, counts, & progress bars**: ALWAYS preserve bright reference fills + **clean dark chromatic ink (ZERO stroke)**, pairing light progress fills with a bright sand/cream trough so `0.12 / 0.50 / 0.92` fill states clear `WCAG >= 5.0:1` with `0px` low-contrast runs!
+   - **Dense `16–17px` CJK labels at `1×`**: Do NOT blindly enable white stroke at `16px` — holdout testing across `Microsoft YaHei Bold`, `YouYuan`, and `STHupo` proved dense CJK (`锻造魔导装备`) chokes inner counters at `16–17px` (`Open 0.9%–8.8%`) and stays vastly sharper in clean dark ink!
+   - **Display/Hero `19–30px` Active Tabs, Jewel CTAs, & Wood Title Plaques**: Calibrated white text with chromatic dark outline + 2.5D shadow is allowed when verified by `inspect-glyph`, retaining deterministic clean dark-ink fallback. **Empirically calibrated `1×` outer-stroke rule (for `paint-order="stroke fill"`)**: medium-bold sans (`Microsoft YaHei Bold`) requires **`outer_stroke_px = 1.15–1.35 px`** (`SVG stroke-width = 2.30–2.70 px`, NEVER `< 1.0 px` where `1×` coverage collapses to `~73%` and `p10 ≈ 2.9`); thin fonts (`YouYuan`) and ultra-heavy display fonts (`STHupo`) at `19–20px (1×)` MUST default to V1 clean dark ink (wait until `>= 24–30px` for stroked display titles). Bright Gold CTAs always keep crisp dark espresso ink.
 
 ## Live MCP Injection & Zero-Recompile Policy
 

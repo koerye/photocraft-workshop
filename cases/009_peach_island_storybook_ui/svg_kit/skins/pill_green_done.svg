@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="badge-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A1EB65"/>
+      <stop offset="100%" stop-color="#7ED04C"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="3" width="{{w-3}}" height="{{h-4}}" rx="{{h*0.46}}" fill="#00961E"/>
+  <rect x="1.5" y="1" width="{{w-3}}" height="{{h-5}}" rx="{{h*0.46}}" fill="url(#badge-green)" stroke="#00961E" stroke-width="1.6"/>
+  <path d="M 10,4.5 L {{w-10}},4.5" stroke="#E4FFC8" stroke-width="1.8" stroke-linecap="round" opacity="0.56"/>
+</svg>
