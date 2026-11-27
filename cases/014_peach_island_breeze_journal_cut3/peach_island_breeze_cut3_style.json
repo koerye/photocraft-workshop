@@ -1,0 +1,115 @@
+{
+  "name": "peach_island_breeze_v12_cut3",
+  "description": "Peach Island Breeze Journal Cut-3 (晴风手账 V1.2 切口 3): open-air dual-bench coastal title screen (save-aware primary CTA) and plain two-column settings panel with tabular percentage sliders, active camera view toggles, and safe UI scale guardrails.",
+  "palette": {
+    "bg_primary": "#FFFDF9",
+    "bg_secondary": "#F5EFE3",
+    "surface_elevated": "#EAF6F7",
+    "frame_outer": "#E5D6BF",
+    "frame_inner": "#FFFDF9",
+    "frame_highlight": "#FFFFFF",
+    "accent_primary": "#B8E7EC",
+    "accent_secondary": "#CBEAD6",
+    "accent_glow": "#DDF4F7",
+    "text_primary": "#26221E",
+    "text_secondary": "#544C43",
+    "text_disabled": "#7A7065",
+    "shadow_color": "#222C34",
+    "danger": "#C24168",
+    "success": "#24764B"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 20.0,
+    "outer_border_width": 1.8,
+    "inner_border_width": 1.2,
+    "inner_inset": 3.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 1.4,
+    "ink_outline_color": "#52463A",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.05,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.02,
+    "gradient_bottom_shade": 0.03,
+    "seed": 1401
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 75.0,
+    "bevel_width": 2.0,
+    "bevel_height": 1.0,
+    "bevel_profile": "round",
+    "metallic": 0.0,
+    "roughness": 0.65,
+    "specular_strength": 0.12,
+    "rim_light_strength": 0.35,
+    "inner_ao_strength": 0.05,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      4.0
+    ],
+    "drop_shadow_blur": 12.0,
+    "drop_shadow_opacity": 0.14
+  },
+  "typography": {
+    "font_path": "e:/YYeGame/Github/PhotoCraft/cases/014_peach_island_breeze_journal_cut3/fonts/ui_round.ttf",
+    "title_font_path": "e:/YYeGame/Github/PhotoCraft/cases/014_peach_island_breeze_journal_cut3/fonts/MaoKenZhuYuanTi.ttf",
+    "title_size": 26.0,
+    "body_size": 15.0,
+    "label_size": 13.0,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "none",
+    "close_button_straddle": false,
+    "subpanel_border_scale": 0.5,
+    "subpanel_ink_scale": 0.5,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#F4ECDF",
+    "dotted_section_dividers": false,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.88,
+    "visual_budget": {
+      "emphasis": 0.68,
+      "ornament": 0.22,
+      "boundary": 0.24,
+      "density": 0.42,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "parchment_paper"
+  },
+  "asset_kit": {
+    "name": "peach_island_breeze_v12_cut3_kit",
+    "hero_crown": null,
+    "corner_tl": null,
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": null,
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/014_peach_island_breeze_journal_cut3/svg_kit/skins/close_circle.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        -14.0,
+        14.0
+      ],
+      "scale": 0.9,
+      "opacity": 1.0
+    }
+  }
+}

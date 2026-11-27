@@ -1,0 +1,74 @@
+{
+  "case_id": "015_meadow_critter_cartoon_ui",
+  "number": 15,
+  "title": "萌趣草地手账 · 小动物森系 Q 版绘本 UI 三界面套件 v2 (Single-Contour Scheme 1)",
+  "category": "game_ui",
+  "created_at": "2026-11-27T17:10:00+08:00",
+  "updated_at": "2026-11-27T17:45:00+08:00",
+  "pipeline": "game-ui-design SKILL v5 + UnifiedSingleContourBevel (Scheme 1: single outer contour + unstroked bottom shade band + Semantic Depth Stratification D0/D1/D2/D3 + DOUBLE_STROKE_COLLAPSE & ROLE_DEPTH_MISUSE & BORDER_DENSITY_WARN gates + 3x7-Layer PSD + Separate-Shadow 9-Slice Pack)",
+  "style_dna": {
+    "name": "meadow_critter_cartoon",
+    "file": "meadow_critter_cartoon_style.json",
+    "color_policy_version": 2,
+    "extrusion_mode": "unified_single_contour_bevel",
+    "inner_crease": "none",
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "surface_kind": "parchment",
+    "svg_skins_count": 41,
+    "painterly_assets_count": 29
+  },
+  "screens": [
+    {
+      "id": "01_meadow_main_hud",
+      "label": "01 · 阳光草地 · 主界面大厅 HUD (1280×720 · 单轮廓零双边 v2)",
+      "spec": "screens/01_meadow_main_hud/spec.json",
+      "composite": "screens/01_meadow_main_hud/meadow_main_hud_composite.png",
+      "psd": "01_meadow_main_hud_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_meadow_backpack",
+      "label": "02 · 冒险背包 · 微凹槽+选中浮起背包界面 (1280×720 · v2)",
+      "spec": "screens/02_meadow_backpack/spec.json",
+      "composite": "screens/02_meadow_backpack/meadow_backpack_composite.png",
+      "psd": "02_meadow_backpack_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "03_meadow_settings",
+      "label": "03 · 系统设置 · 凹槽轨道+单轮廓主钮设置界面 (1280×720 · v2)",
+      "spec": "screens/03_meadow_settings/spec.json",
+      "composite": "screens/03_meadow_settings/meadow_settings_composite.png",
+      "psd": "03_meadow_settings_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "godot_pack": "godot_pack/",
+  "showcase_board": "meadow_critter_3screens_showcase.png",
+  "verification_sheets": [
+    "meadow_critter_3screens_showcase.png",
+    "qa_v2_single_contour_4x_audit.png",
+    "qa_all27_sprites_3backdrops.png",
+    "meadow_critter_stress_sheet.png"
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_meadow_main_hud": 100,
+      "02_meadow_backpack": 100,
+      "03_meadow_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 7.81,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "double_stroke_collapse_errors": 0,
+    "role_depth_misuses": 0,
+    "border_density_warnings": 0,
+    "painterly_assets": 29,
+    "svg_skins": 41,
+    "godot_nine_slice_skins": 33,
+    "psd_files": 3,
+    "psd_layers": 7
+  }
+}

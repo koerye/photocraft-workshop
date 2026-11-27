@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::color::{Color, contrast_ratio};
@@ -153,7 +155,8 @@ pub fn solve_layout(spec: &UISpec, style: &StyleDNA, fonts: &FontEngine) -> Layo
         spec.canvas_width as f32,
         spec.canvas_height as f32,
     );
-    let root = arrange_node(&spec.root, available, style, fonts);
+    let mut measure_memo: HashMap<usize, (f32, f32)> = HashMap::new();
+    let root = arrange_node(&spec.root, available, style, fonts, &mut measure_memo);
     let warnings = collect_overlap_warnings(&root, 0.5);
     LayoutTree {
         canvas_width: spec.canvas_width,
@@ -212,15 +215,25 @@ pub fn measure_rich_text_spans(
     (total_w + 4.0, h)
 }
 
-/// Pass 1: Measure intrinsic `(width, height)` for a node.
-fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f32) {
+/// Pass 1: Measure intrinsic `(width, height)` for a node (memoized per `solve_layout` pass -> O(N)).
+fn measure_node(
+    node: &UINode,
+    style: &StyleDNA,
+    fonts: &FontEngine,
+    memo: &mut HashMap<usize, (f32, f32)>,
+) -> (f32, f32) {
+    let key = (node as *const UINode) as usize;
+    if let Some(&cached) = memo.get(&key) {
+        return cached;
+    }
+
     let lp = node.layout_props();
     let (auto_w, auto_h) = match node {
         UINode::Column { children, .. } => {
             let mut max_w = 0.0_f32;
             let mut total_h = 0.0_f32;
             for (i, ch) in children.iter().enumerate() {
-                let (cw, ch_h) = measure_node(ch, style, fonts);
+                let (cw, ch_h) = measure_node(ch, style, fonts, memo);
                 max_w = max_w.max(cw);
                 total_h += ch_h;
                 if i > 0 {
@@ -233,7 +246,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
             let mut total_w = 0.0_f32;
             let mut max_h = 0.0_f32;
             for (i, ch) in children.iter().enumerate() {
-                let (cw, ch_h) = measure_node(ch, style, fonts);
+                let (cw, ch_h) = measure_node(ch, style, fonts, memo);
                 total_w += cw;
                 max_h = max_h.max(ch_h);
                 if i > 0 {
@@ -246,7 +259,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
             let mut max_w = 0.0_f32;
             let mut max_h = 0.0_f32;
             for ch in children {
-                let (cw, ch_h) = measure_node(ch, style, fonts);
+                let (cw, ch_h) = measure_node(ch, style, fonts, memo);
                 max_w = max_w.max(cw);
                 max_h = max_h.max(ch_h);
             }
@@ -260,7 +273,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
             let mut col_w = vec![0.0_f32; cols];
             let mut row_h = vec![0.0_f32; rows];
             for (idx, ch) in children.iter().enumerate() {
-                let (cw, ch_h) = measure_node(ch, style, fonts);
+                let (cw, ch_h) = measure_node(ch, style, fonts, memo);
                 let c = idx % cols;
                 let r = idx / cols;
                 col_w[c] = col_w[c].max(cw);
@@ -291,7 +304,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
             let mut max_w = title_w;
             let mut total_h = 0.0_f32;
             for (i, ch) in children.iter().enumerate() {
-                let (cw, ch_h) = measure_node(ch, style, fonts);
+                let (cw, ch_h) = measure_node(ch, style, fonts, memo);
                 max_w = max_w.max(cw);
                 total_h += ch_h;
                 if i > 0 {
@@ -350,7 +363,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
         }
         UINode::Label { text, role, .. } => {
             let fs = label_font_size(*role, style);
-            let tm = fonts.measure_line(text, fs);
+            let tm = fonts.measure_line_with_role(text, fs, *role == LabelRole::Title);
             (tm.width + 4.0, (tm.height + 4.0).max(fs * 1.25))
         }
         UINode::ToggleSwitch {
@@ -421,7 +434,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
             let mut max_w = 0.0_f32;
             let mut max_h = 0.0_f32;
             for item in items {
-                let (mw, mh) = measure_node(&item.node, style, fonts);
+                let (mw, mh) = measure_node(&item.node, style, fonts, memo);
                 let iw = match item.width {
                     SizeSpec::Fixed(v) => v.max(0.0),
                     SizeSpec::Auto | SizeSpec::Fill => mw,
@@ -450,7 +463,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
                     let mut sum_w = div_total;
                     let mut max_h = 0.0_f32;
                     for pane in panes {
-                        let (pw, ph) = measure_node(&pane.node, style, fonts);
+                        let (pw, ph) = measure_node(&pane.node, style, fonts, memo);
                         sum_w += pw.max(pane.min_size.max(0.0));
                         max_h = max_h.max(ph);
                     }
@@ -460,7 +473,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
                     let mut max_w = 0.0_f32;
                     let mut sum_h = div_total;
                     for pane in panes {
-                        let (pw, ph) = measure_node(&pane.node, style, fonts);
+                        let (pw, ph) = measure_node(&pane.node, style, fonts, memo);
                         max_w = max_w.max(pw);
                         sum_h += ph.max(pane.min_size.max(0.0));
                     }
@@ -520,6 +533,7 @@ fn measure_node(node: &UINode, style: &StyleDNA, fonts: &FontEngine) -> (f32, f3
     }
     .max(lp.min_height);
 
+    memo.insert(key, (w, h));
     (w, h)
 }
 
@@ -529,6 +543,7 @@ fn arrange_node(
     bounds: Rect,
     style: &StyleDNA,
     fonts: &FontEngine,
+    memo: &mut HashMap<usize, (f32, f32)>,
 ) -> LayoutNode {
     let lp = node.layout_props();
     let snapped = Rect::new(
@@ -549,7 +564,9 @@ fn arrange_node(
                 lp.padding.bottom,
                 lp.padding.left,
             );
-            let arranged = arrange_linear(children, content, false, lp.gap, lp.align, lp.justify, style, fonts);
+            let arranged = arrange_linear(
+                children, content, false, lp.gap, lp.align, lp.justify, style, fonts, memo,
+            );
             LayoutNode {
                 id: id.clone(),
                 kind: "column".to_owned(),
@@ -567,7 +584,9 @@ fn arrange_node(
                 lp.padding.bottom,
                 lp.padding.left,
             );
-            let arranged = arrange_linear(children, content, true, lp.gap, lp.align, lp.justify, style, fonts);
+            let arranged = arrange_linear(
+                children, content, true, lp.gap, lp.align, lp.justify, style, fonts, memo,
+            );
             LayoutNode {
                 id: id.clone(),
                 kind: "row".to_owned(),
@@ -587,7 +606,7 @@ fn arrange_node(
             );
             let mut arranged = Vec::with_capacity(children.len());
             for ch in children {
-                let (mw, mh) = measure_node(ch, style, fonts);
+                let (mw, mh) = measure_node(ch, style, fonts, memo);
                 let clp = ch.layout_props();
                 let cw = match clp.width {
                     SizeSpec::Fill => content.width,
@@ -613,7 +632,13 @@ fn arrange_node(
                 };
                 let cx = align_offset(content.x, content.width, cw, lp.align);
                 let cy = align_offset(content.y, content.height, ch_h, lp.align);
-                arranged.push(arrange_node(ch, Rect::new(cx, cy, cw, ch_h), style, fonts));
+                arranged.push(arrange_node(
+                    ch,
+                    Rect::new(cx, cy, cw, ch_h),
+                    style,
+                    fonts,
+                    memo,
+                ));
             }
             LayoutNode {
                 id: id.clone(),
@@ -650,7 +675,7 @@ fn arrange_node(
                 let r = idx / cols;
                 let cx = content.x + c as f32 * (cell_w + lp.gap);
                 let cy = content.y + r as f32 * (cell_h + lp.gap);
-                let (mw, mh) = measure_node(ch, style, fonts);
+                let (mw, mh) = measure_node(ch, style, fonts, memo);
                 let clp = ch.layout_props();
                 let w = match clp.width {
                     SizeSpec::Fill => cell_w,
@@ -676,7 +701,7 @@ fn arrange_node(
                 };
                 let ox = align_offset(cx, cell_w, w, lp.align);
                 let oy = align_offset(cy, cell_h, h, lp.align);
-                arranged.push(arrange_node(ch, Rect::new(ox, oy, w, h), style, fonts));
+                arranged.push(arrange_node(ch, Rect::new(ox, oy, w, h), style, fonts, memo));
             }
 
             LayoutNode {
@@ -717,6 +742,7 @@ fn arrange_node(
                 lp.justify,
                 style,
                 fonts,
+                memo,
             );
             LayoutNode {
                 id: id.clone(),
@@ -737,7 +763,7 @@ fn arrange_node(
             );
             let mut arranged = Vec::with_capacity(items.len());
             for item in items {
-                let (mw, mh) = measure_node(&item.node, style, fonts);
+                let (mw, mh) = measure_node(&item.node, style, fonts, memo);
                 let clp = item.node.layout_props();
                 let raw_w = match item.width {
                     SizeSpec::Fixed(v) => v.max(0.0),
@@ -795,7 +821,13 @@ fn arrange_node(
                 let max_y = (content.bottom() - ch).max(content.y);
                 let cx = ax.clamp(content.x, max_x);
                 let cy = ay.clamp(content.y, max_y);
-                arranged.push(arrange_node(&item.node, Rect::new(cx, cy, cw, ch), style, fonts));
+                arranged.push(arrange_node(
+                    &item.node,
+                    Rect::new(cx, cy, cw, ch),
+                    style,
+                    fonts,
+                    memo,
+                ));
             }
             LayoutNode {
                 id: id.clone(),
@@ -878,7 +910,7 @@ fn arrange_node(
                 } else {
                     Rect::new(content.x, cursor, content.width, sz)
                 };
-                arranged.push(arrange_node(&pane.node, pane_rect, style, fonts));
+                arranged.push(arrange_node(&pane.node, pane_rect, style, fonts, memo));
                 cursor += sz + div_w;
             }
 
@@ -914,6 +946,7 @@ fn arrange_linear(
     justify: Justify,
     style: &StyleDNA,
     fonts: &FontEngine,
+    memo: &mut HashMap<usize, (f32, f32)>,
 ) -> Vec<LayoutNode> {
     if children.is_empty() {
         return Vec::new();
@@ -929,54 +962,132 @@ fn arrange_linear(
         content.width
     };
     let total_gap = gap * (children.len().saturating_sub(1) as f32);
+    let usable_main = (main_avail - total_gap).max(0.0);
 
     let mut measured = Vec::with_capacity(children.len());
+    let mut main_mins = Vec::with_capacity(children.len());
+    let mut base_nonfill = Vec::with_capacity(children.len());
+    let mut is_fill = Vec::with_capacity(children.len());
     let mut fixed_main_sum = 0.0_f32;
+    let mut fixed_min_sum = 0.0_f32;
+    let mut fill_min_sum = 0.0_f32;
     let mut fill_weight_sum = 0.0_f32;
 
     for ch in children {
-        let (mw, mh) = measure_node(ch, style, fonts);
+        let (mw, mh) = measure_node(ch, style, fonts, memo);
         let lp = ch.layout_props();
         let main_spec = if horizontal { lp.width } else { lp.height };
+        let main_min = (if horizontal { lp.min_width } else { lp.min_height }).max(0.0);
+        main_mins.push(main_min);
         match main_spec {
             SizeSpec::Fill => {
                 fill_weight_sum += lp.weight.max(0.01);
+                fill_min_sum += main_min;
+                base_nonfill.push(0.0);
+                is_fill.push(true);
             }
             SizeSpec::Fixed(v) => {
-                fixed_main_sum += v.max(0.0);
+                let sz = v.max(main_min);
+                fixed_main_sum += sz;
+                fixed_min_sum += main_min;
+                base_nonfill.push(sz);
+                is_fill.push(false);
             }
             SizeSpec::Auto => {
-                fixed_main_sum += if horizontal { mw } else { mh };
+                let sz = (if horizontal { mw } else { mh }).max(main_min);
+                fixed_main_sum += sz;
+                fixed_min_sum += main_min;
+                base_nonfill.push(sz);
+                is_fill.push(false);
             }
         }
         measured.push((mw, mh));
     }
 
-    let remaining = (main_avail - fixed_main_sum - total_gap).max(0.0);
-    // If non-fill children overflow available main space, scale them proportionally so they never overlap!
-    let overflow_scale = if fill_weight_sum <= 0.0 && (fixed_main_sum + total_gap) > main_avail && fixed_main_sum > 1.0 {
-        ((main_avail - total_gap).max(1.0) / fixed_main_sum).clamp(0.1, 1.0)
-    } else {
-        1.0
-    };
+    let n = children.len();
+    let mut child_main_sizes = vec![0.0_f32; n];
 
-    let mut child_main_sizes = Vec::with_capacity(children.len());
-    for (idx, ch) in children.iter().enumerate() {
-        let (mw, mh) = measured[idx];
-        let lp = ch.layout_props();
-        let main_spec = if horizontal { lp.width } else { lp.height };
-        let sz = match main_spec {
-            SizeSpec::Fill => {
-                if fill_weight_sum > 0.0 {
-                    remaining * (lp.weight.max(0.01) / fill_weight_sum)
-                } else {
-                    0.0
+    if fixed_main_sum + fill_min_sum <= usable_main {
+        // Non-overflow path: non-fill siblings keep exact desired sizes; Fill siblings share
+        // remaining space with iterative min_width/min_height locking.
+        for i in 0..n {
+            if !is_fill[i] {
+                child_main_sizes[i] = base_nonfill[i];
+            }
+        }
+        if fill_weight_sum > 0.0 {
+            let fill_budget = (usable_main - fixed_main_sum).max(0.0);
+            let mut locked = vec![false; n];
+            for _ in 0..=n {
+                let locked_sum: f32 = (0..n)
+                    .filter(|&i| is_fill[i] && locked[i])
+                    .map(|i| child_main_sizes[i])
+                    .sum();
+                let rem_space = (fill_budget - locked_sum).max(0.0);
+                let rem_weight: f32 = (0..n)
+                    .filter(|&i| is_fill[i] && !locked[i])
+                    .map(|i| children[i].layout_props().weight.max(0.01))
+                    .sum();
+                if rem_weight <= 1e-6 {
+                    break;
+                }
+                let mut any_clamped = false;
+                for i in 0..n {
+                    if is_fill[i] && !locked[i] {
+                        let w_i = children[i].layout_props().weight.max(0.01);
+                        let candidate = rem_space * (w_i / rem_weight);
+                        if candidate < main_mins[i] {
+                            child_main_sizes[i] = main_mins[i];
+                            locked[i] = true;
+                            any_clamped = true;
+                        }
+                    }
+                }
+                if !any_clamped {
+                    for i in 0..n {
+                        if is_fill[i] && !locked[i] {
+                            let w_i = children[i].layout_props().weight.max(0.01);
+                            child_main_sizes[i] = rem_space * (w_i / rem_weight);
+                        }
+                    }
+                    break;
                 }
             }
-            SizeSpec::Fixed(v) => v.max(0.0) * overflow_scale,
-            SizeSpec::Auto => (if horizontal { mw } else { mh }) * overflow_scale,
-        };
-        child_main_sizes.push(sz);
+        }
+    } else {
+        // Overflow path: shrink non-fill siblings proportionally down toward their `min_width`/`min_height`
+        // even when a `Fill` sibling is present, preventing overflow while honoring minimum bounds.
+        for i in 0..n {
+            if is_fill[i] {
+                child_main_sizes[i] = main_mins[i];
+            }
+        }
+        let avail_for_fixed = (usable_main - fill_min_sum).max(0.0);
+        if fixed_min_sum <= avail_for_fixed {
+            let slack_avail = (avail_for_fixed - fixed_min_sum).max(0.0);
+            let excess_sum: f32 = (0..n)
+                .filter(|&i| !is_fill[i])
+                .map(|i| (base_nonfill[i] - main_mins[i]).max(0.0))
+                .sum();
+            let shrink = if excess_sum > 1e-4 {
+                (slack_avail / excess_sum).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            for i in 0..n {
+                if !is_fill[i] {
+                    let excess = (base_nonfill[i] - main_mins[i]).max(0.0);
+                    child_main_sizes[i] = main_mins[i] + excess * shrink;
+                }
+            }
+        } else {
+            // Even the declared minimums exceed `avail_for_fixed`: honor every child's declared min floor.
+            for i in 0..n {
+                if !is_fill[i] {
+                    child_main_sizes[i] = main_mins[i];
+                }
+            }
+        }
     }
 
     let used_main: f32 = child_main_sizes.iter().sum::<f32>() + total_gap;
@@ -1004,14 +1115,15 @@ fn arrange_linear(
         let main_sz = child_main_sizes[idx];
         let cross_spec = if horizontal { lp.height } else { lp.width };
         let cross_intrinsic = if horizontal { mh } else { mw };
+        let cross_min = (if horizontal { lp.min_height } else { lp.min_width }).max(0.0);
         let cross_sz = match cross_spec {
-            SizeSpec::Fill => cross_avail,
-            SizeSpec::Fixed(v) => v.max(0.0).min(cross_avail),
+            SizeSpec::Fill => cross_avail.max(cross_min),
+            SizeSpec::Fixed(v) => v.max(cross_min).min(cross_avail.max(cross_min)),
             SizeSpec::Auto => {
                 if align == Align::Stretch {
-                    cross_avail
+                    cross_avail.max(cross_min)
                 } else {
-                    cross_intrinsic.min(cross_avail)
+                    cross_intrinsic.max(cross_min).min(cross_avail.max(cross_min))
                 }
             }
         };
@@ -1024,7 +1136,7 @@ fn arrange_linear(
             Rect::new(cx, cursor, cross_sz, main_sz)
         };
 
-        out.push(arrange_node(ch, child_rect, style, fonts));
+        out.push(arrange_node(ch, child_rect, style, fonts, memo));
         cursor += main_sz + gap + extra_gap;
     }
 
@@ -1795,11 +1907,21 @@ pub fn effective_title_style_v2(
     panel_surface: Color,
     style: &StyleDNA,
 ) -> crate::color_intel::ResolvedControlStyle {
+    effective_title_style_v2_scaled(panel_surface, style, 1.0)
+}
+
+/// HiDPI-aware v2 style resolver for a `Panel` title plaque (evaluates logical `title_size / preview_scale`).
+pub fn effective_title_style_v2_scaled(
+    panel_surface: Color,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> crate::color_intel::ResolvedControlStyle {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let raw = style.palette.surface_elevated.over(panel_surface);
     crate::color_intel::resolve_control_style_v2(
         crate::color_intel::ControlStyleKind::TitlePlaque,
         raw,
-        style.typography.title_size,
+        style.typography.title_size / ps,
         true,
         InteractionState::Normal,
         style,
@@ -1812,6 +1934,17 @@ pub fn effective_tab_style_v2(
     parent_bg: Color,
     style: &StyleDNA,
 ) -> crate::color_intel::ResolvedControlStyle {
+    effective_tab_style_v2_scaled(active, parent_bg, style, 1.0)
+}
+
+/// HiDPI-aware v2 style resolver for an active or inactive `TabBar` tab.
+pub fn effective_tab_style_v2_scaled(
+    active: bool,
+    parent_bg: Color,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> crate::color_intel::ResolvedControlStyle {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let (kind, raw, prefer_white) = if active {
         (
             crate::color_intel::ControlStyleKind::TabActive,
@@ -1828,7 +1961,7 @@ pub fn effective_tab_style_v2(
     crate::color_intel::resolve_control_style_v2(
         kind,
         raw,
-        style.typography.body_size * 0.96,
+        (style.typography.body_size * 0.96) / ps,
         prefer_white,
         InteractionState::Normal,
         style,
@@ -1841,11 +1974,22 @@ pub fn effective_badge_style_v2(
     parent_bg: Color,
     style: &StyleDNA,
 ) -> crate::color_intel::ResolvedControlStyle {
+    effective_badge_style_v2_scaled(accent, parent_bg, style, 1.0)
+}
+
+/// HiDPI-aware v2 style resolver for a `Badge`.
+pub fn effective_badge_style_v2_scaled(
+    accent: Option<Color>,
+    parent_bg: Color,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> crate::color_intel::ResolvedControlStyle {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let raw = accent.unwrap_or(style.palette.surface_elevated).over(parent_bg);
     crate::color_intel::resolve_control_style_v2(
         crate::color_intel::ControlStyleKind::BadgeStatus,
         raw,
-        style.typography.label_size,
+        style.typography.label_size / ps,
         false,
         InteractionState::Normal,
         style,
@@ -1864,6 +2008,17 @@ pub fn effective_progress_style_v2(
     trough: Color,
     style: &StyleDNA,
 ) -> crate::color_intel::ResolvedControlStyle {
+    effective_progress_style_v2_scaled(fill, trough, style, 1.0)
+}
+
+/// HiDPI-aware v2 style resolver for `ProgressBar` overlay text.
+pub fn effective_progress_style_v2_scaled(
+    fill: Color,
+    trough: Color,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> crate::color_intel::ResolvedControlStyle {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let dark_ink = crate::color_intel::theme_chromatic_dark_ink(fill, style);
     let light_ink = Color::rgb(255, 253, 246);
     let dark_fill = contrast_ratio(dark_ink, fill);
@@ -1925,7 +2080,7 @@ pub fn effective_progress_style_v2(
         // Cross-polarity progress bar (e.g. bright fill over dark trough or midtone crimson):
         // apply crisp calibrated dark-espresso chromatic stroke around white digits so both halves read clearly.
         let stroke_col = Color::rgb(34, 22, 16);
-        let sw = (style.typography.label_size * 0.14).clamp(2.0, 4.0);
+        let sw = ((style.typography.label_size / ps) * 0.14).clamp(2.0, 4.0);
         crate::color_intel::ResolvedControlStyle {
             kind: crate::color_intel::ControlStyleKind::ProgressBar,
             fill_top: fill,

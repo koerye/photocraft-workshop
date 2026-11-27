@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cl-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9098"/>
+      <stop offset="52%" stop-color="#F26070"/>
+      <stop offset="100%" stop-color="#D64054"/>
+    </linearGradient>
+  </defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.55}}" r="{{w*0.43}}" fill="#381822" opacity="0.24"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.48}}" r="{{w*0.43}}" fill="#FFFFFF" stroke="#542812" stroke-width="2.8"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.48}}" r="{{w*0.35}}" fill="url(#cl-face)" stroke="#B02C40" stroke-width="1.4"/>
+  <ellipse cx="{{w*0.44}}" cy="{{h*0.31}}" rx="{{w*0.16}}" ry="{{h*0.09}}" fill="#FFE4E8" opacity="0.82"/>
+  <path d="M {{w*0.35}},{{h*0.35}} L {{w*0.65}},{{h*0.63}} M {{w*0.65}},{{h*0.35}} L {{w*0.35}},{{h*0.63}}"
+        stroke="#A42438" stroke-width="6.0" stroke-linecap="round" opacity="0.42"/>
+  <path d="M {{w*0.35}},{{h*0.34}} L {{w*0.65}},{{h*0.62}} M {{w*0.65}},{{h*0.34}} L {{w*0.35}},{{h*0.62}}"
+        stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/>
+</svg>

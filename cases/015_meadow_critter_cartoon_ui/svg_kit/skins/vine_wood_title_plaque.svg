@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="vp-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A98261"/>
+      <stop offset="45%" stop-color="#8D6343"/>
+      <stop offset="100%" stop-color="#7F5436"/>
+    </linearGradient>
+    <linearGradient id="vp-vine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A6E44E"/>
+      <stop offset="100%" stop-color="#58A824"/>
+    </linearGradient>
+    <linearGradient id="vp-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB6C0"/>
+      <stop offset="100%" stop-color="#EE7286"/>
+    </linearGradient>
+    <linearGradient id="vp-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD07C"/>
+      <stop offset="100%" stop-color="#F2943A"/>
+    </linearGradient>
+    <clipPath id="vp-env">
+      <rect x="40" y="16" width="{{w-80}}" height="{{h-26}}" rx="22"/>
+    </clipPath>
+  </defs>
+  <!-- Left & Right curling spring-lime vines behind plaque -->
+  <path d="M 52,32 C 12,26 4,4 32,8 C 52,11 46,24 32,20" fill="none" stroke="#4E2A1A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 52,32 C 12,26 4,4 32,8 C 52,11 46,24 32,20" fill="none" stroke="url(#vp-vine)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 52,24 Q 44,2 72,6 Q 82,16 66,26 Z" fill="url(#vp-vine)" stroke="#4E2A1A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M 86,22 Q 92,4 114,10 Q 112,22 94,26 Z" fill="#8BCE2C" stroke="#4E2A1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M {{w-52}},32 C {{w-12}},26 {{w-4}},4 {{w-32}},8 C {{w-52}},11 {{w-46}},24 {{w-32}},20" fill="none" stroke="#4E2A1A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M {{w-52}},32 C {{w-12}},26 {{w-4}},4 {{w-32}},8 C {{w-52}},11 {{w-46}},24 {{w-32}},20" fill="none" stroke="url(#vp-vine)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M {{w-52}},24 Q {{w-44}},2 {{w-72}},6 Q {{w-82}},16 {{w-66}},26 Z" fill="url(#vp-vine)" stroke="#4E2A1A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M {{w-86}},22 Q {{w-92}},4 {{w-114}},10 Q {{w-112}},22 {{w-94}},26 Z" fill="#8BCE2C" stroke="#4E2A1A" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Soft grounded contact shadow -->
+  <rect x="44" y="23" width="{{w-88}}" height="{{h-26}}" rx="22" fill="#3D2010" opacity="0.24"/>
+  <!-- Single-contour wood body with 5px internal mahogany shade band (ZERO interior black stroke!) -->
+  <g clip-path="url(#vp-env)">
+    <rect x="40" y="16" width="{{w-80}}" height="{{h-26}}" rx="22" fill="#643218"/>
+    <rect x="40" y="16" width="{{w-80}}" height="{{h-31}}" rx="20" fill="url(#vp-wood)"/>
+    <path d="M 62,22 L {{w-62}},22" stroke="#C5A07E" stroke-width="3.0" stroke-linecap="round" opacity="0.68"/>
+  </g>
+  <rect x="40" y="16" width="{{w-80}}" height="{{h-26}}" rx="22" fill="none" stroke="#4E2A1A" stroke-width="3.6"/>
+
+  <!-- Bottom-left Tangerine 5-petal blossom -->
+  <path d="M 30,{{h-26}} Q 12,{{h-38}} 22,{{h-50}} Q 38,{{h-44}} 40,{{h-28}} Z" fill="url(#vp-vine)" stroke="#4E2A1A" stroke-width="2.4"/>
+  <g transform="translate(52, {{h-22}})">
+    <circle cx="0" cy="-10" r="8" fill="url(#vp-orange)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="10" cy="-3" r="8" fill="url(#vp-orange)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="6" cy="9" r="8" fill="url(#vp-orange)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="-6" cy="9" r="8" fill="url(#vp-orange)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="-10" cy="-3" r="8" fill="url(#vp-orange)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="5.5" fill="#FFF3A8" stroke="#4E2A1A" stroke-width="2.0"/>
+  </g>
+  <!-- Bottom-right Dual Strawberry-Pink blossoms -->
+  <path d="M {{w-26}},{{h-28}} Q {{w-10}},{{h-42}} {{w-22}},{{h-52}} Q {{w-38}},{{h-44}} {{w-40}},{{h-28}} Z" fill="url(#vp-vine)" stroke="#4E2A1A" stroke-width="2.4"/>
+  <g transform="translate({{w-66}}, {{h-22}})">
+    <circle cx="0" cy="-9" r="7.5" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="9" cy="-2" r="7.5" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="5" cy="8" r="7.5" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="-5" cy="8" r="7.5" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="-9" cy="-2" r="7.5" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="5.0" fill="#FFE87A" stroke="#4E2A1A" stroke-width="2.0"/>
+  </g>
+  <g transform="translate({{w-42}}, {{h-16}})">
+    <circle cx="0" cy="-7" r="6" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.2"/>
+    <circle cx="7" cy="-2" r="6" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.2"/>
+    <circle cx="4" cy="6" r="6" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.2"/>
+    <circle cx="-4" cy="6" r="6" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.2"/>
+    <circle cx="-7" cy="-2" r="6" fill="url(#vp-pink)" stroke="#4E2A1A" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="4.0" fill="#FFF3A8" stroke="#4E2A1A" stroke-width="1.8"/>
+  </g>
+</svg>

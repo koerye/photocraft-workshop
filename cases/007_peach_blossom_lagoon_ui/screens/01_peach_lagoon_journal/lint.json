@@ -1,0 +1,48 @@
+{
+  "overall_score": 72,
+  "wcag_all_passed": false,
+  "wcag_min_ratio": 4.439063,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.6679435,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 1.925926,
+  "border_density_ratio": 0.09090909,
+  "visual_weight_spread": 35.30489,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "error",
+      "code": "WCAG_FAIL",
+      "message": "存在文本对比度不足（最低 4.44:1 < 4.5:1），请调整文字或底板色值。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（10 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+    },
+    {
+      "severity": "warn",
+      "code": "SPARSE",
+      "message": "画面偏空（留白 67% > 66%），可适当充实内容或收紧画布尺寸。"
+    }
+  ]
+}

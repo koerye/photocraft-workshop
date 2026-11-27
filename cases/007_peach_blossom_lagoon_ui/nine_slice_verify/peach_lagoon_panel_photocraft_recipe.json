@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "document_name": "nine_slice_panel",
+  "style_name": "peach_blossom_lagoon",
+  "width": 180,
+  "height": 140,
+  "layers": [
+    {
+      "index": 1,
+      "name": "01_drop_shadow",
+      "filename": "layers/01_drop_shadow.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Ambient drop shadow and outer accent glow"
+    },
+    {
+      "index": 2,
+      "name": "02_base_surface",
+      "filename": "layers/02_base_surface.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Panel silhouette, gradient fill, and outer/inner frame base"
+    },
+    {
+      "index": 3,
+      "name": "03_micro_texture",
+      "filename": "layers/03_micro_texture.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Procedural tactile surface grain (metal, stone, carbon, glass)"
+    },
+    {
+      "index": 4,
+      "name": "04_bevel_lighting",
+      "filename": "layers/04_bevel_lighting.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Pseudo-3D heightfield normals, metallic specular, rim light, inner AO"
+    },
+    {
+      "index": 5,
+      "name": "05_ornaments",
+      "filename": "layers/05_ornaments.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Sculpted corner brackets, rivets, filigree, tech notches, glow bars"
+    },
+    {
+      "index": 6,
+      "name": "06_components_overlay",
+      "filename": "layers/06_components_overlay.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Interactive widgets, progress fills, rarity slots, emblems, dividers"
+    },
+    {
+      "index": 7,
+      "name": "07_typography",
+      "filename": "layers/07_typography.png",
+      "blend_mode": "normal",
+      "opacity": 1.0,
+      "visible": true,
+      "role": "Crisp TrueType text with readability shadow and outline"
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 33,
+      "right": 33,
+      "top": 33,
+      "bottom": 38
+    },
+    "unity_border": [
+      33,
+      38,
+      33,
+      33
+    ],
+    "godot_patch_margin": {
+      "left": 33,
+      "top": 33,
+      "right": 33,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      33,
+      33,
+      33,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.02578125,
+      0.045833334,
+      0.02578125,
+      0.05277778
+    ]
+  },
+  "components": [
+    {
+      "id": "peach_island_sanctuary_journal_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_board",
+      "kind": "panel",
+      "x": 114.0,
+      "y": 106.0,
+      "width": 1052.0,
+      "height": 574.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_hero_crown",
+      "kind": "panel",
+      "x": 477.0,
+      "y": 0.0,
+      "width": 326.0,
+      "height": 144.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_title_plaque",
+      "kind": "panel",
+      "x": 446.0,
+      "y": 84.0,
+      "width": 388.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_btn_close",
+      "kind": "panel",
+      "x": 1130.0,
+      "y": 84.0,
+      "width": 54.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_tab_quests",
+      "kind": "panel",
+      "x": 156.0,
+      "y": 156.0,
+      "width": 114.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_tab_wishes",
+      "kind": "panel",
+      "x": 280.0,
+      "y": 156.0,
+      "width": 114.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_tab_codex",
+      "kind": "panel",
+      "x": 404.0,
+      "y": 156.0,
+      "width": 114.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_tab_album",
+      "kind": "panel",
+      "x": 528.0,
+      "y": 156.0,
+      "width": 114.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_res_shell",
+      "kind": "panel",
+      "x": 856.0,
+      "y": 158.0,
+      "width": 128.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_res_shell_ic",
+      "kind": "panel",
+      "x": 857.0,
+      "y": 157.0,
+      "width": 31.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_res_bond",
+      "kind": "panel",
+      "x": 996.0,
+      "y": 158.0,
+      "width": 128.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_res_bond_ic",
+      "kind": "panel",
+      "x": 995.0,
+      "y": 157.0,
+      "width": 33.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_left_trough",
+      "kind": "panel",
+      "x": 156.0,
+      "y": 206.0,
+      "width": 416.0,
+      "height": 432.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1",
+      "kind": "panel",
+      "x": 168.0,
+      "y": 218.0,
+      "width": 392.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1_slot",
+      "kind": "panel",
+      "x": 186.0,
+      "y": 233.0,
+      "width": 62.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1_ic",
+      "kind": "panel",
+      "x": 192.0,
+      "y": 239.0,
+      "width": 50.0,
+      "height": 47.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1_title",
+      "kind": "label",
+      "x": 258.0,
+      "y": 238.0,
+      "width": 214.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1_sub",
+      "kind": "label",
+      "x": 258.0,
+      "y": 267.0,
+      "width": 214.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q1_badge",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 250.0,
+      "width": 72.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2",
+      "kind": "panel",
+      "x": 168.0,
+      "y": 322.0,
+      "width": 392.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2_slot",
+      "kind": "panel",
+      "x": 186.0,
+      "y": 337.0,
+      "width": 62.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2_ic",
+      "kind": "panel",
+      "x": 194.0,
+      "y": 342.0,
+      "width": 46.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2_title",
+      "kind": "label",
+      "x": 258.0,
+      "y": 342.0,
+      "width": 214.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2_sub",
+      "kind": "label",
+      "x": 258.0,
+      "y": 371.0,
+      "width": 214.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q2_badge",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 354.0,
+      "width": 72.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3",
+      "kind": "panel",
+      "x": 168.0,
+      "y": 426.0,
+      "width": 392.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3_slot",
+      "kind": "panel",
+      "x": 186.0,
+      "y": 441.0,
+      "width": 62.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3_ic",
+      "kind": "panel",
+      "x": 193.0,
+      "y": 446.0,
+      "width": 49.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3_title",
+      "kind": "label",
+      "x": 258.0,
+      "y": 446.0,
+      "width": 214.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3_sub",
+      "kind": "label",
+      "x": 258.0,
+      "y": 475.0,
+      "width": 214.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q3_badge",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 458.0,
+      "width": 72.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4",
+      "kind": "panel",
+      "x": 168.0,
+      "y": 530.0,
+      "width": 392.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4_slot",
+      "kind": "panel",
+      "x": 186.0,
+      "y": 545.0,
+      "width": 62.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4_ic",
+      "kind": "panel",
+      "x": 192.0,
+      "y": 554.0,
+      "width": 50.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4_title",
+      "kind": "label",
+      "x": 258.0,
+      "y": 550.0,
+      "width": 214.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4_sub",
+      "kind": "label",
+      "x": 258.0,
+      "y": 579.0,
+      "width": 214.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_q4_badge",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 562.0,
+      "width": 72.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_det_sheet",
+      "kind": "panel",
+      "x": 590.0,
+      "y": 206.0,
+      "width": 534.0,
+      "height": 432.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_det_hslot",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 222.0,
+      "width": 66.0,
+      "height": 66.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_det_hic",
+      "kind": "panel",
+      "x": 618.0,
+      "y": 229.0,
+      "width": 54.0,
+      "height": 51.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_det_title",
+      "kind": "label",
+      "x": 690.0,
+      "y": 224.0,
+      "width": 412.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_det_meta",
+      "kind": "label",
+      "x": 690.0,
+      "y": 260.0,
+      "width": 412.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_xt_note",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 297.0,
+      "width": 490.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_xt_mini",
+      "kind": "panel",
+      "x": 629.0,
+      "y": 301.0,
+      "width": 33.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_xt_quote",
+      "kind": "label",
+      "x": 671.0,
+      "y": 308.0,
+      "width": 420.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk_hdr",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 346.0,
+      "width": 92.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_div1",
+      "kind": "panel",
+      "x": 712.0,
+      "y": 356.0,
+      "width": 388.0,
+      "height": 4.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk1",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 374.0,
+      "width": 490.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk1_ic",
+      "kind": "panel",
+      "x": 620.0,
+      "y": 380.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk1_lbl",
+      "kind": "label",
+      "x": 652.0,
+      "y": 380.0,
+      "width": 356.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk1_st",
+      "kind": "panel",
+      "x": 1016.0,
+      "y": 378.0,
+      "width": 78.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk2",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 410.0,
+      "width": 490.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk2_ic",
+      "kind": "panel",
+      "x": 620.0,
+      "y": 415.0,
+      "width": 24.0,
+      "height": 23.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk2_lbl",
+      "kind": "label",
+      "x": 652.0,
+      "y": 416.0,
+      "width": 356.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_chk2_st",
+      "kind": "panel",
+      "x": 1016.0,
+      "y": 414.0,
+      "width": 78.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_prog_tr",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 449.0,
+      "width": 490.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_prog_fl",
+      "kind": "panel",
+      "x": 615.0,
+      "y": 452.0,
+      "width": 322.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_prog_txt",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 449.0,
+      "width": 490.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rew_hdr",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 482.0,
+      "width": 92.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_div2",
+      "kind": "panel",
+      "x": 712.0,
+      "y": 492.0,
+      "width": 388.0,
+      "height": 4.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw1",
+      "kind": "panel",
+      "x": 612.0,
+      "y": 510.0,
+      "width": 156.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw1_sl",
+      "kind": "panel",
+      "x": 618.0,
+      "y": 515.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw1_ic",
+      "kind": "panel",
+      "x": 623.0,
+      "y": 524.0,
+      "width": 35.0,
+      "height": 25.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw1_nm",
+      "kind": "label",
+      "x": 668.0,
+      "y": 517.0,
+      "width": 96.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw1_qt",
+      "kind": "label",
+      "x": 668.0,
+      "y": 538.0,
+      "width": 96.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw2",
+      "kind": "panel",
+      "x": 779.0,
+      "y": 510.0,
+      "width": 156.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw2_sl",
+      "kind": "panel",
+      "x": 785.0,
+      "y": 515.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw2_ic",
+      "kind": "panel",
+      "x": 791.0,
+      "y": 519.0,
+      "width": 32.0,
+      "height": 35.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw2_nm",
+      "kind": "label",
+      "x": 835.0,
+      "y": 517.0,
+      "width": 96.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw2_qt",
+      "kind": "label",
+      "x": 835.0,
+      "y": 538.0,
+      "width": 96.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw3",
+      "kind": "panel",
+      "x": 946.0,
+      "y": 510.0,
+      "width": 156.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw3_sl",
+      "kind": "panel",
+      "x": 952.0,
+      "y": 515.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw3_ic",
+      "kind": "panel",
+      "x": 960.0,
+      "y": 519.0,
+      "width": 28.0,
+      "height": 35.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw3_nm",
+      "kind": "label",
+      "x": 1002.0,
+      "y": 517.0,
+      "width": 96.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_rw3_qt",
+      "kind": "label",
+      "x": 1002.0,
+      "y": 538.0,
+      "width": 96.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_btn_sec",
+      "kind": "panel",
+      "x": 642.0,
+      "y": 574.0,
+      "width": 184.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_btn_pri",
+      "kind": "panel",
+      "x": 846.0,
+      "y": 574.0,
+      "width": 228.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_lantern",
+      "kind": "panel",
+      "x": 76.0,
+      "y": 114.0,
+      "width": 64.0,
+      "height": 128.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_corner_bl",
+      "kind": "panel",
+      "x": 70.0,
+      "y": 585.0,
+      "width": 132.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "ph_corner_br",
+      "kind": "panel",
+      "x": 1078.0,
+      "y": 585.0,
+      "width": 132.0,
+      "height": 118.0,
+      "interactive": false
+    }
+  ]
+}

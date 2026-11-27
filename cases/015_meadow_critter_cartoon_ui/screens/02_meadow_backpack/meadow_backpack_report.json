@@ -1,0 +1,420 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "bp_t_food_lbl",
+        "text": "点心",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_t_mat_lbl",
+        "text": "材料",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_t_gift_lbl",
+        "text": "礼物",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_t_wear_lbl",
+        "text": "装扮",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_coin_val",
+        "text": "12,860",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_cap_txt",
+        "text": "收纳格位 28 / 48",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g01_qv",
+        "text": "×12",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g01_nm",
+        "text": "金蜜橡果",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g02_qv",
+        "text": "×5",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g02_nm",
+        "text": "草莓奶油卷",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g03_qv",
+        "text": "×8",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g03_nm",
+        "text": "三叶草露",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g04_qv",
+        "text": "×2",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g04_nm",
+        "text": "藏宝卷轴",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g05_qv",
+        "text": "×1",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g05_nm",
+        "text": "松果草帽",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g06_qv",
+        "text": "×3",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g06_nm",
+        "text": "星光风铃",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g07_qv",
+        "text": "×6",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g07_nm",
+        "text": "蜜桃果酱",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g08_qv",
+        "text": "×1",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g08_nm",
+        "text": "草地罗盘",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g09_qv",
+        "text": "×2",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g09_nm",
+        "text": "萤火提灯",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g10_qv",
+        "text": "×1",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g10_nm",
+        "text": "小熊玩偶",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g11_qv",
+        "text": "×4",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g11_nm",
+        "text": "春花编环",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g12_qv",
+        "text": "×9",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "g12_nm",
+        "text": "百花蜜罐",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_detail_name",
+        "text": "草莓奶油卷",
+        "role": "label_title",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "bp_rarity_txt",
+        "text": "稀有 · 治愈点心",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_desc_l1",
+        "text": "用阳光草莓与鲜奶油卷成的软绵点心，",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_desc_l2",
+        "text": "是卡皮巴拉和小熊猫最爱的下午茶。",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_stat1_txt",
+        "text": "体力恢复 +45",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_stat2_txt",
+        "text": "伙伴好感 +20",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_gift_t",
+        "text": "赠礼",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_sort_t",
+        "text": "一键整理",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_btn_sell_t",
+        "text": "批量出售",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_bar_lbl",
+        "text": "背包负重",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bp_bar_val",
+        "text": "58%",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8103766,
+    "all_passed": true,
+    "warnings": []
+  }
+}

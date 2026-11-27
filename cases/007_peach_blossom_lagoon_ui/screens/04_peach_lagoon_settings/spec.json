@@ -1,0 +1,297 @@
+{
+  "canvas_width": 860,
+  "canvas_height": 640,
+  "backdrop_color": "#6CCEF2",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "column",
+    "id": "s_outer",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 42.0,
+        "right": 46.0,
+        "bottom": 38.0,
+        "left": 46.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "s_frame",
+        "title": "海岛设置 · 声画偏好",
+        "panel_style": "elevated",
+        "close_button": true,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 24.0,
+            "right": 26.0,
+            "bottom": 20.0,
+            "left": 26.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "tab_bar",
+            "id": "s_tabs",
+            "tabs": [
+              "画面与天气",
+              "海浪音效",
+              "快捷操作"
+            ],
+            "active_index": 0,
+            "notification_dots": [],
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 38.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "panel",
+            "id": "s_note",
+            "title": null,
+            "panel_style": "frameless",
+            "close_button": false,
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 16.0,
+                "right": 20.0,
+                "bottom": 16.0,
+                "left": 20.0
+              },
+              "gap": 10.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "toggle_switch",
+                "id": "s_t1",
+                "label": "海浪与椰林微风环境音",
+                "subtitle": "靠近海岸与桃林时柔和过渡自然声床",
+                "checked": true,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 50.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "s_t2",
+                "label": "全屏沉浸窗口",
+                "subtitle": "畅享桃花岛昼夜晨昏与漫山花海",
+                "checked": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 50.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "slider",
+                "id": "s_sl1",
+                "label": "背景音乐音量",
+                "value": 0.78,
+                "display_value": "78%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 48.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "slider",
+                "id": "s_sl2",
+                "label": "自然海浪声床",
+                "value": 0.85,
+                "display_value": "85%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 48.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ],
+            "skin": {
+              "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/notebook_sheet.svg"
+            }
+          },
+          {
+            "type": "row",
+            "id": "s_foot",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 48.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 14.0,
+              "align": "stretch",
+              "justify": "end",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "s_b1",
+                "label": "回主标题",
+                "variant": "secondary",
+                "state": "normal",
+                "skin": {
+                  "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/btn_ivory_normal.svg"
+                },
+                "layout": {
+                  "width": {
+                    "fixed": 150.0
+                  },
+                  "height": {
+                    "fixed": 44.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              },
+              {
+                "type": "button",
+                "id": "s_b2",
+                "label": "继续海岛漫步",
+                "variant": "primary",
+                "state": "normal",
+                "skin": {
+                  "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/btn_green_normal.svg"
+                },
+                "layout": {
+                  "width": {
+                    "fixed": 196.0
+                  },
+                  "height": {
+                    "fixed": 44.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "skin": {
+          "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/storybook_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

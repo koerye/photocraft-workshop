@@ -232,6 +232,7 @@ impl PhotocraftApp {
             material_studio: crate::material_studio::MaterialStudioState::default(),
             studio_bridge: crate::studio_bridge::StudioAssetBridge::default(),
             ui_studio: crate::ui_studio::UiStudioState::default(),
+            case_manager: crate::case_manager::CaseManagerState::default(),
             // The feed the runtime was installed with: each pointer the canvas takes carries the pen's reading.
             stylus: stylus::Stylus::over(pen_feed),
             background_jobs: false,

@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use crate::baker::{LayerBuffer, RenderOutcome, blend_over, compile_ui};
 use crate::color::Color;
 use crate::color_intel::{ColorGuardrailReport, evaluate_color_guardrails};
-use crate::craft_primitives::DieCutTelemetry;
+use crate::craft_primitives::{DieCutTelemetry, ExtrusionRenderMode, SurfaceRole};
 use crate::director::{
     LayoutCandidate, ScreenArchetype, UIBrief, canonical_brief, compose_candidates,
 };
@@ -71,6 +71,7 @@ pub struct AestheticLintReport {
 }
 
 struct TreeMetrics {
+    leaf_count: usize,
     primary_ctas: usize,
     total_panels: usize,
     elevated_panels: usize,
@@ -147,20 +148,35 @@ fn inspect_spec_tree(node: &UINode, is_root_panel_level: bool, m: &mut TreeMetri
             }
         }
         UINode::Button { variant, .. } => {
+            m.leaf_count += 1;
             if *variant == ButtonVariant::Primary {
                 m.primary_ctas += 1;
             }
         }
         UINode::HeroStage { .. } => {
+            m.leaf_count += 1;
             m.has_hero_stage = true;
         }
         UINode::TimelineTrack { .. } => {
+            m.leaf_count += 1;
             m.has_timeline_track = true;
         }
         UINode::MiniRadar { .. } | UINode::HeroStat { .. } | UINode::EqCurve { .. } => {
+            m.leaf_count += 1;
             m.has_domain_focal = true;
         }
-        _ => {}
+        UINode::ProgressBar { .. }
+        | UINode::IconSlot { .. }
+        | UINode::TabBar { .. }
+        | UINode::Badge { .. }
+        | UINode::Divider { .. }
+        | UINode::Label { .. }
+        | UINode::ToggleSwitch { .. }
+        | UINode::Slider { .. }
+        | UINode::ListItem { .. }
+        | UINode::RichText { .. } => {
+            m.leaf_count += 1;
+        }
     }
 }
 
@@ -306,6 +322,7 @@ pub fn evaluate_aesthetics_with_telemetry(
     die_cut_telemetry: &[DieCutTelemetry],
 ) -> AestheticLintReport {
     let mut metrics = TreeMetrics {
+        leaf_count: 0,
         primary_ctas: 0,
         total_panels: 0,
         elevated_panels: 0,
@@ -352,15 +369,26 @@ pub fn evaluate_aesthetics_with_telemetry(
             && !style.hierarchy.subpanel_shadow_enabled
             && metrics.nested_heavy_panels == 0);
 
-    let has_focal_point = metrics.has_hero_stage
-        || metrics.has_hero_banner
-        || metrics.has_timeline_track
-        || metrics.has_domain_focal
-        || is_workspace_or_hud
-        || (metrics.has_root_title && font_scale_spread >= 1.5);
+    let has_focal_point = metrics.leaf_count > 0
+        && (metrics.has_hero_stage
+            || metrics.has_hero_banner
+            || metrics.has_timeline_track
+            || metrics.has_domain_focal
+            || is_workspace_or_hud
+            || (metrics.has_root_title && font_scale_spread >= 1.5));
 
     let mut score: i32 = 100;
     let mut issues = Vec::new();
+
+    // 0. Empty Screen Gate (a screen with zero visible widgets must never score 100/100)
+    if metrics.leaf_count == 0 {
+        score -= 40;
+        issues.push(AestheticIssue {
+            severity: LintSeverity::Error,
+            code: "EMPTY_SCREEN".to_owned(),
+            message: "画面不包含任何可见控件（叶节点数为 0），无法通过可用性与视觉审美检查。".to_owned(),
+        });
+    }
 
     // 1. Sibling Overlaps (hard gate)
     if sibling_overlaps > 0 {
@@ -578,6 +606,25 @@ pub fn evaluate_aesthetics_with_telemetry(
         None
     };
 
+    // 10. Semantic Role Depth & Surface-Only 16px Parallel Border-Density Audit
+    let (role_misuses, border_clusters) = audit_role_depth_and_border_density(&spec.root, &layout.root, style);
+    for msg in &role_misuses {
+        score -= 6;
+        issues.push(AestheticIssue {
+            severity: LintSeverity::Warn,
+            code: "ROLE_DEPTH_MISUSE".to_owned(),
+            message: msg.clone(),
+        });
+    }
+    for msg in &border_clusters {
+        score -= 4;
+        issues.push(AestheticIssue {
+            severity: LintSeverity::Warn,
+            code: "BORDER_DENSITY_WARN".to_owned(),
+            message: msg.clone(),
+        });
+    }
+
     // Small aesthetic bonus for rich focal stage or out-of-bounds hero crown
     if metrics.has_hero_stage && score <= 98 {
         score = (score + 2).min(100);
@@ -601,6 +648,253 @@ pub fn evaluate_aesthetics_with_telemetry(
         color_guardrails,
         issues,
     }
+}
+
+#[derive(Debug, Clone)]
+struct BorderSegment {
+    node_id: String,
+    pos: f32,
+    span_start: f32,
+    span_end: f32,
+}
+
+fn collect_role_and_surface_borders(
+    node: &UINode,
+    lnode: &LayoutNode,
+    style: &StyleDNA,
+    role_misuses: &mut Vec<String>,
+    horiz_segs: &mut Vec<BorderSegment>,
+    vert_segs: &mut Vec<BorderSegment>,
+) {
+    let r = lnode.rect;
+    let push_rect_edges = |nid: &str,
+                           rect: Rect,
+                           hs: &mut Vec<BorderSegment>,
+                           vs: &mut Vec<BorderSegment>| {
+        if rect.width >= 24.0 && rect.height >= 24.0 {
+            hs.push(BorderSegment {
+                node_id: nid.to_owned(),
+                pos: rect.y,
+                span_start: rect.x,
+                span_end: rect.x + rect.width,
+            });
+            hs.push(BorderSegment {
+                node_id: nid.to_owned(),
+                pos: rect.y + rect.height,
+                span_start: rect.x,
+                span_end: rect.x + rect.width,
+            });
+            vs.push(BorderSegment {
+                node_id: nid.to_owned(),
+                pos: rect.x,
+                span_start: rect.y,
+                span_end: rect.y + rect.height,
+            });
+            vs.push(BorderSegment {
+                node_id: nid.to_owned(),
+                pos: rect.x + rect.width,
+                span_start: rect.y,
+                span_end: rect.y + rect.height,
+            });
+        }
+    };
+
+    match node {
+        UINode::Panel {
+            id,
+            panel_style,
+            skin,
+            children,
+            ..
+        } => {
+            let role = skin.as_ref().and_then(|s| s.surface_role);
+            let edge = skin.as_ref().and_then(|s| s.surface_edge.as_ref());
+            let effective_role = role.or(match panel_style {
+                PanelStyle::Recessed => Some(SurfaceRole::RecessedWell),
+                PanelStyle::Elevated | PanelStyle::SectionCard => Some(SurfaceRole::StaticContainer),
+                _ => None,
+            });
+            if let (Some(er), Some(ed)) = (effective_role, edge) {
+                let mode = ed
+                    .render_mode
+                    .unwrap_or_else(|| style.effective_extrusion_mode());
+                if matches!(
+                    er,
+                    SurfaceRole::StaticContainer | SurfaceRole::FlatBadge | SurfaceRole::RecessedWell
+                ) && ed.thick_edge_px > 0.5
+                    && !matches!(mode, ExtrusionRenderMode::RecessedWell)
+                {
+                    role_misuses.push(format!(
+                        "节点 `{id}` 角色为 {er:?}，不应配置 thick_edge_px={:.1}px 底部厚壁（仅主/次按钮与装饰木牌应具厚壁）。",
+                        ed.thick_edge_px
+                    ));
+                }
+                if matches!(er, SurfaceRole::RecessedWell)
+                    && ed.contact_ao_px > 0.5
+                    && ed.contact_ao_opacity > 0.05
+                    && !matches!(mode, ExtrusionRenderMode::RecessedWell)
+                {
+                    role_misuses.push(format!(
+                        "凹槽节点 `{id}` (RecessedWell) 不应启用外投影 contact_ao（应改用内阴影下陷）。"
+                    ));
+                }
+            }
+
+            // Record ONLY high-contrast bordered UI surfaces (exclude Frameless image/icon/decoration
+            // stamps and exclude low-contrast RecessedWell slots).
+            let is_high_contrast_surface = match role {
+                Some(
+                    SurfaceRole::StaticContainer
+                    | SurfaceRole::FloatingPlaque
+                    | SurfaceRole::SecondaryButton
+                    | SurfaceRole::PrimaryCta,
+                ) => true,
+                Some(SurfaceRole::RecessedWell | SurfaceRole::FlatBadge | SurfaceRole::InteractiveEntry) => {
+                    false
+                }
+                None => matches!(panel_style, PanelStyle::Elevated | PanelStyle::SectionCard),
+            };
+            if is_high_contrast_surface {
+                push_rect_edges(id, r, horiz_segs, vert_segs);
+            }
+
+            for (ch, cl) in children.iter().zip(lnode.children.iter()) {
+                collect_role_and_surface_borders(
+                    ch,
+                    cl,
+                    style,
+                    role_misuses,
+                    horiz_segs,
+                    vert_segs,
+                );
+            }
+        }
+        UINode::Button {
+            id,
+            surface_edge,
+            ..
+        } => {
+            if let Some(ed) = surface_edge
+                && r.height < style.hierarchy.depth_roles.min_bevel_height_px
+                && ed.thick_edge_px > 0.5
+            {
+                role_misuses.push(format!(
+                    "按钮 `{id}` 高度 {:.0}px < {:.0}px，应使用平面色面而非底部厚壁（thick_edge_px={:.1}px）。",
+                    r.height, style.hierarchy.depth_roles.min_bevel_height_px, ed.thick_edge_px
+                ));
+            }
+            push_rect_edges(id, r, horiz_segs, vert_segs);
+        }
+        UINode::Badge { id, .. } => {
+            // Badges are compact read-only pills (excluded from heavy border clusters).
+            let _ = id;
+        }
+        UINode::Column { children, .. }
+        | UINode::Row { children, .. }
+        | UINode::Stack { children, .. }
+        | UINode::Grid { children, .. } => {
+            for (ch, cl) in children.iter().zip(lnode.children.iter()) {
+                collect_role_and_surface_borders(
+                    ch,
+                    cl,
+                    style,
+                    role_misuses,
+                    horiz_segs,
+                    vert_segs,
+                );
+            }
+        }
+        UINode::AnchorOverlay { items, .. } => {
+            for (it, cl) in items.iter().zip(lnode.children.iter()) {
+                collect_role_and_surface_borders(
+                    &it.node,
+                    cl,
+                    style,
+                    role_misuses,
+                    horiz_segs,
+                    vert_segs,
+                );
+            }
+        }
+        UINode::DockSplit { panes, .. } => {
+            for (pane, cl) in panes.iter().zip(lnode.children.iter()) {
+                collect_role_and_surface_borders(
+                    &pane.node,
+                    cl,
+                    style,
+                    role_misuses,
+                    horiz_segs,
+                    vert_segs,
+                );
+            }
+        }
+        _ => {}
+    }
+}
+
+fn find_dense_parallel_clusters(
+    segs: &[BorderSegment],
+    axis_label: &str,
+    out: &mut Vec<String>,
+) {
+    const WINDOW_PX: f32 = 16.0;
+    const MIN_OVERLAP_PX: f32 = 24.0;
+    let mut sorted: Vec<&BorderSegment> = segs.iter().collect();
+    sorted.sort_by(|a, b| a.pos.total_cmp(&b.pos));
+
+    let mut reported_buckets: Vec<i32> = Vec::new();
+    for i in 0..sorted.len() {
+        let base = sorted[i];
+        let mut cluster_nodes: Vec<&str> = vec![base.node_id.as_str()];
+        let mut max_pos = base.pos;
+        for cand in sorted.iter().skip(i + 1) {
+            if cand.pos - base.pos > WINDOW_PX {
+                break;
+            }
+            let ov = (base.span_end.min(cand.span_end) - base.span_start.max(cand.span_start)).max(0.0);
+            if ov >= MIN_OVERLAP_PX && !cluster_nodes.contains(&cand.node_id.as_str()) {
+                cluster_nodes.push(cand.node_id.as_str());
+                max_pos = max_pos.max(cand.pos);
+            }
+        }
+        if cluster_nodes.len() > 2 {
+            let bucket = (base.pos / WINDOW_PX).round() as i32;
+            if !reported_buckets.contains(&bucket) {
+                reported_buckets.push(bucket);
+                out.push(format!(
+                    "边框过密告警（{axis_label} {:.0}–{:.0}px 区间内检测到 {} 条持续近似平行的高反差表面轮廓 > 2，涉及节点: {}）。",
+                    base.pos,
+                    max_pos,
+                    cluster_nodes.len(),
+                    cluster_nodes.join(", ")
+                ));
+            }
+        }
+    }
+}
+
+fn audit_role_depth_and_border_density(
+    root_node: &UINode,
+    root_layout: &LayoutNode,
+    style: &StyleDNA,
+) -> (Vec<String>, Vec<String>) {
+    let mut role_misuses = Vec::new();
+    let mut horiz = Vec::new();
+    let mut vert = Vec::new();
+    collect_role_and_surface_borders(
+        root_node,
+        root_layout,
+        style,
+        &mut role_misuses,
+        &mut horiz,
+        &mut vert,
+    );
+    let mut border_clusters = Vec::new();
+    if style.uses_color_policy_v2() {
+        find_dense_parallel_clusters(&horiz, "水平 y=", &mut border_clusters);
+        find_dense_parallel_clusters(&vert, "垂直 x=", &mut border_clusters);
+    }
+    (role_misuses, border_clusters)
 }
 
 /// Single evaluated candidate result returned by `render_candidate_comparison_sheet`.

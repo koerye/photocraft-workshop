@@ -1,0 +1,64 @@
+{
+  "case_id": "011_peach_island_sunlit_full_ui",
+  "title": "桃花岛 · 晴日清新描边全界面商业套件 (Peach Island Sunlit Full-Game 6-Screen UI Kit)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T18:30:00+08:00",
+  "pipeline": "craft-ui-composer v5 + color_policy_version: 2 (V3b High-Key Sunlit) + 2x Retina + MaoKenZhuYuanTi",
+  "style_dna": "peach_island_sunlit_style.json",
+  "screens": [
+    {
+      "id": "01_sunny_island_journal",
+      "title": "01 晴日手账 · 海岛委托",
+      "spec": "screens/01_sunny_island_journal/spec.json",
+      "composite": "screens/01_sunny_island_journal/sunny_island_journal_composite.png"
+    },
+    {
+      "id": "02_xiaotao_heart_chat",
+      "title": "02 与小桃谈心 · 桃源手账",
+      "spec": "screens/02_xiaotao_heart_chat/spec.json",
+      "composite": "screens/02_xiaotao_heart_chat/xiaotao_heart_chat_composite.png"
+    },
+    {
+      "id": "03_island_backpack",
+      "title": "03 随身行囊 · 海岛收藏",
+      "spec": "screens/03_island_backpack/spec.json",
+      "composite": "screens/03_island_backpack/island_backpack_composite.png"
+    },
+    {
+      "id": "04_cooking_workshop",
+      "title": "04 炊烟料理灶 · 海岛食谱",
+      "spec": "screens/04_cooking_workshop/spec.json",
+      "composite": "screens/04_cooking_workshop/cooking_workshop_composite.png"
+    },
+    {
+      "id": "05_island_settings",
+      "title": "05 海岛设置 · 声画偏好",
+      "spec": "screens/05_island_settings/spec.json",
+      "composite": "screens/05_island_settings/island_settings_composite.png"
+    },
+    {
+      "id": "06_island_title_hud",
+      "title": "06 桃花岛主标题 & 晴日 HUD",
+      "spec": "screens/06_island_title_hud/spec.json",
+      "composite": "screens/06_island_title_hud/island_title_hud_composite.png"
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_sunny_island_journal": 100,
+      "02_xiaotao_heart_chat": 100,
+      "03_island_backpack": 100,
+      "04_cooking_workshop": 100,
+      "05_island_settings": 100,
+      "06_island_title_hud": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 5.1,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 47,
+    "godot_skins": 45,
+    "psd_files": 6,
+    "psd_layers": 7
+  }
+}

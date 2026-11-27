@@ -125,21 +125,31 @@ fn load_graph(spec: &str, resolution: Option<u32>, params: &[String]) -> Result<
 }
 
 fn parse_param_value(g: &MaterialGraph, key: &str, raw: &str) -> Result<ParamValue, String> {
-    let existing = g.exposed_params.get(key);
-    match existing.map(|p| &p.value) {
-        Some(ParamValue::Bool { .. }) => {
+    let Some(existing) = g.exposed_params.get(key) else {
+        let avail: Vec<&str> = g.exposed_params.keys().map(String::as_str).collect();
+        return Err(format!(
+            "unknown exposed parameter `{key}`; available: {}",
+            if avail.is_empty() {
+                "(none)".to_string()
+            } else {
+                avail.join(", ")
+            }
+        ));
+    };
+    match &existing.value {
+        ParamValue::Bool { .. } => {
             let b = raw
                 .parse::<bool>()
                 .map_err(|_| format!("param `{key}` expects true/false, got `{raw}`"))?;
             Ok(ParamValue::Bool { value: b })
         }
-        Some(ParamValue::Int { .. }) => {
+        ParamValue::Int { .. } => {
             let i = raw
                 .parse::<i64>()
                 .map_err(|_| format!("param `{key}` expects integer, got `{raw}`"))?;
             Ok(ParamValue::Int { value: i })
         }
-        Some(ParamValue::Color { .. }) => {
+        ParamValue::Color { .. } => {
             let parts: Vec<f32> = raw
                 .split(',')
                 .map(|s| s.trim().parse::<f32>())
@@ -157,11 +167,54 @@ fn parse_param_value(g: &MaterialGraph, key: &str, raw: &str) -> Result<ParamVal
                 Err(format!("param `{key}` expects 3 or 4 comma-separated floats"))
             }
         }
-        _ => {
+        ParamValue::Float { .. } => {
             let f = raw
                 .parse::<f32>()
                 .map_err(|_| format!("param `{key}` expects float, got `{raw}`"))?;
             Ok(ParamValue::Float { value: f })
+        }
+    }
+}
+
+fn perturb_param_for_bench(ep: &craft_matgraph::ExposedParam) -> ParamValue {
+    match ep.value {
+        ParamValue::Float { value } => {
+            let lo = ep.min.unwrap_or(value - 1.0);
+            let hi = ep.max.unwrap_or(value + 1.0);
+            let step = ((hi - lo) * 0.15).max(0.01);
+            let v2 = if value + step <= hi {
+                value + step
+            } else {
+                (value - step).max(lo)
+            };
+            ParamValue::Float { value: v2 }
+        }
+        ParamValue::Int { value } => {
+            let lo = ep
+                .min
+                .map(|m| m.ceil() as i64)
+                .unwrap_or_else(|| value.saturating_sub(1));
+            let hi = ep
+                .max
+                .map(|m| m.floor() as i64)
+                .unwrap_or_else(|| value.saturating_add(1));
+            let v2 = if value < hi {
+                value + 1
+            } else if value > lo {
+                value - 1
+            } else {
+                value
+            };
+            ParamValue::Int { value: v2 }
+        }
+        ParamValue::Bool { value } => ParamValue::Bool { value: !value },
+        ParamValue::Color { mut value } => {
+            if value[0] >= 0.95 {
+                value[0] = (value[0] - 0.05).max(0.0);
+            } else {
+                value[0] = (value[0] + 0.05).min(1.0);
+            }
+            ParamValue::Color { value }
         }
     }
 }
@@ -324,25 +377,7 @@ pub fn run_material(cmd: MaterialCmd) -> Result<String, String> {
             for name in param_names {
                 let mut g_mod = base_g.clone();
                 if let Some(ep) = g_mod.exposed_params.get(&name) {
-                    let next_val = match ep.value {
-                        ParamValue::Float { value } => {
-                            let lo = ep.min.unwrap_or(value - 1.0);
-                            let hi = ep.max.unwrap_or(value + 1.0);
-                            let step = ((hi - lo) * 0.15).max(0.01);
-                            let v2 = if value + step <= hi {
-                                value + step
-                            } else {
-                                (value - step).max(lo)
-                            };
-                            ParamValue::Float { value: v2 }
-                        }
-                        ParamValue::Int { value } => ParamValue::Int { value: value + 1 },
-                        ParamValue::Bool { value } => ParamValue::Bool { value: !value },
-                        ParamValue::Color { mut value } => {
-                            value[0] = (value[0] + 0.05).min(1.0);
-                            ParamValue::Color { value }
-                        }
-                    };
+                    let next_val = perturb_param_for_bench(ep);
                     let _ = g_mod.set_param(&name, next_val);
                 }
                 let (_, hot_rep) =
@@ -377,5 +412,56 @@ pub fn run_material(cmd: MaterialCmd) -> Result<String, String> {
             })
             .map_err(|e| e.to_string())
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use craft_matgraph::ExposedParam;
+
+    #[test]
+    fn unknown_param_reports_unknown_exposed_parameter() {
+        let g = get_preset("weathered_mossy_bricks", 64)
+            .unwrap_or_else(|| unreachable!("preset missing"));
+        let err = parse_param_value(&g, "nonexistent_param", "not_a_float");
+        assert!(err.is_err());
+        let msg = err.err().unwrap_or_default();
+        assert!(
+            msg.contains("unknown exposed parameter `nonexistent_param`"),
+            "unexpected error message: {msg}"
+        );
+    }
+
+    #[test]
+    fn bench_perturbation_clamps_int_and_handles_bright_red_color() {
+        let ep_int_at_max = ExposedParam {
+            description: String::new(),
+            value: ParamValue::Int { value: 8 },
+            min: Some(2.0),
+            max: Some(8.0),
+            bindings: vec![],
+        };
+        assert_eq!(
+            perturb_param_for_bench(&ep_int_at_max),
+            ParamValue::Int { value: 7 }
+        );
+
+        let ep_color_bright = ExposedParam {
+            description: String::new(),
+            value: ParamValue::Color {
+                value: [1.0, 0.5, 0.2, 1.0],
+            },
+            min: None,
+            max: None,
+            bindings: vec![],
+        };
+        let perturbed = perturb_param_for_bench(&ep_color_bright);
+        assert_eq!(
+            perturbed,
+            ParamValue::Color {
+                value: [0.95, 0.5, 0.2, 1.0]
+            }
+        );
     }
 }

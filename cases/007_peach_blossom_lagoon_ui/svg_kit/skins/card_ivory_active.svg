@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cra-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEE8"/>
+      <stop offset="55%" stop-color="#FFF6C4"/>
+      <stop offset="100%" stop-color="#FFE88A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="{{w-4}}" height="{{h-5.5}}" rx="15" ry="15" fill="#D99B26" opacity="0.26"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="15" ry="15" fill="url(#cra-bg)" stroke="#F4BE2A" stroke-width="2.8"/>
+  <rect x="5" y="5" width="{{w-10}}" height="{{h-11}}" rx="12" ry="12" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+</svg>

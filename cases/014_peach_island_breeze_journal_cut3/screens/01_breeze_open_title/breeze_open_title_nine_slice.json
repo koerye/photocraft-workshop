@@ -1,0 +1,55 @@
+{
+  "source_size": [
+    1280,
+    720
+  ],
+  "border": {
+    "left": 34,
+    "right": 34,
+    "top": 34,
+    "bottom": 38
+  },
+  "unity_border": [
+    34,
+    38,
+    34,
+    34
+  ],
+  "godot_patch_margin": {
+    "left": 34,
+    "top": 34,
+    "right": 34,
+    "bottom": 38
+  },
+  "unreal_slate_margin": [
+    34,
+    34,
+    34,
+    38
+  ],
+  "unreal_slate_margin_uv": [
+    0.0265625,
+    0.047222223,
+    0.0265625,
+    0.05277778
+  ],
+  "scale": 2.0,
+  "scaled_unity_border": [
+    68,
+    76,
+    68,
+    68
+  ],
+  "scaled_godot_patch_margin": {
+    "left": 68,
+    "top": 68,
+    "right": 68,
+    "bottom": 76
+  },
+  "scaled_unreal_slate_margin": [
+    68,
+    68,
+    68,
+    76
+  ]
+}

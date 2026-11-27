@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252.00 36.00" width="252.00" height="36.00">
+  <defs>
+    <linearGradient id="sl-f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AEEB52"/>
+      <stop offset="100%" stop-color="#76BE22"/>
+    </linearGradient>
+    <clipPath id="sl-tr">
+      <rect x="10" y="10.50" width="232.00" height="15" rx="7.5"/>
+    </clipPath>
+    <clipPath id="sl-kn">
+      <circle cx="213.60" cy="18.00" r="13"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sl-tr)">
+    <rect x="10" y="10.50" width="232.00" height="15" rx="7.5" fill="#E3D9A8"/>
+    <rect x="10" y="10.00" width="232.00" height="6" fill="#8C7148" opacity="0.22"/>
+    <rect x="10" y="10.50" width="201.60" height="15" rx="7.5" fill="url(#sl-f)"/>
+  </g>
+  <rect x="10" y="10.50" width="232.00" height="15" rx="7.5" fill="none" stroke="#8C6B4B" stroke-width="2.0"/>
+  <circle cx="213.60" cy="21.00" r="13" fill="#4E2A1A" opacity="0.20"/>
+  <g clip-path="url(#sl-kn)">
+    <circle cx="213.60" cy="18.00" r="13" fill="#D4C998"/>
+    <circle cx="213.60" cy="14.80" r="13" fill="#FFFDF4"/>
+    <circle cx="213.60" cy="17.00" r="5.0" fill="#7AC422"/>
+  </g>
+  <circle cx="213.60" cy="18.00" r="13" fill="none" stroke="#4E2A1A" stroke-width="2.6"/>
+</svg>

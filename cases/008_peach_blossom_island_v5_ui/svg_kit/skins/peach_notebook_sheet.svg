@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="pn8-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFE"/>
+      <stop offset="68%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#F8ECD7"/>
+    </linearGradient>
+    <clipPath id="pn8-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="16" ry="16"/>
+    </clipPath>
+  </defs>
+  <rect x="3" y="5" width="{{w-6}}" height="{{h-6}}" rx="16" ry="16" fill="#A67A4B" opacity="0.18"/>
+  <g clip-path="url(#pn8-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" fill="url(#pn8-bg)"/>
+    <ellipse cx="{{w*0.5}}" cy="{{h*0.26}}" rx="{{w*0.40}}" ry="{{h*0.22}}" fill="#FFFFFF" opacity="0.65"/>
+    <!-- Subtle warm handmade paper corner blush -->
+    <ellipse cx="30" cy="{{h-26}}" rx="52" ry="26" fill="#FFDCE8" opacity="0.16"/>
+    <ellipse cx="{{w-34}}" cy="28" rx="54" ry="28" fill="#CCF3FA" opacity="0.16"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="16" ry="16" fill="none" stroke="#DFC39B" stroke-width="1.7"/>
+  <line x1="20" y1="4.4" x2="{{w-20}}" y2="4.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.92"/>
+</svg>

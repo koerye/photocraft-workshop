@@ -1,0 +1,991 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 35
+    },
+    "unity_border": [
+      30,
+      35,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 35
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      35
+    ],
+    "unreal_slate_margin_uv": [
+      0.0234375,
+      0.041666668,
+      0.0234375,
+      0.048611112
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "meadow_backpack_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_bokeh_bg",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_board",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 72.0,
+      "width": 1068.0,
+      "height": 606.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_plaque",
+      "kind": "panel",
+      "x": 446.0,
+      "y": 18.0,
+      "width": 388.0,
+      "height": 98.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_plaque_ic",
+      "kind": "panel",
+      "x": 494.0,
+      "y": 34.0,
+      "width": 48.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_close",
+      "kind": "panel",
+      "x": 1134.0,
+      "y": 44.0,
+      "width": 58.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_ribbon",
+      "kind": "panel",
+      "x": 1134.0,
+      "y": 118.0,
+      "width": 82.0,
+      "height": 158.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_all",
+      "kind": "panel",
+      "x": 150.0,
+      "y": 125.0,
+      "width": 104.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_food",
+      "kind": "panel",
+      "x": 264.0,
+      "y": 125.0,
+      "width": 104.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_food_lbl",
+      "kind": "label",
+      "x": 264.0,
+      "y": 134.0,
+      "width": 104.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_mat",
+      "kind": "panel",
+      "x": 378.0,
+      "y": 125.0,
+      "width": 104.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_mat_lbl",
+      "kind": "label",
+      "x": 378.0,
+      "y": 134.0,
+      "width": 104.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_gift",
+      "kind": "panel",
+      "x": 492.0,
+      "y": 125.0,
+      "width": 104.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_gift_lbl",
+      "kind": "label",
+      "x": 492.0,
+      "y": 134.0,
+      "width": 104.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_gift_dot",
+      "kind": "panel",
+      "x": 578.0,
+      "y": 119.0,
+      "width": 18.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_wear",
+      "kind": "panel",
+      "x": 606.0,
+      "y": 125.0,
+      "width": 104.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_t_wear_lbl",
+      "kind": "label",
+      "x": 606.0,
+      "y": 134.0,
+      "width": 104.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_coin_pill",
+      "kind": "panel",
+      "x": 936.0,
+      "y": 124.0,
+      "width": 168.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_coin_ic",
+      "kind": "panel",
+      "x": 928.0,
+      "y": 125.0,
+      "width": 40.0,
+      "height": 40.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_coin_val",
+      "kind": "label",
+      "x": 974.0,
+      "y": 133.0,
+      "width": 92.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_cap_txt",
+      "kind": "label",
+      "x": 756.0,
+      "y": 134.0,
+      "width": 164.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_grid_tray",
+      "kind": "panel",
+      "x": 150.0,
+      "y": 182.0,
+      "width": 572.0,
+      "height": 408.0,
+      "interactive": false
+    },
+    {
+      "id": "g01_slot",
+      "kind": "panel",
+      "x": 170.0,
+      "y": 198.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g01_ic",
+      "kind": "panel",
+      "x": 198.0,
+      "y": 208.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g01_qp",
+      "kind": "panel",
+      "x": 244.0,
+      "y": 258.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g01_qv",
+      "kind": "label",
+      "x": 244.0,
+      "y": 260.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g01_nm",
+      "kind": "label",
+      "x": 174.0,
+      "y": 286.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g02_slot",
+      "kind": "panel",
+      "x": 306.0,
+      "y": 198.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g02_ic",
+      "kind": "panel",
+      "x": 334.0,
+      "y": 208.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g02_qp",
+      "kind": "panel",
+      "x": 380.0,
+      "y": 258.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g02_qv",
+      "kind": "label",
+      "x": 380.0,
+      "y": 260.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g02_nm",
+      "kind": "label",
+      "x": 310.0,
+      "y": 286.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g03_slot",
+      "kind": "panel",
+      "x": 442.0,
+      "y": 198.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g03_ic",
+      "kind": "panel",
+      "x": 470.0,
+      "y": 208.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g03_qp",
+      "kind": "panel",
+      "x": 516.0,
+      "y": 258.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g03_qv",
+      "kind": "label",
+      "x": 516.0,
+      "y": 260.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g03_nm",
+      "kind": "label",
+      "x": 446.0,
+      "y": 286.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g04_slot",
+      "kind": "panel",
+      "x": 578.0,
+      "y": 198.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g04_ic",
+      "kind": "panel",
+      "x": 606.0,
+      "y": 208.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g04_qp",
+      "kind": "panel",
+      "x": 652.0,
+      "y": 258.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g04_qv",
+      "kind": "label",
+      "x": 652.0,
+      "y": 260.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g04_nm",
+      "kind": "label",
+      "x": 582.0,
+      "y": 286.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g05_slot",
+      "kind": "panel",
+      "x": 170.0,
+      "y": 328.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g05_ic",
+      "kind": "panel",
+      "x": 198.0,
+      "y": 338.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g05_qp",
+      "kind": "panel",
+      "x": 244.0,
+      "y": 388.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g05_qv",
+      "kind": "label",
+      "x": 244.0,
+      "y": 390.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g05_nm",
+      "kind": "label",
+      "x": 174.0,
+      "y": 416.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g06_slot",
+      "kind": "panel",
+      "x": 306.0,
+      "y": 328.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g06_ic",
+      "kind": "panel",
+      "x": 334.0,
+      "y": 338.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g06_qp",
+      "kind": "panel",
+      "x": 380.0,
+      "y": 388.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g06_qv",
+      "kind": "label",
+      "x": 380.0,
+      "y": 390.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g06_nm",
+      "kind": "label",
+      "x": 310.0,
+      "y": 416.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g07_slot",
+      "kind": "panel",
+      "x": 442.0,
+      "y": 328.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g07_ic",
+      "kind": "panel",
+      "x": 470.0,
+      "y": 338.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g07_qp",
+      "kind": "panel",
+      "x": 516.0,
+      "y": 388.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g07_qv",
+      "kind": "label",
+      "x": 516.0,
+      "y": 390.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g07_nm",
+      "kind": "label",
+      "x": 446.0,
+      "y": 416.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g08_slot",
+      "kind": "panel",
+      "x": 578.0,
+      "y": 328.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g08_ic",
+      "kind": "panel",
+      "x": 606.0,
+      "y": 338.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g08_qp",
+      "kind": "panel",
+      "x": 652.0,
+      "y": 388.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g08_qv",
+      "kind": "label",
+      "x": 652.0,
+      "y": 390.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g08_nm",
+      "kind": "label",
+      "x": 582.0,
+      "y": 416.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g09_slot",
+      "kind": "panel",
+      "x": 170.0,
+      "y": 458.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g09_ic",
+      "kind": "panel",
+      "x": 198.0,
+      "y": 468.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g09_qp",
+      "kind": "panel",
+      "x": 244.0,
+      "y": 518.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g09_qv",
+      "kind": "label",
+      "x": 244.0,
+      "y": 520.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g09_nm",
+      "kind": "label",
+      "x": 174.0,
+      "y": 546.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g10_slot",
+      "kind": "panel",
+      "x": 306.0,
+      "y": 458.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g10_ic",
+      "kind": "panel",
+      "x": 334.0,
+      "y": 468.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g10_qp",
+      "kind": "panel",
+      "x": 380.0,
+      "y": 518.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g10_qv",
+      "kind": "label",
+      "x": 380.0,
+      "y": 520.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g10_nm",
+      "kind": "label",
+      "x": 310.0,
+      "y": 546.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g11_slot",
+      "kind": "panel",
+      "x": 442.0,
+      "y": 458.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g11_ic",
+      "kind": "panel",
+      "x": 470.0,
+      "y": 468.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g11_qp",
+      "kind": "panel",
+      "x": 516.0,
+      "y": 518.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g11_qv",
+      "kind": "label",
+      "x": 516.0,
+      "y": 520.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g11_nm",
+      "kind": "label",
+      "x": 446.0,
+      "y": 546.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "g12_slot",
+      "kind": "panel",
+      "x": 578.0,
+      "y": 458.0,
+      "width": 124.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "g12_ic",
+      "kind": "panel",
+      "x": 606.0,
+      "y": 468.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "g12_qp",
+      "kind": "panel",
+      "x": 652.0,
+      "y": 518.0,
+      "width": 42.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "g12_qv",
+      "kind": "label",
+      "x": 652.0,
+      "y": 520.0,
+      "width": 42.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "g12_nm",
+      "kind": "label",
+      "x": 582.0,
+      "y": 546.0,
+      "width": 116.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_detail_card",
+      "kind": "panel",
+      "x": 744.0,
+      "y": 182.0,
+      "width": 366.0,
+      "height": 408.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_detail_tape",
+      "kind": "panel",
+      "x": 883.0,
+      "y": 170.0,
+      "width": 88.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_pedestal",
+      "kind": "panel",
+      "x": 861.0,
+      "y": 200.0,
+      "width": 132.0,
+      "height": 132.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_detail_ic",
+      "kind": "panel",
+      "x": 881.0,
+      "y": 218.0,
+      "width": 92.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_detail_name",
+      "kind": "label",
+      "x": 764.0,
+      "y": 340.0,
+      "width": 326.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_rarity_pill",
+      "kind": "panel",
+      "x": 844.0,
+      "y": 372.0,
+      "width": 166.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_rarity_txt",
+      "kind": "label",
+      "x": 844.0,
+      "y": 376.0,
+      "width": 166.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_desc_l1",
+      "kind": "label",
+      "x": 766.0,
+      "y": 412.0,
+      "width": 322.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_desc_l2",
+      "kind": "label",
+      "x": 766.0,
+      "y": 436.0,
+      "width": 322.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stat1_bg",
+      "kind": "panel",
+      "x": 772.0,
+      "y": 470.0,
+      "width": 148.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stat1_txt",
+      "kind": "label",
+      "x": 772.0,
+      "y": 475.0,
+      "width": 148.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stat2_bg",
+      "kind": "panel",
+      "x": 934.0,
+      "y": 470.0,
+      "width": 148.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stat2_txt",
+      "kind": "label",
+      "x": 934.0,
+      "y": 475.0,
+      "width": 148.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_gift",
+      "kind": "panel",
+      "x": 768.0,
+      "y": 522.0,
+      "width": 118.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_gift_t",
+      "kind": "label",
+      "x": 768.0,
+      "y": 532.0,
+      "width": 118.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_use",
+      "kind": "panel",
+      "x": 898.0,
+      "y": 518.0,
+      "width": 188.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sort",
+      "kind": "panel",
+      "x": 150.0,
+      "y": 604.0,
+      "width": 144.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sort_t",
+      "kind": "label",
+      "x": 150.0,
+      "y": 613.0,
+      "width": 144.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sell",
+      "kind": "panel",
+      "x": 308.0,
+      "y": 604.0,
+      "width": 134.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sell_t",
+      "kind": "label",
+      "x": 308.0,
+      "y": 613.0,
+      "width": 134.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_bar_lbl",
+      "kind": "label",
+      "x": 684.0,
+      "y": 616.0,
+      "width": 108.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_bar_prog",
+      "kind": "panel",
+      "x": 802.0,
+      "y": 614.0,
+      "width": 240.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_bar_val",
+      "kind": "label",
+      "x": 1050.0,
+      "y": 616.0,
+      "width": 60.0,
+      "height": 22.0,
+      "interactive": false
+    }
+  ]
+}

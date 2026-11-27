@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228.00 46.00" width="228.00" height="46.00">
+  <defs>
+    <linearGradient id="cgd-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE06B"/>
+      <stop offset="46%" stop-color="#F7BC36"/>
+      <stop offset="100%" stop-color="#DF9219"/>
+    </linearGradient>
+    <linearGradient id="cgd-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B86B0E"/>
+      <stop offset="100%" stop-color="#8C4B08"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="220.00" height="36.00" rx="18" fill="#4A2108" opacity="0.28"/>
+  <rect x="2" y="7" width="224.00" height="37.00" rx="18" fill="url(#cgd-lip)"/>
+  <rect x="2" y="2" width="224.00" height="36.00" rx="18" fill="url(#cgd-face)"/>
+  <rect x="12" y="4.5" width="204.00" height="5" rx="2.5" fill="#FFF7C8" opacity="0.86"/>
+  <ellipse cx="114.00" cy="16.56" rx="82.08" ry="9.20" fill="#FFF0A0" opacity="0.34"/>
+  <text x="114.0" y="21.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="18.5" font-weight="700" letter-spacing="1.8" fill="#4A1E0C">前往木工台</text>
+</svg>

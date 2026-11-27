@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="qa-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="62%" stop-color="#FFF8D8"/>
+      <stop offset="100%" stop-color="#FFEFB8"/>
+    </linearGradient>
+    <linearGradient id="qa-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48C8FF"/>
+      <stop offset="100%" stop-color="#FF84B0"/>
+    </linearGradient>
+    <clipPath id="qa-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="17"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="6" width="{{w-8}}" height="{{h-6}}" rx="18" fill="#B57A2A" opacity="0.16"/>
+  <g clip-path="url(#qa-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" fill="#E8AE3E"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-9}}" rx="15.5" fill="url(#qa-bg)"/>
+    <rect x="5" y="5" width="{{w-10}}" height="{{h-15}}" rx="13.5" fill="none" stroke="#FFE996" stroke-width="1.8" opacity="0.92"/>
+    <rect x="9.5" y="14" width="5.5" height="{{h-34}}" rx="3" fill="url(#qa-bar)"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="17" fill="none" stroke="#CF8014" stroke-width="2.6"/>
+</svg>

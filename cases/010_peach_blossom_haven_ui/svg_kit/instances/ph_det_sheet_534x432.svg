@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534.00 432.00" width="534.00" height="432.00">
+  <defs>
+    <linearGradient id="ds-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FAF0E2"/>
+    </linearGradient>
+    <clipPath id="ds-clip">
+      <rect x="2" y="2" width="530.00" height="427.00" rx="22"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="7" width="526.00" height="425.00" rx="22" fill="#7A4F2E" opacity="0.12"/>
+  <g clip-path="url(#ds-clip)">
+    <rect x="2" y="2" width="530.00" height="427.00" fill="#DFC3A2"/>
+    <rect x="2" y="2" width="530.00" height="423.50" rx="20.5" fill="url(#ds-bg)"/>
+    <path d="M 26,5 L 508.00,5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/>
+    <ellipse cx="490.00" cy="380.00" rx="15" ry="8" fill="#FFA4C4" opacity="0.16" transform="rotate(-26 490.00 380.00)"/>
+    <ellipse cx="462.00" cy="398.00" rx="10" ry="5.5" fill="#7AD8FF" opacity="0.14" transform="rotate(20 462.00 398.00)"/>
+  </g>
+  <rect x="2" y="2" width="530.00" height="427.00" rx="22" fill="none" stroke="#845330" stroke-width="2.2"/>
+</svg>

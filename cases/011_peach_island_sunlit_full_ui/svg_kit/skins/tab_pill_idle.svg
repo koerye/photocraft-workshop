@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cream-tab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEFA"/>
+      <stop offset="68%" stop-color="#FCF0DA"/>
+      <stop offset="100%" stop-color="#EED8B4"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="6" width="{{w-6}}" height="{{h-8}}" rx="{{h*0.44}}" fill="#C29968" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="3" y="2.5" width="{{w-6}}" height="{{h-9}}" rx="{{h*0.42}}" fill="url(#cream-tab)" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="14" y="6" width="{{w-28}}" height="6" rx="3" fill="#FFFFFF" opacity="0.82"/>
+</svg>

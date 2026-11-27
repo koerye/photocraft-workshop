@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="ti-bed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FDF6EC"/>
+      <stop offset="100%" stop-color="#F2E2CE"/>
+    </linearGradient>
+    <clipPath id="ti-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="16.5"/>
+    </clipPath>
+  </defs>
+  <rect x="3" y="5" width="{{w-6}}" height="{{h-5}}" rx="16.5" fill="#5C3018" opacity="0.10"/>
+  <g clip-path="url(#ti-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" fill="#D8B692"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-8}}" rx="15" fill="url(#ti-bed)"/>
+    <path d="M 16,5 L {{w-16}},5" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" opacity="0.95"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="16.5" fill="none" stroke="#784828" stroke-width="2.1"/>
+</svg>

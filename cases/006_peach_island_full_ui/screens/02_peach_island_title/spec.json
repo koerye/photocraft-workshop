@@ -1,0 +1,206 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#3A5F6E",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "title_stage",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 64.0,
+        "right": 720.0,
+        "bottom": 64.0,
+        "left": 76.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "title_main_card",
+        "title": "桃花岛 · PEACH BLOSSOM ISLE",
+        "panel_style": "elevated",
+        "close_button": false,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 26.0,
+            "right": 28.0,
+            "bottom": 24.0,
+            "left": 28.0
+          },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "label",
+            "id": "title_sub",
+            "text": "与小桃共度暖阳微风的治愈海岛慢生活",
+            "role": "caption",
+            "align": "center",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 24.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "btn_continue",
+            "label": "继续海岛生活",
+            "variant": "primary",
+            "state": "normal",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 58.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "btn_new",
+            "label": "开启全新海岛",
+            "variant": "secondary",
+            "state": "normal",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 54.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "btn_settings",
+            "label": "声画与系统设置",
+            "variant": "secondary",
+            "state": "normal",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 54.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "btn_quit",
+            "label": "离开海岛",
+            "variant": "ghost",
+            "state": "normal",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 48.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "label",
+            "id": "title_ver",
+            "text": "───  v7.0 PhotoCraft Edition  ───",
+            "role": "caption",
+            "align": "center",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 22.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          }
+        ],
+        "skin": {
+          "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/cream_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

@@ -6,11 +6,11 @@
 
 ---
 
-## 0. 核心架构与 6 条不可违背铁律
+## 0. 核心架构与 7 条不可违背铁律
 
 **PhotoCraft Workshop** 是 Agent-Native 三工作区创作工作室，同一个桌面进程 `photocraft.exe` 内置三个全窗口工作区（`photo` 图像与无缝 | `material` 材质节点 | `ui` 游戏 UI），并通过 **双通路** 供 Agent 驱动：
 - **在线实时通路**：`photocraft` **MCP Server（39 工具）** ⇄ 本地回环 `127.0.0.1:27878` ⇄ 桌面 `photocraft.exe`（实时渲染、热载案例、双向内存桥接、窗口截屏）。
-- **离线高速通路**：`craft-studio.exe`（Rust 四大独立引擎批量编译/压测/导出）+ `photocraft-cli.exe`（无头 PS 引擎与真分层 `.psd` 装配）+ `design_engine`（Python 自适应多方案设计引擎）。
+- **离线高速通路**：`craft-studio.exe`（Rust 四大独立引擎批量编译/压测/导出）+ `photocraft-cli.exe`（无头 PS 引擎与真分层 `.psd` 装配）；另保留 `design_engine`（v3 Python 多方案原型引擎，现为归档/维护模式，生产 v4/v5 流程直调 `craft-studio.exe` + `photocraft-cli.exe`）。
 
 ### 铁律（Agent 必须始终遵守）
 1. **零重编译原则（Zero-Recompile Policy）**：任何新增的游戏 UI 主题、界面、材质图或无缝贴图均为**纯数据 JSON/SVG/PNG**，直接通过 `cases/` 热扫或 MCP 实时注入；**严禁**为新创作内容向 Rust 源码硬编码预设或重编 `photocraft.exe`。
@@ -182,23 +182,23 @@ craft-studio.exe ui nine-slice --style style.json --width 180 --height 140 --out
 craft-studio.exe ui benchmark5 --style style.json --out-dir out_bench5
 ```
 
-#### 参数化 CraftSVG (`craft-studio svg`)
+#### 参数化 CraftSVG (`craft-studio svg` — `resvg 0.48` + `192 MiB` LRU 栅格缓存)
 ```powershell
 # Safe Subset 安全校验（无 script/foreignObject/外部 URL，检查 viewBox 与顶层 <g id>）
 craft-studio.exe svg validate --in skin.svg
 
-# 通过唯一真源 resvg 0.48 + 系统 fontdb 渲染直通 Alpha RGBA PNG
+# 通过唯一真源 resvg 0.48 + 系统 fontdb（192 MiB LRU 缓存）渲染直通 Alpha RGBA PNG
 craft-studio.exe svg render --in scene.svg --out preview.png
 
 # 按顶层 <g id="..."> 自动拆层 -> 合成图 + 各层 PNG + 裁切部件 SVG + ui_bounds.json + PSD 配方
 craft-studio.exe svg split --in master.svg --out-dir out_split
 ```
 
-#### 程序化 PBR 材质 (`craft-studio material` — `craft-matgraph` v2 共 36 节点，含 4 大雕刻/风沙原语)
+#### 程序化 PBR 材质 (`craft-studio material` — `craft-matgraph` v2 共 37 个 `NodeOp` 变体：36 个目录算子 + `LiveImage`，含 4 大雕刻/风沙原语)
 > v2 新增无损整数砖拓扑总线 `Value::Layout(Arc<TileLayoutBuf>)` 及 4 个风格化雕刻原语：`tile_contact_layout`（共享边紧缝 + 独立不对称退让）、`planar_chisel_bevel`（ZBrush `TrimDynamic` 级非对称切平面与三平面楔）、`edge_seeded_fracture`（边缘 V 口起裂 1–2 段折线 + 独立下沉倾角碎角）、`wind_drift_blend`（周期双缓冲顺风遮挡积沙传播）。
 ```powershell
 craft-studio.exe material presets
-craft-studio.exe material preset --preset cobblestone --out graph.json
+craft-studio.exe material preset stylized_cobblestone --out graph.json
 
 # 求值导出 6 通道 PBR + 引擎通道打包（none|unity|unreal|godot|all）+ 3D GGX 预览表
 craft-studio.exe material eval graph.json --out-dir out_pbr --resolution 1024 --pack all `
@@ -252,7 +252,8 @@ photocraft-cli.exe run layers/01_drop_shadow.png `
   --out output_7layers.psd
 ```
 
-### 4.3 `design_engine`（Python 7 阶段自适应多方案 UI 引擎）
+### 4.3 `design_engine`（v3 Python 研究/多方案原型引擎 · 归档维护模式）
+> 生产 v4/v5 流程请直接调用 `craft-studio.exe` 与 `photocraft-cli.exe`；`design_engine/` 现处于维护模式（详见 `design_engine/README.md`）。
 ```powershell
 python -m design_engine run --brief request.json --out-dir out_run `
   --craft-studio "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe"
@@ -342,7 +343,7 @@ python -m design_engine run --brief request.json --out-dir out_run `
 1. **参考 StyleDNA 解构**：先锁定 5 个维度——描边语法（粗墨线 vs 无黑描边阶梯立体色块）、主光方向与 3D 厚边厚度、材质基底（木纹/破口羊皮纸/砂岩）、高饱和点缀色 triad、文字立体阴影与 WCAG 对比度。
 2. **构建参数化 CraftSVG 皮肤库**：在 `cases/NNN_<slug>/svg_kit/skins/` 编写各控件模板（面板、标题牌、主次 CTA、滑块、开关、格位、标签页等），跑 `craft-studio svg validate` 确保 `100% PASS`。
 3. **批量生成同源手绘素材 + W3C 去白边三底 QA**：按功能组（饰件/图标/场景底图）生成纯白 `#FFFFFF` 底精灵图；外边界漫水填充（保护内部纯白高光与牙齿/珍珠，同时穿透封闭镂空孔洞如奖杯把手）+ W3C 去白边 + EDT 拉实心色；生成 `qa_*_3backdrops.png`（白/深黑/界面底色）并目检零白边。
-4. **编写 `StyleDNA` 与各屏 `UISpec` 并原生编译**：运行 `craft-studio ui compile`、`ui lint`、`ui nine-slice`、`ui stress`；硬门禁必须满足 `Lint >= 90`（推荐 `100/100`）、`overlaps == 0`、`WCAG PASS`、`9-Slice 0px`。
+4. **编写 `StyleDNA` 与各屏 `UISpec` 并原生编译**：运行 `craft-studio ui compile`、`ui lint`、`ui nine-slice`、`ui stress`；硬门禁必须满足 `overall_score >= 95`（旗舰屏 `100/100`）、`overlaps == 0`、`wcag_all_passed == true`、`9-Slice 0px`。
 5. **全分辨率目检 + 1 轮精修**：用 `read_file` 逐屏检查 1:1 渲染图（重点查冠饰裁切、进度条厚度、文字居中、角标遮挡、数字字重），一次性修完重编。
 6. **装配真 7 层 `.psd` + 归档 `cases/` + 实时 MCP 上屏**：用 `photocraft-cli run` 装配 `.psd`，写入 `case_meta.json` 并追加登记到 `cases/index.json` 与 `cases/README.md`，最后调 `studio_case_open` + `ui_screenshot` 实机目检。
 
@@ -370,7 +371,7 @@ python -m design_engine run --brief request.json --out-dir out_run `
 |---|---|
 | **游戏 UI** | `craft-studio ui lint`：`overall_score >= 95`（旗舰屏 **`100`**）、`sibling_overlaps == 0`、`wcag_all_passed == true`（`>= 4.5:1`）、`nine_slice max_corner_channel_diff == 0`；零白框套花边、零调试文本泄露、弹窗暗幕防 HUD 穿帮；三底图 QA 零白边；与参考图 1:1 目检迭代 ≥1 轮 + 真 7 层 `.psd` + Godot/Unity 切图包 + 实机 MCP 截屏 |
 | **PBR 材质** | `seam_score == 0.0` (`seamless`)；6 通道齐全 + Unity `mask_map.png` + UE/Godot `orm.png`；3D GGX 预览表目检通过；多层通道 `.psd` |
-| **Rust / Python 工程变更** | `craft-studio`：`cargo clippy --workspace --all-targets -- -D warnings` 0 警告 + `cargo test --workspace` 全绿；`photocraft`：`cargo xtask layers` + `cargo xtask panel-commands` + `cargo xtask i18n-report`（100%）+ 对应 `--lib` 单测全绿；`design_engine`：`python -m unittest discover -s design_engine` 全绿 |
+| **Rust / Python 工程变更** | `craft-studio`：`cargo clippy --workspace --all-targets -- -D warnings` 0 警告 + `cargo test --workspace` 全绿；`photocraft`：`cargo xtask layers` + `cargo xtask panel-commands` + `cargo xtask i18n-report`（100%）+ 对应 `--lib` 单测全绿；`design_engine`：`python -m unittest discover -s design_engine -v` 全绿；案例库：`python tools/validate_cases.py` 0 错误 |
 
 **`cases/NNN_<slug>/` 标准归档结构**：
 ```text
@@ -402,5 +403,5 @@ cases/NNN_<slug>/
 | `AnchorOverlay` 根节点下 `ui lint` 报 `WCAG_FAIL (1.23:1)`，但画面实际很清晰 | `backdrop_color` 设为深色暗晕背景，Linter 将深色羊皮纸正文直接与 `backdrop_color` 算对比度 | 将 `backdrop_color` 设为正文所在面板底色（如 `#FFD3A4`），深色暗晕仍由底层全画幅视口图渲染 |
 | `Row` 设 `gap: 0.0` 时 `ui lint` 报 `0.01px` 浮点重叠警告 | 紧贴边界浮点误差触发 sibling overlap 检查 | 至少留 `gap: 1.0`–`2.0` |
 | `StyleDNA` 加载报 `unknown variant` | 用了错误枚举名（如 `chiseled` / `center` / `top_center_outset`） | 严格使用第 5.3 节实测枚举值（`chisel` / `center_fill` / `top_straddle`） |
-| `design_engine` 单测跨目录/跨机器失败 | 旧测试含硬编码绝对路径或旧皮肤数量断言 | 使用 `Path(__file__).resolve().parent.parent` 相对路径定位 `cases/` 与 `design_engine/fixtures/` |
+| `design_engine` 单测跨目录/跨机器失败或 `cases/` 元数据漂移 | 旧测试含硬编码绝对路径或旧皮肤数量断言，或 `cases/index.json` 与磁盘不同步 | 测试统一用 `REPO_ROOT = Path(__file__).resolve().parent.parent` 定位 `cases/` 与 `benchmarks/`，并用 `python tools/validate_cases.py` 做只读一致性校验 |
 | PowerShell 报错 `gh: command not found` 或 `&&` 语法错 | 新终端未刷新 PATH / Windows PowerShell 5.1 不支持 `&&` | 刷新 `$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")`；用 `;` 分隔命令 |

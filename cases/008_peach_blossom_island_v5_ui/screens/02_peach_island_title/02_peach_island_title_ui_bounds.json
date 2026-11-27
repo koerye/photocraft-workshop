@@ -1,0 +1,114 @@
+{
+  "canvas_width": 600,
+  "canvas_height": 660,
+  "nine_slice": {
+    "source_size": [
+      600,
+      660
+    ],
+    "border": {
+      "left": 35,
+      "right": 35,
+      "top": 35,
+      "bottom": 39
+    },
+    "unity_border": [
+      35,
+      39,
+      35,
+      35
+    ],
+    "godot_patch_margin": {
+      "left": 35,
+      "top": 35,
+      "right": 35,
+      "bottom": 39
+    },
+    "unreal_slate_margin": [
+      35,
+      35,
+      35,
+      39
+    ],
+    "unreal_slate_margin_uv": [
+      0.058333334,
+      0.053030305,
+      0.058333334,
+      0.05909091
+    ]
+  },
+  "components": [
+    {
+      "id": "t8_outer",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 600.0,
+      "height": 660.0,
+      "interactive": false
+    },
+    {
+      "id": "t8_card",
+      "kind": "panel",
+      "x": 60.0,
+      "y": 54.0,
+      "width": 480.0,
+      "height": 564.0,
+      "interactive": false
+    },
+    {
+      "id": "t8_logo",
+      "kind": "panel",
+      "x": 105.0,
+      "y": 148.0,
+      "width": 390.0,
+      "height": 155.0,
+      "interactive": false
+    },
+    {
+      "id": "t8_sub",
+      "kind": "label",
+      "x": 105.0,
+      "y": 315.0,
+      "width": 390.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "t8_b1",
+      "kind": "button",
+      "x": 105.0,
+      "y": 347.0,
+      "width": 390.0,
+      "height": 52.0,
+      "interactive": true
+    },
+    {
+      "id": "t8_b2",
+      "kind": "button",
+      "x": 105.0,
+      "y": 411.0,
+      "width": 390.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "t8_b3",
+      "kind": "button",
+      "x": 105.0,
+      "y": 471.0,
+      "width": 390.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "t8_b4",
+      "kind": "button",
+      "x": 105.0,
+      "y": 531.0,
+      "width": 390.0,
+      "height": 48.0,
+      "interactive": true
+    }
+  ]
+}

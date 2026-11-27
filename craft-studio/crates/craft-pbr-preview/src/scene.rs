@@ -4,9 +4,23 @@ use craft_matgraph::PbrMaterialSet;
 use craft_seamless::ImageF32;
 use rayon::prelude::*;
 
-use crate::{PreviewOptions, Result};
 use crate::math3d::{Vec3, smoothstep};
-use crate::pbr::{sample_material_parallax, shade_pbr_linear_rotated, tonemap_to_srgb};
+use crate::pbr::{
+    StudioLightRig, sample_material_parallax, shade_pbr_with_rig, tonemap_to_srgb,
+};
+use crate::{PreviewOptions, Result};
+
+/// Per-frame hoisted trigonometric & lighting constants for `render_pbr_sphere`.
+#[derive(Debug, Clone, Copy)]
+struct SphereFrame {
+    sp: f32,
+    cp: f32,
+    sy: f32,
+    cy: f32,
+    rig: StudioLightRig,
+    shadow_shift_x: f32,
+    shadow_shift_z: f32,
+}
 
 /// Render a supersampled (2×2 MSAA) 3D Cook-Torrance GGX Lit PBR Sphere on a calibrated studio
 /// backdrop with soft drop shadow, tangent-space normal mapping, and parallax micro-relief.
@@ -31,6 +45,24 @@ pub fn render_pbr_sphere(
     let sphere_center = Vec3::new(0.0, 0.02, 0.0);
     let sphere_r = 1.0f32;
     let floor_y = -0.99f32;
+
+    // Hoist per-frame orbit trig, rotated 3-point light rig, and cast floor shadow vector.
+    let (sp, cp) = opts.sphere_pitch_deg.clamp(-65.0, 65.0).to_radians().sin_cos();
+    let (sy, cy) = opts.sphere_yaw_deg.to_radians().sin_cos();
+    let rig = StudioLightRig::new(opts.light_azimuth_deg, opts.light_elevation_deg);
+    let key_dir = rig.key_dir();
+    let key_y = key_dir.y.max(0.10);
+    let shadow_shift_x = (-key_dir.x / key_y * (sphere_center.y - floor_y)).clamp(-4.0, 4.0);
+    let shadow_shift_z = (-key_dir.z / key_y * (sphere_center.y - floor_y)).clamp(-4.0, 4.0);
+    let frame = SphereFrame {
+        sp,
+        cp,
+        sy,
+        cy,
+        rig,
+        shadow_shift_x,
+        shadow_shift_z,
+    };
 
     let offsets: &[(f32, f32)] = if opts.msaa_2x2 {
         &[(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)]
@@ -62,6 +94,7 @@ pub fn render_pbr_sphere(
                     nx,
                     ny,
                     opts,
+                    &frame,
                 );
                 acc_lin = acc_lin + sample_hdr;
             }
@@ -84,6 +117,7 @@ fn trace_sphere_scene(
     ndc_x: f32,
     ndc_y: f32,
     opts: &PreviewOptions,
+    frame: &SphereFrame,
 ) -> Vec3 {
     // Ray-sphere intersection
     let oc = ro - center;
@@ -98,14 +132,18 @@ fn trace_sphere_scene(
             let n = (hit - center).normalize();
             let view_dir = (-rd).normalize();
 
-            // Spherical UV with interactive yaw/pitch orbit and 1:1 equatorial aspect ratio
-            let pitch = opts.sphere_pitch_deg.clamp(-65.0, 65.0).to_radians();
-            let yaw = opts.sphere_yaw_deg.to_radians();
-            let (sp, cp) = pitch.sin_cos();
-            let (sy, cy) = yaw.sin_cos();
-            // Rotate normal into sphere-local frame (undo pitch around X, then yaw around Y)
-            let n_p = Vec3::new(n.x, n.y * cp - n.z * sp, n.y * sp + n.z * cp);
-            let n_loc = Vec3::new(n_p.x * cy - n_p.z * sy, n_p.y, n_p.x * sy + n_p.z * cy).normalize();
+            // Spherical UV with hoisted yaw/pitch orbit and 1:1 equatorial aspect ratio
+            let n_p = Vec3::new(
+                n.x,
+                n.y * frame.cp - n.z * frame.sp,
+                n.y * frame.sp + n.z * frame.cp,
+            );
+            let n_loc = Vec3::new(
+                n_p.x * frame.cy - n_p.z * frame.sy,
+                n_p.y,
+                n_p.x * frame.sy + n_p.z * frame.cy,
+            )
+            .normalize();
 
             let phi = n_loc.x.atan2(n_loc.z);
             let theta = n_loc.y.clamp(-1.0, 1.0).acos();
@@ -120,8 +158,17 @@ fn trace_sphere_scene(
                 Vec3::new(1.0, 0.0, 0.0)
             };
             // Inverse rotate t_loc from local -> world (+yaw around Y, then +pitch around X)
-            let t_y = Vec3::new(t_loc.x * cy + t_loc.z * sy, t_loc.y, -t_loc.x * sy + t_loc.z * cy);
-            let tangent = Vec3::new(t_y.x, t_y.y * cp + t_y.z * sp, -t_y.y * sp + t_y.z * cp).normalize();
+            let t_y = Vec3::new(
+                t_loc.x * frame.cy + t_loc.z * frame.sy,
+                t_loc.y,
+                -t_loc.x * frame.sy + t_loc.z * frame.cy,
+            );
+            let tangent = Vec3::new(
+                t_y.x,
+                t_y.y * frame.cp + t_y.z * frame.sp,
+                -t_y.y * frame.sp + t_y.z * frame.cp,
+            )
+            .normalize();
             let bitangent = n.cross(tangent).normalize();
 
             let view_ts = Vec3::new(
@@ -136,15 +183,7 @@ fn trace_sphere_scene(
                 + n * sample.normal_ts.z)
                 .normalize();
 
-            return shade_pbr_linear_rotated(
-                &sample,
-                world_n,
-                n,
-                view_dir,
-                opts.exposure,
-                opts.light_azimuth_deg,
-                opts.light_elevation_deg,
-            );
+            return shade_pbr_with_rig(&sample, world_n, n, view_dir, opts.exposure, &frame.rig);
         }
     }
 
@@ -154,7 +193,7 @@ fn trace_sphere_scene(
     let bg_edge = Vec3::new(0.016, 0.018, 0.023);
     let mut bg = bg_edge.lerp(bg_center, (-r2 * 1.15).exp());
 
-    // Soft studio pedestal floor plane with analytical spherical occlusion + directional key shadow
+    // Soft studio pedestal floor plane with analytical spherical occlusion + rotated key-light shadow
     if rd.y < -1e-4 {
         let tf = (floor_y - ro.y) / rd.y;
         if tf > 0.0 && tf < 18.0 {
@@ -167,12 +206,9 @@ fn trace_sphere_scene(
             let dist_contact = (dx * dx + dz * dz).sqrt();
             let contact_ao = smoothstep(0.15, 1.15, dist_contact);
 
-            // Soft directional shadow cast by the warm key light
-            let key_dir = Vec3::new(-0.58, 0.66, 0.48).normalize();
-            let shift_x = -key_dir.x / key_dir.y * (center.y - floor_y);
-            let shift_z = -key_dir.z / key_dir.y * (center.y - floor_y);
-            let sx = fp.x - (center.x + shift_x);
-            let sz = fp.z - (center.z + shift_z);
+            // Soft directional shadow cast by the rotated key light
+            let sx = fp.x - (center.x + frame.shadow_shift_x);
+            let sz = fp.z - (center.z + frame.shadow_shift_z);
             let dist_key = (sx * sx + sz * sz).sqrt();
             let key_shadow = smoothstep(0.55, 1.45, dist_key);
 
@@ -215,6 +251,7 @@ pub fn render_pbr_tiled_plane(
 
     // Scale world units so `[0..tiling_plane]` spans nicely across the vertical panel height
     let uv_scale = opts.tiling_plane / 2.25;
+    let rig = StudioLightRig::new(opts.light_azimuth_deg, opts.light_elevation_deg);
 
     let offsets: &[(f32, f32)] = if opts.msaa_2x2 {
         &[(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)]
@@ -265,14 +302,13 @@ pub fn render_pbr_tiled_plane(
                     // Subtle soft studio spotlight falloff only at extreme far edges
                     let dist = (hit.x * hit.x + hit.z * hit.z).sqrt();
                     let vignette = 1.0 - 0.14 * smoothstep(1.8, 3.8, dist);
-                    shade_pbr_linear_rotated(
+                    shade_pbr_with_rig(
                         &sample,
                         world_n,
                         geom_n,
                         view_dir,
                         opts.exposure * vignette,
-                        opts.light_azimuth_deg,
-                        opts.light_elevation_deg,
+                        &rig,
                     )
                 } else {
                     Vec3::new(0.02, 0.022, 0.028) * opts.exposure

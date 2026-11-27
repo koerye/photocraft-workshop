@@ -881,8 +881,8 @@ def run_craft_svg_render(
     craft_studio_bin: Optional[str | Path] = None,
     timeout_s: int = 60,
 ) -> Dict[str, Any]:
-    """Invoke `craft-studio.exe svg render` to rasterize an SVG to PNG via Rust resvg."""
-    args = ["render", str(svg_path), "--out", str(out_png_path)]
+    """Invoke `craft-studio.exe svg render --in <svg> --out <png>` via Rust resvg."""
+    args = ["render", "--in", str(svg_path), "--out", str(out_png_path)]
     if width is not None:
         args.extend(["--width", str(int(width))])
     if height is not None:
@@ -897,14 +897,11 @@ def run_craft_svg_render(
 def run_craft_svg_validate(
     svg_path: str | Path,
     *,
-    max_bytes: Optional[int] = None,
     craft_studio_bin: Optional[str | Path] = None,
     timeout_s: int = 30,
 ) -> Dict[str, Any]:
-    """Invoke `craft-studio.exe svg validate` to run the Rust SVG Safe Subset check."""
-    args = ["validate", str(svg_path)]
-    if max_bytes is not None:
-        args.extend(["--max-bytes", str(int(max_bytes))])
+    """Invoke `craft-studio.exe svg validate --in <svg>` to run the Rust SVG Safe Subset check."""
+    args = ["validate", "--in", str(svg_path)]
     return _run_craft_svg_cli(args, craft_studio_bin=craft_studio_bin, timeout_s=timeout_s)
 
 
@@ -915,8 +912,8 @@ def run_craft_svg_split(
     craft_studio_bin: Optional[str | Path] = None,
     timeout_s: int = 60,
 ) -> Dict[str, Any]:
-    """Invoke `craft-studio.exe svg split` to split top-level `<g id=...>` layers into standalone SVGs."""
-    args = ["split", str(svg_path), "--out-dir", str(out_dir)]
+    """Invoke `craft-studio.exe svg split --in <svg> --out-dir <dir>` to split top-level `<g id=...>` layers."""
+    args = ["split", "--in", str(svg_path), "--out-dir", str(out_dir)]
     res = _run_craft_svg_cli(args, craft_studio_bin=craft_studio_bin, timeout_s=timeout_s)
     res["out_dir"] = str(out_dir)
     return res

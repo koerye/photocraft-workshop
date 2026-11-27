@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.00 82.00" width="82.00" height="82.00">
+  <defs>
+    <linearGradient id="islot-s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCE4"/>
+      <stop offset="55%" stop-color="#FFEBA0"/>
+      <stop offset="100%" stop-color="#FCD252"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="5.5" width="77.00" height="75.00" rx="15" fill="#C88212" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="2.5" y="2" width="77.00" height="74.00" rx="15" fill="url(#islot-s)" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="7" y="6.5" width="68.00" height="66.00" rx="11" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.90"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sl-f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8E84C"/>
+      <stop offset="100%" stop-color="#76BE22"/>
+    </linearGradient>
+    <clipPath id="sl-tr">
+      <rect x="10" y="{{h*0.5-7.5}}" width="{{w-20}}" height="15" rx="7.5"/>
+    </clipPath>
+    <clipPath id="sl-kn">
+      <circle cx="{{w*0.76}}" cy="{{h*0.5}}" r="13"/>
+    </clipPath>
+  </defs>
+  <!-- Recessed groove with soft top inner shadow -->
+  <g clip-path="url(#sl-tr)">
+    <rect x="10" y="{{h*0.5-7.5}}" width="{{w-20}}" height="15" rx="7.5" fill="#E3D9A8"/>
+    <rect x="10" y="{{h*0.5-8}}" width="{{w-20}}" height="6" fill="#8C7148" opacity="0.22"/>
+    <rect x="10" y="{{h*0.5-7.5}}" width="{{w*0.74}}" height="15" rx="7.5" fill="url(#sl-f)"/>
+  </g>
+  <rect x="10" y="{{h*0.5-7.5}}" width="{{w-20}}" height="15" rx="7.5" fill="none" stroke="#8C6B4B" stroke-width="2.0"/>
+  <!-- ONLY the plump thumb knob protrudes (single-contour 3.5px shade + soft shadow!) -->
+  <circle cx="{{w*0.76}}" cy="{{h*0.5+3}}" r="13" fill="#4E2A1A" opacity="0.20"/>
+  <g clip-path="url(#sl-kn)">
+    <circle cx="{{w*0.76}}" cy="{{h*0.5}}" r="13" fill="#D4C998"/>
+    <circle cx="{{w*0.76}}" cy="{{h*0.5-3.2}}" r="13" fill="#FFFDF4"/>
+    <circle cx="{{w*0.76}}" cy="{{h*0.5-1}}" r="5.0" fill="#7AC422"/>
+  </g>
+  <circle cx="{{w*0.76}}" cy="{{h*0.5}}" r="13" fill="none" stroke="#4E2A1A" stroke-width="2.6"/>
+</svg>

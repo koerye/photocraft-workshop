@@ -5,7 +5,10 @@ use rayon::prelude::*;
 
 use crate::buffer::{ColorBuf, GrayBuf, NodeOutput, TileLayoutBuf, Value};
 use crate::graph::{BevelCornerMode, MultiWarpMode, SlopeBlurMode};
-use crate::math::{hash_u64, hash2_f32, periodic_edt_2d_pixels, smoothstep, torus_delta, wrap_i32};
+use crate::math::{
+    hash_u64, hash2_f32, linear_to_srgb, periodic_edt_2d_pixels, smoothstep, srgb_to_linear,
+    torus_delta, wrap_i32,
+};
 
 /// Separable periodic Torus Gaussian blur on a `GrayBuf` (`radius_uv` in normalized `[0..1]`).
 pub fn blur_gray(src: &GrayBuf, radius_uv: f32) -> GrayBuf {
@@ -57,45 +60,184 @@ pub fn blur_gray(src: &GrayBuf, radius_uv: f32) -> GrayBuf {
 }
 
 /// Separable periodic Torus Gaussian blur on a `ColorBuf` (`radius_uv` in normalized `[0..1]`).
+///
+/// Blurs strictly in linear RGB (preserving physically accurate luminance/color energy) and uses
+/// a 3-pass periodic box-blur approximation with `f64` accumulators for large `sigma > 18.0`
+/// (matching `blur_gray` without capping at 24px).
 pub fn blur_color(src: &ColorBuf, radius_uv: f32) -> ColorBuf {
     let sigma = (radius_uv.max(0.0) * src.width as f32).min(src.width as f32 * 0.45);
     if sigma < 0.2 {
         return src.clone();
     }
 
-    let kernel = gaussian_kernel_1d(sigma.min(24.0));
-    let half = (kernel.len() / 2) as i32;
+    let lin_data: Vec<[f32; 4]> = src
+        .data
+        .par_iter()
+        .map(|p| {
+            [
+                srgb_to_linear(p[0]),
+                srgb_to_linear(p[1]),
+                srgb_to_linear(p[2]),
+                p[3],
+            ]
+        })
+        .collect();
+    let lin_buf = ColorBuf {
+        width: src.width,
+        height: src.height,
+        data: lin_data,
+    };
+
+    let blurred_lin = if sigma > 18.0 {
+        box_blur_color_3pass(&lin_buf, sigma)
+    } else {
+        let kernel = gaussian_kernel_1d(sigma);
+        let half = (kernel.len() / 2) as i32;
+        let w = src.width as usize;
+        let h = src.height as usize;
+
+        let mut temp = vec![[0.0f32; 4]; w * h];
+        temp.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+            let src_off = y * w;
+            for (x, dst) in row.iter_mut().enumerate() {
+                let mut sum = [0.0f32; 4];
+                for (ki, &weight) in kernel.iter().enumerate() {
+                    let sx = wrap_i32(x as i32 + ki as i32 - half, src.width) as usize;
+                    let p = lin_buf.data[src_off + sx];
+                    for c in 0..4 {
+                        sum[c] += p[c] * weight;
+                    }
+                }
+                *dst = sum;
+            }
+        });
+
+        let mut out = vec![[0.0f32; 4]; w * h];
+        out.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+            for (x, dst) in row.iter_mut().enumerate() {
+                let mut sum = [0.0f32; 4];
+                for (ki, &weight) in kernel.iter().enumerate() {
+                    let sy = wrap_i32(y as i32 + ki as i32 - half, src.height) as usize;
+                    let p = temp[sy * w + x];
+                    for c in 0..4 {
+                        sum[c] += p[c] * weight;
+                    }
+                }
+                *dst = sum;
+            }
+        });
+
+        ColorBuf {
+            width: src.width,
+            height: src.height,
+            data: out,
+        }
+    };
+
+    let srgb_data: Vec<[f32; 4]> = blurred_lin
+        .data
+        .par_iter()
+        .map(|p| {
+            [
+                linear_to_srgb(p[0]),
+                linear_to_srgb(p[1]),
+                linear_to_srgb(p[2]),
+                p[3].clamp(0.0, 1.0),
+            ]
+        })
+        .collect();
+
+    ColorBuf {
+        width: src.width,
+        height: src.height,
+        data: srgb_data,
+    }
+}
+
+fn box_blur_color_3pass(src: &ColorBuf, sigma: f32) -> ColorBuf {
+    let r = (((12.0 * sigma * sigma / 3.0 + 1.0).sqrt() - 1.0) * 0.5)
+        .round()
+        .max(1.0) as i32;
+    let mut cur = src.clone();
+    for _ in 0..3 {
+        cur = box_blur_color_1pass(&cur, r);
+    }
+    cur
+}
+
+fn box_blur_color_1pass(src: &ColorBuf, radius: i32) -> ColorBuf {
     let w = src.width as usize;
     let h = src.height as usize;
+    let rx = radius.min((src.width as i32 / 2).max(1));
+    let ry = radius.min((src.height as i32 / 2).max(1));
+    let inv_x = 1.0f64 / (2 * rx + 1) as f64;
+    let inv_y = 1.0f64 / (2 * ry + 1) as f64;
 
     let mut temp = vec![[0.0f32; 4]; w * h];
     temp.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
-        let src_off = y * w;
-        for (x, dst) in row.iter_mut().enumerate() {
-            let mut sum = [0.0f32; 4];
-            for (ki, &weight) in kernel.iter().enumerate() {
-                let sx = wrap_i32(x as i32 + ki as i32 - half, src.width) as usize;
-                let p = src.data[src_off + sx];
-                for c in 0..4 {
-                    sum[c] += p[c] * weight;
-                }
+        let off = y * w;
+        let mut acc = [0.0f64; 4];
+        for dx in -rx..=rx {
+            let p = src.data[off + wrap_i32(dx, src.width) as usize];
+            for c in 0..4 {
+                acc[c] += p[c] as f64;
             }
-            *dst = sum;
+        }
+        row[0] = [
+            (acc[0] * inv_x) as f32,
+            (acc[1] * inv_x) as f32,
+            (acc[2] * inv_x) as f32,
+            (acc[3] * inv_x) as f32,
+        ];
+        for (x, dst) in row.iter_mut().enumerate().skip(1) {
+            let add_p = src.data[off + wrap_i32(x as i32 + rx, src.width) as usize];
+            let sub_p = src.data[off + wrap_i32(x as i32 - rx - 1, src.width) as usize];
+            for c in 0..4 {
+                acc[c] += add_p[c] as f64 - sub_p[c] as f64;
+            }
+            *dst = [
+                (acc[0] * inv_x) as f32,
+                (acc[1] * inv_x) as f32,
+                (acc[2] * inv_x) as f32,
+                (acc[3] * inv_x) as f32,
+            ];
+        }
+    });
+
+    let mut cols = vec![[0.0f32; 4]; w * h];
+    cols.par_chunks_mut(h).enumerate().for_each(|(x, col)| {
+        let mut acc = [0.0f64; 4];
+        for dy in -ry..=ry {
+            let p = temp[wrap_i32(dy, src.height) as usize * w + x];
+            for c in 0..4 {
+                acc[c] += p[c] as f64;
+            }
+        }
+        col[0] = [
+            (acc[0] * inv_y) as f32,
+            (acc[1] * inv_y) as f32,
+            (acc[2] * inv_y) as f32,
+            (acc[3] * inv_y) as f32,
+        ];
+        for (y, dst) in col.iter_mut().enumerate().skip(1) {
+            let add_p = temp[wrap_i32(y as i32 + ry, src.height) as usize * w + x];
+            let sub_p = temp[wrap_i32(y as i32 - ry - 1, src.height) as usize * w + x];
+            for c in 0..4 {
+                acc[c] += add_p[c] as f64 - sub_p[c] as f64;
+            }
+            *dst = [
+                (acc[0] * inv_y) as f32,
+                (acc[1] * inv_y) as f32,
+                (acc[2] * inv_y) as f32,
+                (acc[3] * inv_y) as f32,
+            ];
         }
     });
 
     let mut out = vec![[0.0f32; 4]; w * h];
     out.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
         for (x, dst) in row.iter_mut().enumerate() {
-            let mut sum = [0.0f32; 4];
-            for (ki, &weight) in kernel.iter().enumerate() {
-                let sy = wrap_i32(y as i32 + ki as i32 - half, src.height) as usize;
-                let p = temp[sy * w + x];
-                for c in 0..4 {
-                    sum[c] += p[c] * weight;
-                }
-            }
-            *dst = sum;
+            *dst = cols[x * h + y];
         }
     });
 
@@ -137,50 +279,48 @@ fn box_blur_gray_3pass(src: &GrayBuf, sigma: f32) -> GrayBuf {
 fn box_blur_gray_1pass(src: &GrayBuf, radius: i32) -> GrayBuf {
     let w = src.width as usize;
     let h = src.height as usize;
-    let r = radius.min((src.width as i32 / 2).max(1));
-    let inv = 1.0 / (2 * r + 1) as f32;
+    let rx = radius.min((src.width as i32 / 2).max(1));
+    let ry = radius.min((src.height as i32 / 2).max(1));
+    let inv_x = 1.0f64 / (2 * rx + 1) as f64;
+    let inv_y = 1.0f64 / (2 * ry + 1) as f64;
 
     let mut temp = vec![0.0f32; w * h];
     temp.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
         let off = y * w;
-        let mut acc = 0.0f32;
-        for dx in -r..=r {
-            acc += src.data[off + wrap_i32(dx, src.width) as usize];
+        let mut acc = 0.0f64;
+        for dx in -rx..=rx {
+            acc += src.data[off + wrap_i32(dx, src.width) as usize] as f64;
         }
-        row[0] = acc * inv;
+        row[0] = (acc * inv_x) as f32;
         for (x, dst) in row.iter_mut().enumerate().skip(1) {
-            let add_x = wrap_i32(x as i32 + r, src.width) as usize;
-            let sub_x = wrap_i32(x as i32 - r - 1, src.width) as usize;
-            acc += src.data[off + add_x] - src.data[off + sub_x];
-            *dst = acc * inv;
+            let add_x = wrap_i32(x as i32 + rx, src.width) as usize;
+            let sub_x = wrap_i32(x as i32 - rx - 1, src.width) as usize;
+            acc += src.data[off + add_x] as f64 - src.data[off + sub_x] as f64;
+            *dst = (acc * inv_x) as f32;
+        }
+    });
+
+    let mut cols = vec![0.0f32; w * h];
+    cols.par_chunks_mut(h).enumerate().for_each(|(x, col)| {
+        let mut acc = 0.0f64;
+        for dy in -ry..=ry {
+            acc += temp[wrap_i32(dy, src.height) as usize * w + x] as f64;
+        }
+        col[0] = (acc * inv_y) as f32;
+        for (y, dst) in col.iter_mut().enumerate().skip(1) {
+            let add_y = wrap_i32(y as i32 + ry, src.height) as usize;
+            let sub_y = wrap_i32(y as i32 - ry - 1, src.height) as usize;
+            acc += temp[add_y * w + x] as f64 - temp[sub_y * w + x] as f64;
+            *dst = (acc * inv_y) as f32;
         }
     });
 
     let mut out = vec![0.0f32; w * h];
-    let cols: Vec<Vec<f32>> = (0..w)
-        .into_par_iter()
-        .map(|x| {
-            let mut col = vec![0.0f32; h];
-            let mut acc = 0.0f32;
-            for dy in -r..=r {
-                acc += temp[wrap_i32(dy, src.height) as usize * w + x];
-            }
-            col[0] = acc * inv;
-            for (y, dst) in col.iter_mut().enumerate().skip(1) {
-                let add_y = wrap_i32(y as i32 + r, src.height) as usize;
-                let sub_y = wrap_i32(y as i32 - r - 1, src.height) as usize;
-                acc += temp[add_y * w + x] - temp[sub_y * w + x];
-                *dst = acc * inv;
-            }
-            col
-        })
-        .collect();
-
-    for (x, col) in cols.into_iter().enumerate() {
-        for (y, &v) in col.iter().enumerate() {
-            out[y * w + x] = v;
+    out.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+        for (x, dst) in row.iter_mut().enumerate() {
+            *dst = cols[x * h + y];
         }
-    }
+    });
 
     GrayBuf {
         width: src.width,
@@ -330,10 +470,14 @@ pub fn eval_slope_blur(
     let du = 1.0 / w as f32;
     let dv = 1.0 / h as f32;
 
-    // Precompute smooth gradient field (gx, gy) of the slope map on Torus
+    // Precompute smooth UV-space gradient field (gx, gy) of the slope map on Torus.
+    // Scaling Scharr finite differences by `res / 256.0` keeps gradient magnitude resolution-independent
+    // across 256 / 512 / 1K / 2K / 4K!
     let mut grad_x = vec![0.0f32; (w as usize) * (h as usize)];
     let mut grad_y = vec![0.0f32; (w as usize) * (h as usize)];
     let width_usize = w as usize;
+    let res_scale_x = w as f32 / 256.0;
+    let res_scale_y = h as f32 / 256.0;
 
     let grad_rows: Vec<(Vec<f32>, Vec<f32>)> = (0..h)
         .into_par_iter()
@@ -353,8 +497,12 @@ pub fn eval_slope_blur(
                 let bc = slope.get_wrap(xi, yi + 1);
                 let br = slope.get_wrap(xi + 1, yi + 1);
 
-                let dx = (3.0 * tr + 10.0 * mr + 3.0 * br) - (3.0 * tl + 10.0 * ml + 3.0 * bl);
-                let dy = (3.0 * bl + 10.0 * bc + 3.0 * br) - (3.0 * tl + 10.0 * tc + 3.0 * tr);
+                let dx =
+                    ((3.0 * tr + 10.0 * mr + 3.0 * br) - (3.0 * tl + 10.0 * ml + 3.0 * bl))
+                        * res_scale_x;
+                let dy =
+                    ((3.0 * bl + 10.0 * bc + 3.0 * br) - (3.0 * tl + 10.0 * tc + 3.0 * tr))
+                        * res_scale_y;
                 let len = (dx * dx + dy * dy).sqrt();
                 if len > 1e-6 {
                     // Normalize smoothly while attenuating near-flat noise regions
@@ -462,17 +610,16 @@ pub fn eval_bevel(
     let dist_px = (distance.abs() * w as f32).max(1.0);
     let inside_mask: Vec<bool> = input.data.iter().map(|&v| v > threshold).collect();
 
-    let d_in = match corner_mode {
-        BevelCornerMode::Round => periodic_edt_2d_pixels(w, h, &inside_mask),
-        BevelCornerMode::Angular => periodic_chebyshev_dt_pixels(w, h, &inside_mask),
-    };
-
     let raw_data: Vec<f32> = if distance >= 0.0 {
+        let d_in = match corner_mode {
+            BevelCornerMode::Round => periodic_edt_2d_pixels(w, h, &inside_mask),
+            BevelCornerMode::Angular => periodic_chebyshev_dt_pixels(w, h, &inside_mask),
+        };
         d_in.par_iter()
             .map(|&d| (d / dist_px).clamp(0.0, 1.0))
             .collect()
     } else {
-        // Negative distance creates outward chamfer expansion
+        // Negative distance creates outward chamfer expansion (skip unused `d_in` EDT!)
         let outside_mask: Vec<bool> = inside_mask.iter().map(|&b| !b).collect();
         let d_out = match corner_mode {
             BevelCornerMode::Round => periodic_edt_2d_pixels(w, h, &outside_mask),

@@ -377,6 +377,7 @@ pub fn xianxia_chibi() -> StyleDNA {
             color_policy_version: 0,
             luminance_key: None,
             shadow_material: None,
+            ..VisualHierarchyRules::default()
         },
         asset_kit: AssetKit::default(),
     }
@@ -468,6 +469,7 @@ pub fn wuxia_ink() -> StyleDNA {
             color_policy_version: 0,
             luminance_key: None,
             shadow_material: None,
+            ..VisualHierarchyRules::default()
         },
         asset_kit: AssetKit::default(),
     }
@@ -559,6 +561,7 @@ pub fn vintage_emerald_rpg() -> StyleDNA {
             color_policy_version: 0,
             luminance_key: None,
             shadow_material: None,
+            ..VisualHierarchyRules::default()
         },
         asset_kit: AssetKit::default(),
     }
@@ -650,6 +653,7 @@ pub fn chibi_cartoon_pop() -> StyleDNA {
             color_policy_version: 0,
             luminance_key: None,
             shadow_material: None,
+            ..VisualHierarchyRules::default()
         },
         asset_kit: AssetKit::default(),
     }

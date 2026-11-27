@@ -118,6 +118,18 @@ impl StudioAssetBridge {
         rev
     }
 
+    /// Reclaim any cached [`ExternalImageAsset`] buffers that are no longer referenced by either
+    /// an active [`LiveBridgeLink`] or any [`NodeOp::LiveImage`] node in `graph`.
+    pub fn prune_unreferenced_assets(&mut self, graph: &MaterialGraph) {
+        let mut keep: HashSet<String> = self.links.iter().map(|l| l.asset_id.clone()).collect();
+        for node in &graph.nodes {
+            if let NodeOp::LiveImage { asset_id, .. } = &node.op {
+                keep.insert(asset_id.clone());
+            }
+        }
+        self.assets.retain(|id, _| keep.contains(id));
+    }
+
     /// Whether `doc_id` currently participates in any live SD material bridge link.
     pub fn has_link_for_doc(&self, doc_id: DocId) -> bool {
         self.links.iter().any(|l| l.doc_id == doc_id)
@@ -412,6 +424,8 @@ pub fn send_material_sink_to_photo(
         original_sink_input,
         restore_bindings: Vec::new(),
     });
+    app.studio_bridge
+        .prune_unreferenced_assets(&app.material_studio.graph);
 
     app.material_studio.canvas.context_menu = None;
     app.studio_mode = StudioMode::Photo;
@@ -518,6 +532,8 @@ pub fn send_material_node_to_photo(
         original_sink_input: None,
         restore_bindings: Vec::new(),
     });
+    app.studio_bridge
+        .prune_unreferenced_assets(&app.material_studio.graph);
 
     app.material_studio.canvas.context_menu = None;
     app.studio_mode = StudioMode::Photo;
@@ -1100,6 +1116,8 @@ fn import_as_starter_pbr_graph(
         original_sink_input: None,
         restore_bindings: Vec::new(),
     });
+    app.studio_bridge
+        .prune_unreferenced_assets(&app.material_studio.graph);
 
     app.material_studio
         .evaluate_if_dirty_with_assets(Some(&app.studio_bridge.assets));
@@ -1267,6 +1285,8 @@ pub fn unlink_channel(
             }
         }
     }
+    app.studio_bridge
+        .prune_unreferenced_assets(&app.material_studio.graph);
     app.material_studio.dirty = true;
     app.material_studio
         .evaluate_if_dirty_with_assets(Some(&app.studio_bridge.assets));
@@ -1328,10 +1348,27 @@ pub fn unlink_node(app: &mut PhotocraftApp, node_id: &str, restore_original: boo
             BridgeLinkRole::PhotoSource { .. } => {}
         }
     }
+    app.studio_bridge
+        .prune_unreferenced_assets(&app.material_studio.graph);
     app.material_studio.dirty = true;
     app.material_studio
         .evaluate_if_dirty_with_assets(Some(&app.studio_bridge.assets));
     true
+}
+
+/// Remove live links for closed PhotoCraft documents and reclaim unreferenced RAM asset buffers.
+pub(crate) fn on_documents_closed(app: &mut PhotocraftApp, closed: &[DocId]) {
+    if closed.is_empty() {
+        return;
+    }
+    let before = app.studio_bridge.links.len();
+    app.studio_bridge
+        .links
+        .retain(|l| !closed.contains(&l.doc_id));
+    if app.studio_bridge.links.len() != before || !app.studio_bridge.assets.is_empty() {
+        app.studio_bridge
+            .prune_unreferenced_assets(&app.material_studio.graph);
+    }
 }
 
 fn restore_override_bindings(graph: &mut MaterialGraph, bindings: &[RestoreBinding]) {
@@ -1461,45 +1498,54 @@ pub fn color_buf_to_png_bytes(buf: &ColorBuf) -> Result<Vec<u8>, String> {
         .map_err(|e| e.to_string())
 }
 
-/// Open an in-memory `ColorBuf` as a real editable PhotoCraft document using `open_bytes_placed`
-/// synchronously (with a clean in-RAM fallback when `services.import` is absent, e.g. headless
-/// tests). Zero temporary files are ever written to disk.
+/// Construct a native 16-bit sRGB PhotoCraft [`photocraft_doc::Document`] directly in RAM from a
+/// `ColorBuf` via `Surface::write_region` — eliminating lossy 8-bit PNG encode + zlib decode
+/// quantization while keeping full PhotoCraft filter and blend-mode compatibility.
+fn build_native_doc_from_color_buf(
+    doc_name: &str,
+    buf: &ColorBuf,
+) -> Result<photocraft_doc::Document, String> {
+    let count = (buf.width as usize).saturating_mul(buf.height as usize);
+    if buf.width == 0 || buf.height == 0 || buf.data.len() != count {
+        return Err("无效的贴图缓冲区尺寸".to_string());
+    }
+    let mut doc = photocraft_doc::Document::new(
+        doc_name,
+        photocraft_geom::Size::new(buf.width, buf.height),
+        photocraft_doc::ColorMode::Rgb,
+        photocraft_doc::SampleType::U16,
+    );
+    let fmt = doc.pixel_format();
+    let ch = fmt.channels();
+    let mut surface = photocraft_raster::Surface::new(fmt);
+    let mut raw = Vec::with_capacity(count.saturating_mul(ch));
+    for p in &buf.data {
+        let rgba = [
+            p[0].clamp(0.0, 1.0),
+            p[1].clamp(0.0, 1.0),
+            p[2].clamp(0.0, 1.0),
+            p[3].clamp(0.0, 1.0),
+        ];
+        let encoded = photocraft_raster::from_rgba(&fmt, rgba);
+        raw.extend_from_slice(&encoded[..ch]);
+    }
+    surface.write_region(doc.bounds(), &raw);
+    doc.layers.push(photocraft_doc::Layer::new(
+        "Layer 0",
+        photocraft_doc::LayerContent::Raster(surface),
+    ));
+    Ok(doc)
+}
+
+/// Open an in-memory `ColorBuf` directly as a native 16-bit editable PhotoCraft document in RAM
+/// without PNG encode/decode quantization or temporary disk files.
 fn open_color_buf_in_photo(
     app: &mut PhotocraftApp,
     doc_name: &str,
     buf: &ColorBuf,
 ) -> Result<(DocId, u64), String> {
-    let png_bytes = color_buf_to_png_bytes(buf)?;
-    let before_ids: HashSet<DocId> = app.session.documents().iter().map(|d| d.doc.id).collect();
-
-    if app.services.import.is_some() {
-        let prev_bg = app.background_jobs;
-        app.background_jobs = false;
-        let open_res = app.open_bytes_placed(doc_name, &png_bytes, None, None, None);
-        app.background_jobs = prev_bg;
-        open_res?;
-
-        if let Some(st) = app
-            .session
-            .active()
-            .filter(|d| !before_ids.contains(&d.doc.id))
-            .or_else(|| {
-                app.session
-                    .documents()
-                    .iter()
-                    .rev()
-                    .find(|d| !before_ids.contains(&d.doc.id))
-                    .map(|t| &**t)
-            })
-        {
-            return Ok((st.doc.id, st.revision));
-        }
-    }
-
-    // Direct in-memory decode fallback (headless tests without an OS import closure, or if a
-    // Color Settings profile prompt held the open queue).
-    let imported = photocraft_io::import(doc_name, &png_bytes).map_err(|e| e.to_string())?;
-    app.session.add_document(imported.document, None);
+    let doc = build_native_doc_from_color_buf(doc_name, buf)?;
+    app.session.add_document(doc, None);
     app.sync_views();
     let st = app
         .session
@@ -1875,6 +1921,71 @@ mod tests {
         assert!(
             (px[0] - 0.2).abs() < 0.03 && (px[1] - 0.8).abs() < 0.03 && (px[2] - 0.6).abs() < 0.03,
             "expected fallback PNG color ~[0.2, 0.8, 0.6], got {px:?}"
+        );
+    }
+
+    #[test]
+    fn native_ram_bridge_preserves_16bit_precision_without_8bit_quantization() {
+        let mut app = test_app();
+        // Values strictly between 8-bit quantization steps (127/255 = 0.49804, 128/255 = 0.50196).
+        let mid_val = [0.500_25_f32, 0.251_35_f32, 0.749_65_f32, 1.0];
+        let buf = craft_matgraph::ColorBuf {
+            width: 4,
+            height: 4,
+            data: vec![mid_val; 16],
+        };
+        let (doc_id, _rev) = super::open_color_buf_in_photo(&mut app, "high_precision_height", &buf)
+            .unwrap();
+        let active = app.session.active().unwrap();
+        assert_eq!(active.doc.id, doc_id);
+        assert_eq!(active.doc.depth, photocraft_doc::SampleType::U16);
+
+        let roundtrip = super::flatten_doc_to_color_buf(&active.doc).unwrap();
+        let got = roundtrip.data[0];
+        for ch in 0..4 {
+            assert!(
+                (got[ch] - mid_val[ch]).abs() < 1e-4,
+                "channel {ch} lost 16-bit precision: expected {}, got {}",
+                mid_val[ch],
+                got[ch]
+            );
+        }
+    }
+
+    #[test]
+    fn unreferenced_bridge_assets_are_pruned_on_unlink_and_doc_close() {
+        let mut app = test_app();
+        app.material_studio.load_preset("stylized_painted_tiles");
+        app.material_studio.graph.resolution = 32;
+        app.material_studio.dirty = true;
+        app.material_studio.evaluate_if_dirty();
+
+        // 1. Send BaseColor to PS -> asset stored; close doc without syncing -> link & asset pruned!
+        let asset_a = send_material_sink_to_photo(&mut app, PbrChannel::BaseColor).unwrap();
+        let doc_a = app.session.active().unwrap().doc.id;
+        assert!(app.studio_bridge.assets.contains_key(&asset_a));
+
+        super::on_documents_closed(&mut app, &[doc_a]);
+        assert!(
+            !app.studio_bridge.has_link_for_doc(doc_a),
+            "closed document link must be removed"
+        );
+        assert!(
+            !app.studio_bridge.assets.contains_key(&asset_a),
+            "unreferenced asset for closed unsynced doc must be reclaimed"
+        );
+
+        // 2. Send Roughness to PS, sync it (creating a LiveImage node), then unlink with restore_original=true -> asset reclaimed!
+        let asset_b = send_material_sink_to_photo(&mut app, PbrChannel::Roughness).unwrap();
+        let doc_b = app.session.active().unwrap().doc.id;
+        paint_active_doc_solid(&mut app, [0.4, 0.4, 0.4, 1.0]);
+        assert!(sync_doc_to_material(&mut app, doc_b, true).unwrap());
+        assert!(app.studio_bridge.assets.contains_key(&asset_b));
+
+        assert!(unlink_channel(&mut app, PbrChannel::Roughness, true));
+        assert!(
+            !app.studio_bridge.assets.contains_key(&asset_b),
+            "unlinking and deleting the temporary LiveImage node must prune its asset buffer"
         );
     }
 }

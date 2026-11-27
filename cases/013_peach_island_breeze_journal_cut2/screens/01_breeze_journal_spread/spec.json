@@ -1,0 +1,1358 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FAF6EE",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "breeze_journal_cut2_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 1280.0
+        },
+        "height": {
+          "fixed": 720.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jn_bg",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/asset_kit/backdrop_modal_veil.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 112.0,
+        "offset_y": 68.0,
+        "width": {
+          "fixed": 1056.0
+        },
+        "height": {
+          "fixed": 584.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jn_book",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_book.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 144.0,
+        "offset_y": 92.0,
+        "width": {
+          "fixed": 340.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jn_title",
+          "text": "晴日手账 · 小桃心愿追踪",
+          "role": "title",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1108.0,
+        "offset_y": 88.0,
+        "width": {
+          "fixed": 38.0
+        },
+        "height": {
+          "fixed": 38.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jn_close",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_cls.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 136.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 132.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jt_0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jt_0.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 154.0,
+        "offset_y": 155.0,
+        "width": {
+          "fixed": 104.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jtl_0",
+          "text": "安居手记",
+          "role": "body",
+          "align": "left",
+          "color": "#185C64",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 136.0,
+        "offset_y": 198.0,
+        "width": {
+          "fixed": 132.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jt_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jt_1.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 154.0,
+        "offset_y": 209.0,
+        "width": {
+          "fixed": 104.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jtl_1",
+          "text": "生态图鉴",
+          "role": "body",
+          "align": "left",
+          "color": "#4F463D",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 136.0,
+        "offset_y": 252.0,
+        "width": {
+          "fixed": 132.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jt_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jt_2.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 154.0,
+        "offset_y": 263.0,
+        "width": {
+          "fixed": 104.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jtl_2",
+          "text": "海岛日记",
+          "role": "body",
+          "align": "left",
+          "color": "#4F463D",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 136.0,
+        "offset_y": 306.0,
+        "width": {
+          "fixed": 132.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jt_3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jt_3.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 154.0,
+        "offset_y": 317.0,
+        "width": {
+          "fixed": 104.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jtl_3",
+          "text": "随身手作",
+          "role": "body",
+          "align": "left",
+          "color": "#4F463D",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 286.0,
+        "offset_y": 152.0,
+        "width": {
+          "fixed": 314.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jw_0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jw_0.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 166.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jwt_0",
+          "text": "想看你钓起一条鱼",
+          "role": "body",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 196.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jws_0",
+          "text": "南湾栈桥垂钓 · 追踪中",
+          "role": "caption",
+          "align": "left",
+          "color": "#1F7E86",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 286.0,
+        "offset_y": 248.0,
+        "width": {
+          "fixed": 314.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jw_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jw_1.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 262.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jwt_1",
+          "text": "想闻到灶台饭香",
+          "role": "body",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 292.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jws_1",
+          "text": "料理灶烹制任意料理 · 0/1",
+          "role": "caption",
+          "align": "left",
+          "color": "#6B6257",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 286.0,
+        "offset_y": 344.0,
+        "width": {
+          "fixed": 314.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jw_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_jw_2.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 358.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jwt_2",
+          "text": "想被摸摸头",
+          "role": "body",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 388.0,
+        "width": {
+          "fixed": 274.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jws_2",
+          "text": "靠近小桃按 F 摸头 · 已完成",
+          "role": "caption",
+          "align": "left",
+          "color": "#6B6257",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 148.0,
+        "width": {
+          "fixed": 360.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_t",
+          "text": "小桃想看你钓起一条鱼",
+          "role": "title",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1054.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 86.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jd_stamp",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_stamp.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 190.0,
+        "width": {
+          "fixed": 390.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_sub",
+          "text": "当前追踪中 · 完成后自动回退当前主线",
+          "role": "caption",
+          "align": "left",
+          "color": "#1F7E86",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 232.0,
+        "width": {
+          "fixed": 488.0
+        },
+        "height": {
+          "fixed": 66.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jd_step",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_step.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 662.0,
+        "offset_y": 248.0,
+        "width": {
+          "fixed": 448.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_stept",
+          "text": "下一步：带上钓竿去南岸栈桥钓一条鱼 (0/1)",
+          "role": "body",
+          "align": "left",
+          "color": "#2E2A25",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 324.0,
+        "width": {
+          "fixed": 232.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jd_rw1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_rw1.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 658.0,
+        "offset_y": 342.0,
+        "width": {
+          "fixed": 200.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_rw1t",
+          "text": "小桃羁绊好感 +6",
+          "role": "body",
+          "align": "left",
+          "color": "#8F2E49",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 890.0,
+        "offset_y": 324.0,
+        "width": {
+          "fixed": 240.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jd_rw2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_rw2.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 906.0,
+        "offset_y": 342.0,
+        "width": {
+          "fixed": 208.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_rw2t",
+          "text": "今日暖心回礼 ×1",
+          "role": "body",
+          "align": "left",
+          "color": "#8A5212",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 876.0,
+        "offset_y": 566.0,
+        "width": {
+          "fixed": 254.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "jd_go",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/013_peach_island_breeze_journal_cut2/svg_kit/instances/s01_go.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 888.0,
+        "offset_y": 578.0,
+        "width": {
+          "fixed": 230.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "jd_got",
+          "text": "追踪此心愿并回岛",
+          "role": "body",
+          "align": "center",
+          "color": "#FFFFFF",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      }
+    ]
+  }
+}

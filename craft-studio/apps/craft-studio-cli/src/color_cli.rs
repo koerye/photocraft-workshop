@@ -93,6 +93,12 @@ pub fn run_color(cmd: ColorCmd) -> Result<String, String> {
             material,
             temp,
         } => {
+            if !delta_l.is_finite() {
+                return Err(format!("invalid --delta-l `{delta_l}`: must be finite"));
+            }
+            if !temp.is_finite() {
+                return Err(format!("invalid --temp `{temp}`: must be finite"));
+            }
             let color = Color::from_hex(&hex).map_err(|e| format!("invalid --hex `{hex}`: {e}"))?;
             let (_out_col, trace) = shade_oklch(color, delta_l, material.into(), temp);
             serde_json::to_string_pretty(&trace).map_err(|e| e.to_string())
@@ -107,6 +113,19 @@ pub fn run_color(cmd: ColorCmd) -> Result<String, String> {
             shadow_dy,
             id,
         } => {
+            if !font_px.is_finite() || font_px <= 0.0 {
+                return Err(format!(
+                    "invalid --font-px `{font_px}`: must be finite and > 0"
+                ));
+            }
+            if !outer_stroke_px.is_finite() || outer_stroke_px < 0.0 {
+                return Err(format!(
+                    "invalid --outer-stroke-px `{outer_stroke_px}`: must be finite and >= 0"
+                ));
+            }
+            if !shadow_dy.is_finite() {
+                return Err(format!("invalid --shadow-dy `{shadow_dy}`: must be finite"));
+            }
             let fg_col = Color::from_hex(&fg).map_err(|e| format!("invalid --fg `{fg}`: {e}"))?;
             let report = inspect_glyph_legibility_from_paths(
                 &id,

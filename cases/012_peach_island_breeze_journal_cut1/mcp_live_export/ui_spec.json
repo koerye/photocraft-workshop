@@ -1,0 +1,3992 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FAF6EE",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "breeze_satchel_cut1_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0,
+      "semantic_id": null,
+      "data_binding": null
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 1280.0
+        },
+        "height": {
+          "fixed": 720.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_bg",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/asset_kit/backdrop_modal_veil.png",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 130.0,
+        "offset_y": 70.0,
+        "width": {
+          "fixed": 1020.0
+        },
+        "height": {
+          "fixed": 580.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_frame",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_frame.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 98.0,
+        "width": {
+          "fixed": 280.0
+        },
+        "height": {
+          "fixed": 34.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_title",
+          "text": "随身行囊 · 海岛收藏",
+          "role": "title",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1090.0,
+        "offset_y": 96.0,
+        "width": {
+          "fixed": 36.0
+        },
+        "height": {
+          "fixed": 36.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_close",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_close.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_0",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_0.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 170.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_0",
+          "text": "全部",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 252.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_1",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_1.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 256.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_1",
+          "text": "建材",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 338.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_2",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_2.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 342.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_2",
+          "text": "渔获",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 424.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_3",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_3.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 428.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_3",
+          "text": "蔬果",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 510.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_4",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_4.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 514.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_4",
+          "text": "料理",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 596.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 78.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "cat_5",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_cat_5.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 600.0,
+        "offset_y": 150.0,
+        "width": {
+          "fixed": 70.0
+        },
+        "height": {
+          "fixed": 20.0
+        },
+        "node": {
+          "type": "label",
+          "id": "cat_t_5",
+          "text": "家具",
+          "role": "caption",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_0",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_0.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 234.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_1",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_1.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 302.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_2",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_2.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 370.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_3",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_3.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 438.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_4",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_4.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 506.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_5",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_5.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 574.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_6",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_6.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_7",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_7.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 710.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_8",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_8.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_9",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_9.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 234.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_10",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_10.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 302.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_11",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_11.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 370.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_12",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_12.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 438.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_13",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_13.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 506.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_14",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_14.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 574.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_15",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_15.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_16",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_16.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 710.0,
+        "offset_y": 260.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_17",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_17.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_18",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_18.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 234.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_19",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_19.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 302.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_20",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_20.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 370.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_21",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_21.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 438.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_22",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_22.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 506.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_23",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_23.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 574.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_24",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_24.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_25",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_25.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 710.0,
+        "offset_y": 328.0,
+        "width": {
+          "fixed": 60.0
+        },
+        "height": {
+          "fixed": 60.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_26",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bg_26.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 404.0,
+        "width": {
+          "fixed": 604.0
+        },
+        "height": {
+          "fixed": 38.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_hover",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_hov.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 196.0,
+        "offset_y": 413.0,
+        "width": {
+          "fixed": 560.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_hover_txt",
+          "text": "悬停速览 · 蜜糖杉木板 ×5（营造建材 · 拖拽至下方 1–9 格立即同步建造）",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 166.0,
+        "offset_y": 454.0,
+        "width": {
+          "fixed": 604.0
+        },
+        "height": {
+          "fixed": 82.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_qtray",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_qt.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 176.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_0",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_0.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 182.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_0",
+          "text": "1",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 241.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_1",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_1.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 247.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_1",
+          "text": "2",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 306.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_2",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_2.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 312.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_2",
+          "text": "3",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 371.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_3",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_3.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 377.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_3",
+          "text": "4",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 436.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_4",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_4.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 442.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_4",
+          "text": "5",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 501.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_5",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_5.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 507.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_5",
+          "text": "6",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 566.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_6",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_6.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 572.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_6",
+          "text": "7",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 631.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_7",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_7.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 637.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_7",
+          "text": "8",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 696.0,
+        "offset_y": 466.0,
+        "width": {
+          "fixed": 58.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bq_8",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_bq_8.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 702.0,
+        "offset_y": 470.0,
+        "width": {
+          "fixed": 22.0
+        },
+        "height": {
+          "fixed": 16.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bq_k_8",
+          "text": "9",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 794.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 326.0
+        },
+        "height": {
+          "fixed": 472.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_insp",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_insp.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 818.0,
+        "offset_y": 170.0,
+        "width": {
+          "fixed": 276.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_insp_tag",
+          "text": "正在检视 · 营造建材",
+          "role": "caption",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 818.0,
+        "offset_y": 200.0,
+        "width": {
+          "fixed": 276.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_insp_nm",
+          "text": "蜜糖杉木板 ×5",
+          "role": "title",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 818.0,
+        "offset_y": 244.0,
+        "width": {
+          "fixed": 276.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_insp_desc",
+          "text": "温暖浅蜜色杉木板，用于岛上自由搭建与木屋修缮。",
+          "role": "body",
+          "align": "left",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 818.0,
+        "offset_y": 540.0,
+        "width": {
+          "fixed": 278.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bp_insp_btn",
+          "title": null,
+          "panel_style": "frameless",
+          "nine_slice": false,
+          "close_button": false,
+          "skin": {
+            "left_cap": null,
+            "center_tile": null,
+            "right_cap": null,
+            "nine_slice_bg": null,
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/012_peach_island_breeze_journal_cut1/svg_kit/instances/s02_ibtn.svg",
+                "svg_inline": null,
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ],
+            "bg_override": null,
+            "border_override": null,
+            "svg_template": null,
+            "svg_template_path": null,
+            "contour": null,
+            "surface_edge": null,
+            "sandwich_dock": null
+          },
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 830.0,
+        "offset_y": 551.0,
+        "width": {
+          "fixed": 254.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "bp_insp_bt",
+          "text": "调入快捷第 3 格",
+          "role": "body",
+          "align": "center",
+          "color_override": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      }
+    ]
+  }
+}

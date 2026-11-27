@@ -1,0 +1,43 @@
+{
+  "case_id": "013_peach_island_breeze_journal_cut2",
+  "title": "桃花岛 · 晴风手账 切口 2 商业 UI 套件 (Breeze Journal V1.2 Cut-2)",
+  "category": "game_ui",
+  "created_at": "2026-11-27T13:27:00+08:00",
+  "pipeline": "PhotoCraft target/debug CLI + CraftSVG Safe Subset + 2x Retina + Dual-Font (MaoKenZhuYuanTi + ui_round)",
+  "style_dna": "peach_island_breeze_cut2_style.json",
+  "screens": [
+    {
+      "id": "01_breeze_journal_spread",
+      "title": "01 晴日手账（双页折痕+四色章节签+心愿单卡追踪）",
+      "spec": "screens/01_breeze_journal_spread/spec.json",
+      "composite": "screens/01_breeze_journal_spread/breeze_journal_spread_composite.png"
+    },
+    {
+      "id": "02_breeze_cooking_and_ritual",
+      "title": "02 料理私房食谱卡 + 灶台三态反馈",
+      "spec": "screens/02_breeze_cooking_and_ritual/spec.json",
+      "composite": "screens/02_breeze_cooking_and_ritual/breeze_cooking_and_ritual_composite.png"
+    },
+    {
+      "id": "03_breeze_chat_context",
+      "title": "03 小桃谈心（3D蓝发立绘+实机情境+安全补取）",
+      "spec": "screens/03_breeze_chat_context/spec.json",
+      "composite": "screens/03_breeze_chat_context/breeze_chat_context_composite.png"
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_breeze_journal_spread": 96,
+      "02_breeze_cooking_and_ritual": 96,
+      "03_breeze_chat_context": 96
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 7.82,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 28,
+    "godot_skins_added": 27,
+    "psd_files": 3,
+    "psd_layers": 7
+  }
+}

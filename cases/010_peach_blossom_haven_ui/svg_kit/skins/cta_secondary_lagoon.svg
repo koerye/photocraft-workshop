@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="clg-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#68D6FF"/>
+      <stop offset="48%" stop-color="#29ABEC"/>
+      <stop offset="100%" stop-color="#1A90DC"/>
+    </linearGradient>
+    <linearGradient id="clg-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1372B8"/>
+      <stop offset="100%" stop-color="#0E568E"/>
+    </linearGradient>
+    <clipPath id="clg-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect x="5" y="7" width="{{w-10}}" height="{{h-7}}" rx="20" fill="#103A5C" opacity="0.22"/>
+  <g clip-path="url(#clg-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" fill="url(#clg-lip)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-11}}" rx="18" fill="url(#clg-face)"/>
+    <rect x="5.5" y="5" width="{{w-11}}" height="{{h-17}}" rx="15" fill="none" stroke="#CEF6FF" stroke-width="1.8" opacity="0.82"/>
+    <rect x="18" y="6.2" width="{{w-36}}" height="4.8" rx="2.4" fill="#EBFCFF" opacity="0.88"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="20" fill="none" stroke="#4A240E" stroke-width="2.8"/>
+</svg>

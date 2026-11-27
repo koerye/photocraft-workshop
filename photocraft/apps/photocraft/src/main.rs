@@ -323,8 +323,25 @@ fn control_setup(
 const DEFAULT_AUTO_MCP_PORT: u16 = 27878;
 const DEFAULT_MCP_TOKEN_FILE: &str = ".photocraft_mcp.token";
 
-/// Walk up from the executable and working directory to find the PhotoCraft workspace root
-/// (identified by an existing `.photocraft_mcp.token` or a `cases/` directory).
+/// Walk up from `seeds` (up to 6 ancestor directories) to find the PhotoCraft workspace root.
+/// Requires an explicit `.photocraft_mcp.token` file to exist so unrelated ancestor directories
+/// that happen to contain a `cases/` folder never trigger auto-MCP binding or root grants.
+fn discover_workspace_root_in(seeds: &[std::path::PathBuf]) -> Option<std::path::PathBuf> {
+    for seed in seeds {
+        let mut cur: Option<&std::path::Path> = Some(seed.as_path());
+        for _ in 0..=6 {
+            let Some(dir) = cur else { break };
+            if dir.join(DEFAULT_MCP_TOKEN_FILE).is_file() {
+                return Some(dir.to_path_buf());
+            }
+            cur = dir.parent();
+        }
+    }
+    None
+}
+
+/// Walk up from the executable and working directory to find an opted-in PhotoCraft workspace
+/// root containing `.photocraft_mcp.token`.
 fn discover_workspace_root() -> Option<std::path::PathBuf> {
     let mut seeds: Vec<std::path::PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe()
@@ -335,30 +352,68 @@ fn discover_workspace_root() -> Option<std::path::PathBuf> {
     if let Ok(cwd) = std::env::current_dir() {
         seeds.push(cwd);
     }
-    for seed in &seeds {
-        let mut cur: Option<&std::path::Path> = Some(seed.as_path());
-        for _ in 0..=6 {
-            let Some(dir) = cur else { break };
-            if dir.join(DEFAULT_MCP_TOKEN_FILE).is_file() || dir.join("cases").is_dir() {
-                return Some(dir.to_path_buf());
+    discover_workspace_root_in(&seeds)
+}
+
+/// Scope auto-MCP filesystem grants strictly to dedicated workspace data folders:
+/// `<workspace>/cases` (read+write), `<workspace>/outputs` (read+write, if present), and
+/// `<workspace>/benchmarks` (read-only, if present). Never grants write or read access to the
+/// repository root itself unless explicitly requested via CLI `--automation-*-root` flags.
+fn scope_auto_mcp_workspace(
+    workspace_root: &std::path::Path,
+    automation: &photocraft_automation::args::AutomationArgs,
+    mut workspace: photocraft_automation::workspace::AuthorizedWorkspace,
+) -> photocraft_automation::workspace::AuthorizedWorkspace {
+    let cases = workspace_root.join("cases");
+    let outputs = workspace_root.join("outputs");
+    let benchmarks = workspace_root.join("benchmarks");
+
+    if automation.automation_read_root.is_empty() {
+        let mut first_read = true;
+        for dir in [&cases, &outputs, &benchmarks] {
+            if !dir.is_dir() {
+                continue;
             }
-            cur = dir.parent();
+            let updated = if first_read { workspace.with_read_root(dir) } else { workspace.add_read_root(dir) };
+            if let Ok(w) = updated {
+                workspace = w;
+                first_read = false;
+            }
         }
     }
-    None
+
+    if automation.automation_write_root.is_none() {
+        let mut first_write = true;
+        for dir in [&cases, &outputs] {
+            if !dir.is_dir() {
+                continue;
+            }
+            let updated = if first_write { workspace.with_write_root(dir) } else { workspace.add_write_root(dir) };
+            if let Ok(w) = updated {
+                workspace = w;
+                first_write = false;
+            }
+        }
+    }
+
+    workspace
 }
 
 /// Auto-host the loopback MCP control channel on a normal launch (`cli_port == None`) when
-/// `Preferences › AI Integrations › Allow Agent Control` is enabled. Never aborts startup if
-/// the default port is already held by another instance.
+/// `Preferences › AI Integrations › Allow Agent Control` is enabled AND an explicit
+/// `.photocraft_mcp.token` file exists in an ancestor workspace directory. Never aborts startup
+/// if the default port is already held by another instance.
 fn auto_mcp_setup(
-    settings: Option<&std::path::Path>,
     prefs: &photocraft_engine::prefs::Integrations,
     automation: &photocraft_automation::args::AutomationArgs,
 ) -> ControlSetup {
     if !prefs.agents.allow_agent_control || std::env::var_os("PHOTOCRAFT_NO_AUTO_MCP").is_some() {
         return ControlSetup { control: None, warning: None };
     }
+    let Some(workspace_root) = discover_workspace_root() else {
+        return ControlSetup { control: None, warning: None };
+    };
+    let token_path = workspace_root.join(DEFAULT_MCP_TOKEN_FILE);
     let port: u16 = u16::try_from(prefs.agents.control_port)
         .ok()
         .filter(|&p| p >= 1024)
@@ -370,42 +425,22 @@ fn auto_mcp_setup(
             return ControlSetup { control: None, warning: None };
         }
     };
-    let workspace_root = discover_workspace_root();
-    let token_path = workspace_root
-        .as_ref()
-        .map(|r| r.join(DEFAULT_MCP_TOKEN_FILE))
-        .or_else(|| settings.map(|s| s.join(DEFAULT_MCP_TOKEN_FILE)));
-    let token = match photocraft_automation::security::server_token(None, token_path.as_deref()) {
+    let token = match photocraft_automation::security::server_token(None, Some(&token_path)) {
         Ok(t) => t,
         Err(error) => {
             log::warn!("photocraft: default MCP token setup failed ({error}); continuing without auto-MCP");
             return ControlSetup { control: None, warning: None };
         }
     };
-    let (mut workspace, warning) = match automation_workspace(automation, &prefs.agents) {
+    let (workspace, warning) = match automation_workspace(automation, &prefs.agents) {
         Ok(pair) => pair,
         Err(error) => {
             log::warn!("photocraft: default MCP workspace setup failed ({error}); continuing without auto-MCP");
             return ControlSetup { control: None, warning: None };
         }
     };
-    if let Some(root) = workspace_root.as_deref() {
-        if automation.automation_read_root.is_empty()
-            && let Ok(w) = workspace.clone().with_read_root(root)
-        {
-            workspace = w;
-        }
-        if automation.automation_write_root.is_none()
-            && let Ok(w) = workspace.clone().with_write_root(root)
-        {
-            workspace = w;
-        }
-    }
-    if let Some(path) = &token_path {
-        log::info!("photocraft: default MCP bridge ready on 127.0.0.1:{port} (token file: {})", path.display());
-    } else {
-        log::info!("photocraft: default MCP bridge ready on 127.0.0.1:{port}");
-    }
+    let workspace = scope_auto_mcp_workspace(&workspace_root, automation, workspace);
+    log::info!("photocraft: default MCP bridge ready on 127.0.0.1:{port} (token file: {})", token_path.display());
     let warning = warning.map(|w| ControlNotice { title: "Automation folder not used", lines: w.lines().map(str::to_owned).collect() });
     ControlSetup { control: Some((listener, token, workspace)), warning }
 }
@@ -428,9 +463,10 @@ fn control_setup_in(
         craft::automation::agents::remove_stale_connection(dir);
     }
     let Some(port) = port else {
-        // Normal desktop launch without explicit `--control`: auto-host the live MCP bridge by default!
+        // Normal desktop launch without explicit `--control`: auto-host the live MCP bridge only
+        // when `.photocraft_mcp.token` is explicitly present in the workspace.
         if cli_port.is_none() {
-            return auto_mcp_setup(settings.as_deref(), prefs, automation);
+            return auto_mcp_setup(prefs, automation);
         }
         return ControlSetup { control: None, warning: None };
     };
@@ -1293,5 +1329,57 @@ mod tests {
             assert_eq!(commit.trim().trim_matches(['\'', '"']), rev, "{manifest}");
             assert!(text.contains("CRAFT_I18N_DIR: /run/build/photocraft/craft-i18n"), "{manifest}: the build names the catalogs");
         }
+    }
+
+    #[test]
+    fn discover_workspace_root_requires_token_file_not_just_cases_dir() {
+        let dir = temp_dir("auto-mcp-discovery");
+        let sub = dir.join("nested").join("bin");
+        std::fs::create_dir_all(&sub).unwrap();
+        std::fs::create_dir_all(dir.join("cases")).unwrap();
+        // A bare `cases/` directory alone must NOT trigger auto-MCP discovery.
+        assert_eq!(super::discover_workspace_root_in(&[sub.clone()]), None);
+        // Once `.photocraft_mcp.token` exists, discovery succeeds.
+        std::fs::write(dir.join(super::DEFAULT_MCP_TOKEN_FILE), "token").unwrap();
+        assert_eq!(super::discover_workspace_root_in(&[sub]), Some(dir.clone()));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn auto_mcp_workspace_scopes_roots_and_excludes_repo_root_and_readonly_benchmarks() {
+        let dir = temp_dir("auto-mcp-scoped");
+        let cases = dir.join("cases");
+        let outputs = dir.join("outputs");
+        let benchmarks = dir.join("benchmarks");
+        let src = dir.join("src");
+        for d in [&cases, &outputs, &benchmarks, &src] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::write(src.join("main.rs"), "fn main() {}").unwrap();
+        std::fs::write(benchmarks.join("ref.png"), b"png").unwrap();
+
+        let ws = super::scope_auto_mcp_workspace(
+            &dir,
+            &flags(None, None),
+            photocraft_automation::workspace::AuthorizedWorkspace::default(),
+        );
+        // Allowed: cases & outputs (read+write), benchmarks (read-only)
+        assert!(ws.authorize_path(&cases.join("case_001"), false).is_ok());
+        assert!(ws.authorize_path(&cases.join("case_001"), true).is_ok());
+        assert!(ws.authorize_path(&outputs.join("out.png"), false).is_ok());
+        assert!(ws.authorize_path(&outputs.join("out.png"), true).is_ok());
+        assert!(ws.authorize_path(&benchmarks.join("ref.png"), false).is_ok());
+        // Denied: benchmarks write & repository root / source tree read or write!
+        assert!(ws.authorize_path(&benchmarks.join("out.png"), true).is_err());
+        assert!(ws.authorize_path(&src.join("main.rs"), false).is_err());
+        assert!(ws.authorize_path(&src.join("main.rs"), true).is_err());
+        assert!(ws.authorize_path(&dir.join(super::DEFAULT_MCP_TOKEN_FILE), false).is_err());
+
+        // Explicit CLI flags are preserved (not overridden by auto-MCP scoping).
+        let explicit_flags = flags(Some(&dir), Some(&dir));
+        let explicit_ws = explicit_flags.workspace().unwrap();
+        let scoped_explicit = super::scope_auto_mcp_workspace(&dir, &explicit_flags, explicit_ws);
+        assert!(scoped_explicit.authorize_path(&src.join("main.rs"), true).is_ok());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

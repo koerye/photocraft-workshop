@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="toff-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6D2B4"/>
+      <stop offset="100%" stop-color="#F4E6CE"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="{{h*0.48}}" fill="url(#toff-bg)" stroke="#5C341A" stroke-width="2.4"/>
+  <circle cx="{{h*0.50}}" cy="{{h*0.50}}" r="{{h*0.34}}" fill="#FFFDF8" stroke="#5C341A" stroke-width="2.4"/>
+  <circle cx="{{h*0.45}}" cy="{{h*0.43}}" r="{{h*0.11}}" fill="#FFFFFF" opacity="0.85"/>
+</svg>

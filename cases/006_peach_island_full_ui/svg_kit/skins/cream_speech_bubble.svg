@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cream-bubble-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="22%" stop-color="#FDEFD8"/>
+      <stop offset="80%" stop-color="#F7DFBA"/>
+      <stop offset="100%" stop-color="#E9C695"/>
+    </linearGradient>
+    <linearGradient id="cream-bubble-tail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9C695"/>
+      <stop offset="100%" stop-color="#E2BA84"/>
+    </linearGradient>
+    <pattern id="bubble-wood-grain" width="240" height="60" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,14 C 65,10 135,19 205,13 C 225,12 234,14 240,14" stroke="#B67C43" stroke-width="1.5" opacity="0.21"/>
+        <path d="M 0,30 C 70,35 145,25 215,31 C 228,32 235,30 240,30" stroke="#A66D36" stroke-width="1.8" opacity="0.18"/>
+        <path d="M 0,46 C 80,42 160,50 240,46" stroke="#B27840" stroke-width="1.5" opacity="0.21"/>
+        <path d="M 0,22 C 90,18 170,26 240,22" stroke="#FFFFFF" stroke-width="1.4" opacity="0.44"/>
+      </g>
+    </pattern>
+    <clipPath id="bubble-body-clip">
+      <rect x="4" y="4" width="{{w-8}}" height="{{h-20}}" rx="{{h/2}}" ry="{{h/2}}"/>
+    </clipPath>
+  </defs>
+  <!-- Unified 3px outer cocoa ink silhouette -->
+  <g fill="#5C3820" stroke="#5C3820" stroke-width="6" stroke-linejoin="round">
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-20}}" rx="{{h/2}}" ry="{{h/2}}"/>
+    <g transform="translate({{w/2}}, {{h-16}})">
+      <path d="M -14,-4 L 14,-4 L 14,0 Q 7,0 2.6,9 Q 0,12.5 -2.6,9 Q -7,0 -14,0 Z"/>
+    </g>
+  </g>
+  <!-- Seamless warm cream woodgrain interior fill -->
+  <g clip-path="url(#bubble-body-clip)">
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-20}}" fill="url(#cream-bubble-body)"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-20}}" fill="url(#bubble-wood-grain)"/>
+  </g>
+  <g transform="translate({{w/2}}, {{h-16}})">
+    <path d="M -14,-1 L 14,-1 L 14,0 Q 7,0 2.6,9 Q 0,12.5 -2.6,9 Q -7,0 -14,0 Z" fill="url(#cream-bubble-tail)"/>
+  </g>
+  <!-- Crisp sunlit top highlight -->
+  <line x1="30" y1="7.8" x2="{{w-30}}" y2="7.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+</svg>

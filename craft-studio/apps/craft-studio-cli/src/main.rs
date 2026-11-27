@@ -13,6 +13,7 @@ use craft_seamless::{
 };
 use craft_ui_composer::svg_skin::{
     SvgIssueSeverity, render_svg_to_rgba, split_svg_layers, validate_svg_safe_subset,
+    validate_svg_with_geometry_gate,
 };
 use serde::Serialize;
 
@@ -187,12 +188,22 @@ enum SeamlessCmd {
     },
 }
 
+fn ensure_parent_dir(path: &std::path::Path) -> Result<(), String> {
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| format!("failed to create directory `{}`: {e}", parent.display()))?;
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     match run(cli) {
-        Ok(json) => {
+        Ok((json, code)) => {
             println!("{json}");
-            ExitCode::SUCCESS
+            code
         }
         Err(msg) => {
             eprintln!("error: {msg}");
@@ -201,23 +212,29 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(cli: Cli) -> Result<String, String> {
+fn run(cli: Cli) -> Result<(String, ExitCode), String> {
     match cli.domain {
-        Domain::Seamless { cmd } => run_seamless(cmd),
-        Domain::Material { cmd } => material_cli::run_material(cmd),
-        Domain::Ui { cmd } => ui_cli::run_ui(cmd),
+        Domain::Seamless { cmd } => run_seamless(cmd).map(|s| (s, ExitCode::SUCCESS)),
+        Domain::Material { cmd } => material_cli::run_material(cmd).map(|s| (s, ExitCode::SUCCESS)),
+        Domain::Ui { cmd } => ui_cli::run_ui(cmd).map(|s| (s, ExitCode::SUCCESS)),
         Domain::Svg { cmd } => run_svg(cmd),
-        Domain::Color { cmd } => color_cli::run_color(cmd),
+        Domain::Color { cmd } => color_cli::run_color(cmd).map(|s| (s, ExitCode::SUCCESS)),
     }
 }
 
-fn run_svg(cmd: SvgCmd) -> Result<String, String> {
+fn run_svg(cmd: SvgCmd) -> Result<(String, ExitCode), String> {
     match cmd {
         SvgCmd::Validate { input } => {
             let svg = std::fs::read_to_string(&input)
                 .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
-            let report = validate_svg_safe_subset(&svg);
-            serde_json::to_string_pretty(&report).map_err(|e| e.to_string())
+            let report = validate_svg_with_geometry_gate(&svg);
+            let code = if report.valid {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(1)
+            };
+            let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
+            Ok((json, code))
         }
         SvgCmd::Render {
             input,
@@ -261,11 +278,7 @@ fn run_svg(cmd: SvgCmd) -> Result<String, String> {
             let img = render_svg_to_rgba(&svg, target_w, target_h).map_err(|e| e.to_string())?;
             let render_ms = (t0.elapsed().as_secs_f64() * 1000.0 * 100.0).round() / 100.0;
 
-            if let Some(parent) = out.parent()
-                && !parent.as_os_str().is_empty()
-            {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
+            ensure_parent_dir(&out)?;
             img.save(&out).map_err(|e| e.to_string())?;
 
             #[derive(Serialize)]
@@ -276,20 +289,22 @@ fn run_svg(cmd: SvgCmd) -> Result<String, String> {
                 render_ms: f64,
                 warnings: Vec<String>,
             }
-            serde_json::to_string_pretty(&SvgRenderOut {
+            let json = serde_json::to_string_pretty(&SvgRenderOut {
                 out_png: out.display().to_string(),
                 width: target_w,
                 height: target_h,
                 render_ms,
                 warnings: report.warnings,
             })
-            .map_err(|e| e.to_string())
+            .map_err(|e| e.to_string())?;
+            Ok((json, ExitCode::SUCCESS))
         }
         SvgCmd::Split { input, out_dir } => {
             let svg = std::fs::read_to_string(&input)
                 .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
             let manifest = split_svg_layers(&svg, &out_dir).map_err(|e| e.to_string())?;
-            serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())
+            let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())?;
+            Ok((json, ExitCode::SUCCESS))
         }
     }
 }
@@ -306,6 +321,7 @@ fn run_seamless(cmd: SeamlessCmd) -> Result<String, String> {
             let axis: TileAxis = axis.into();
             let report = analyze_seams(&img, axis, false);
             if let Some(sheet_path) = sheet_out {
+                ensure_parent_dir(&sheet_path)?;
                 let sheet = render_diagnostic_sheet(&img, axis, panel_size)
                     .map_err(|e| e.to_string())?;
                 sheet.save_path(&sheet_path).map_err(|e| e.to_string())?;
@@ -336,9 +352,11 @@ fn run_seamless(cmd: SeamlessCmd) -> Result<String, String> {
                 seed,
             };
             let outcome = make_seamless(&img, &opts).map_err(|e| e.to_string())?;
+            ensure_parent_dir(&out)?;
             outcome.image.save_path(&out).map_err(|e| e.to_string())?;
 
             if let Some(cmp_path) = compare_out {
+                ensure_parent_dir(&cmp_path)?;
                 let cmp = render_comparison_sheet(&img, &outcome.image, axis, panel_size)
                     .map_err(|e| e.to_string())?;
                 cmp.save_path(&cmp_path).map_err(|e| e.to_string())?;
@@ -354,6 +372,7 @@ fn run_seamless(cmd: SeamlessCmd) -> Result<String, String> {
         } => {
             let img = ImageF32::load_path(&input).map_err(|e| e.to_string())?;
             let tiled = render_tiled(&img, nx, ny, guides).map_err(|e| e.to_string())?;
+            ensure_parent_dir(&out)?;
             tiled.save_path(&out).map_err(|e| e.to_string())?;
             #[derive(Serialize)]
             struct TileOut {
@@ -373,6 +392,7 @@ fn run_seamless(cmd: SeamlessCmd) -> Result<String, String> {
         SeamlessCmd::OffsetHalf { input, out, axis } => {
             let img = ImageF32::load_path(&input).map_err(|e| e.to_string())?;
             let shifted = offset_half(&img, axis.into());
+            ensure_parent_dir(&out)?;
             shifted.save_path(&out).map_err(|e| e.to_string())?;
             Ok(r#"{"ok": true}"#.to_string())
         }

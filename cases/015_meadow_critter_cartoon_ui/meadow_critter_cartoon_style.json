@@ -1,0 +1,408 @@
+{
+  "name": "meadow_critter_cartoon",
+  "description": "Meadow Critter Storybook Cartoon UI Theme v2 (Scheme 1 Single-Contour Cel-Bevel + Semantic Depth Stratification): Unified #4E2A1A single outer contour wrapping top face & unstroked bottom shade band (Primary CTA 9.5px, Secondary 5px, Wood Plaque 5px, Static Boards 0px + tinted soft shadow, Recessed Wells top inner shadow, <32px flat badges), zero double-stroke collapse.",
+  "palette": {
+    "bg_primary": "#FBF9CE",
+    "bg_secondary": "#EFE6B8",
+    "surface_elevated": "#FFFEEB",
+    "frame_outer": "#8D6343",
+    "frame_inner": "#FFFEEB",
+    "frame_highlight": "#A98261",
+    "accent_primary": "#86CC28",
+    "accent_secondary": "#EDB626",
+    "accent_glow": "#B4EE54",
+    "text_primary": "#4E2A1A",
+    "text_secondary": "#6E432C",
+    "text_disabled": "#9B7B62",
+    "shadow_color": "#4E8322",
+    "danger": "#F0787A",
+    "success": "#7BC82A"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 20.0,
+    "outer_border_width": 4.2,
+    "inner_border_width": 2.0,
+    "inner_inset": 4.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#4E2A1A",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.12,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.03,
+    "gradient_bottom_shade": 0.05,
+    "seed": 15015
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 70.0,
+    "bevel_width": 4.0,
+    "bevel_height": 2.0,
+    "bevel_profile": "round",
+    "metallic": 0.04,
+    "roughness": 0.42,
+    "specular_strength": 0.36,
+    "rim_light_strength": 0.56,
+    "inner_ao_strength": 0.12,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      5.0
+    ],
+    "drop_shadow_blur": 8.0,
+    "drop_shadow_opacity": 0.22
+  },
+  "typography": {
+    "font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_size": 21.0,
+    "body_size": 15.5,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.45,
+    "subpanel_ink_scale": 0.0,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#E6DDB0",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.96,
+    "visual_budget": {
+      "emphasis": 0.78,
+      "ornament": 0.44,
+      "boundary": 0.34,
+      "density": 0.5,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "extrusion_mode": "unified_single_contour_bevel",
+    "inner_crease": "none",
+    "depth_roles": {
+      "primary_cta_px": 9.5,
+      "secondary_button_px": 5.0,
+      "floating_plaque_px": 5.0,
+      "static_container_px": 0.0,
+      "recessed_well_px": 0.0,
+      "flat_badge_px": 0.0,
+      "min_bevel_height_px": 32.0
+    }
+  },
+  "asset_kit": {
+    "name": "meadow_critter_cartoon_kit_v2",
+    "hero_crown": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/svg_kit/skins/vine_wood_title_plaque.svg",
+      "anchor": "top_straddle",
+      "offset": [
+        0.0,
+        -28.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "corner_tl": null,
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": null,
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/svg_kit/skins/close_btn_blossom.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        10.0,
+        -10.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "footer_crest": null,
+    "icon_stamps": {
+      "avatar_buddies": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/avatar_buddies.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_adventure": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_adventure.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_backpack": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_backpack.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_checkin": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_checkin.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_codex": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_codex.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_coin": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_coin.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_event": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_event.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_family": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_family.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_friends": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_friends.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gem": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_gem.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gift": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_gift.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_mail": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_mail.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_quest": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_quest.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_settings": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_settings.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_stamina": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/icon_stamina.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_acorn_hat": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_acorn_hat.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_berry_cake": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_berry_cake.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_clover_potion": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_clover_potion.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_compass": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_compass.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_flower_wreath": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_flower_wreath.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_honey_acorn": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_honey_acorn.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_honey_pot": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_honey_pot.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_lantern": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_lantern.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_meadow_map": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_meadow_map.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_panda_plush": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_panda_plush.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_peach_jam": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_peach_jam.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "item_star_bell": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/015_meadow_critter_cartoon_ui/asset_kit/item_star_bell.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

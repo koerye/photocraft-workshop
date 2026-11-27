@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526.00 86.00" width="526.00" height="86.00">
+  <defs>
+    <linearGradient id="bub-pl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4FEFF"/>
+      <stop offset="100%" stop-color="#D8F5F8"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="7" width="509.00" height="77.00" rx="18" fill="#82C4D0" stroke="#286470" stroke-width="2.4"/>
+  <rect x="3" y="2.5" width="509.00" height="76.00" rx="18" fill="url(#bub-pl)" stroke="#245C68" stroke-width="2.6"/>
+  <path d="M 511.00,22 L 523.00,30 L 511.00,38 Z" fill="#E6F9FB" stroke="#245C68" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect x="507.00" y="20" width="5" height="20" fill="#E6F9FB"/>
+  <path d="M 18,6.5 L 498.00,6.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.90"/>
+</svg>

@@ -32,8 +32,9 @@ pub(super) fn studio_methods(
     Some(match req.method.as_str() {
         "studio.status" => ok(status_json(app)),
         "studio.switch" => switch_studio(app, ctx, p),
-        "studio.cases.list" => cases_list(p),
+        "studio.cases.list" => cases_list(app, p),
         "studio.case.open" => case_open(app, ctx, p),
+        "studio.caseManager.set" => case_manager_set(app, ctx, p),
         "studio.material.load" => material_load(app, ctx, p),
         "studio.material.setParams" => material_set_params(app, ctx, p),
         "studio.material.export" => material_export(app, p),
@@ -106,6 +107,12 @@ fn status_json(app: &PhotocraftApp) -> Value {
     json!({
         "studioMode": studio_mode_str(app.studio_mode),
         "casesDir": discover_cases_dir().as_deref().map(path_display_slash),
+        "caseManager": {
+            "open": app.case_manager.open,
+            "filter": app.case_manager.filter.as_str(),
+            "batchMode": app.case_manager.batch_mode,
+            "count": app.case_manager.cases_count(),
+        },
         "photo": {
             "documents": app.session.documents().len(),
             "activeDocument": app.session.active().map(|d| d.doc.name.clone()),
@@ -161,12 +168,68 @@ fn switch_studio(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Rep
     ok(json!({ "studioMode": studio_mode_str(app.studio_mode) }))
 }
 
-fn cases_list(p: &Value) -> Reply {
-    let root_override = p
+fn check_studio_path(app: &PhotocraftApp, path: &Path, write: bool) -> Result<PathBuf, String> {
+    match app.services.automation_check_path.as_ref() {
+        Some(check) => check(path, write),
+        None => Ok(path.to_path_buf()),
+    }
+}
+
+fn validate_graph_bitmaps(app: &PhotocraftApp, graph: &MaterialGraph) -> Result<(), String> {
+    if app.services.automation_check_path.is_none() {
+        return Ok(());
+    }
+    for node in &graph.nodes {
+        if let craft_matgraph::NodeOp::BitmapInput { path } = &node.op {
+            let trimmed = path.trim();
+            if !trimmed.is_empty() {
+                check_studio_path(app, Path::new(trimmed), false)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn validate_style_stamps(app: &PhotocraftApp, style: &StyleDNA) -> Result<(), String> {
+    if app.services.automation_check_path.is_none() {
+        return Ok(());
+    }
+    let slots = [
+        &style.asset_kit.hero_crown,
+        &style.asset_kit.corner_tl,
+        &style.asset_kit.corner_tr,
+        &style.asset_kit.corner_bl,
+        &style.asset_kit.corner_br,
+        &style.asset_kit.close_badge,
+        &style.asset_kit.footer_crest,
+    ];
+    for stamp in slots.into_iter().flatten().chain(style.asset_kit.icon_stamps.values()) {
+        if let Some(raw) = stamp.path.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            check_studio_path(app, Path::new(raw), false)?;
+        }
+    }
+    Ok(())
+}
+
+fn cases_list(app: &PhotocraftApp, p: &Value) -> Reply {
+    let root_override = match p
         .get("dir")
         .and_then(Value::as_str)
         .filter(|s| !s.trim().is_empty())
-        .map(PathBuf::from);
+    {
+        Some(raw) => match check_studio_path(app, Path::new(raw), false) {
+            Ok(checked) => Some(checked),
+            Err(e) => return err(e),
+        },
+        None => {
+            if let Some(discovered) = discover_cases_dir()
+                && let Err(e) = check_studio_path(app, &discovered, false)
+            {
+                return err(e);
+            }
+            None
+        }
+    };
     let (root, cases) = scan_case_library(root_override.as_deref());
     ok(json!({
         "casesDir": root.as_deref().map(path_display_slash),
@@ -177,14 +240,45 @@ fn cases_list(p: &Value) -> Reply {
 
 fn case_open(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
     let id = p.get("id").and_then(Value::as_str);
-    let path = p.get("path").and_then(Value::as_str);
+    let checked_path = match p
+        .get("path")
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+    {
+        Some(raw) => match check_studio_path(app, Path::new(raw), false) {
+            Ok(p) => Some(p.to_string_lossy().into_owned()),
+            Err(e) => return err(e),
+        },
+        None => None,
+    };
     let screen = p.get("screen").and_then(Value::as_str);
-    let dir = p
+    let checked_dir = match p
         .get("dir")
         .and_then(Value::as_str)
         .filter(|s| !s.trim().is_empty())
-        .map(PathBuf::from);
-    match open_case_by_id_or_path(app, Some(ctx), id, path, screen, dir.as_deref()) {
+    {
+        Some(raw) => match check_studio_path(app, Path::new(raw), false) {
+            Ok(d) => Some(d),
+            Err(e) => return err(e),
+        },
+        None => {
+            if checked_path.is_none()
+                && let Some(discovered) = discover_cases_dir()
+                && let Err(e) = check_studio_path(app, &discovered, false)
+            {
+                return err(e);
+            }
+            None
+        }
+    };
+    match open_case_by_id_or_path(
+        app,
+        Some(ctx),
+        id,
+        checked_path.as_deref(),
+        screen,
+        checked_dir.as_deref(),
+    ) {
         Ok(outcome) => {
             app.material_studio.refresh_case_library();
             app.ui_studio.refresh_case_library();
@@ -192,6 +286,36 @@ fn case_open(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
         }
         Err(e) => err(e),
     }
+}
+
+fn case_manager_set(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
+    let open = p.get("open").and_then(Value::as_bool).unwrap_or(true);
+    let filter = p
+        .get("filter")
+        .and_then(Value::as_str)
+        .and_then(crate::case_manager::CaseFilterTab::from_str_loose)
+        .unwrap_or(match app.studio_mode {
+            StudioMode::MaterialGraph => crate::case_manager::CaseFilterTab::PbrMaterial,
+            _ => crate::case_manager::CaseFilterTab::GameUi,
+        });
+    if open {
+        app.case_manager.open_for(filter);
+        if let Some(batch) = p.get("batchMode").and_then(Value::as_bool) {
+            app.case_manager.batch_mode = batch;
+        }
+        if let Some(q) = p.get("search").and_then(Value::as_str) {
+            app.case_manager.search_query = q.to_owned();
+        }
+    } else {
+        app.case_manager.close();
+    }
+    ctx.request_repaint();
+    ok(json!({
+        "open": app.case_manager.open,
+        "filter": app.case_manager.filter.as_str(),
+        "batchMode": app.case_manager.batch_mode,
+        "count": app.case_manager.cases_count(),
+    }))
 }
 
 fn material_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
@@ -205,8 +329,20 @@ fn material_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Rep
             Ok(g) => g,
             Err(e) => return err(format!("invalid inline `graph` JSON: {e}")),
         };
-        if let Some(base) = p.get("baseDir").and_then(Value::as_str) {
-            resolve_graph_bitmap_paths(&mut graph, Path::new(base));
+        if let Some(base) = p
+            .get("baseDir")
+            .or_else(|| p.get("base_dir"))
+            .and_then(Value::as_str)
+            .filter(|s| !s.trim().is_empty())
+        {
+            let checked_base = match check_studio_path(app, Path::new(base), false) {
+                Ok(b) => b,
+                Err(e) => return err(e),
+            };
+            resolve_graph_bitmap_paths(&mut graph, &checked_base);
+        }
+        if let Err(e) = validate_graph_bitmaps(app, &graph) {
+            return err(e);
         }
         if let Some(res) = res_override {
             graph.resolution = res;
@@ -235,7 +371,11 @@ fn material_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Rep
     }
 
     if let Some(path_str) = p.get("path").and_then(Value::as_str) {
-        let res = open_studio_json_path(app, Some(ctx), Path::new(path_str), None);
+        let checked = match check_studio_path(app, Path::new(path_str), false) {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        let res = open_studio_json_path(app, Some(ctx), &checked, None);
         return match res {
             Ok(mut outcome) => {
                 if let Some(r) = res_override
@@ -344,6 +484,10 @@ fn material_export(app: &mut PhotocraftApp, p: &Value) -> Reply {
     else {
         return err("missing `outDir`");
     };
+    let checked_out_dir = match check_studio_path(app, Path::new(out_dir), true) {
+        Ok(d) => d,
+        Err(e) => return err(e),
+    };
     let resolution = p.get("resolution").and_then(Value::as_u64).map(|v| v as u32);
     let pack = match p
         .get("pack")
@@ -358,15 +502,21 @@ fn material_export(app: &mut PhotocraftApp, p: &Value) -> Reply {
         "godot" => EnginePack::GodotOrm,
         _ => EnginePack::All,
     };
-    let preview_out = p
+    let preview_out = match p
         .get("previewOut")
         .or_else(|| p.get("preview_out"))
         .and_then(Value::as_str)
         .filter(|s| !s.trim().is_empty())
-        .map(PathBuf::from);
+    {
+        Some(raw) => match check_studio_path(app, Path::new(raw), true) {
+            Ok(checked) => Some(checked),
+            Err(e) => return err(e),
+        },
+        None => None,
+    };
     match crate::material_studio::export_pbr_to_dir(
         app,
-        Path::new(out_dir),
+        &checked_out_dir,
         resolution,
         pack,
         preview_out.as_deref(),
@@ -421,23 +571,8 @@ fn material_bridge(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> R
     }))
 }
 
-fn ui_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
-    let variant = p
-        .get("variant")
-        .and_then(Value::as_u64)
-        .map(|v| v as usize);
+fn load_ui_style_from_params(app: &mut PhotocraftApp, p: &Value) -> Result<bool, String> {
     let mut touched = false;
-
-    // Shortcut: single auto-detected project/case path
-    if let Some(path) = p.get("path").and_then(Value::as_str) {
-        let screen = p.get("screen").and_then(Value::as_str);
-        return match open_studio_json_path(app, Some(ctx), Path::new(path), screen) {
-            Ok(outcome) => ok(outcome.to_json()),
-            Err(e) => err(e),
-        };
-    }
-
-    // 1. Optional StyleDNA (from preset, file path, or inline JSON!)
     if let Some(preset) = p.get("preset").and_then(Value::as_str) {
         app.ui_studio.load_preset(preset);
         touched = true;
@@ -447,121 +582,163 @@ fn ui_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
         .or_else(|| p.get("style_path"))
         .and_then(Value::as_str)
     {
-        let sp = Path::new(style_path);
-        let raw = match std::fs::read_to_string(sp) {
-            Ok(r) => r,
-            Err(e) => return err(format!("failed to read stylePath `{style_path}`: {e}")),
-        };
-        let mut style: StyleDNA = match serde_json::from_str(&raw) {
-            Ok(s) => s,
-            Err(e) => return err(format!("invalid StyleDNA JSON `{style_path}`: {e}")),
-        };
-        if let Err(e) = style.validate() {
-            return err(format!("StyleDNA validation failed: {e}"));
-        }
-        if let Some(dir) = sp.parent() {
+        let checked = check_studio_path(app, Path::new(style_path), false)?;
+        let raw = std::fs::read_to_string(&checked)
+            .map_err(|e| format!("failed to read stylePath `{style_path}`: {e}"))?;
+        let mut style: StyleDNA = serde_json::from_str(&raw)
+            .map_err(|e| format!("invalid StyleDNA JSON `{style_path}`: {e}"))?;
+        style
+            .validate()
+            .map_err(|e| format!("StyleDNA validation failed: {e}"))?;
+        if let Some(dir) = checked.parent() {
             resolve_style_asset_kit_paths(&mut style, dir);
         }
+        validate_style_stamps(app, &style)?;
         let lbl = style.name.clone();
         app.ui_studio.load_custom_style(style, Some(lbl));
         touched = true;
     } else if let Some(style_val) = p.get("style") {
-        let mut style: StyleDNA = match serde_json::from_value(style_val.clone()) {
-            Ok(s) => s,
-            Err(e) => return err(format!("invalid inline `style` StyleDNA JSON: {e}")),
-        };
-        if let Err(e) = style.validate() {
-            return err(format!("StyleDNA validation failed: {e}"));
-        }
+        let mut style: StyleDNA = serde_json::from_value(style_val.clone())
+            .map_err(|e| format!("invalid inline `style` StyleDNA JSON: {e}"))?;
+        style
+            .validate()
+            .map_err(|e| format!("StyleDNA validation failed: {e}"))?;
         if let Some(base) = p
             .get("baseDir")
             .or_else(|| p.get("base_dir"))
             .and_then(Value::as_str)
+            .filter(|s| !s.trim().is_empty())
         {
-            resolve_style_asset_kit_paths(&mut style, Path::new(base));
+            let checked_base = check_studio_path(app, Path::new(base), false)?;
+            resolve_style_asset_kit_paths(&mut style, &checked_base);
         }
+        validate_style_stamps(app, &style)?;
         let lbl = style.name.clone();
         app.ui_studio.load_custom_style(style, Some(lbl));
         touched = true;
     }
+    Ok(touched)
+}
 
-    // 2. Optional UISpec, UIBrief, or ScreenArchetype (from file path or inline JSON!)
+fn load_ui_spec_from_params(
+    app: &mut PhotocraftApp,
+    p: &Value,
+    variant: Option<usize>,
+) -> Result<bool, String> {
     if let Some(spec_path) = p
         .get("specPath")
         .or_else(|| p.get("spec_path"))
         .and_then(Value::as_str)
     {
-        let raw = match std::fs::read_to_string(spec_path) {
-            Ok(r) => r,
-            Err(e) => return err(format!("failed to read specPath `{spec_path}`: {e}")),
-        };
-        let spec: UISpec = match serde_json::from_str(&raw) {
-            Ok(s) => s,
-            Err(e) => return err(format!("invalid UISpec JSON `{spec_path}`: {e}")),
-        };
+        let checked = check_studio_path(app, Path::new(spec_path), false)?;
+        let raw = std::fs::read_to_string(&checked)
+            .map_err(|e| format!("failed to read specPath `{spec_path}`: {e}"))?;
+        let spec: UISpec = serde_json::from_str(&raw)
+            .map_err(|e| format!("invalid UISpec JSON `{spec_path}`: {e}"))?;
         app.ui_studio.load_custom_spec(spec, None);
-        touched = true;
-    } else if let Some(spec_val) = p.get("spec") {
-        let spec: UISpec = match serde_json::from_value(spec_val.clone()) {
-            Ok(s) => s,
-            Err(e) => return err(format!("invalid inline `spec` UISpec JSON: {e}")),
-        };
+        return Ok(true);
+    }
+    if let Some(spec_val) = p.get("spec") {
+        let spec: UISpec = serde_json::from_value(spec_val.clone())
+            .map_err(|e| format!("invalid inline `spec` UISpec JSON: {e}"))?;
         app.ui_studio.load_custom_spec(spec, None);
-        touched = true;
-    } else if let Some(brief_path) = p
+        return Ok(true);
+    }
+    if let Some(brief_path) = p
         .get("briefPath")
         .or_else(|| p.get("brief_path"))
         .and_then(Value::as_str)
     {
-        let raw = match std::fs::read_to_string(brief_path) {
-            Ok(r) => r,
-            Err(e) => return err(format!("failed to read briefPath `{brief_path}`: {e}")),
-        };
-        let brief: UIBrief = match serde_json::from_str(&raw) {
-            Ok(b) => b,
-            Err(e) => return err(format!("invalid UIBrief JSON `{brief_path}`: {e}")),
-        };
+        let checked = check_studio_path(app, Path::new(brief_path), false)?;
+        let raw = std::fs::read_to_string(&checked)
+            .map_err(|e| format!("failed to read briefPath `{brief_path}`: {e}"))?;
+        let brief: UIBrief = serde_json::from_str(&raw)
+            .map_err(|e| format!("invalid UIBrief JSON `{brief_path}`: {e}"))?;
         let lbl = brief.title.clone();
         app.ui_studio
             .load_custom_brief(brief, variant.unwrap_or(0), Some(lbl));
-        touched = true;
-    } else if let Some(brief_val) = p.get("brief") {
-        let brief: UIBrief = match serde_json::from_value(brief_val.clone()) {
-            Ok(b) => b,
-            Err(e) => return err(format!("invalid inline `brief` UIBrief JSON: {e}")),
-        };
+        return Ok(true);
+    }
+    if let Some(brief_val) = p.get("brief") {
+        let brief: UIBrief = serde_json::from_value(brief_val.clone())
+            .map_err(|e| format!("invalid inline `brief` UIBrief JSON: {e}"))?;
         let lbl = brief.title.clone();
         app.ui_studio
             .load_custom_brief(brief, variant.unwrap_or(0), Some(lbl));
-        touched = true;
-    } else if let Some(arch_str) = p.get("archetype").and_then(Value::as_str) {
+        return Ok(true);
+    }
+    if let Some(arch_str) = p.get("archetype").and_then(Value::as_str) {
         let Some(arch) = ScreenArchetype::from_name(arch_str) else {
-            return err(format!(
+            return Err(format!(
                 "unknown archetype `{arch_str}` (`guild` | `inventory` | `character` | `quest_log` | `settings`)"
             ));
         };
         app.ui_studio.apply_archetype(arch, variant.unwrap_or(0));
-        touched = true;
-    } else if let Some(v) = variant {
+        return Ok(true);
+    }
+    if let Some(v) = variant {
         app.ui_studio.switch_layout_variant(v);
-        touched = true;
-    } else if let Some(project_val) = p.get("project") {
-        let base = p
-            .get("baseDir")
-            .or_else(|| p.get("base_dir"))
-            .and_then(Value::as_str)
-            .map(PathBuf::from);
-        return match open_studio_json_value(
-            app,
-            Some(ctx),
-            project_val.clone(),
-            base.as_deref(),
-            "mcp_project.pcui.json",
-            None,
-        ) {
-            Ok(o) => ok(o.to_json()),
+        return Ok(true);
+    }
+    Ok(false)
+}
+
+fn ui_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
+    let variant = p
+        .get("variant")
+        .and_then(Value::as_u64)
+        .map(|v| v as usize);
+
+    // Shortcut: single auto-detected project/case path
+    if let Some(path) = p.get("path").and_then(Value::as_str) {
+        let checked = match check_studio_path(app, Path::new(path), false) {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        let screen = p.get("screen").and_then(Value::as_str);
+        return match open_studio_json_path(app, Some(ctx), &checked, screen) {
+            Ok(outcome) => ok(outcome.to_json()),
             Err(e) => err(e),
         };
+    }
+
+    // 1. Optional StyleDNA (from preset, file path, or inline JSON!)
+    let mut touched = match load_ui_style_from_params(app, p) {
+        Ok(t) => t,
+        Err(e) => return err(e),
+    };
+
+    // 2. Optional UISpec, UIBrief, ScreenArchetype, variant, or unified `.pcui.json` project
+    match load_ui_spec_from_params(app, p, variant) {
+        Ok(true) => touched = true,
+        Ok(false) => {
+            if let Some(project_val) = p.get("project") {
+                let checked_base = match p
+                    .get("baseDir")
+                    .or_else(|| p.get("base_dir"))
+                    .and_then(Value::as_str)
+                    .filter(|s| !s.trim().is_empty())
+                {
+                    Some(raw) => match check_studio_path(app, Path::new(raw), false) {
+                        Ok(b) => Some(b),
+                        Err(e) => return err(e),
+                    },
+                    None => None,
+                };
+                return match open_studio_json_value(
+                    app,
+                    Some(ctx),
+                    project_val.clone(),
+                    checked_base.as_deref(),
+                    "mcp_project.pcui.json",
+                    None,
+                ) {
+                    Ok(o) => ok(o.to_json()),
+                    Err(e) => err(e),
+                };
+            }
+        }
+        Err(e) => return err(e),
     }
 
     if !touched {
@@ -593,8 +770,12 @@ fn ui_export(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
     else {
         return err("missing `outDir`");
     };
+    let checked_out_dir = match check_studio_path(app, Path::new(out_dir), true) {
+        Ok(d) => d,
+        Err(e) => return err(e),
+    };
     let stem = p.get("stem").and_then(Value::as_str);
-    match crate::ui_studio::export_to_dir(app, ctx, Path::new(out_dir), stem) {
+    match crate::ui_studio::export_to_dir(app, ctx, &checked_out_dir, stem) {
         Ok(v) => ok(v),
         Err(e) => err(e),
     }
@@ -615,5 +796,129 @@ fn ui_import_ps_stamp(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -
     match crate::ui_studio::import_ps_stamp_now(app, ctx, target) {
         Ok(v) => ok(v),
         Err(e) => err(e),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::{Path, PathBuf};
+    use std::sync::Arc;
+
+    use serde_json::{Value, json};
+
+    use crate::control::{ControlRequest, Reply, handle};
+    use crate::{PhotocraftApp, Services};
+
+    fn scoped_app(read_root: PathBuf, write_root: PathBuf) -> Box<PhotocraftApp> {
+        let canon_read = std::fs::canonicalize(&read_root).unwrap_or(read_root);
+        let canon_write = std::fs::canonicalize(&write_root).unwrap_or(write_root);
+        let checker = Arc::new(move |path: &Path, write: bool| -> Result<PathBuf, String> {
+            let root = if write { &canon_write } else { &canon_read };
+            let target = if path.exists() {
+                std::fs::canonicalize(path).map_err(|e| format!("cannot canonicalize: {e}"))?
+            } else {
+                let Some(parent) = path.parent().filter(|p| p.exists()) else {
+                    return Err(format!("path rejected outside authorized root: {}", path.display()));
+                };
+                let canon_parent = std::fs::canonicalize(parent).map_err(|e| format!("cannot canonicalize parent: {e}"))?;
+                let Some(name) = path.file_name() else {
+                    return Err("invalid path".to_owned());
+                };
+                canon_parent.join(name)
+            };
+            if target.starts_with(root) {
+                Ok(target)
+            } else {
+                Err(format!(
+                    "automation path rejected: outside authorized {} root: `{}`",
+                    if write { "write" } else { "read" },
+                    path.display()
+                ))
+            }
+        });
+        let services = Services {
+            automation_check_path: Some(checker),
+            ..Default::default()
+        };
+        PhotocraftApp::new(photocraft_engine::Session::new(), services)
+    }
+
+    fn call(app: &mut PhotocraftApp, ctx: &egui::Context, method: &str, params: Value) -> Value {
+        let (req, _rx) = ControlRequest::new(method, params);
+        match handle(app, ctx, &req) {
+            Reply::Done(v) => v,
+            _ => json!({"ok": false, "error": "unexpected deferred reply"}),
+        }
+    }
+
+    #[test]
+    fn studio_control_methods_reject_paths_outside_authorized_roots() {
+        let Ok(tmp) = tempfile::tempdir() else {
+            assert!(false, "create temp dir");
+            return;
+        };
+        let read_root = tmp.path().join("read_cases");
+        let write_root = tmp.path().join("write_outputs");
+        let outside = tmp.path().join("outside_secret");
+        assert!(std::fs::create_dir_all(&read_root).is_ok());
+        assert!(std::fs::create_dir_all(&write_root).is_ok());
+        assert!(std::fs::create_dir_all(&outside).is_ok());
+        let outside_json = outside.join("secret.json");
+        assert!(std::fs::write(&outside_json, "{}").is_ok());
+
+        let mut app = scoped_app(read_root.clone(), write_root.clone());
+        let ctx = app.ctx().clone();
+
+        // Read methods must reject `outside` paths:
+        for (method, params) in [
+            ("studio.cases.list", json!({"dir": outside.to_string_lossy()})),
+            ("studio.case.open", json!({"path": outside_json.to_string_lossy()})),
+            ("studio.case.open", json!({"id": "001", "dir": outside.to_string_lossy()})),
+            ("studio.material.load", json!({"path": outside_json.to_string_lossy()})),
+            (
+                "studio.material.load",
+                json!({
+                    "graph": {"name": "g", "seed": 1, "resolution": 64, "nodes": [], "outputs": {}},
+                    "baseDir": outside.to_string_lossy(),
+                }),
+            ),
+            ("studio.ui.load", json!({"path": outside_json.to_string_lossy()})),
+            ("studio.ui.load", json!({"stylePath": outside_json.to_string_lossy()})),
+            ("studio.ui.load", json!({"specPath": outside_json.to_string_lossy()})),
+            ("studio.ui.load", json!({"briefPath": outside_json.to_string_lossy()})),
+        ] {
+            let reply = call(&mut app, &ctx, method, params);
+            assert_eq!(reply["ok"], false, "{method} should reject outside read path: {reply}");
+            let msg = reply["error"].as_str().unwrap_or_default();
+            assert!(msg.contains("authorized"), "{method} error should explain refusal: {msg}");
+        }
+
+        // Write methods must reject `outside` AND read-only `read_root`:
+        let read_only_export = read_root.join("disallowed_export");
+        let outside_export = outside.join("disallowed_export");
+        let allowed_export = write_root.join("allowed_export");
+        let outside_preview = outside.join("preview.png");
+        for (method, params) in [
+            ("studio.material.export", json!({"outDir": outside_export.to_string_lossy()})),
+            ("studio.material.export", json!({"outDir": read_only_export.to_string_lossy()})),
+            (
+                "studio.material.export",
+                json!({
+                    "outDir": allowed_export.to_string_lossy(),
+                    "previewOut": outside_preview.to_string_lossy(),
+                }),
+            ),
+            ("studio.ui.export", json!({"outDir": outside_export.to_string_lossy()})),
+            ("studio.ui.export", json!({"outDir": read_only_export.to_string_lossy()})),
+        ] {
+            let reply = call(&mut app, &ctx, method, params);
+            assert_eq!(reply["ok"], false, "{method} should reject outside write path: {reply}");
+            let msg = reply["error"].as_str().unwrap_or_default();
+            assert!(msg.contains("authorized"), "{method} error should explain refusal: {msg}");
+        }
+
+        // Authorized read path succeeds:
+        let ok_list = call(&mut app, &ctx, "studio.cases.list", json!({"dir": read_root.to_string_lossy()}));
+        assert_eq!(ok_list["ok"], true, "authorized read_root must be allowed: {ok_list}");
     }
 }

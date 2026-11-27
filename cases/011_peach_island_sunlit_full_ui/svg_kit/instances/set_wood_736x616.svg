@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736.00 616.00" width="736.00" height="616.00">
+  <defs>
+    <linearGradient id="cedar-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC682"/>
+      <stop offset="18%" stop-color="#EBA45C"/>
+      <stop offset="82%" stop-color="#D28440"/>
+      <stop offset="100%" stop-color="#B66024"/>
+    </linearGradient>
+    <linearGradient id="parchment-cav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="56%" stop-color="#FFF6E6"/>
+      <stop offset="100%" stop-color="#FAECD0"/>
+    </linearGradient>
+    <linearGradient id="ocean-strip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AEF0FA" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#60D4EA" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#30B4D2" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="rope-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE4B4"/>
+      <stop offset="52%" stop-color="#E2B474"/>
+      <stop offset="100%" stop-color="#B47E42"/>
+    </linearGradient>
+    <clipPath id="inner-cav-clip">
+      <rect x="26" y="26" width="684.00" height="564.00" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft grounded contact shadow -->
+  <rect x="10" y="14" width="720.00" height="602.00" rx="28" fill="#2B180B" opacity="0.26"/>
+
+  <!-- 2.5D Bottom sunlit cedar thickness lip (OKLCH warm cinnamon-amber) -->
+  <rect x="4" y="10" width="728.00" height="604.00" rx="26" fill="#A04C1A" stroke="#5C341A" stroke-width="3.6"/>
+
+  <!-- Main hand-carved honey-cedar wood board -->
+  <rect x="4" y="4" width="728.00" height="600.00" rx="26" fill="url(#cedar-outer)" stroke="#5C341A" stroke-width="3.6"/>
+
+  <!-- Bright sunlit top & left wood bevel highlight -->
+  <path d="M 30,9 L 706.00,9" stroke="#FFE0AC" stroke-width="3.4" stroke-linecap="round" opacity="0.88"/>
+  <path d="M 9,30 L 9,576.00" stroke="#F7C488" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Crisp wood plank seams & warm grain strokes -->
+  <line x1="250" y1="5" x2="250" y2="26" stroke="#7A421C" stroke-width="2.2" opacity="0.65"/>
+  <line x1="486.00" y1="5" x2="486.00" y2="26" stroke="#7A421C" stroke-width="2.2" opacity="0.65"/>
+  <line x1="340" y1="588.00" x2="340" y2="604.00" stroke="#7A421C" stroke-width="2.2" opacity="0.65"/>
+  <line x1="396.00" y1="588.00" x2="396.00" y2="604.00" stroke="#7A421C" stroke-width="2.2" opacity="0.65"/>
+  <path d="M 62,15 Q 140,12 215,16" fill="none" stroke="#9A5626" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 521.00,15 Q 596.00,18 674.00,14" fill="none" stroke="#9A5626" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 15,140 Q 12,240 16,350" fill="none" stroke="#9A5626" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 721.00,170 Q 724.00,280 720.00,390" fill="none" stroke="#9A5626" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Recessed warm cream cavity with crisp ink stroke -->
+  <rect x="24" y="24" width="688.00" height="568.00" rx="20" fill="#9A5828" stroke="#5C341A" stroke-width="2.8"/>
+  <g clip-path="url(#inner-cav-clip)">
+    <rect x="26" y="26" width="684.00" height="564.00" fill="url(#parchment-cav)"/>
+    <rect x="26" y="26" width="684.00" height="14" fill="#C28246" opacity="0.14"/>
+    <ellipse cx="260" cy="180" rx="280" ry="180" fill="#FFFFFF" opacity="0.56"/>
+    <!-- Bright coastal turquoise wave strip peeking at bottom -->
+    <path d="M 26,552.00 Q 140,536.00 260,554.00 T 510,550.00 T 760,556.00 T 1010,548.00 L 710.00,554.00 L 710.00,590.00 L 26,590.00 Z" fill="url(#ocean-strip)"/>
+    <path d="M 26,562.00 Q 160,548.00 300,564.00 T 590,561.00 T 880,566.00 L 710.00,562.00 L 710.00,590.00 L 26,590.00 Z" fill="#D2F7FF" opacity="0.56"/>
+    <path d="M 76,560.00 Q 130,551.00 195,561.00" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+    <path d="M 390,563.00 Q 455,554.00 520,564.00" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.84"/>
+  </g>
+  <rect x="26" y="26" width="684.00" height="564.00" rx="18" fill="none" stroke="#5C341A" stroke-width="2.8"/>
+
+  <!-- Twin Hemp Rope Lashings -->
+  <g stroke="#5C341A" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="284" y="1" width="14" height="31" rx="6" fill="url(#rope-grad)"/>
+    <rect x="296" y="1" width="13" height="31" rx="6" fill="url(#rope-grad)"/>
+    <path d="M 288,30 Q 290,46 284,54" fill="none" stroke="#E2B474" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 288,30 Q 290,46 284,54" fill="none" stroke="#5C341A" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="426.00" y="1" width="13" height="31" rx="6" fill="url(#rope-grad)"/>
+    <rect x="438.00" y="1" width="14" height="31" rx="6" fill="url(#rope-grad)"/>
+    <path d="M 446.00,30 Q 444.00,44 450.00,52" fill="none" stroke="#E2B474" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 446.00,30 Q 444.00,44 450.00,52" fill="none" stroke="#5C341A" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="694.00" y="20" width="38" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(35 712.00 26)"/>
+    <rect x="6" y="578.00" width="36" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(38 24 584.00)"/>
+    <rect x="694.00" y="578.00" width="36" height="11" rx="5" fill="url(#rope-grad)" transform="rotate(-38 712.00 584.00)"/>
+  </g>
+</svg>

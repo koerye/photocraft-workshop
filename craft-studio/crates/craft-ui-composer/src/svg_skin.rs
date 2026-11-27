@@ -253,7 +253,7 @@ fn global_cache() -> &'static Mutex<SvgRasterCache> {
     GLOBAL_SVG_CACHE.get_or_init(|| Mutex::new(SvgRasterCache::new(DEFAULT_SVG_CACHE_MAX_BYTES)))
 }
 
-/// Inspect `(entry_count, current_bytes)` of the process-wide 64 MiB SVG raster LRU cache.
+/// Inspect `(entry_count, current_bytes)` of the process-wide 192 MiB SVG raster LRU cache.
 pub fn svg_raster_cache_stats() -> (usize, usize) {
     if let Ok(guard) = global_cache().lock() {
         (guard.len(), guard.current_bytes())
@@ -316,7 +316,7 @@ fn parse_view_box_attr(raw: &str) -> Option<[f32; 4]> {
 /// Parse the `viewBox` (falling back to `[0, 0, tree_w, tree_h]`) of an SVG document.
 pub fn parse_svg_viewbox(svg_str: &str) -> Result<[f32; 4]> {
     let xml_opt = roxmltree::ParsingOptions {
-        allow_dtd: true,
+        allow_dtd: false,
         ..Default::default()
     };
     let doc = roxmltree::Document::parse_with_options(svg_str, xml_opt)
@@ -343,10 +343,33 @@ pub fn parse_svg_natural_size(svg_str: &str) -> Result<(f32, f32)> {
     Ok((sz.width(), sz.height()))
 }
 
+fn push_svg_issue_dedup(
+    issues: &mut Vec<SvgValidationIssue>,
+    severity: SvgIssueSeverity,
+    code: &str,
+    line: usize,
+    message: String,
+) {
+    if !issues
+        .iter()
+        .any(|i| i.severity == severity && i.code == code && i.line == line)
+    {
+        issues.push(SvgValidationIssue {
+            severity,
+            code: code.to_owned(),
+            line,
+            message,
+        });
+    }
+}
+
 /// Validate an SVG string against the CraftSVG Safe Subset rules and verify XML + `usvg` parsing.
 ///
-/// Hard-rejects `<foreignObject`, `<script`, `calc(`, and external `http://` / `https://` URLs
-/// (while permitting standard W3C SVG/XLink `xmlns` declarations). Flags `data:image` as a warning.
+/// Hard-rejects DTD declarations (`<!DOCTYPE`), `<foreignObject>`, `<script>` (including namespaced
+/// variants like `<svg:script>`), `on*` event handler attributes, `calc()`, `javascript:`, `file://`,
+/// `ftp://`, protocol-relative `//`, external `http://` / `https://` URLs (while permitting standard
+/// W3C SVG/XLink `xmlns` declarations), and non-local `<image href>` values (except `data:image/`
+/// which emits a warning).
 pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
     let mut issues = Vec::new();
     let mut warnings = Vec::new();
@@ -356,45 +379,60 @@ pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
         let lower = raw_line.to_ascii_lowercase();
 
         if lower.contains("<foreignobject") {
-            issues.push(SvgValidationIssue {
-                severity: SvgIssueSeverity::Error,
-                code: "FORBIDDEN_FOREIGN_OBJECT".to_owned(),
-                line: line_no,
-                message: "<foreignObject> is forbidden in CraftSVG safe subset".to_owned(),
-            });
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Error,
+                "FORBIDDEN_FOREIGN_OBJECT",
+                line_no,
+                "<foreignObject> is forbidden in CraftSVG safe subset".to_owned(),
+            );
         }
         if lower.contains("<script") {
-            issues.push(SvgValidationIssue {
-                severity: SvgIssueSeverity::Error,
-                code: "FORBIDDEN_SCRIPT".to_owned(),
-                line: line_no,
-                message: "<script> is forbidden in CraftSVG safe subset".to_owned(),
-            });
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Error,
+                "FORBIDDEN_SCRIPT",
+                line_no,
+                "<script> is forbidden in CraftSVG safe subset".to_owned(),
+            );
         }
         if lower.contains("calc(") {
-            issues.push(SvgValidationIssue {
-                severity: SvgIssueSeverity::Error,
-                code: "FORBIDDEN_CSS_CALC".to_owned(),
-                line: line_no,
-                message: "CSS calc() is unsupported by resvg and forbidden in CraftSVG safe subset"
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Error,
+                "FORBIDDEN_CSS_CALC",
+                line_no,
+                "CSS calc() is unsupported by resvg and forbidden in CraftSVG safe subset"
                     .to_owned(),
-            });
+            );
+        }
+        if lower.contains("javascript:") {
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Error,
+                "FORBIDDEN_JAVASCRIPT_URI",
+                line_no,
+                "javascript: URI is forbidden in CraftSVG safe subset".to_owned(),
+            );
         }
 
-        // Scan for external http:// or https:// URLs while allowing standard W3C xmlns URIs.
-        for scheme in ["http://", "https://"] {
+        // Scan for external http://, https://, file://, or ftp:// URLs while allowing standard W3C xmlns URIs.
+        for scheme in ["http://", "https://", "file://", "ftp://"] {
             let mut search_from = 0usize;
             while let Some(rel) = lower[search_from..].find(scheme) {
                 let abs_pos = search_from + rel;
-                if !is_allowed_xmlns_url(&lower, abs_pos) {
-                    issues.push(SvgValidationIssue {
-                        severity: SvgIssueSeverity::Error,
-                        code: "FORBIDDEN_EXTERNAL_URL".to_owned(),
-                        line: line_no,
-                        message: format!(
+                let allowed_ns = (scheme == "http://" || scheme == "https://")
+                    && is_allowed_xmlns_url(&lower, abs_pos);
+                if !allowed_ns {
+                    push_svg_issue_dedup(
+                        &mut issues,
+                        SvgIssueSeverity::Error,
+                        "FORBIDDEN_EXTERNAL_URL",
+                        line_no,
+                        format!(
                             "external URL ({scheme}...) is forbidden in CraftSVG safe subset"
                         ),
-                    });
+                    );
                     break;
                 }
                 search_from = abs_pos + scheme.len();
@@ -406,12 +444,13 @@ pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
                 "line {line_no}: embedded data:image URI detected (prefer pure vector paths or AssetKit stamps)"
             );
             warnings.push(msg.clone());
-            issues.push(SvgValidationIssue {
-                severity: SvgIssueSeverity::Warning,
-                code: "EMBEDDED_DATA_IMAGE".to_owned(),
-                line: line_no,
-                message: msg,
-            });
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Warning,
+                "EMBEDDED_DATA_IMAGE",
+                line_no,
+                msg,
+            );
         }
     }
 
@@ -420,19 +459,23 @@ pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
     let mut has_view_box = false;
 
     let xml_opt = roxmltree::ParsingOptions {
-        allow_dtd: true,
+        allow_dtd: false,
         ..Default::default()
     };
     match roxmltree::Document::parse_with_options(svg, xml_opt) {
         Ok(doc) => {
             let root = doc.root_element();
             if root.tag_name().name() != "svg" {
-                issues.push(SvgValidationIssue {
-                    severity: SvgIssueSeverity::Error,
-                    code: "ROOT_NOT_SVG".to_owned(),
-                    line: doc.text_pos_at(root.range().start).row as usize,
-                    message: format!("root XML element must be <svg>, found <{}>", root.tag_name().name()),
-                });
+                push_svg_issue_dedup(
+                    &mut issues,
+                    SvgIssueSeverity::Error,
+                    "ROOT_NOT_SVG",
+                    doc.text_pos_at(root.range().start).row as usize,
+                    format!(
+                        "root XML element must be <svg>, found <{}>",
+                        root.tag_name().name()
+                    ),
+                );
             } else {
                 if let Some(vb_raw) = root.attribute("viewBox")
                     && let Some(vb) = parse_view_box_attr(vb_raw)
@@ -449,14 +492,215 @@ pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
                     }
                 }
             }
+
+            // Full AST security walk: catches namespaced elements (<svg:script>, <x:foreignObject>),
+            // XML-entity-decoded URIs (&#x6a;avascript:), event handlers (on*), protocol-relative //,
+            // and unsafe <image href="..."> references.
+            for node in doc.descendants().filter(|n| n.is_element()) {
+                let elem_line = doc.text_pos_at(node.range().start).row as usize;
+                let local_name = node.tag_name().name();
+
+                if local_name.eq_ignore_ascii_case("script") {
+                    push_svg_issue_dedup(
+                        &mut issues,
+                        SvgIssueSeverity::Error,
+                        "FORBIDDEN_SCRIPT",
+                        elem_line,
+                        "<script> is forbidden in CraftSVG safe subset".to_owned(),
+                    );
+                }
+                if local_name.eq_ignore_ascii_case("foreignobject") {
+                    push_svg_issue_dedup(
+                        &mut issues,
+                        SvgIssueSeverity::Error,
+                        "FORBIDDEN_FOREIGN_OBJECT",
+                        elem_line,
+                        "<foreignObject> is forbidden in CraftSVG safe subset".to_owned(),
+                    );
+                }
+
+                for ns in node.namespaces() {
+                    let uri_lower = ns.uri().trim().to_ascii_lowercase();
+                    if !uri_lower.is_empty() && !ALLOWED_XMLNS_URIS.contains(&uri_lower.as_str()) {
+                        if uri_lower.contains("javascript:") {
+                            push_svg_issue_dedup(
+                                &mut issues,
+                                SvgIssueSeverity::Error,
+                                "FORBIDDEN_JAVASCRIPT_URI",
+                                elem_line,
+                                "javascript: URI in XML namespace is forbidden in CraftSVG safe subset"
+                                    .to_owned(),
+                            );
+                        } else if uri_lower.contains("http://")
+                            || uri_lower.contains("https://")
+                            || uri_lower.contains("file://")
+                            || uri_lower.contains("ftp://")
+                            || uri_lower.contains("//")
+                        {
+                            push_svg_issue_dedup(
+                                &mut issues,
+                                SvgIssueSeverity::Error,
+                                "FORBIDDEN_EXTERNAL_URL",
+                                elem_line,
+                                format!(
+                                    "non-standard external namespace URI `{}` is forbidden in CraftSVG safe subset",
+                                    ns.uri()
+                                ),
+                            );
+                        }
+                    }
+                }
+
+                for attr in node.attributes() {
+                    let attr_name = attr.name();
+                    let attr_line = doc.text_pos_at(attr.range().start).row as usize;
+                    let val_trimmed = attr.value().trim();
+                    let val_lower = val_trimmed.to_ascii_lowercase();
+
+                    // Reject any DOM event handler attribute (onclick, onload, onerror, etc.)
+                    if attr_name.len() > 2 && attr_name[..2].eq_ignore_ascii_case("on") {
+                        push_svg_issue_dedup(
+                            &mut issues,
+                            SvgIssueSeverity::Error,
+                            "FORBIDDEN_EVENT_HANDLER",
+                            attr_line,
+                            format!(
+                                "event handler attribute `{attr_name}` is forbidden in CraftSVG safe subset"
+                            ),
+                        );
+                    }
+
+                    if val_lower.contains("calc(") {
+                        push_svg_issue_dedup(
+                            &mut issues,
+                            SvgIssueSeverity::Error,
+                            "FORBIDDEN_CSS_CALC",
+                            attr_line,
+                            "CSS calc() is unsupported by resvg and forbidden in CraftSVG safe subset"
+                                .to_owned(),
+                        );
+                    }
+
+                    let compact: String = val_lower
+                        .chars()
+                        .filter(|c| !c.is_ascii_whitespace() && !c.is_ascii_control())
+                        .collect();
+                    if compact.contains("javascript:") {
+                        push_svg_issue_dedup(
+                            &mut issues,
+                            SvgIssueSeverity::Error,
+                            "FORBIDDEN_JAVASCRIPT_URI",
+                            attr_line,
+                            format!(
+                                "javascript: URI in attribute `{attr_name}` is forbidden in CraftSVG safe subset"
+                            ),
+                        );
+                    }
+
+                    let is_allowed_ns_attr = attr_name.eq_ignore_ascii_case("xmlns")
+                        && ALLOWED_XMLNS_URIS.contains(&val_lower.as_str());
+                    if !is_allowed_ns_attr {
+                        if val_lower.contains("file://")
+                            || val_lower.contains("ftp://")
+                            || val_lower.contains("http://")
+                            || val_lower.contains("https://")
+                        {
+                            push_svg_issue_dedup(
+                                &mut issues,
+                                SvgIssueSeverity::Error,
+                                "FORBIDDEN_EXTERNAL_URL",
+                                attr_line,
+                                format!(
+                                    "external URL in attribute `{attr_name}` is forbidden in CraftSVG safe subset"
+                                ),
+                            );
+                        } else if !val_lower.starts_with("data:image/") && val_lower.contains("//")
+                        {
+                            push_svg_issue_dedup(
+                                &mut issues,
+                                SvgIssueSeverity::Error,
+                                "FORBIDDEN_EXTERNAL_URL",
+                                attr_line,
+                                format!(
+                                    "protocol-relative URL (//...) in attribute `{attr_name}` is forbidden in CraftSVG safe subset"
+                                ),
+                            );
+                        }
+                    }
+
+                    if local_name.eq_ignore_ascii_case("image")
+                        && attr_name.eq_ignore_ascii_case("href")
+                        && !val_trimmed.is_empty()
+                    {
+                        if val_lower.starts_with("data:image/") {
+                            let msg = format!(
+                                "line {attr_line}: embedded data:image URI detected (prefer pure vector paths or AssetKit stamps)"
+                            );
+                            if !issues
+                                .iter()
+                                .any(|i| i.code == "EMBEDDED_DATA_IMAGE" && i.line == attr_line)
+                            {
+                                warnings.push(msg.clone());
+                                push_svg_issue_dedup(
+                                    &mut issues,
+                                    SvgIssueSeverity::Warning,
+                                    "EMBEDDED_DATA_IMAGE",
+                                    attr_line,
+                                    msg,
+                                );
+                            }
+                        } else if !val_trimmed.starts_with('#') {
+                            push_svg_issue_dedup(
+                                &mut issues,
+                                SvgIssueSeverity::Error,
+                                "FORBIDDEN_IMAGE_HREF",
+                                attr_line,
+                                format!(
+                                    "<image> href `{val_trimmed}` is forbidden (only local # references or data:image/ URIs are allowed)"
+                                ),
+                            );
+                        }
+                    }
+                }
+
+                if local_name.eq_ignore_ascii_case("style")
+                    && let Some(css_text) = node.text()
+                {
+                    let css_lower = css_text.to_ascii_lowercase();
+                    if css_lower.contains("javascript:") {
+                        push_svg_issue_dedup(
+                            &mut issues,
+                            SvgIssueSeverity::Error,
+                            "FORBIDDEN_JAVASCRIPT_URI",
+                            elem_line,
+                            "javascript: URI inside <style> is forbidden in CraftSVG safe subset"
+                                .to_owned(),
+                        );
+                    }
+                    if css_lower.contains("url(//")
+                        || css_lower.contains("url(\"//")
+                        || css_lower.contains("url('//")
+                    {
+                        push_svg_issue_dedup(
+                            &mut issues,
+                            SvgIssueSeverity::Error,
+                            "FORBIDDEN_EXTERNAL_URL",
+                            elem_line,
+                            "protocol-relative URL inside <style> is forbidden in CraftSVG safe subset"
+                                .to_owned(),
+                        );
+                    }
+                }
+            }
         }
         Err(err) => {
-            issues.push(SvgValidationIssue {
-                severity: SvgIssueSeverity::Error,
-                code: "XML_PARSE_ERROR".to_owned(),
-                line: err.pos().row as usize,
-                message: format!("invalid SVG XML: {err}"),
-            });
+            push_svg_issue_dedup(
+                &mut issues,
+                SvgIssueSeverity::Error,
+                "XML_PARSE_ERROR",
+                err.pos().row as usize,
+                format!("invalid SVG XML: {err}"),
+            );
         }
     }
 
@@ -492,6 +736,469 @@ pub fn validate_svg_safe_subset(svg: &str) -> SvgValidationReport {
         issues,
         warnings,
     }
+}
+
+/// Geometry descriptor for a dark/high-contrast stroked vector shell extracted from an evaluated SVG.
+#[derive(Debug, Clone)]
+struct StrokedShellGeom {
+    line: usize,
+    parent_id: usize,
+    x0: f32,
+    y0: f32,
+    x1: f32,
+    y1: f32,
+    stroke_width: f32,
+}
+
+fn parse_svg_hex_luma(raw: &str) -> Option<f32> {
+    let s = raw.trim();
+    if s.eq_ignore_ascii_case("none") || s.eq_ignore_ascii_case("transparent") || s.starts_with("url(") {
+        return None;
+    }
+    if s.eq_ignore_ascii_case("black") {
+        return Some(0.0);
+    }
+    if s.eq_ignore_ascii_case("white") {
+        return Some(1.0);
+    }
+    let hex = s.strip_prefix('#')?;
+    let (r, g, b) = match hex.len() {
+        3 => {
+            let r = u8::from_str_radix(&hex[0..1], 16).ok()? * 17;
+            let g = u8::from_str_radix(&hex[1..2], 16).ok()? * 17;
+            let b = u8::from_str_radix(&hex[2..3], 16).ok()? * 17;
+            (r, g, b)
+        }
+        6 | 8 => {
+            let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
+            let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
+            let b = u8::from_str_radix(&hex[4..6], 16).ok()?;
+            (r, g, b)
+        }
+        _ => return None,
+    };
+    Some((0.2126 * f32::from(r) + 0.7152 * f32::from(g) + 0.0722 * f32::from(b)) / 255.0)
+}
+
+fn parse_translate_xy(transform: Option<&str>) -> (f32, f32) {
+    let Some(t) = transform else {
+        return (0.0, 0.0);
+    };
+    let Some(pos) = t.find("translate(") else {
+        return (0.0, 0.0);
+    };
+    let rest = &t[pos + 10..];
+    let Some(end) = rest.find(')') else {
+        return (0.0, 0.0);
+    };
+    let nums: Vec<f32> = rest[..end]
+        .split(|c: char| c == ',' || c.is_ascii_whitespace())
+        .filter_map(|p| p.trim().parse::<f32>().ok())
+        .collect();
+    match nums.as_slice() {
+        [dx] => (*dx, 0.0),
+        [dx, dy, ..] => (*dx, *dy),
+        _ => (0.0, 0.0),
+    }
+}
+
+fn approximate_path_bbox(d: &str) -> Option<(f32, f32, f32, f32)> {
+    let mut xs = Vec::new();
+    let mut ys = Vec::new();
+    let bytes = d.as_bytes();
+    let mut i = 0usize;
+    let mut cmd = b' ';
+    let mut cur_x = 0.0_f32;
+    let mut cur_y = 0.0_f32;
+
+    let parse_next_num = |idx: &mut usize| -> Option<f32> {
+        while *idx < bytes.len()
+            && (bytes[*idx].is_ascii_whitespace() || bytes[*idx] == b',')
+        {
+            *idx += 1;
+        }
+        if *idx >= bytes.len() {
+            return None;
+        }
+        let start = *idx;
+        if bytes[*idx] == b'+' || bytes[*idx] == b'-' {
+            *idx += 1;
+        }
+        let mut saw_digit = false;
+        while *idx < bytes.len() && (bytes[*idx].is_ascii_digit() || bytes[*idx] == b'.') {
+            if bytes[*idx].is_ascii_digit() {
+                saw_digit = true;
+            }
+            *idx += 1;
+        }
+        if !saw_digit {
+            *idx = start;
+            return None;
+        }
+        d[start..*idx].parse::<f32>().ok()
+    };
+
+    while i < bytes.len() {
+        while i < bytes.len() && (bytes[i].is_ascii_whitespace() || bytes[i] == b',') {
+            i += 1;
+        }
+        if i >= bytes.len() {
+            break;
+        }
+        if bytes[i].is_ascii_alphabetic() {
+            cmd = bytes[i];
+            i += 1;
+        }
+        match cmd {
+            b'M' | b'L' | b'T' => {
+                if let (Some(x), Some(y)) = (parse_next_num(&mut i), parse_next_num(&mut i)) {
+                    cur_x = x;
+                    cur_y = y;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'm' | b'l' | b't' => {
+                if let (Some(dx), Some(dy)) = (parse_next_num(&mut i), parse_next_num(&mut i)) {
+                    cur_x += dx;
+                    cur_y += dy;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'H' => {
+                if let Some(x) = parse_next_num(&mut i) {
+                    cur_x = x;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'h' => {
+                if let Some(dx) = parse_next_num(&mut i) {
+                    cur_x += dx;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'V' => {
+                if let Some(y) = parse_next_num(&mut i) {
+                    cur_y = y;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'v' => {
+                if let Some(dy) = parse_next_num(&mut i) {
+                    cur_y += dy;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'Q' | b'S' => {
+                if let (Some(_), Some(_), Some(x), Some(y)) = (
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                ) {
+                    cur_x = x;
+                    cur_y = y;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'C' => {
+                if let (Some(_), Some(_), Some(_), Some(_), Some(x), Some(y)) = (
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                ) {
+                    cur_x = x;
+                    cur_y = y;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'A' => {
+                if let (Some(_), Some(_), Some(_), Some(_), Some(_), Some(x), Some(y)) = (
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                    parse_next_num(&mut i),
+                ) {
+                    cur_x = x;
+                    cur_y = y;
+                    xs.push(cur_x);
+                    ys.push(cur_y);
+                } else {
+                    break;
+                }
+            }
+            b'Z' | b'z' => {}
+            _ => {
+                if parse_next_num(&mut i).is_none() {
+                    i += 1;
+                }
+            }
+        }
+    }
+    if xs.len() < 2 || ys.len() < 2 {
+        return None;
+    }
+    let min_x = xs.iter().copied().fold(f32::INFINITY, f32::min);
+    let max_x = xs.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let min_y = ys.iter().copied().fold(f32::INFINITY, f32::min);
+    let max_y = ys.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    Some((min_x, min_y, max_x, max_y))
+}
+
+fn collect_dark_stroked_shells(svg: &str) -> Vec<StrokedShellGeom> {
+    let mut shells = Vec::new();
+    let opt = roxmltree::ParsingOptions {
+        allow_dtd: false,
+        ..Default::default()
+    };
+    let Ok(doc) = roxmltree::Document::parse_with_options(svg, opt) else {
+        return shells;
+    };
+    for node in doc.descendants().filter(|n| n.is_element()) {
+        // Ignore shapes inside <defs>, <clipPath>, or <mask>.
+        if node.ancestors().any(|a| {
+            matches!(
+                a.tag_name().name(),
+                "defs" | "clipPath" | "mask" | "pattern" | "marker"
+            )
+        }) {
+            continue;
+        }
+        let tag = node.tag_name().name();
+        if !matches!(tag, "rect" | "path" | "circle" | "ellipse") {
+            continue;
+        }
+        let Some(stroke_raw) = node.attribute("stroke") else {
+            continue;
+        };
+        let Some(luma) = parse_svg_hex_luma(stroke_raw) else {
+            continue;
+        };
+        // Only dark / high-contrast outline strokes can form a double-stroke collapse defect.
+        if luma > 0.48 {
+            continue;
+        }
+        let sw = node
+            .attribute("stroke-width")
+            .and_then(|v| v.trim().trim_end_matches("px").parse::<f32>().ok())
+            .unwrap_or(1.0);
+        if sw < 0.9 {
+            continue;
+        }
+        let opacity = node
+            .attribute("opacity")
+            .and_then(|v| v.trim().parse::<f32>().ok())
+            .unwrap_or(1.0);
+        if opacity < 0.45 {
+            continue;
+        }
+        let (tx, ty) = parse_translate_xy(node.attribute("transform"));
+        let bbox = match tag {
+            "rect" => {
+                let x = node.attribute("x").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let y = node.attribute("y").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let w = node.attribute("width").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let h = node.attribute("height").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                if w > 8.0 && h > 8.0 {
+                    Some((x + tx, y + ty, x + w + tx, y + h + ty))
+                } else {
+                    None
+                }
+            }
+            "circle" => {
+                let cx = node.attribute("cx").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let cy = node.attribute("cy").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let r = node.attribute("r").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                if r > 6.0 {
+                    Some((cx - r + tx, cy - r + ty, cx + r + tx, cy + r + ty))
+                } else {
+                    None
+                }
+            }
+            "ellipse" => {
+                let cx = node.attribute("cx").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let cy = node.attribute("cy").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let rx = node.attribute("rx").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                let ry = node.attribute("ry").and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+                if rx > 6.0 && ry > 6.0 {
+                    Some((cx - rx + tx, cy - ry + ty, cx + rx + tx, cy + ry + ty))
+                } else {
+                    None
+                }
+            }
+            "path" => node
+                .attribute("d")
+                .and_then(approximate_path_bbox)
+                .filter(|(x0, y0, x1, y1)| (x1 - x0) > 12.0 && (y1 - y0) > 12.0)
+                .map(|(x0, y0, x1, y1)| (x0 + tx, y0 + ty, x1 + tx, y1 + ty)),
+            _ => None,
+        };
+        if let Some((x0, y0, x1, y1)) = bbox {
+            let parent_id = node.parent().map(|p| p.id().get() as usize).unwrap_or(0);
+            let line = doc.text_pos_at(node.range().start).row as usize;
+            shells.push(StrokedShellGeom {
+                line,
+                parent_id,
+                x0,
+                y0,
+                x1,
+                y1,
+                stroke_width: sw,
+            });
+        }
+    }
+    shells
+}
+
+fn check_double_stroke_collapse_on_evaluated(
+    eval_svg: &str,
+    probe_label: &str,
+    issues: &mut Vec<SvgValidationIssue>,
+) {
+    let shells = collect_dark_stroked_shells(eval_svg);
+    for i in 0..shells.len() {
+        for j in (i + 1)..shells.len() {
+            let a = &shells[i];
+            let b = &shells[j];
+            if a.parent_id != b.parent_id {
+                continue;
+            }
+            let wa = (a.x1 - a.x0).max(1.0);
+            let wb = (b.x1 - b.x0).max(1.0);
+            let ha = (a.y1 - a.y0).max(1.0);
+            let hb = (b.y1 - b.y0).max(1.0);
+            let overlap_x = (a.x1.min(b.x1) - a.x0.max(b.x0)).max(0.0);
+            let overlap_y = (a.y1.min(b.y1) - a.y0.max(b.y0)).max(0.0);
+            if overlap_x / wa.min(wb) < 0.80 || overlap_y / ha.min(hb) < 0.65 {
+                continue;
+            }
+            // Geometrically similar stacked shells (aligned horizontally/vertically, not symmetric decorative frame inset)
+            let dx_left = (a.x0 - b.x0).abs();
+            let dx_right = (a.x1 - b.x1).abs();
+            let dy_top = (a.y0 - b.y0).abs();
+            let dy_bot = (a.y1 - b.y1).abs();
+            let max_sw = a.stroke_width.max(b.stroke_width);
+
+            // Detect shifted stacked bottom/right double-stroked lips:
+            // side alignment is nearly identical while bottom edge is shifted by `0 < dy <= 2.2 * sw`.
+            let side_aligned = dx_left <= max_sw * 1.1 && dx_right <= max_sw * 1.1;
+            let vert_aligned = dy_top <= max_sw * 1.1 && dy_bot <= max_sw * 1.1;
+
+            if side_aligned && dy_bot > 0.25 && dy_bot <= 2.2 * max_sw {
+                let eff_clearance = dy_bot - 0.5 * a.stroke_width - 0.5 * b.stroke_width;
+                if eff_clearance < max_sw * 1.25 {
+                    push_svg_issue_dedup(
+                        issues,
+                        SvgIssueSeverity::Error,
+                        "DOUBLE_STROKE_COLLAPSE",
+                        b.line,
+                        format!(
+                            "stacked double-stroked shell detected ({probe_label}, lines {} & {}): bottom normal gap dy={dy_bot:.2}px <= 2.2x stroke ({max_sw:.2}px), effective clearance={eff_clearance:.2}px; use a single outer contour with unstroked clipped bevel band instead",
+                            a.line, b.line
+                        ),
+                    );
+                }
+            } else if vert_aligned && dx_right > 0.25 && dx_right <= 2.2 * max_sw {
+                let eff_clearance = dx_right - 0.5 * a.stroke_width - 0.5 * b.stroke_width;
+                if eff_clearance < max_sw * 1.25 {
+                    push_svg_issue_dedup(
+                        issues,
+                        SvgIssueSeverity::Error,
+                        "DOUBLE_STROKE_COLLAPSE",
+                        b.line,
+                        format!(
+                            "stacked double-stroked shell detected ({probe_label}, lines {} & {}): horizontal normal gap dx={dx_right:.2}px <= 2.2x stroke ({max_sw:.2}px), effective clearance={eff_clearance:.2}px; use a single outer contour with unstroked clipped bevel band instead",
+                            a.line, b.line
+                        ),
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// Estimate the minimum sensible probe `(w, h)` for a parametric CraftSVG template by scanning
+/// `{{w-N}}` / `{{h-N}}` literal subtractions so wide plaques (e.g. `{{w-114}}`) aren't folded
+/// inside-out at a 120×28 badge probe size.
+fn min_sensible_template_probe(svg: &str) -> (f32, f32) {
+    let mut max_w_sub = 0.0_f32;
+    let mut max_h_sub = 0.0_f32;
+    let mut rest = svg;
+    while let Some(s) = rest.find("{{") {
+        rest = &rest[s + 2..];
+        let Some(e) = rest.find("}}") else { break };
+        let expr = rest[..e].trim();
+        if let Some(rhs) = expr.strip_prefix("w-")
+            && let Ok(n) = rhs.trim().parse::<f32>()
+        {
+            max_w_sub = max_w_sub.max(n);
+        }
+        if let Some(rhs) = expr.strip_prefix("h-")
+            && let Ok(n) = rhs.trim().parse::<f32>()
+        {
+            max_h_sub = max_h_sub.max(n);
+        }
+        rest = &rest[e + 2..];
+    }
+    ((max_w_sub * 2.4).max(120.0), (max_h_sub * 2.0).max(28.0))
+}
+
+/// Full CraftSVG authoring & delivery validation gate:
+/// runs [`validate_svg_safe_subset`] security/XML checks AND evaluates parametric placeholders
+/// (`{{w}}`, `{{h}}`, etc.) to catch geometric defects such as [`DOUBLE_STROKE_COLLAPSE`]
+/// (stacked dual-stroked shells whose lip clearance collapses into a smeared double border).
+pub fn validate_svg_with_geometry_gate(svg: &str) -> SvgValidationReport {
+    let mut report = validate_svg_safe_subset(svg);
+    let is_template = svg.contains("{{");
+    if is_template {
+        let empty_tokens = BTreeMap::new();
+        let (min_w, min_h) = min_sensible_template_probe(svg);
+        let probes = [
+            (min_w.max(240.0), min_h.max(64.0), "240x64"),
+            (min_w, min_h, "compact"),
+        ];
+        for (pw, ph, lbl) in probes {
+            if let Ok(eval_svg) = eval_svg_template(svg, pw, ph, &empty_tokens) {
+                check_double_stroke_collapse_on_evaluated(&eval_svg, lbl, &mut report.issues);
+            }
+        }
+    } else {
+        check_double_stroke_collapse_on_evaluated(svg, "concrete", &mut report.issues);
+    }
+    report.valid = !report
+        .issues
+        .iter()
+        .any(|i| i.severity == SvgIssueSeverity::Error);
+    report
 }
 
 /// Format a numeric SVG template value cleanly to at most 2 decimal places with no trailing zeros.
@@ -582,6 +1289,7 @@ pub fn eval_svg_template(
         .filter(|v| v.is_finite())
         .unwrap_or_else(|| w.min(h) * 0.5);
 
+    const MAX_SVG_EVAL_OUTPUT_BYTES: usize = MAX_SVG_TEMPLATE_BYTES * 2;
     let mut out = String::with_capacity(template.len() + 64);
     let mut cursor = 0usize;
 
@@ -603,7 +1311,9 @@ pub fn eval_svg_template(
         }
 
         if let Some(str_val) = tokens.get(expr) {
-            out.push_str(str_val);
+            // Escape XML special characters so arbitrary string tokens can never inject attributes or tags.
+            let escaped = escape_xml_attr(str_val);
+            out.push_str(&escaped);
         } else if let Some(num) = resolve_num_atom(expr, w, h, r, tokens) {
             out.push_str(&format_svg_num(num));
         } else if let Some((op_idx, op)) = find_binary_op(expr) {
@@ -651,10 +1361,22 @@ pub fn eval_svg_template(
             )));
         }
 
+        if out.len() > MAX_SVG_EVAL_OUTPUT_BYTES {
+            return Err(UiComposerError::Svg(format!(
+                "expanded SVG template exceeds hard output safety limit of {MAX_SVG_EVAL_OUTPUT_BYTES} bytes"
+            )));
+        }
+
         cursor = close + 2;
     }
 
     out.push_str(&template[cursor..]);
+    if out.len() > MAX_SVG_EVAL_OUTPUT_BYTES {
+        return Err(UiComposerError::Svg(format!(
+            "expanded SVG template length {} exceeds hard output safety limit of {MAX_SVG_EVAL_OUTPUT_BYTES} bytes",
+            out.len()
+        )));
+    }
     Ok(out)
 }
 
@@ -721,13 +1443,13 @@ fn unpremultiply_pixmap(pixmap: &Pixmap) -> Result<RgbaImage> {
 }
 
 /// Rasterize an SVG document to a straight-alpha RGBA image at `(target_w, target_h)` using
-/// `usvg 0.48` + `resvg 0.48` + shared system `fontdb`, backed by the 64 MiB LRU cache.
+/// `usvg 0.48` + `resvg 0.48` + shared system `fontdb`, backed by the 192 MiB LRU cache.
 pub fn render_svg_to_rgba(svg_str: &str, target_w: u32, target_h: u32) -> Result<Arc<RgbaImage>> {
-    if target_w == 0 || target_h == 0 || target_w > 8192 || target_h > 8192 {
+    if target_w == 0 || target_h == 0 || target_w > 4096 || target_h > 4096 {
         return Err(UiComposerError::InvalidDimensions {
             width: target_w,
             height: target_h,
-            reason: "SVG raster target dimensions must be within 1..=8192".to_owned(),
+            reason: "SVG raster target dimensions must be within 1..=4096".to_owned(),
         });
     }
 
@@ -787,6 +1509,7 @@ fn escape_xml_attr(val: &str) -> String {
         match ch {
             '&' => out.push_str("&amp;"),
             '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&apos;"),
             '<' => out.push_str("&lt;"),
             '>' => out.push_str("&gt;"),
             _ => out.push(ch),
@@ -914,15 +1637,15 @@ pub fn split_svg_layers(svg_str: &str, out_dir: &Path) -> Result<SvgSplitManifes
     }
 
     let xml_opt = roxmltree::ParsingOptions {
-        allow_dtd: true,
+        allow_dtd: false,
         ..Default::default()
     };
     let doc = roxmltree::Document::parse_with_options(svg_str, xml_opt)
         .map_err(|e| UiComposerError::Svg(format!("XML parse error: {e}")))?;
     let root = doc.root_element();
 
-    let canvas_w = report.width.round().clamp(1.0, 8192.0) as u32;
-    let canvas_h = report.height.round().clamp(1.0, 8192.0) as u32;
+    let canvas_w = report.width.round().clamp(1.0, 4096.0) as u32;
+    let canvas_h = report.height.round().clamp(1.0, 4096.0) as u32;
 
     std::fs::create_dir_all(out_dir)?;
     let layers_dir = out_dir.join("layers");
@@ -1077,4 +1800,52 @@ pub fn split_svg_layers(svg_str: &str, out_dir: &Path) -> Result<SvgSplitManifes
         photocraft_recipe_json,
         layers: layer_entries,
     })
+}
+
+#[cfg(test)]
+mod geometry_gate_tests {
+    use super::*;
+
+    #[test]
+    fn double_stroke_collapse_blocks_stacked_dual_stroked_cta_and_badge() {
+        let bad_cta = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <rect x="3" y="7" width="{{w-6}}" height="{{h-9}}" rx="22" fill="#479600" stroke="#4E2A1A" stroke-width="3.2"/>
+  <rect x="3" y="2.5" width="{{w-6}}" height="{{h-10}}" rx="21" fill="#8BCE2C" stroke="#4E2A1A" stroke-width="3.2"/>
+</svg>"##;
+        let rep = validate_svg_with_geometry_gate(bad_cta);
+        assert!(!rep.valid, "stacked dual-stroked CTA must fail geometry gate");
+        assert!(
+            rep.issues.iter().any(|i| i.code == "DOUBLE_STROKE_COLLAPSE"),
+            "expected DOUBLE_STROKE_COLLAPSE issue, got: {:?}",
+            rep.issues
+        );
+
+        let bad_badge = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <rect x="2" y="4" width="{{w-4}}" height="{{h-5.5}}" rx="10" fill="#479600" stroke="#4E2A1A" stroke-width="2.2"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="10" fill="#A6E64E" stroke="#4E2A1A" stroke-width="2.2"/>
+</svg>"##;
+        let rep_b = validate_svg_with_geometry_gate(bad_badge);
+        assert!(!rep_b.valid, "stacked dual-stroked badge must fail geometry gate");
+        assert!(rep_b.issues.iter().any(|i| i.code == "DOUBLE_STROKE_COLLAPSE"));
+    }
+
+    #[test]
+    fn single_contour_clip_path_bevel_passes_geometry_gate_cleanly() {
+        let good_cta = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <clipPath id="env"><rect x="3" y="3" width="{{w-6}}" height="{{h-8}}" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#env)">
+    <rect x="3" y="3" width="{{w-6}}" height="{{h-8}}" rx="20" fill="#479600"/>
+    <rect x="3" y="3" width="{{w-6}}" height="{{h-17}}" rx="18" fill="#8BCE2C"/>
+  </g>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-8}}" rx="20" fill="none" stroke="#4E2A1A" stroke-width="3.2"/>
+</svg>"##;
+        let rep = validate_svg_with_geometry_gate(good_cta);
+        assert!(
+            rep.valid && rep.issues.is_empty(),
+            "single-contour clipPath bevel must pass with 0 issues, got: {:?}",
+            rep.issues
+        );
+    }
 }

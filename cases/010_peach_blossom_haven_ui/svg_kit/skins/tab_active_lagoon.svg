@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="tl-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60D2FF"/>
+      <stop offset="48%" stop-color="#29ABEC"/>
+      <stop offset="100%" stop-color="#1A92DE"/>
+    </linearGradient>
+    <clipPath id="tl-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="16.5"/>
+    </clipPath>
+  </defs>
+  <rect x="3" y="5" width="{{w-6}}" height="{{h-5}}" rx="16.5" fill="#4A240E" opacity="0.14"/>
+  <g clip-path="url(#tl-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" fill="#DEC09E"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-8}}" rx="15" fill="#FFFFFF"/>
+    <rect x="5" y="4.8" width="{{w-10}}" height="{{h-13.5}}" rx="13" fill="url(#tl-face)" stroke="#1572B8" stroke-width="1.2"/>
+    <path d="M 18,7.8 L {{w-18}},7.8" stroke="#CCF4FF" stroke-width="2.2" stroke-linecap="round" opacity="0.90"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-5}}" rx="16.5" fill="none" stroke="#5C3018" stroke-width="2.2"/>
+</svg>

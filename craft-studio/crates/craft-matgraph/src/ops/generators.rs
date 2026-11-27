@@ -83,11 +83,12 @@ pub fn eval_voronoi_cells(
                 let px = u * nx as f32;
                 let cx = px.floor() as i32;
 
-                // Pass 1: find closest and second closest site in 3x3 torus neighborhood.
+                // Pass 1: find closest site in 3x3 torus neighborhood around (cx, cy).
                 let mut best_d2 = f32::INFINITY;
                 let mut second_d2 = f32::INFINITY;
                 let mut best_rel = [0.0f32; 2];
                 let mut best_cell = (0i32, 0i32);
+                let mut best_rxy = (cx, cy);
                 let mut best_dxy = (0i32, 0i32);
                 let mut rels = [[0.0f32; 2]; 9];
                 let mut idx = 0usize;
@@ -111,6 +112,7 @@ pub fn eval_voronoi_cells(
                             best_d2 = d2;
                             best_rel = [rel_x, rel_y];
                             best_cell = (wx, wy);
+                            best_rxy = (rx, ry);
                             best_dxy = (dx, dy);
                         } else if d2 < second_d2 {
                             second_d2 = d2;
@@ -118,8 +120,30 @@ pub fn eval_voronoi_cells(
                     }
                 }
 
-                // Pass 2: exact perpendicular distance to closest Voronoi cell bisector edge.
+                // Pass 2: exact perpendicular distance to closest Voronoi cell bisector edge AND
+                // second-closest site across the union of [-1..=1] around (cx, cy) and [-1..=1]
+                // around best_cell `(best_rxy)` so cell boundaries have zero discontinuities.
                 let mut min_edge = f32::INFINITY;
+                let mut consider_neighbor = |rel: [f32; 2], check_second: bool| {
+                    if check_second {
+                        let d2 = rel[0] * rel[0] + rel[1] * rel[1];
+                        if d2 < second_d2 {
+                            second_d2 = d2;
+                        }
+                    }
+                    let diff_x = rel[0] - best_rel[0];
+                    let diff_y = rel[1] - best_rel[1];
+                    let len = (diff_x * diff_x + diff_y * diff_y).sqrt();
+                    if len > 1e-6 {
+                        let mid_x = 0.5 * (rel[0] + best_rel[0]);
+                        let mid_y = 0.5 * (rel[1] + best_rel[1]);
+                        let edge_d = (mid_x * diff_x + mid_y * diff_y) / len;
+                        if edge_d < min_edge {
+                            min_edge = edge_d;
+                        }
+                    }
+                };
+
                 let mut k = 0usize;
                 for dy in -1..=1 {
                     for dx in -1..=1 {
@@ -128,17 +152,27 @@ pub fn eval_voronoi_cells(
                         if (dx, dy) == best_dxy {
                             continue;
                         }
-                        let diff_x = rel[0] - best_rel[0];
-                        let diff_y = rel[1] - best_rel[1];
-                        let len = (diff_x * diff_x + diff_y * diff_y).sqrt();
-                        if len > 1e-6 {
-                            let mid_x = 0.5 * (rel[0] + best_rel[0]);
-                            let mid_y = 0.5 * (rel[1] + best_rel[1]);
-                            let edge_d = (mid_x * diff_x + mid_y * diff_y) / len;
-                            if edge_d < min_edge {
-                                min_edge = edge_d;
-                            }
+                        consider_neighbor(rel, false);
+                    }
+                }
+
+                for dy in -1..=1 {
+                    let nry = best_rxy.1 + dy;
+                    let nwy = nry.rem_euclid(ny);
+                    for dx in -1..=1 {
+                        if dx == 0 && dy == 0 {
+                            continue;
                         }
+                        let nrx = best_rxy.0 + dx;
+                        // Skip cells already evaluated in Pass 1 around (cx, cy).
+                        if (nrx - cx).abs() <= 1 && (nry - cy).abs() <= 1 {
+                            continue;
+                        }
+                        let nwx = nrx.rem_euclid(nx);
+                        let ox = 0.5 + (hash2_f32(nwx, nwy, seed_x) - 0.5) * jit;
+                        let oy = 0.5 + (hash2_f32(nwx, nwy, seed_y) - 0.5) * jit;
+                        let rel = [(nrx as f32 + ox) - px, (nry as f32 + oy) - py];
+                        consider_neighbor(rel, true);
                     }
                 }
 

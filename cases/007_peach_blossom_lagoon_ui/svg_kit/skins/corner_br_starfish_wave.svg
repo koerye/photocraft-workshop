@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 140" width="168" height="156">
+  <defs>
+    <linearGradient id="br-wv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0FCFF"/>
+      <stop offset="55%" stop-color="#2CD2E8"/>
+      <stop offset="100%" stop-color="#109BB5"/>
+    </linearGradient>
+    <linearGradient id="br-st" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFCA7A"/>
+      <stop offset="55%" stop-color="#FF8C58"/>
+      <stop offset="100%" stop-color="#E65D3A"/>
+    </linearGradient>
+    <linearGradient id="br-sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7EC"/>
+      <stop offset="100%" stop-color="#F7CCA2"/>
+    </linearGradient>
+  </defs>
+  <!-- Sparkling right curling lagoon wave -->
+  <path d="M 126,108 C 142,84 126,50 98,58 C 82,62 86,82 100,84 C 82,94 54,96 28,94 C 22,112 46,124 78,124 C 106,124 120,118 126,108 Z" fill="url(#br-wv)" stroke="#0D6478" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 118,80 C 112,66 94,64 94,74" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Pearlescent scallop shell -->
+  <path d="M 52,110 C 44,90 60,76 74,78 C 88,80 94,96 86,112 L 66,118 Z" fill="url(#br-sh)" stroke="#8A4F26" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M 68,80 L 68,112 M 58,86 L 64,113 M 78,86 L 73,113" stroke="#D9A06C" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Cute plump coral starfish -->
+  <g transform="translate(96, 100) rotate(12)">
+    <path d="M 0,-24 L 7,-8 L 24,-6 L 11,5 L 15,22 L 0,13 L -15,22 L -11,5 L -24,-6 L -7,-8 Z" fill="url(#br-st)" stroke="#7E351A" stroke-width="2.8" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="3" fill="#FFF3D2"/>
+    <circle cx="0" cy="-11" r="2" fill="#FFF3D2"/>
+    <circle cx="10" cy="-2" r="2" fill="#FFF3D2"/>
+    <circle cx="-10" cy="-2" r="2" fill="#FFF3D2"/>
+  </g>
+</svg>

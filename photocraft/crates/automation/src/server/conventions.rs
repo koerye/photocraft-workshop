@@ -23,6 +23,8 @@ fn annotated(mut tool: Tool) -> Tool {
             | "session_list"
             | "render_preview"
             | "doc_render_preview"
+            | "studio_status"
+            | "studio_cases_list"
             | "ui_inspect"
             | "ui_screenshot"
             | "jobs_list"

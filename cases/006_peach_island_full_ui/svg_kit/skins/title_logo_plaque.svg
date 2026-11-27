@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256">
+  <defs>
+    <linearGradient id="tl-cedar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2BF7E"/>
+      <stop offset="28%" stop-color="#DC9956"/>
+      <stop offset="78%" stop-color="#BF7A3D"/>
+      <stop offset="100%" stop-color="#9A5C27"/>
+    </linearGradient>
+    <linearGradient id="tl-wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8DF1FA"/>
+      <stop offset="50%" stop-color="#22BBD2"/>
+      <stop offset="100%" stop-color="#0E7B96"/>
+    </linearGradient>
+    <linearGradient id="tl-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD4E3"/>
+      <stop offset="55%" stop-color="#FF97B8"/>
+      <stop offset="100%" stop-color="#EB6B97"/>
+    </linearGradient>
+    <linearGradient id="tl-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BE248"/>
+      <stop offset="100%" stop-color="#489A24"/>
+    </linearGradient>
+  </defs>
+  <!-- Turquoise ocean wave cradle behind bottom -->
+  <path d="M 78,196 C 64,174 82,150 106,158 C 118,162 118,178 106,181 C 122,188 148,192 186,192 L 534,192 C 572,192 598,188 614,181 C 602,178 602,162 614,158 C 638,150 656,174 642,196 C 626,220 584,228 532,228 L 188,228 C 136,228 94,220 78,196 Z" fill="url(#tl-wave)" stroke="#0B4F62" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M 102,202 C 130,213 164,216 202,216 L 518,216 C 556,216 590,213 618,202" fill="none" stroke="#E0FDFF" stroke-width="5.0" stroke-linecap="round" opacity="0.88"/>
+  <!-- Little wooden branch stub right -->
+  <path d="M 600,152 L 664,126 L 672,148 L 606,176 Z" fill="#A5642E" stroke="#4A2511" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Main sculpted cedar wood plaque -->
+  <rect x="52" y="54" width="600" height="150" rx="74" ry="74" fill="#7D451B" stroke="#4A2511" stroke-width="6.5"/>
+  <rect x="52" y="42" width="600" height="148" rx="74" ry="74" fill="url(#tl-cedar)" stroke="#4A2511" stroke-width="6.5"/>
+  <rect x="74" y="60" width="556" height="112" rx="56" ry="56" fill="none" stroke="#FFF4DC" stroke-width="3.6" opacity="0.72"/>
+  <path d="M 122,58 L 580,58" stroke="#FFF9E8" stroke-width="5.0" stroke-linecap="round" opacity="0.82"/>
+  <path d="M 96,104 C 210,94 340,114 480,101 C 540,95 588,104 624,104" fill="none" stroke="#8C4E1F" stroke-width="3.2" opacity="0.30"/>
+  <path d="M 92,146 C 220,156 360,136 510,149 C 562,153 596,146 626,146" fill="none" stroke="#7A4218" stroke-width="3.2" opacity="0.28"/>
+  <!-- Tropical leaves behind blossom -->
+  <path d="M 556,66 C 520,24 476,12 464,26 C 452,40 486,80 546,84 Z" fill="url(#tl-leaf)" stroke="#3D5914" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M 622,82 C 662,62 694,76 686,98 C 678,120 632,126 604,108 Z" fill="url(#tl-leaf)" stroke="#3D5914" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M 102,72 C 74,40 42,38 38,54 C 34,70 68,94 104,94 Z" fill="url(#tl-leaf)" stroke="#3D5914" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Large 5-petal Peach Blossom on upper right -->
+  <g transform="translate(588, 72)">
+    <g fill="url(#tl-petal)" stroke="#5A2820" stroke-width="4.6" stroke-linejoin="round">
+      <ellipse cx="0" cy="-32" rx="22" ry="26"/>
+      <ellipse cx="30" cy="-10" rx="22" ry="26" transform="rotate(72 30 -10)"/>
+      <ellipse cx="19" cy="26" rx="22" ry="26" transform="rotate(144 19 26)"/>
+      <ellipse cx="-19" cy="26" rx="22" ry="26" transform="rotate(-144 -19 26)"/>
+      <ellipse cx="-30" cy="-10" rx="22" ry="26" transform="rotate(-72 -30 -10)"/>
+    </g>
+    <circle cx="0" cy="0" r="14" fill="#FFE866" stroke="#7A4210" stroke-width="3.2"/>
+    <circle cx="-4" cy="-4" r="4" fill="#FFFBE0"/>
+  </g>
+  <!-- Small cute Peach Blossom on left -->
+  <g transform="translate(106, 98) scale(0.56)">
+    <g fill="url(#tl-petal)" stroke="#5A2820" stroke-width="5.2" stroke-linejoin="round">
+      <ellipse cx="0" cy="-30" rx="21" ry="25"/>
+      <ellipse cx="29" cy="-9" rx="21" ry="25" transform="rotate(72 29 -9)"/>
+      <ellipse cx="18" cy="25" rx="21" ry="25" transform="rotate(144 18 25)"/>
+      <ellipse cx="-18" cy="25" rx="21" ry="25" transform="rotate(-144 -18 25)"/>
+      <ellipse cx="-29" cy="-9" rx="21" ry="25" transform="rotate(-72 -29 -9)"/>
+    </g>
+    <circle cx="0" cy="0" r="13" fill="#FFE866" stroke="#7A4210" stroke-width="3.6"/>
+  </g>
+</svg>

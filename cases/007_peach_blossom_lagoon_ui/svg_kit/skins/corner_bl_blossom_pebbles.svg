@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 140" width="168" height="156">
+  <defs>
+    <linearGradient id="sak-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE2EE"/>
+      <stop offset="52%" stop-color="#FF94BA"/>
+      <stop offset="100%" stop-color="#E65D8D"/>
+    </linearGradient>
+    <linearGradient id="bl-wv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0FCFF"/>
+      <stop offset="55%" stop-color="#2CD2E8"/>
+      <stop offset="100%" stop-color="#109BB5"/>
+    </linearGradient>
+    <linearGradient id="bl-lf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8EE5A"/>
+      <stop offset="100%" stop-color="#48A424"/>
+    </linearGradient>
+  </defs>
+  <!-- Gentle lagoon curl -->
+  <path d="M 24,108 C 8,86 22,52 50,58 C 66,62 62,82 48,84 C 66,94 94,96 122,94 C 128,112 104,124 72,124 C 44,124 30,118 24,108 Z" fill="url(#bl-wv)" stroke="#0D6478" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 32,80 C 38,66 56,64 56,74" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Coastal leaves + bright peach blossom + warm pearlescent shell -->
+  <path d="M 48,96 C 24,80 12,86 16,102 C 20,114 40,112 52,106 Z" fill="url(#bl-lf)" stroke="#3B6816" stroke-width="2.6"/>
+  <path d="M 80,104 C 102,90 116,98 112,112 C 106,120 88,118 78,112 Z" fill="url(#bl-lf)" stroke="#3B6816" stroke-width="2.6"/>
+  <g transform="translate(64,96) rotate(-8) scale(1.52)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+  <ellipse cx="102" cy="116" rx="14" ry="9" fill="#DCE8EE" stroke="#5A7280" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104.00 42.00" width="104.00" height="42.00">
+  <defs>
+    <linearGradient id="tla-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8E64C"/>
+      <stop offset="100%" stop-color="#7BC426"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="98.00" height="36.00" rx="18" fill="url(#tla-g)" stroke="#4E2A1A" stroke-width="2.6"/>
+  <rect x="14" y="6.5" width="76.00" height="5" rx="2.5" fill="#E3FCAA" opacity="0.58"/>
+  <text x="52.0" y="22.4" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="18.0" font-weight="700" letter-spacing="1.4" fill="#4E2A1A" stroke="#4E2A1A" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke fill">全部</text>
+  <text x="52.0" y="21.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="18.0" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" stroke="#4E2A1A" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill">全部</text>
+</svg>

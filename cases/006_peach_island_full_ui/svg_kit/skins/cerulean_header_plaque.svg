@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="hdr-cerulean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2BB5D6"/>
+      <stop offset="22%" stop-color="#1790B2"/>
+      <stop offset="82%" stop-color="#106F8F"/>
+      <stop offset="100%" stop-color="#0B546E"/>
+    </linearGradient>
+    <linearGradient id="hdr-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8FAFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#D8FAFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="5.0" width="{{w-5}}" height="{{h-7.5}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="#084056" stroke="#4A2511" stroke-width="3.0"/>
+  <rect x="2.5" y="2.0" width="{{w-5}}" height="{{h-8.0}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="url(#hdr-cerulean)" stroke="#4A2511" stroke-width="3.0"/>
+  <rect x="8.0" y="5.0" width="{{w-16}}" height="{{h*0.30}}" rx="{{h*0.24}}" ry="{{h*0.24}}" fill="url(#hdr-sheen)"/>
+  <circle cx="18" cy="{{h*0.47}}" r="3.4" fill="#FFD966" stroke="#5A3318" stroke-width="1.4"/>
+  <circle cx="{{w-18}}" cy="{{h*0.47}}" r="3.4" fill="#FFD966" stroke="#5A3318" stroke-width="1.4"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124.00 118.00" width="124.00" height="118.00">
+  <defs>
+    <linearGradient id="ss-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FFE2"/>
+      <stop offset="100%" stop-color="#E4F9AE"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft lift shadow (stays neatly under fixed slot rect) -->
+  <rect x="3" y="6" width="118.00" height="112.00" rx="17" fill="#478514" opacity="0.22"/>
+  <!-- ONE clean vibrant lime highlight frame (zero double stroke!) -->
+  <rect x="2.5" y="2.5" width="119.00" height="113.00" rx="17" fill="url(#ss-g)" stroke="#54A216" stroke-width="3.4"/>
+  <circle cx="109.00" cy="15" r="8" fill="#70BD1E" stroke="#4E2A1A" stroke-width="2.0"/>
+  <path d="M 105.20,15 L 108.00,17.8 L 112.80,12.4" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

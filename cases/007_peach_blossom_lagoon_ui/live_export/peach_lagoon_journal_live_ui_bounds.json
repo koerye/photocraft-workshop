@@ -1,0 +1,456 @@
+{
+  "canvas_width": 1160,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1160,
+      720
+    ],
+    "border": {
+      "left": 35,
+      "right": 35,
+      "top": 35,
+      "bottom": 39
+    },
+    "unity_border": [
+      35,
+      39,
+      35,
+      35
+    ],
+    "godot_patch_margin": {
+      "left": 35,
+      "top": 35,
+      "right": 35,
+      "bottom": 39
+    },
+    "unreal_slate_margin": [
+      35,
+      35,
+      35,
+      39
+    ],
+    "unreal_slate_margin_uv": [
+      0.030172413,
+      0.048611112,
+      0.030172413,
+      0.054166667
+    ]
+  },
+  "components": [
+    {
+      "id": "j_stage",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1160.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "j_frame",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 42.0,
+      "width": 1076.0,
+      "height": 642.0,
+      "interactive": false
+    },
+    {
+      "id": "j_split",
+      "kind": "row",
+      "x": 83.0,
+      "y": 138.0,
+      "width": 994.0,
+      "height": 509.0,
+      "interactive": false
+    },
+    {
+      "id": "j_left",
+      "kind": "column",
+      "x": 83.0,
+      "y": 138.0,
+      "width": 420.0,
+      "height": 509.0,
+      "interactive": false
+    },
+    {
+      "id": "j_tabs",
+      "kind": "tab_bar",
+      "x": 83.0,
+      "y": 138.0,
+      "width": 420.0,
+      "height": 40.0,
+      "interactive": true
+    },
+    {
+      "id": "q_card_1",
+      "kind": "panel",
+      "x": 83.0,
+      "y": 188.0,
+      "width": 420.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "qc1_r",
+      "kind": "row",
+      "x": 97.0,
+      "y": 200.0,
+      "width": 390.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc1_i",
+      "kind": "panel",
+      "x": 97.0,
+      "y": 208.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "qc1_t",
+      "kind": "column",
+      "x": 153.0,
+      "y": 200.0,
+      "width": 334.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc1_a",
+      "kind": "label",
+      "x": 153.0,
+      "y": 207.0,
+      "width": 334.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "qc1_b",
+      "kind": "label",
+      "x": 153.0,
+      "y": 234.0,
+      "width": 334.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "q_card_2",
+      "kind": "panel",
+      "x": 83.0,
+      "y": 282.0,
+      "width": 420.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "qc2_r",
+      "kind": "row",
+      "x": 97.0,
+      "y": 294.0,
+      "width": 390.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc2_i",
+      "kind": "panel",
+      "x": 97.0,
+      "y": 302.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "qc2_t",
+      "kind": "column",
+      "x": 153.0,
+      "y": 294.0,
+      "width": 334.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc2_a",
+      "kind": "label",
+      "x": 153.0,
+      "y": 301.0,
+      "width": 334.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "qc2_b",
+      "kind": "label",
+      "x": 153.0,
+      "y": 328.0,
+      "width": 334.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "q_card_3",
+      "kind": "panel",
+      "x": 83.0,
+      "y": 376.0,
+      "width": 420.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "qc3_r",
+      "kind": "row",
+      "x": 97.0,
+      "y": 388.0,
+      "width": 390.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc3_i",
+      "kind": "panel",
+      "x": 97.0,
+      "y": 396.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "qc3_t",
+      "kind": "column",
+      "x": 153.0,
+      "y": 388.0,
+      "width": 334.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc3_a",
+      "kind": "label",
+      "x": 153.0,
+      "y": 395.0,
+      "width": 334.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "qc3_b",
+      "kind": "label",
+      "x": 153.0,
+      "y": 422.0,
+      "width": 334.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "q_card_4",
+      "kind": "panel",
+      "x": 83.0,
+      "y": 470.0,
+      "width": 420.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "qc4_r",
+      "kind": "row",
+      "x": 97.0,
+      "y": 482.0,
+      "width": 390.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc4_i",
+      "kind": "panel",
+      "x": 97.0,
+      "y": 490.0,
+      "width": 44.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "qc4_t",
+      "kind": "column",
+      "x": 153.0,
+      "y": 482.0,
+      "width": 334.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "qc4_a",
+      "kind": "label",
+      "x": 153.0,
+      "y": 489.0,
+      "width": 334.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "qc4_b",
+      "kind": "label",
+      "x": 153.0,
+      "y": 516.0,
+      "width": 334.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "j_right_note",
+      "kind": "panel",
+      "x": 521.0,
+      "y": 138.0,
+      "width": 556.0,
+      "height": 509.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_top",
+      "kind": "row",
+      "x": 545.0,
+      "y": 160.0,
+      "width": 508.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_title",
+      "kind": "label",
+      "x": 545.0,
+      "y": 167.0,
+      "width": 422.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_stamp",
+      "kind": "panel",
+      "x": 967.0,
+      "y": 160.0,
+      "width": 86.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_desc",
+      "kind": "label",
+      "x": 545.0,
+      "y": 220.0,
+      "width": 508.0,
+      "height": 43.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_div",
+      "kind": "divider",
+      "x": 545.0,
+      "y": 275.0,
+      "width": 508.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_li1",
+      "kind": "list_item",
+      "x": 545.0,
+      "y": 307.0,
+      "width": 508.0,
+      "height": 47.0,
+      "interactive": true
+    },
+    {
+      "id": "jr_li2",
+      "kind": "list_item",
+      "x": 545.0,
+      "y": 366.0,
+      "width": 508.0,
+      "height": 47.0,
+      "interactive": true
+    },
+    {
+      "id": "jr_prog",
+      "kind": "progress_bar",
+      "x": 545.0,
+      "y": 424.0,
+      "width": 508.0,
+      "height": 25.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_div2",
+      "kind": "divider",
+      "x": 545.0,
+      "y": 461.0,
+      "width": 508.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_rews",
+      "kind": "row",
+      "x": 545.0,
+      "y": 493.0,
+      "width": 508.0,
+      "height": 75.0,
+      "interactive": false
+    },
+    {
+      "id": "rw1",
+      "kind": "icon_slot",
+      "x": 545.0,
+      "y": 493.0,
+      "width": 86.0,
+      "height": 75.0,
+      "interactive": true
+    },
+    {
+      "id": "rw2",
+      "kind": "icon_slot",
+      "x": 645.0,
+      "y": 493.0,
+      "width": 86.0,
+      "height": 75.0,
+      "interactive": true
+    },
+    {
+      "id": "rw3",
+      "kind": "icon_slot",
+      "x": 745.0,
+      "y": 493.0,
+      "width": 86.0,
+      "height": 75.0,
+      "interactive": true
+    },
+    {
+      "id": "jr_btns",
+      "kind": "row",
+      "x": 545.0,
+      "y": 580.0,
+      "width": 508.0,
+      "height": 47.0,
+      "interactive": false
+    },
+    {
+      "id": "jr_b1",
+      "kind": "button",
+      "x": 667.0,
+      "y": 580.0,
+      "width": 176.0,
+      "height": 47.0,
+      "interactive": true
+    },
+    {
+      "id": "jr_b2",
+      "kind": "button",
+      "x": 857.0,
+      "y": 580.0,
+      "width": 196.0,
+      "height": 47.0,
+      "interactive": true
+    }
+  ]
+}

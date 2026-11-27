@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58.00 58.00" width="58.00" height="58.00">
+  <defs>
+    <linearGradient id="cb-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA8AE"/>
+      <stop offset="100%" stop-color="#EC6E78"/>
+    </linearGradient>
+    <clipPath id="cb-env">
+      <circle cx="29.00" cy="29.00" r="24.36"/>
+    </clipPath>
+  </defs>
+  <circle cx="29.00" cy="33.00" r="24.36" fill="#4E2A1A" opacity="0.22"/>
+  <g clip-path="url(#cb-env)">
+    <circle cx="29.00" cy="29.00" r="24.36" fill="#B83B5D"/>
+    <circle cx="29.00" cy="24.50" r="24.36" fill="url(#cb-pink)"/>
+    <ellipse cx="24.36" cy="15.08" rx="7.54" ry="3.48" fill="#FFE5E8" opacity="0.68"/>
+  </g>
+  <circle cx="29.00" cy="29.00" r="24.36" fill="none" stroke="#4E2A1A" stroke-width="3.2"/>
+  <path d="M 19.72,19.72 L 38.28,38.28 M 38.28,19.72 L 19.72,38.28"
+        stroke="#4E2A1A" stroke-width="8.2" stroke-linecap="round"/>
+  <path d="M 19.72,19.14 L 38.28,37.70 M 38.28,19.14 L 19.72,37.70"
+        stroke="#FFFDF2" stroke-width="5.0" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <clipPath id="si-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="4" width="{{w-4}}" height="{{h-5}}" rx="18" fill="#176972" opacity="0.08"/>
+  <g clip-path="url(#si-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" fill="#FFFDF9"/>
+    <rect x="2" y="2" width="{{w-4}}" height="8" fill="#18939F"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="18" fill="none" stroke="#CBE3E6" stroke-width="1.6"/>
+</svg>

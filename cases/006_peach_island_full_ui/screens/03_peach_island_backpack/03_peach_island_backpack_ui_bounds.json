@@ -1,0 +1,330 @@
+{
+  "canvas_width": 1120,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1120,
+      720
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 38
+    },
+    "unity_border": [
+      34,
+      38,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.030357143,
+      0.047222223,
+      0.030357143,
+      0.05277778
+    ]
+  },
+  "components": [
+    {
+      "id": "bp_outer_margin",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1120.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_main_frame",
+      "kind": "panel",
+      "x": 62.0,
+      "y": 46.0,
+      "width": 996.0,
+      "height": 632.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_top_bar",
+      "kind": "row",
+      "x": 101.0,
+      "y": 133.0,
+      "width": 919.0,
+      "height": 40.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_tabs",
+      "kind": "tab_bar",
+      "x": 101.0,
+      "y": 134.0,
+      "width": 553.0,
+      "height": 38.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_shells",
+      "kind": "badge",
+      "x": 664.0,
+      "y": 136.0,
+      "width": 126.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_dew",
+      "kind": "badge",
+      "x": 800.0,
+      "y": 136.0,
+      "width": 106.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_cap",
+      "kind": "badge",
+      "x": 916.0,
+      "y": 136.0,
+      "width": 104.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_split",
+      "kind": "row",
+      "x": 101.0,
+      "y": 185.0,
+      "width": 919.0,
+      "height": 400.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_grid_card",
+      "kind": "panel",
+      "x": 101.0,
+      "y": 185.0,
+      "width": 559.0,
+      "height": 400.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_items_grid",
+      "kind": "grid",
+      "x": 120.0,
+      "y": 204.0,
+      "width": 522.0,
+      "height": 363.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_i1",
+      "kind": "icon_slot",
+      "x": 120.0,
+      "y": 204.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i2",
+      "kind": "icon_slot",
+      "x": 298.0,
+      "y": 204.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i3",
+      "kind": "icon_slot",
+      "x": 476.0,
+      "y": 204.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i4",
+      "kind": "icon_slot",
+      "x": 120.0,
+      "y": 329.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i5",
+      "kind": "icon_slot",
+      "x": 298.0,
+      "y": 329.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i6",
+      "kind": "icon_slot",
+      "x": 476.0,
+      "y": 329.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i7",
+      "kind": "icon_slot",
+      "x": 120.0,
+      "y": 454.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i8",
+      "kind": "icon_slot",
+      "x": 298.0,
+      "y": 454.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_i9",
+      "kind": "icon_slot",
+      "x": 476.0,
+      "y": 454.0,
+      "width": 166.0,
+      "height": 113.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_inspector",
+      "kind": "panel",
+      "x": 676.0,
+      "y": 185.0,
+      "width": 344.0,
+      "height": 400.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_hero_item",
+      "kind": "hero_stage",
+      "x": 695.0,
+      "y": 202.0,
+      "width": 306.0,
+      "height": 190.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_div_1",
+      "kind": "divider",
+      "x": 695.0,
+      "y": 402.0,
+      "width": 306.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_stats_box",
+      "kind": "panel",
+      "x": 695.0,
+      "y": 431.0,
+      "width": 306.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_s1",
+      "kind": "label",
+      "x": 706.0,
+      "y": 438.0,
+      "width": 284.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_s2",
+      "kind": "label",
+      "x": 706.0,
+      "y": 458.0,
+      "width": 284.0,
+      "height": 16.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_div_2",
+      "kind": "divider",
+      "x": 695.0,
+      "y": 491.0,
+      "width": 306.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_desc_1",
+      "kind": "label",
+      "x": 695.0,
+      "y": 519.0,
+      "width": 306.0,
+      "height": 19.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_desc_2",
+      "kind": "label",
+      "x": 695.0,
+      "y": 549.0,
+      "width": 306.0,
+      "height": 19.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_footer",
+      "kind": "row",
+      "x": 101.0,
+      "y": 598.0,
+      "width": 919.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "bp_btn_sort",
+      "kind": "button",
+      "x": 488.0,
+      "y": 600.0,
+      "width": 140.0,
+      "height": 42.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_btn_sell",
+      "kind": "button",
+      "x": 640.0,
+      "y": 600.0,
+      "width": 184.0,
+      "height": 42.0,
+      "interactive": true
+    },
+    {
+      "id": "bp_btn_equip",
+      "kind": "button",
+      "x": 836.0,
+      "y": 599.0,
+      "width": 184.0,
+      "height": 44.0,
+      "interactive": true
+    }
+  ]
+}

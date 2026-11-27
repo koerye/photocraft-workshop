@@ -1,0 +1,1545 @@
+{
+  "canvas_width": 1160,
+  "canvas_height": 720,
+  "backdrop_color": "#7ACBE8",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "column",
+    "id": "j_stage",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 42.0,
+        "right": 42.0,
+        "bottom": 36.0,
+        "left": 42.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0,
+      "semantic_id": null,
+      "data_binding": null
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "j_frame",
+        "title": "桃花岛手账 · 海岛委托",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": true,
+        "skin": {
+          "left_cap": null,
+          "center_tile": null,
+          "right_cap": null,
+          "nine_slice_bg": null,
+          "ornaments": [],
+          "bg_override": null,
+          "border_override": null,
+          "svg_template": null,
+          "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/storybook_modal_frame.svg",
+          "contour": null,
+          "surface_edge": null,
+          "sandwich_dock": null
+        },
+        "bubble_tail": "none",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 26.0,
+            "right": 26.0,
+            "bottom": 22.0,
+            "left": 26.0
+          },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0,
+          "semantic_id": null,
+          "data_binding": null
+        },
+        "children": [
+          {
+            "type": "row",
+            "id": "j_split",
+            "skin": null,
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 18.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            },
+            "children": [
+              {
+                "type": "column",
+                "id": "j_left",
+                "layout": {
+                  "width": {
+                    "fixed": 420.0
+                  },
+                  "height": "fill",
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 10.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                },
+                "children": [
+                  {
+                    "type": "tab_bar",
+                    "id": "j_tabs",
+                    "tabs": [
+                      "全部 4",
+                      "进行中 3",
+                      "可领奖 1"
+                    ],
+                    "active_index": 0,
+                    "notification_dots": [
+                      2
+                    ],
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 40.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "q_card_1",
+                    "title": null,
+                    "panel_style": "frameless",
+                    "nine_slice": false,
+                    "close_button": false,
+                    "skin": {
+                      "left_cap": null,
+                      "center_tile": null,
+                      "right_cap": null,
+                      "nine_slice_bg": null,
+                      "ornaments": [],
+                      "bg_override": null,
+                      "border_override": null,
+                      "svg_template": null,
+                      "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/card_ivory_active.svg",
+                      "contour": null,
+                      "surface_edge": null,
+                      "sandwich_dock": null
+                    },
+                    "bubble_tail": "none",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 84.0
+                      },
+                      "padding": {
+                        "top": 12.0,
+                        "right": 16.0,
+                        "bottom": 12.0,
+                        "left": 14.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "qc1_r",
+                        "skin": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 12.0,
+                          "align": "center",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "qc1_i",
+                            "title": null,
+                            "panel_style": "frameless",
+                            "nine_slice": false,
+                            "close_button": false,
+                            "skin": {
+                              "left_cap": null,
+                              "center_tile": null,
+                              "right_cap": null,
+                              "nine_slice_bg": null,
+                              "ornaments": [
+                                {
+                                  "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_blossom.png",
+                                  "svg_inline": null,
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "scale": 1.12,
+                                  "opacity": 1.0
+                                }
+                              ],
+                              "bg_override": null,
+                              "border_override": null,
+                              "svg_template": null,
+                              "svg_template_path": null,
+                              "contour": null,
+                              "surface_edge": null,
+                              "sandwich_dock": null
+                            },
+                            "bubble_tail": "none",
+                            "layout": {
+                              "width": {
+                                "fixed": 44.0
+                              },
+                              "height": {
+                                "fixed": 44.0
+                              },
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "column",
+                            "id": "qc1_t",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 3.0,
+                              "align": "stretch",
+                              "justify": "center",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "qc1_a",
+                                "text": "木工台手作或庭院布置家具",
+                                "role": "subtitle",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 24.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              },
+                              {
+                                "type": "label",
+                                "id": "qc1_b",
+                                "text": "阳光庭院 · 进度 0/1",
+                                "role": "caption",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 20.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "q_card_2",
+                    "title": null,
+                    "panel_style": "frameless",
+                    "nine_slice": false,
+                    "close_button": false,
+                    "skin": {
+                      "left_cap": null,
+                      "center_tile": null,
+                      "right_cap": null,
+                      "nine_slice_bg": null,
+                      "ornaments": [],
+                      "bg_override": null,
+                      "border_override": null,
+                      "svg_template": null,
+                      "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/card_ivory_row.svg",
+                      "contour": null,
+                      "surface_edge": null,
+                      "sandwich_dock": null
+                    },
+                    "bubble_tail": "none",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 84.0
+                      },
+                      "padding": {
+                        "top": 12.0,
+                        "right": 16.0,
+                        "bottom": 12.0,
+                        "left": 14.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "qc2_r",
+                        "skin": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 12.0,
+                          "align": "center",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "qc2_i",
+                            "title": null,
+                            "panel_style": "frameless",
+                            "nine_slice": false,
+                            "close_button": false,
+                            "skin": {
+                              "left_cap": null,
+                              "center_tile": null,
+                              "right_cap": null,
+                              "nine_slice_bg": null,
+                              "ornaments": [
+                                {
+                                  "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_heart.png",
+                                  "svg_inline": null,
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "scale": 1.12,
+                                  "opacity": 1.0
+                                }
+                              ],
+                              "bg_override": null,
+                              "border_override": null,
+                              "svg_template": null,
+                              "svg_template_path": null,
+                              "contour": null,
+                              "surface_edge": null,
+                              "sandwich_dock": null
+                            },
+                            "bubble_tail": "none",
+                            "layout": {
+                              "width": {
+                                "fixed": 44.0
+                              },
+                              "height": {
+                                "fixed": 44.0
+                              },
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "column",
+                            "id": "qc2_t",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 3.0,
+                              "align": "stretch",
+                              "justify": "center",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "qc2_a",
+                                "text": "陪小桃去海边拍张落日照",
+                                "role": "subtitle",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 24.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              },
+                              {
+                                "type": "label",
+                                "id": "qc2_b",
+                                "text": "南湾栈桥 · 进度 0/1",
+                                "role": "caption",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 20.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "q_card_3",
+                    "title": null,
+                    "panel_style": "frameless",
+                    "nine_slice": false,
+                    "close_button": false,
+                    "skin": {
+                      "left_cap": null,
+                      "center_tile": null,
+                      "right_cap": null,
+                      "nine_slice_bg": null,
+                      "ornaments": [],
+                      "bg_override": null,
+                      "border_override": null,
+                      "svg_template": null,
+                      "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/card_ivory_row.svg",
+                      "contour": null,
+                      "surface_edge": null,
+                      "sandwich_dock": null
+                    },
+                    "bubble_tail": "none",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 84.0
+                      },
+                      "padding": {
+                        "top": 12.0,
+                        "right": 16.0,
+                        "bottom": 12.0,
+                        "left": 14.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "qc3_r",
+                        "skin": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 12.0,
+                          "align": "center",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "qc3_i",
+                            "title": null,
+                            "panel_style": "frameless",
+                            "nine_slice": false,
+                            "close_button": false,
+                            "skin": {
+                              "left_cap": null,
+                              "center_tile": null,
+                              "right_cap": null,
+                              "nine_slice_bg": null,
+                              "ornaments": [
+                                {
+                                  "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_hot_dish.png",
+                                  "svg_inline": null,
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "scale": 1.12,
+                                  "opacity": 1.0
+                                }
+                              ],
+                              "bg_override": null,
+                              "border_override": null,
+                              "svg_template": null,
+                              "svg_template_path": null,
+                              "contour": null,
+                              "surface_edge": null,
+                              "sandwich_dock": null
+                            },
+                            "bubble_tail": "none",
+                            "layout": {
+                              "width": {
+                                "fixed": 44.0
+                              },
+                              "height": {
+                                "fixed": 44.0
+                              },
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "column",
+                            "id": "qc3_t",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 3.0,
+                              "align": "stretch",
+                              "justify": "center",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "qc3_a",
+                                "text": "品尝热腾腾的海岛料理",
+                                "role": "subtitle",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 24.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              },
+                              {
+                                "type": "label",
+                                "id": "qc3_b",
+                                "text": "海风木屋 · 已完成",
+                                "role": "caption",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 20.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "q_card_4",
+                    "title": null,
+                    "panel_style": "frameless",
+                    "nine_slice": false,
+                    "close_button": false,
+                    "skin": {
+                      "left_cap": null,
+                      "center_tile": null,
+                      "right_cap": null,
+                      "nine_slice_bg": null,
+                      "ornaments": [],
+                      "bg_override": null,
+                      "border_override": null,
+                      "svg_template": null,
+                      "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/card_ivory_row.svg",
+                      "contour": null,
+                      "surface_edge": null,
+                      "sandwich_dock": null
+                    },
+                    "bubble_tail": "none",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 84.0
+                      },
+                      "padding": {
+                        "top": 12.0,
+                        "right": 16.0,
+                        "bottom": 12.0,
+                        "left": 14.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "qc4_r",
+                        "skin": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": "fill",
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 12.0,
+                          "align": "center",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "qc4_i",
+                            "title": null,
+                            "panel_style": "frameless",
+                            "nine_slice": false,
+                            "close_button": false,
+                            "skin": {
+                              "left_cap": null,
+                              "center_tile": null,
+                              "right_cap": null,
+                              "nine_slice_bg": null,
+                              "ornaments": [
+                                {
+                                  "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_handbook.png",
+                                  "svg_inline": null,
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "scale": 1.12,
+                                  "opacity": 1.0
+                                }
+                              ],
+                              "bg_override": null,
+                              "border_override": null,
+                              "svg_template": null,
+                              "svg_template_path": null,
+                              "contour": null,
+                              "surface_edge": null,
+                              "sandwich_dock": null
+                            },
+                            "bubble_tail": "none",
+                            "layout": {
+                              "width": {
+                                "fixed": 44.0
+                              },
+                              "height": {
+                                "fixed": 44.0
+                              },
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 0.0,
+                              "align": "stretch",
+                              "justify": "start",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "column",
+                            "id": "qc4_t",
+                            "layout": {
+                              "width": "fill",
+                              "height": "fill",
+                              "padding": {
+                                "top": 0.0,
+                                "right": 0.0,
+                                "bottom": 0.0,
+                                "left": 0.0
+                              },
+                              "gap": 3.0,
+                              "align": "stretch",
+                              "justify": "center",
+                              "weight": 1.0,
+                              "min_width": 0.0,
+                              "min_height": 0.0,
+                              "semantic_id": null,
+                              "data_binding": null
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "qc4_a",
+                                "text": "修缮远岸灯塔海景木窗",
+                                "role": "subtitle",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 24.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              },
+                              {
+                                "type": "label",
+                                "id": "qc4_b",
+                                "text": "灯塔小岛 · 进度 2/3",
+                                "role": "caption",
+                                "align": "left",
+                                "color_override": null,
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 20.0
+                                  },
+                                  "padding": {
+                                    "top": 0.0,
+                                    "right": 0.0,
+                                    "bottom": 0.0,
+                                    "left": 0.0
+                                  },
+                                  "gap": 0.0,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1.0,
+                                  "min_width": 0.0,
+                                  "min_height": 0.0,
+                                  "semantic_id": null,
+                                  "data_binding": null
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "panel",
+                "id": "j_right_note",
+                "title": null,
+                "panel_style": "frameless",
+                "nine_slice": false,
+                "close_button": false,
+                "skin": {
+                  "left_cap": null,
+                  "center_tile": null,
+                  "right_cap": null,
+                  "nine_slice_bg": null,
+                  "ornaments": [],
+                  "bg_override": null,
+                  "border_override": null,
+                  "svg_template": null,
+                  "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/svg_kit/skins/notebook_sheet.svg",
+                  "contour": null,
+                  "surface_edge": null,
+                  "sandwich_dock": null
+                },
+                "bubble_tail": "none",
+                "layout": {
+                  "width": "fill",
+                  "height": "fill",
+                  "padding": {
+                    "top": 22.0,
+                    "right": 24.0,
+                    "bottom": 20.0,
+                    "left": 24.0
+                  },
+                  "gap": 12.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "id": "jr_top",
+                    "skin": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 54.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "center",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "jr_title",
+                        "text": "木工台手作或庭院布置家具",
+                        "role": "title",
+                        "align": "left",
+                        "color_override": null,
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 34.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      },
+                      {
+                        "type": "panel",
+                        "id": "jr_stamp",
+                        "title": null,
+                        "panel_style": "frameless",
+                        "nine_slice": false,
+                        "close_button": false,
+                        "skin": {
+                          "left_cap": null,
+                          "center_tile": null,
+                          "right_cap": null,
+                          "nine_slice_bg": null,
+                          "ornaments": [
+                            {
+                              "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/godot_pack/ornaments/stamp_peach_lighthouse.png",
+                              "svg_inline": null,
+                              "anchor": "center_fill",
+                              "offset": [
+                                0.0,
+                                0.0
+                              ],
+                              "scale": 1.14,
+                              "opacity": 1.0
+                            }
+                          ],
+                          "bg_override": null,
+                          "border_override": null,
+                          "svg_template": null,
+                          "svg_template_path": null,
+                          "contour": null,
+                          "surface_edge": null,
+                          "sandwich_dock": null
+                        },
+                        "bubble_tail": "none",
+                        "layout": {
+                          "width": {
+                            "fixed": 86.0
+                          },
+                          "height": {
+                            "fixed": 68.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "type": "label",
+                    "id": "jr_desc",
+                    "text": "暖融融的海风吹过桃花广场，在东坡木工台手作一套原木长椅或庭院灯笼，让海风小院焕然一新！",
+                    "role": "body",
+                    "align": "left",
+                    "color_override": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 48.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "jr_div",
+                    "title": "手账清单",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 22.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "jr_li1",
+                    "title": "确认行囊内蜜糖杉木板与卵石充足",
+                    "subtitle": "状态：已完成",
+                    "badge_text": null,
+                    "action_label": null,
+                    "selected": false,
+                    "accent": null,
+                    "emblem": "auto",
+                    "stamp_key": "item_logs",
+                    "pill_style": true,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 52.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "list_item",
+                    "id": "jr_li2",
+                    "title": "前往东坡木工台制作或摆放任意家具 (0/1)",
+                    "subtitle": "状态：进行中",
+                    "badge_text": null,
+                    "action_label": null,
+                    "selected": false,
+                    "accent": null,
+                    "emblem": "auto",
+                    "stamp_key": "icon_homestead",
+                    "pill_style": true,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 52.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "progress_bar",
+                    "id": "jr_prog",
+                    "value": 0.5,
+                    "label": "委托进度 1 / 2 (50%)",
+                    "fill_style": "accent",
+                    "segments": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 28.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "divider",
+                    "id": "jr_div2",
+                    "title": "完成奖励",
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 22.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 0.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "id": "jr_rews",
+                    "skin": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 84.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 14.0,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "icon_slot",
+                        "id": "rw1",
+                        "rarity": "common",
+                        "badge": "×5",
+                        "emblem": "auto",
+                        "label": "种子袋",
+                        "stamp_key": "item_seed_sack",
+                        "frame_style": "rpg_rarity",
+                        "alert_dot": false,
+                        "contour": null,
+                        "surface_edge": null,
+                        "interaction_state": "default",
+                        "layout": {
+                          "width": {
+                            "fixed": 86.0
+                          },
+                          "height": {
+                            "fixed": 82.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "rw2",
+                        "rarity": "rare",
+                        "badge": "×3",
+                        "emblem": "auto",
+                        "label": "海岛鲜奶",
+                        "stamp_key": "item_milk",
+                        "frame_style": "rpg_rarity",
+                        "alert_dot": false,
+                        "contour": null,
+                        "surface_edge": null,
+                        "interaction_state": "default",
+                        "layout": {
+                          "width": {
+                            "fixed": 86.0
+                          },
+                          "height": {
+                            "fixed": 82.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      },
+                      {
+                        "type": "icon_slot",
+                        "id": "rw3",
+                        "rarity": "epic",
+                        "badge": "×2",
+                        "emblem": "auto",
+                        "label": "海景木窗",
+                        "stamp_key": "item_window",
+                        "frame_style": "rpg_rarity",
+                        "alert_dot": false,
+                        "contour": null,
+                        "surface_edge": null,
+                        "interaction_state": "default",
+                        "layout": {
+                          "width": {
+                            "fixed": 86.0
+                          },
+                          "height": {
+                            "fixed": 82.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "id": "jr_btns",
+                    "skin": null,
+                    "layout": {
+                      "width": "fill",
+                      "height": {
+                        "fixed": 52.0
+                      },
+                      "padding": {
+                        "top": 0.0,
+                        "right": 0.0,
+                        "bottom": 0.0,
+                        "left": 0.0
+                      },
+                      "gap": 14.0,
+                      "align": "stretch",
+                      "justify": "end",
+                      "weight": 1.0,
+                      "min_width": 0.0,
+                      "min_height": 0.0,
+                      "semantic_id": null,
+                      "data_binding": null
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "id": "jr_b1",
+                        "label": "取消追踪",
+                        "variant": "secondary",
+                        "state": "normal",
+                        "widget_state": null,
+                        "contour": null,
+                        "surface_edge": null,
+                        "text_align": null,
+                        "layout": {
+                          "width": {
+                            "fixed": 176.0
+                          },
+                          "height": {
+                            "fixed": 48.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "id": "jr_b2",
+                        "label": "前往木工台",
+                        "variant": "primary",
+                        "state": "normal",
+                        "widget_state": null,
+                        "contour": null,
+                        "surface_edge": null,
+                        "text_align": null,
+                        "layout": {
+                          "width": {
+                            "fixed": 196.0
+                          },
+                          "height": {
+                            "fixed": 48.0
+                          },
+                          "padding": {
+                            "top": 0.0,
+                            "right": 0.0,
+                            "bottom": 0.0,
+                            "left": 0.0
+                          },
+                          "gap": 0.0,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1.0,
+                          "min_width": 0.0,
+                          "min_height": 0.0,
+                          "semantic_id": null,
+                          "data_binding": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

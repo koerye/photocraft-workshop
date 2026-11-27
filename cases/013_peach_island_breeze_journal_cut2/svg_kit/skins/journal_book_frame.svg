@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="jb-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7F0E3"/>
+      <stop offset="93%" stop-color="#FBF6EC"/>
+      <stop offset="100%" stop-color="#EFE4D2"/>
+    </linearGradient>
+    <linearGradient id="jb-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F1E7D6"/>
+      <stop offset="5%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FCF8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="{{w-8}}" height="{{h-10}}" rx="26" fill="#2A2016" opacity="0.16"/>
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="25" fill="#F6EFE2" stroke="#E0CEB2" stroke-width="2"/>
+  <rect x="12" y="12" width="{{w*0.48-12}}" height="{{h-28}}" rx="18" fill="url(#jb-left)"/>
+  <rect x="{{w*0.48}}" y="12" width="{{w*0.52-12}}" height="{{h-28}}" rx="18" fill="url(#jb-right)"/>
+  <line x1="{{w*0.48}}" y1="22" x2="{{w*0.48}}" y2="{{h-24}}" stroke="#DECBAE" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <path d="M 32,6 L {{w-32}},6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+</svg>

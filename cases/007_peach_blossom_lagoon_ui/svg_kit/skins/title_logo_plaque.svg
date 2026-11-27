@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256">
+  <defs>
+    <linearGradient id="tl7-cedar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C886"/>
+      <stop offset="30%" stop-color="#E29E54"/>
+      <stop offset="80%" stop-color="#C47835"/>
+      <stop offset="100%" stop-color="#A45B24"/>
+    </linearGradient>
+    <linearGradient id="tl7-wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6FAFF"/>
+      <stop offset="48%" stop-color="#2CD2E8"/>
+      <stop offset="100%" stop-color="#109BB5"/>
+    </linearGradient>
+    <linearGradient id="sak-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE0EC"/>
+      <stop offset="52%" stop-color="#FF96BC"/>
+      <stop offset="100%" stop-color="#EA6292"/>
+    </linearGradient>
+    <linearGradient id="tl7-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B0F05A"/>
+      <stop offset="100%" stop-color="#4AA826"/>
+    </linearGradient>
+  </defs>
+  <!-- Sparkling crystal jelly-lagoon wave cradle -->
+  <path d="M 74,194 C 58,170 78,144 106,154 C 120,159 118,176 104,180 C 122,188 150,192 188,192 L 532,192 C 570,192 598,188 616,180 C 602,176 600,159 614,154 C 642,144 662,170 646,194 C 628,220 584,228 532,228 L 188,228 C 136,228 92,220 74,194 Z" fill="url(#tl7-wave)" stroke="#0D6478" stroke-width="5.0" stroke-linejoin="round"/>
+  <path d="M 98,200 C 128,212 162,216 202,216 L 518,216 C 558,216 592,212 622,200" fill="none" stroke="#ECFEFF" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+  <!-- Cute branch stub -->
+  <path d="M 602,150 L 664,124 L 672,146 L 608,174 Z" fill="#B56E30" stroke="#623415" stroke-width="5.0" stroke-linejoin="round"/>
+  <!-- Main honey driftwood plaque -->
+  <rect x="52" y="52" width="600" height="150" rx="74" ry="74" fill="#8C4C1D" stroke="#623415" stroke-width="5.8"/>
+  <rect x="52" y="40" width="600" height="148" rx="74" ry="74" fill="url(#tl7-cedar)" stroke="#623415" stroke-width="5.8"/>
+  <rect x="74" y="58" width="556" height="112" rx="56" ry="56" fill="none" stroke="#FFF6E2" stroke-width="3.6" opacity="0.78"/>
+  <line x1="126" y1="56" x2="576" y2="56" stroke="#FFFDF5" stroke-width="5.2" stroke-linecap="round" opacity="0.88"/>
+  <!-- Spring meadow leaves -->
+  <path d="M 556,66 C 520,24 476,12 464,26 C 452,40 486,80 546,84 Z" fill="url(#tl7-leaf)" stroke="#3B6816" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M 622,82 C 662,62 694,76 686,98 C 678,120 632,126 604,108 Z" fill="url(#tl7-leaf)" stroke="#3B6816" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M 102,72 C 74,40 42,38 38,54 C 34,70 68,94 104,94 Z" fill="url(#tl7-leaf)" stroke="#3B6816" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Dual Peach Blossoms -->
+  <g transform="translate(588,72) rotate(8) scale(2.25)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+  <g transform="translate(106,98) rotate(-16) scale(1.32)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+</svg>

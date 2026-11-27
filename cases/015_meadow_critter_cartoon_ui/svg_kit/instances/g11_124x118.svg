@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124.00 118.00" width="124.00" height="118.00">
+  <defs>
+    <linearGradient id="sr-u-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7F1C4"/>
+      <stop offset="100%" stop-color="#F2F8DC"/>
+    </linearGradient>
+    <clipPath id="sr-u-clip">
+      <rect x="2" y="2" width="120.00" height="114.00" rx="16"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sr-u-clip)">
+    <rect x="2" y="2" width="120.00" height="114.00" rx="16" fill="url(#sr-u-bg)"/>
+    <!-- Soft top-edge inner shadow (sinks cleanly INTO the board!) -->
+    <rect x="2" y="0" width="120.00" height="11" rx="8" fill="#8C7148" opacity="0.16"/>
+  </g>
+  <!-- Muted single warm thin border (zero outer shadow, zero bottom lip!) -->
+  <rect x="2" y="2" width="120.00" height="114.00" rx="16" fill="none" stroke="#B69972" stroke-width="1.7"/>
+  <circle cx="17" cy="17" r="5.5" fill="#7AC832" stroke="#FFFDF2" stroke-width="1.8"/>
+</svg>

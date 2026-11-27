@@ -1,0 +1,110 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "s8_frame",
+        "text": "海岛设置 · 声画偏好",
+        "role": "panel_title",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "s8_tabs[0]",
+        "text": "画面与天气",
+        "role": "tab_active",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_tabs[1]",
+        "text": "海浪音效",
+        "role": "tab_inactive",
+        "fg": "#5E3B20",
+        "bg": "#FFFDF8",
+        "ratio": 9.733213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_tabs[2]",
+        "text": "快捷操作",
+        "role": "tab_inactive",
+        "fg": "#5E3B20",
+        "bg": "#FFFDF8",
+        "ratio": 9.733213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_t1",
+        "text": "海浪与桃林微风环境音",
+        "role": "toggle_label",
+        "fg": "#4A2710",
+        "bg": "#FBF2E1",
+        "ratio": 11.889003,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_t2",
+        "text": "全屏沉浸窗口",
+        "role": "toggle_label",
+        "fg": "#4A2710",
+        "bg": "#FBF2E1",
+        "ratio": 11.889003,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_sl1",
+        "text": "背景音乐音量",
+        "role": "slider_label",
+        "fg": "#4A2710",
+        "bg": "#FBF2E1",
+        "ratio": 11.889003,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_sl2",
+        "text": "自然海浪声床",
+        "role": "slider_label",
+        "fg": "#4A2710",
+        "bg": "#FBF2E1",
+        "ratio": 11.889003,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_b1",
+        "text": "回主标题",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s8_b2",
+        "text": "继续海岛漫步",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#F8C232",
+        "ratio": 8.027186,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 4.660291,
+    "all_passed": true,
+    "warnings": []
+  }
+}

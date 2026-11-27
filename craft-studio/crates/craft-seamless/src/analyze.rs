@@ -1,6 +1,7 @@
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
-use crate::image_buf::{ImageF32, TileAxis, lab_delta_e, luma, srgb_to_lab};
+use crate::image_buf::{ImageF32, TileAxis, lab_delta_e, luma, srgb_to_lab, srgb_to_linear};
 
 /// Recommended seamless synthesis algorithm.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -31,7 +32,7 @@ pub struct AxisSeamMetrics {
     pub edge_delta_e_p95: f32,
     /// Mean adjacent-pixel Lab Delta-E inside the interior (texture roughness baseline).
     pub interior_delta_e_mean: f32,
-    /// Seam excess ratio: `edge_delta_e_mean / (interior_delta_e_mean + 0.5)`.
+    /// Seam excess ratio: `edge_delta_e_mean / (interior_delta_e_mean + 0.75)`.
     /// Values around `<= 1.15` indicate the seam blends naturally into texture roughness.
     pub seam_excess_ratio: f32,
     /// Multi-scale (4px strip) mean Lab Delta-E across the seam (catches low-frequency illumination step).
@@ -74,17 +75,27 @@ pub struct SeamReport {
 }
 
 /// Analyze how seamlessly `img` tiles along `axis`.
+///
+/// Computes CIE Lab strictly on-the-fly for seam border strips, coprime-strided interior samples,
+/// and structure samples in parallel (zero full-image Lab allocation).
 pub fn analyze_seams(img: &ImageF32, axis: TileAxis, include_profiles: bool) -> SeamReport {
     let w = img.width as usize;
     let h = img.height as usize;
 
-    let mut lab = Vec::with_capacity(w * h);
-    for p in &img.pixels {
-        lab.push(srgb_to_lab([p[0], p[1], p[2]]));
-    }
-
-    let horizontal = analyze_horizontal(&lab, img, w, h, axis.wraps_x(), include_profiles);
-    let vertical = analyze_vertical(&lab, img, w, h, axis.wraps_y(), include_profiles);
+    let ((horizontal, vertical), (structure_score, repetitiveness_risk)) = rayon::join(
+        || {
+            rayon::join(
+                || analyze_horizontal(img, w, h, axis.wraps_x(), include_profiles),
+                || analyze_vertical(img, w, h, axis.wraps_y(), include_profiles),
+            )
+        },
+        || {
+            rayon::join(
+                || estimate_structure_score(img, w, h),
+                || estimate_repetitiveness_risk(img, axis),
+            )
+        },
+    );
 
     let overall_seam_score = match axis {
         TileAxis::Both => (horizontal.seam_score.max(vertical.seam_score) * 0.65
@@ -104,9 +115,6 @@ pub fn analyze_seams(img: &ImageF32, axis: TileAxis, include_profiles: bool) -> 
         "severe_seam"
     }
     .to_string();
-
-    let structure_score = estimate_structure_score(&lab, w, h);
-    let repetitiveness_risk = estimate_repetitiveness_risk(img, axis);
 
     let max_drift = match axis {
         TileAxis::Both => horizontal.luminance_drift.max(vertical.luminance_drift),
@@ -177,80 +185,172 @@ pub fn analyze_seams(img: &ImageF32, axis: TileAxis, include_profiles: bool) -> 
     }
 }
 
+#[inline]
+fn lab_at(img: &ImageF32, idx: usize) -> [f32; 3] {
+    let p = img.pixels[idx];
+    srgb_to_lab([p[0], p[1], p[2]])
+}
+
+/// Fast CIE Lab `L*`-only conversion for gradient structure scoring (skips X/Z cube roots).
+#[inline]
+fn lab_l_at(img: &ImageF32, idx: usize) -> f32 {
+    let p = img.pixels[idx];
+    let r = srgb_to_linear(p[0]);
+    let g = srgb_to_linear(p[1]);
+    let b = srgb_to_linear(p[2]);
+    let y = 0.212_672_9 * r + 0.715_152_2 * g + 0.072_175 * b;
+    let fy = if y > 0.008_856 {
+        y.cbrt()
+    } else {
+        7.787 * y + 16.0 / 116.0
+    };
+    116.0 * fy - 16.0
+}
+
+/// Choose a non-power-of-two stride coprime to common tile divisions (`2, 3, 4, 5, 8, 16`)
+/// so interior sampling never locks harmonically onto periodic grid boundaries.
+fn coprime_stride(dim: usize, target_samples: usize) -> usize {
+    let mut step = (dim / target_samples).max(1);
+    if step <= 1 {
+        return 1;
+    }
+    if step == 2 && dim >= 16 {
+        return 3;
+    }
+    if step.is_multiple_of(2) {
+        step += 1;
+    }
+    let cap = dim.saturating_sub(2).max(1);
+    while step < cap
+        && step > 3
+        && (step.is_multiple_of(3) || step.is_multiple_of(5) || dim.is_multiple_of(step))
+    {
+        step += 2;
+    }
+    step.min(cap)
+}
+
+#[inline]
+fn grad_extrap_error(l_prev: [f32; 3], l_edge: [f32; 3], r_edge: [f32; 3], r_next: [f32; 3]) -> f32 {
+    let pred_r = [
+        2.0 * l_edge[0] - l_prev[0],
+        2.0 * l_edge[1] - l_prev[1],
+        2.0 * l_edge[2] - l_prev[2],
+    ];
+    let pred_l = [
+        2.0 * r_edge[0] - r_next[0],
+        2.0 * r_edge[1] - r_next[1],
+        2.0 * r_edge[2] - r_next[2],
+    ];
+    0.5 * (lab_delta_e(pred_r, r_edge) + lab_delta_e(pred_l, l_edge))
+}
+
 fn analyze_horizontal(
-    lab: &[[f32; 3]],
     img: &ImageF32,
     w: usize,
     h: usize,
     active: bool,
     include_profile: bool,
 ) -> AxisSeamMetrics {
+    let strip = 4.min(w / 4).max(1);
+    let edge_tap_count = strip.max(2).min(w);
+
+    // Compute border seam metrics on-the-fly in parallel across rows (no W*H Lab allocation).
+    let row_metrics: Vec<(f32, f32, f32)> = (0..h)
+        .into_par_iter()
+        .map(|y| {
+            let row = y * w;
+            let mut left_strip = [[0.0f32; 3]; 4];
+            let mut right_strip = [[0.0f32; 3]; 4];
+            for s in 0..edge_tap_count {
+                left_strip[s] = lab_at(img, row + (w - 1 - s));
+                right_strip[s] = lab_at(img, row + s);
+            }
+
+            let l_edge = left_strip[0];
+            let r_edge = right_strip[0];
+            let de = lab_delta_e(l_edge, r_edge);
+
+            let mut l_avg = [0.0f32; 3];
+            let mut r_avg = [0.0f32; 3];
+            for s in 0..strip {
+                for c in 0..3 {
+                    l_avg[c] += left_strip[s][c];
+                    r_avg[c] += right_strip[s][c];
+                }
+            }
+            let inv = 1.0 / strip as f32;
+            for c in 0..3 {
+                l_avg[c] *= inv;
+                r_avg[c] *= inv;
+            }
+            let band_de = lab_delta_e(l_avg, r_avg);
+
+            let prev_idx = 1.min(edge_tap_count - 1);
+            let grad_de = grad_extrap_error(
+                left_strip[prev_idx],
+                l_edge,
+                r_edge,
+                right_strip[prev_idx],
+            );
+            (de, band_de, grad_de)
+        })
+        .collect();
+
     let mut seam_des = Vec::with_capacity(h);
     let mut band_sum = 0.0f64;
     let mut grad_sum = 0.0f64;
-    let strip = 4.min(w / 4).max(1);
-
-    for y in 0..h {
-        let row = y * w;
-        let l_edge = lab[row + (w - 1)];
-        let r_edge = lab[row];
-        let de = lab_delta_e(l_edge, r_edge);
+    for (de, band_de, grad_de) in row_metrics {
         seam_des.push(de);
-
-        // 4px strip average across the seam
-        let mut l_avg = [0.0f32; 3];
-        let mut r_avg = [0.0f32; 3];
-        for s in 0..strip {
-            let lp = lab[row + (w - 1 - s)];
-            let rp = lab[row + s];
-            for c in 0..3 {
-                l_avg[c] += lp[c];
-                r_avg[c] += rp[c];
-            }
-        }
-        let inv = 1.0 / strip as f32;
-        for c in 0..3 {
-            l_avg[c] *= inv;
-            r_avg[c] *= inv;
-        }
-        band_sum += lab_delta_e(l_avg, r_avg) as f64;
-
-        // Second-order linear extrapolation jump
-        let l_prev = lab[row + w.saturating_sub(2)];
-        let r_next = lab[row + 1.min(w - 1)];
-        let pred_r = [
-            2.0 * l_edge[0] - l_prev[0],
-            2.0 * l_edge[1] - l_prev[1],
-            2.0 * l_edge[2] - l_prev[2],
-        ];
-        let pred_l = [
-            2.0 * r_edge[0] - r_next[0],
-            2.0 * r_edge[1] - r_next[1],
-            2.0 * r_edge[2] - r_next[2],
-        ];
-        grad_sum += 0.5 * (lab_delta_e(pred_r, r_edge) + lab_delta_e(pred_l, l_edge)) as f64;
+        band_sum += band_de as f64;
+        grad_sum += grad_de as f64;
     }
 
-    // Interior baselines sampled evenly: both 1px adjacent and matching strip-width band diff!
-    let x_step = (w / 32).max(1);
-    let y_step = (h / 64).max(1);
+    // Interior baselines sampled with prime/coprime strides (eliminates harmonic tile-grid aliasing).
+    let x_step = coprime_stride(w, 32);
+    let y_step = coprime_stride(h, 64);
     let mut int_sum = 0.0f64;
     let mut int_cnt = 0usize;
     let mut int_band_sum = 0.0f64;
     let mut int_band_cnt = 0usize;
+    let mut int_grad_sum = 0.0f64;
+    let mut int_grad_samples = Vec::new();
+
     let mut y = 0;
     while y < h {
         let row = y * w;
-        let mut x = 1;
+        let phase = (y * 5) % x_step;
+        let mut x = 1 + phase;
         while x + 1 < w {
-            int_sum += lab_delta_e(lab[row + x], lab[row + x + 1]) as f64;
+            let lx = lab_at(img, row + x);
+            let rx = lab_at(img, row + x + 1);
+            int_sum += lab_delta_e(lx, rx) as f64;
             int_cnt += 1;
+
+            if x >= 1 && x + 2 < w {
+                let l_prev = lab_at(img, row + x - 1);
+                let r_next = lab_at(img, row + x + 2);
+                let g = grad_extrap_error(l_prev, lx, rx, r_next);
+                int_grad_sum += g as f64;
+                int_grad_samples.push(g);
+            }
+
             if x >= strip && x + strip < w {
                 let mut la = [0.0f32; 3];
                 let mut ra = [0.0f32; 3];
                 for s in 0..strip {
-                    let lp = lab[row + (x - 1 - s)];
-                    let rp = lab[row + (x + s)];
+                    let lp = if s == 0 {
+                        lab_at(img, row + (x - 1))
+                    } else {
+                        lab_at(img, row + (x - 1 - s))
+                    };
+                    let rp = if s == 0 {
+                        lx
+                    } else if s == 1 {
+                        rx
+                    } else {
+                        lab_at(img, row + (x + s))
+                    };
                     for c in 0..3 {
                         la[c] += lp[c];
                         ra[c] += rp[c];
@@ -268,6 +368,7 @@ fn analyze_horizontal(
         }
         y += y_step;
     }
+
     let interior_mean = if int_cnt > 0 {
         (int_sum / int_cnt as f64) as f32
     } else {
@@ -278,18 +379,34 @@ fn analyze_horizontal(
     } else {
         interior_mean
     };
+    let (interior_grad_mean, interior_grad_p98) = if !int_grad_samples.is_empty() {
+        let mean = (int_grad_sum / int_grad_samples.len() as f64) as f32;
+        int_grad_samples.sort_by(|a, b| a.total_cmp(b));
+        let p98_idx = ((int_grad_samples.len() as f32 * 0.98) as usize)
+            .min(int_grad_samples.len().saturating_sub(1));
+        (mean, int_grad_samples[p98_idx])
+    } else {
+        (interior_mean, interior_mean)
+    };
 
-    // Margin illumination drift (left 15% vs right 15%)
+    // Margin illumination drift (left 15% vs right 15%) computed in parallel deterministically.
     let margin = ((w as f32 * 0.15).round() as usize).clamp(1, w / 2);
-    let mut left_l = 0.0f64;
-    let mut right_l = 0.0f64;
-    for y in 0..h {
-        let row = y * w;
-        for x in 0..margin {
-            left_l += luma(img.pixels[row + x]) as f64;
-            right_l += luma(img.pixels[row + (w - 1 - x)]) as f64;
-        }
-    }
+    let row_drifts: Vec<(f64, f64)> = (0..h)
+        .into_par_iter()
+        .map(|y| {
+            let row = y * w;
+            let mut ll = 0.0f64;
+            let mut rl = 0.0f64;
+            for x in 0..margin {
+                ll += luma(img.pixels[row + x]) as f64;
+                rl += luma(img.pixels[row + (w - 1 - x)]) as f64;
+            }
+            (ll, rl)
+        })
+        .collect();
+    let (left_l, right_l) = row_drifts
+        .into_iter()
+        .fold((0.0f64, 0.0f64), |(al, ar), (ll, rl)| (al + ll, ar + rl));
     let denom = (h * margin) as f64;
     let drift = ((left_l - right_l).abs() / denom) as f32;
 
@@ -300,80 +417,111 @@ fn analyze_horizontal(
         (band_sum / h as f64) as f32,
         interior_band_mean,
         (grad_sum / h as f64) as f32,
+        interior_grad_mean,
+        interior_grad_p98,
         drift,
         include_profile,
     )
 }
 
 fn analyze_vertical(
-    lab: &[[f32; 3]],
     img: &ImageF32,
     w: usize,
     h: usize,
     active: bool,
     include_profile: bool,
 ) -> AxisSeamMetrics {
+    let strip = 4.min(h / 4).max(1);
+    let edge_tap_count = strip.max(2).min(h);
+
+    let col_metrics: Vec<(f32, f32, f32)> = (0..w)
+        .into_par_iter()
+        .map(|x| {
+            let mut top_strip = [[0.0f32; 3]; 4];
+            let mut bot_strip = [[0.0f32; 3]; 4];
+            for s in 0..edge_tap_count {
+                top_strip[s] = lab_at(img, (h - 1 - s) * w + x);
+                bot_strip[s] = lab_at(img, s * w + x);
+            }
+
+            let t_edge = top_strip[0];
+            let b_edge = bot_strip[0];
+            let de = lab_delta_e(t_edge, b_edge);
+
+            let mut t_avg = [0.0f32; 3];
+            let mut b_avg = [0.0f32; 3];
+            for s in 0..strip {
+                for c in 0..3 {
+                    t_avg[c] += top_strip[s][c];
+                    b_avg[c] += bot_strip[s][c];
+                }
+            }
+            let inv = 1.0 / strip as f32;
+            for c in 0..3 {
+                t_avg[c] *= inv;
+                b_avg[c] *= inv;
+            }
+            let band_de = lab_delta_e(t_avg, b_avg);
+
+            let prev_idx = 1.min(edge_tap_count - 1);
+            let grad_de = grad_extrap_error(
+                top_strip[prev_idx],
+                t_edge,
+                b_edge,
+                bot_strip[prev_idx],
+            );
+            (de, band_de, grad_de)
+        })
+        .collect();
+
     let mut seam_des = Vec::with_capacity(w);
     let mut band_sum = 0.0f64;
     let mut grad_sum = 0.0f64;
-    let strip = 4.min(h / 4).max(1);
-
-    for x in 0..w {
-        let t_edge = lab[(h - 1) * w + x];
-        let b_edge = lab[x];
-        let de = lab_delta_e(t_edge, b_edge);
+    for (de, band_de, grad_de) in col_metrics {
         seam_des.push(de);
-
-        let mut t_avg = [0.0f32; 3];
-        let mut b_avg = [0.0f32; 3];
-        for s in 0..strip {
-            let tp = lab[(h - 1 - s) * w + x];
-            let bp = lab[s * w + x];
-            for c in 0..3 {
-                t_avg[c] += tp[c];
-                b_avg[c] += bp[c];
-            }
-        }
-        let inv = 1.0 / strip as f32;
-        for c in 0..3 {
-            t_avg[c] *= inv;
-            b_avg[c] *= inv;
-        }
-        band_sum += lab_delta_e(t_avg, b_avg) as f64;
-
-        let t_prev = lab[h.saturating_sub(2) * w + x];
-        let b_next = lab[1.min(h - 1) * w + x];
-        let pred_b = [
-            2.0 * t_edge[0] - t_prev[0],
-            2.0 * t_edge[1] - t_prev[1],
-            2.0 * t_edge[2] - t_prev[2],
-        ];
-        let pred_t = [
-            2.0 * b_edge[0] - b_next[0],
-            2.0 * b_edge[1] - b_next[1],
-            2.0 * b_edge[2] - b_next[2],
-        ];
-        grad_sum += 0.5 * (lab_delta_e(pred_b, b_edge) + lab_delta_e(pred_t, t_edge)) as f64;
+        band_sum += band_de as f64;
+        grad_sum += grad_de as f64;
     }
 
-    let x_step = (w / 64).max(1);
-    let y_step = (h / 32).max(1);
+    let x_step = coprime_stride(w, 64);
+    let y_step = coprime_stride(h, 32);
     let mut int_sum = 0.0f64;
     let mut int_cnt = 0usize;
     let mut int_band_sum = 0.0f64;
     let mut int_band_cnt = 0usize;
-    let mut y = 1;
-    while y + 1 < h {
-        let mut x = 0;
-        while x < w {
-            int_sum += lab_delta_e(lab[y * w + x], lab[(y + 1) * w + x]) as f64;
+    let mut int_grad_sum = 0.0f64;
+    let mut int_grad_samples = Vec::new();
+
+    let mut x = 0;
+    while x < w {
+        let phase = (x * 5) % y_step;
+        let mut y = 1 + phase;
+        while y + 1 < h {
+            let ty = lab_at(img, y * w + x);
+            let by = lab_at(img, (y + 1) * w + x);
+            int_sum += lab_delta_e(ty, by) as f64;
             int_cnt += 1;
+
+            if y >= 1 && y + 2 < h {
+                let t_prev = lab_at(img, (y - 1) * w + x);
+                let b_next = lab_at(img, (y + 2) * w + x);
+                let g = grad_extrap_error(t_prev, ty, by, b_next);
+                int_grad_sum += g as f64;
+                int_grad_samples.push(g);
+            }
+
             if y >= strip && y + strip < h {
                 let mut ta = [0.0f32; 3];
                 let mut ba = [0.0f32; 3];
                 for s in 0..strip {
-                    let tp = lab[(y - 1 - s) * w + x];
-                    let bp = lab[(y + s) * w + x];
+                    let tp = lab_at(img, (y - 1 - s) * w + x);
+                    let bp = if s == 0 {
+                        ty
+                    } else if s == 1 {
+                        by
+                    } else {
+                        lab_at(img, (y + s) * w + x)
+                    };
                     for c in 0..3 {
                         ta[c] += tp[c];
                         ba[c] += bp[c];
@@ -387,10 +535,11 @@ fn analyze_vertical(
                 int_band_sum += lab_delta_e(ta, ba) as f64;
                 int_band_cnt += 1;
             }
-            x += x_step;
+            y += y_step;
         }
-        y += y_step;
+        x += x_step;
     }
+
     let interior_mean = if int_cnt > 0 {
         (int_sum / int_cnt as f64) as f32
     } else {
@@ -401,16 +550,34 @@ fn analyze_vertical(
     } else {
         interior_mean
     };
+    let (interior_grad_mean, interior_grad_p98) = if !int_grad_samples.is_empty() {
+        let mean = (int_grad_sum / int_grad_samples.len() as f64) as f32;
+        int_grad_samples.sort_by(|a, b| a.total_cmp(b));
+        let p98_idx = ((int_grad_samples.len() as f32 * 0.98) as usize)
+            .min(int_grad_samples.len().saturating_sub(1));
+        (mean, int_grad_samples[p98_idx])
+    } else {
+        (interior_mean, interior_mean)
+    };
 
     let margin = ((h as f32 * 0.15).round() as usize).clamp(1, h / 2);
-    let mut top_l = 0.0f64;
-    let mut bot_l = 0.0f64;
-    for y in 0..margin {
-        for x in 0..w {
-            top_l += luma(img.pixels[y * w + x]) as f64;
-            bot_l += luma(img.pixels[(h - 1 - y) * w + x]) as f64;
-        }
-    }
+    let margin_sums: Vec<(f64, f64)> = (0..margin)
+        .into_par_iter()
+        .map(|y| {
+            let mut tl = 0.0f64;
+            let mut bl = 0.0f64;
+            let top_off = y * w;
+            let bot_off = (h - 1 - y) * w;
+            for x in 0..w {
+                tl += luma(img.pixels[top_off + x]) as f64;
+                bl += luma(img.pixels[bot_off + x]) as f64;
+            }
+            (tl, bl)
+        })
+        .collect();
+    let (top_l, bot_l) = margin_sums
+        .into_iter()
+        .fold((0.0f64, 0.0f64), |(at, ab), (tl, bl)| (at + tl, ab + bl));
     let denom = (w * margin) as f64;
     let drift = ((top_l - bot_l).abs() / denom) as f32;
 
@@ -421,6 +588,8 @@ fn analyze_vertical(
         (band_sum / w as f64) as f32,
         interior_band_mean,
         (grad_sum / w as f64) as f32,
+        interior_grad_mean,
+        interior_grad_p98,
         drift,
         include_profile,
     )
@@ -434,6 +603,8 @@ fn build_axis_metrics(
     band_mean: f32,
     interior_band_mean: f32,
     grad_mean: f32,
+    interior_grad_mean: f32,
+    interior_grad_p98: f32,
     drift: f32,
     include_profile: bool,
 ) -> AxisSeamMetrics {
@@ -447,14 +618,22 @@ fn build_axis_metrics(
     let excess_ratio = edge_mean / (interior_mean + 0.75);
 
     // Compare seam metrics against matched-scale interior baselines so smooth periodic waves
-    // and crisp structured textures do not trigger false seam positives.
+    // and crisp structured tile grids (whose periodic grout lines sit on border x=0/y=0) do not
+    // trigger false positives, while C0-continuous mirrored slope kinks (`grad_mean >> p98`) do.
     let raw_term = ((edge_mean - interior_mean * 1.15).max(0.0) / 16.0).clamp(0.0, 1.0);
     let band_term = ((band_mean - interior_band_mean * 1.15).max(0.0) / 16.0).clamp(0.0, 1.0);
     let excess_term = ((excess_ratio - 1.15).max(0.0) / 2.0).clamp(0.0, 1.0);
     let p95_term = ((edge_p95 - interior_mean * 2.5 - 4.0).max(0.0) / 30.0).clamp(0.0, 1.0);
+    let grad_baseline = (interior_grad_mean * 1.35).max(interior_grad_p98 * 1.15);
+    let grad_term = ((grad_mean - grad_baseline - 0.35).max(0.0) / 12.0).clamp(0.0, 1.0);
 
     let seam_score = if active {
-        (0.35 * raw_term + 0.30 * band_term + 0.25 * excess_term + 0.10 * p95_term).clamp(0.0, 1.0)
+        (0.31 * raw_term
+            + 0.26 * band_term
+            + 0.22 * excess_term
+            + 0.09 * p95_term
+            + 0.12 * grad_term)
+            .clamp(0.0, 1.0)
     } else {
         0.0
     };
@@ -485,21 +664,26 @@ fn build_axis_metrics(
 
 /// Estimates whether the texture has strong sharp structural boundaries (bricks, tiles, planks)
 /// vs. stochastic/organic variation, using gradient kurtosis / strong-edge concentration.
-fn estimate_structure_score(lab: &[[f32; 3]], w: usize, h: usize) -> f32 {
-    let mut mags = Vec::with_capacity((w / 2) * (h / 2));
-    let step_x = (w / 128).max(1);
-    let step_y = (h / 128).max(1);
-    let mut y = 1;
-    while y + 1 < h {
-        let mut x = 1;
-        while x + 1 < w {
-            let gx = lab[y * w + (x + 1)][0] - lab[y * w + (x - 1)][0];
-            let gy = lab[(y + 1) * w + x][0] - lab[(y - 1) * w + x][0];
-            mags.push((gx * gx + gy * gy).sqrt());
-            x += step_x;
-        }
-        y += step_y;
-    }
+fn estimate_structure_score(img: &ImageF32, w: usize, h: usize) -> f32 {
+    let step_x = coprime_stride(w, 128);
+    let step_y = coprime_stride(h, 128);
+    let ys: Vec<usize> = (1..h.saturating_sub(1)).step_by(step_y).collect();
+    let row_mags: Vec<Vec<f32>> = ys
+        .into_par_iter()
+        .map(|y| {
+            let mut row_m = Vec::with_capacity((w / step_x) + 1);
+            let mut x = 1;
+            while x + 1 < w {
+                let gx = lab_l_at(img, y * w + (x + 1)) - lab_l_at(img, y * w + (x - 1));
+                let gy = lab_l_at(img, (y + 1) * w + x) - lab_l_at(img, (y - 1) * w + x);
+                row_m.push((gx * gx + gy * gy).sqrt());
+                x += step_x;
+            }
+            row_m
+        })
+        .collect();
+
+    let mut mags: Vec<f32> = row_mags.into_iter().flatten().collect();
     if mags.is_empty() {
         return 0.0;
     }
@@ -560,4 +744,54 @@ fn estimate_repetitiveness_risk(img: &ImageF32, axis: TileAxis) -> f32 {
 #[inline]
 fn round4(v: f32) -> f32 {
     (v * 10_000.0).round() / 10_000.0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mirrored_c0_continuous_seam_has_nonzero_seam_score() {
+        // Construct a C0-continuous mirrored V-wave along X:
+        // pixel values match exactly across x = W-1 <-> x = 0 (`edge_delta_e_mean == 0`),
+        // but slope reverses abruptly at the seam (`gradient_jump_mean >> interior_grad_mean`).
+        let w = 64u32;
+        let h = 64u32;
+        let mut pixels = Vec::with_capacity((w * h) as usize);
+        for _y in 0..h {
+            for x in 0..w {
+                let half = (w / 2) as f32;
+                let dist = ((x as f32 + 0.5) - half).abs() / half; // 1.0 at x=0 and x=w-1, 0.0 at center
+                let v = (0.85 - 0.70 * dist).clamp(0.05, 0.95);
+                pixels.push([v, v, v, 1.0]);
+            }
+        }
+        let img = ImageF32::from_pixels(w, h, pixels).unwrap_or_else(|_| unreachable!());
+        let rep = analyze_seams(&img, TileAxis::Horizontal, false);
+        assert!(
+            rep.horizontal.edge_delta_e_mean < 0.05,
+            "expected C0 continuity at border, got edge_delta_e_mean={}",
+            rep.horizontal.edge_delta_e_mean
+        );
+        assert!(
+            rep.horizontal.gradient_jump_mean > 1.0,
+            "expected strong gradient jump at mirrored border, got {}",
+            rep.horizontal.gradient_jump_mean
+        );
+        assert!(
+            rep.horizontal.seam_score > 0.0,
+            "C0 mirrored seam must not score 0.0, got {}",
+            rep.horizontal.seam_score
+        );
+    }
+
+    #[test]
+    fn coprime_stride_avoids_harmonic_aliasing_on_16px_tile_grid() {
+        let step_512 = coprime_stride(512, 32);
+        assert_ne!(step_512 % 2, 0);
+        assert_ne!(step_512 % 16, 0);
+        let step_256 = coprime_stride(256, 32);
+        assert_ne!(step_256 % 2, 0);
+        assert_ne!(step_256 % 8, 0);
+    }
 }

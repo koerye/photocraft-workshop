@@ -1,0 +1,240 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.0234375,
+      0.041666668,
+      0.0234375,
+      0.047222223
+    ]
+  },
+  "components": [
+    {
+      "id": "island_title_hud_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_bg",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_board",
+      "kind": "panel",
+      "x": 72.0,
+      "y": 132.0,
+      "width": 416.0,
+      "height": 518.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_orn_tl",
+      "kind": "panel",
+      "x": 34.0,
+      "y": 97.0,
+      "width": 116.0,
+      "height": 118.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_orn_tr",
+      "kind": "panel",
+      "x": 414.0,
+      "y": 111.0,
+      "width": 108.0,
+      "height": 110.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_orn_bl",
+      "kind": "panel",
+      "x": 34.0,
+      "y": 568.0,
+      "width": 116.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_orn_br",
+      "kind": "panel",
+      "x": 412.0,
+      "y": 570.0,
+      "width": 104.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_plaque",
+      "kind": "panel",
+      "x": 115.0,
+      "y": 86.0,
+      "width": 330.0,
+      "height": 88.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_en",
+      "kind": "label",
+      "x": 120.0,
+      "y": 186.0,
+      "width": 320.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b1",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 224.0,
+      "width": 348.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b1_ic",
+      "kind": "panel",
+      "x": 118.0,
+      "y": 227.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b2",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 306.0,
+      "width": 348.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b2_ic",
+      "kind": "panel",
+      "x": 119.0,
+      "y": 308.0,
+      "width": 55.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b3",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 388.0,
+      "width": 348.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b3_ic",
+      "kind": "panel",
+      "x": 118.0,
+      "y": 390.0,
+      "width": 56.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b4",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 470.0,
+      "width": 348.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_b4_ic",
+      "kind": "panel",
+      "x": 122.0,
+      "y": 472.0,
+      "width": 49.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_sub",
+      "kind": "label",
+      "x": 120.0,
+      "y": 562.0,
+      "width": 320.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_hud_clk",
+      "kind": "panel",
+      "x": 572.0,
+      "y": 34.0,
+      "width": 308.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_av_face",
+      "kind": "panel",
+      "x": 546.0,
+      "y": 29.0,
+      "width": 55.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_av",
+      "kind": "panel",
+      "x": 531.0,
+      "y": 20.0,
+      "width": 86.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "ttl_rit",
+      "kind": "panel",
+      "x": 620.0,
+      "y": 616.0,
+      "width": 536.0,
+      "height": 58.0,
+      "interactive": false
+    }
+  ]
+}

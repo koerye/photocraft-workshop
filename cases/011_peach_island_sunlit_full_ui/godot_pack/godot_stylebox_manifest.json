@@ -1,0 +1,722 @@
+{
+  "storybook_wood_frame": {
+    "file": "nine_slice_skins/storybook_wood_frame.png",
+    "logical_size": [
+      420,
+      300
+    ],
+    "pixel_size": [
+      420,
+      300
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 36,
+    "patch_margin_top": 36,
+    "patch_margin_right": 36,
+    "patch_margin_bottom": 36
+  },
+  "thatch_roof_eave": {
+    "file": "nine_slice_skins/thatch_roof_eave.png",
+    "logical_size": [
+      246,
+      84
+    ],
+    "pixel_size": [
+      492,
+      168
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "wood_title_plaque": {
+    "file": "nine_slice_skins/wood_title_plaque.png",
+    "logical_size": [
+      420,
+      82
+    ],
+    "pixel_size": [
+      420,
+      82
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 48,
+    "patch_margin_top": 20,
+    "patch_margin_right": 48,
+    "patch_margin_bottom": 22
+  },
+  "torn_parchment_page": {
+    "file": "nine_slice_skins/torn_parchment_page.png",
+    "logical_size": [
+      360,
+      320
+    ],
+    "pixel_size": [
+      360,
+      320
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 24,
+    "patch_margin_top": 24,
+    "patch_margin_right": 24,
+    "patch_margin_bottom": 28
+  },
+  "tab_pill_active": {
+    "file": "nine_slice_skins/tab_pill_active.png",
+    "logical_size": [
+      146,
+      46
+    ],
+    "pixel_size": [
+      146,
+      46
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 22,
+    "patch_margin_top": 12,
+    "patch_margin_right": 22,
+    "patch_margin_bottom": 14
+  },
+  "tab_pill_idle": {
+    "file": "nine_slice_skins/tab_pill_idle.png",
+    "logical_size": [
+      146,
+      46
+    ],
+    "pixel_size": [
+      146,
+      46
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 22,
+    "patch_margin_top": 12,
+    "patch_margin_right": 22,
+    "patch_margin_bottom": 14
+  },
+  "ribbon_banner_warm": {
+    "file": "nine_slice_skins/ribbon_banner_warm.png",
+    "logical_size": [
+      196,
+      36
+    ],
+    "pixel_size": [
+      196,
+      36
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 20,
+    "patch_margin_top": 8,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 10
+  },
+  "ribbon_banner_leaf": {
+    "file": "nine_slice_skins/ribbon_banner_leaf.png",
+    "logical_size": [
+      150,
+      34
+    ],
+    "pixel_size": [
+      150,
+      34
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 32,
+    "patch_margin_top": 8,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 10
+  },
+  "quest_card_selected": {
+    "file": "nine_slice_skins/quest_card_selected.png",
+    "logical_size": [
+      320,
+      90
+    ],
+    "pixel_size": [
+      320,
+      90
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 22,
+    "patch_margin_top": 20,
+    "patch_margin_right": 22,
+    "patch_margin_bottom": 22
+  },
+  "quest_card_idle": {
+    "file": "nine_slice_skins/quest_card_idle.png",
+    "logical_size": [
+      320,
+      90
+    ],
+    "pixel_size": [
+      320,
+      90
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 22,
+    "patch_margin_top": 20,
+    "patch_margin_right": 22,
+    "patch_margin_bottom": 22
+  },
+  "pill_teal_badge": {
+    "file": "nine_slice_skins/pill_teal_badge.png",
+    "logical_size": [
+      88,
+      32
+    ],
+    "pixel_size": [
+      88,
+      32
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 8,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 10
+  },
+  "pill_blue_badge": {
+    "file": "nine_slice_skins/pill_blue_badge.png",
+    "logical_size": [
+      88,
+      32
+    ],
+    "pixel_size": [
+      88,
+      32
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 8,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 10
+  },
+  "pill_green_done": {
+    "file": "nine_slice_skins/pill_green_done.png",
+    "logical_size": [
+      96,
+      32
+    ],
+    "pixel_size": [
+      96,
+      32
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 8,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 10
+  },
+  "pill_pink_claim": {
+    "file": "nine_slice_skins/pill_pink_claim.png",
+    "logical_size": [
+      96,
+      32
+    ],
+    "pixel_size": [
+      96,
+      32
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 8,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 10
+  },
+  "checklist_row_pill": {
+    "file": "nine_slice_skins/checklist_row_pill.png",
+    "logical_size": [
+      320,
+      40
+    ],
+    "pixel_size": [
+      320,
+      40
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 10,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 10
+  },
+  "progress_track_wood": {
+    "file": "nine_slice_skins/progress_track_wood.png",
+    "logical_size": [
+      280,
+      26
+    ],
+    "pixel_size": [
+      280,
+      26
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 8,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 8
+  },
+  "progress_fill_leaf": {
+    "file": "nine_slice_skins/progress_fill_leaf.png",
+    "logical_size": [
+      200,
+      20
+    ],
+    "pixel_size": [
+      200,
+      20
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 12,
+    "patch_margin_top": 6,
+    "patch_margin_right": 12,
+    "patch_margin_bottom": 6
+  },
+  "reward_slot_gold": {
+    "file": "nine_slice_skins/reward_slot_gold.png",
+    "logical_size": [
+      88,
+      78
+    ],
+    "pixel_size": [
+      88,
+      78
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 20,
+    "patch_margin_top": 18,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 20
+  },
+  "reward_slot_teal": {
+    "file": "nine_slice_skins/reward_slot_teal.png",
+    "logical_size": [
+      88,
+      78
+    ],
+    "pixel_size": [
+      88,
+      78
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 20,
+    "patch_margin_top": 18,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 20
+  },
+  "reward_slot_lavender": {
+    "file": "nine_slice_skins/reward_slot_lavender.png",
+    "logical_size": [
+      88,
+      78
+    ],
+    "pixel_size": [
+      88,
+      78
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 20,
+    "patch_margin_top": 18,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 20
+  },
+  "cta_btn_teal": {
+    "file": "nine_slice_skins/cta_btn_teal.png",
+    "logical_size": [
+      214,
+      50
+    ],
+    "pixel_size": [
+      214,
+      50
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 26,
+    "patch_margin_top": 14,
+    "patch_margin_right": 26,
+    "patch_margin_bottom": 16
+  },
+  "cta_btn_gold": {
+    "file": "nine_slice_skins/cta_btn_gold.png",
+    "logical_size": [
+      236,
+      50
+    ],
+    "pixel_size": [
+      236,
+      50
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 26,
+    "patch_margin_top": 14,
+    "patch_margin_right": 26,
+    "patch_margin_bottom": 16
+  },
+  "cta_btn_green": {
+    "file": "nine_slice_skins/cta_btn_green.png",
+    "logical_size": [
+      236,
+      50
+    ],
+    "pixel_size": [
+      236,
+      50
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 26,
+    "patch_margin_top": 14,
+    "patch_margin_right": 26,
+    "patch_margin_bottom": 16
+  },
+  "cta_btn_peach": {
+    "file": "nine_slice_skins/cta_btn_peach.png",
+    "logical_size": [
+      214,
+      50
+    ],
+    "pixel_size": [
+      214,
+      50
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 26,
+    "patch_margin_top": 14,
+    "patch_margin_right": 26,
+    "patch_margin_bottom": 16
+  },
+  "close_btn_coral": {
+    "file": "nine_slice_skins/close_btn_coral.png",
+    "logical_size": [
+      64,
+      64
+    ],
+    "pixel_size": [
+      128,
+      128
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "portrait_card_peach": {
+    "file": "nine_slice_skins/portrait_card_peach.png",
+    "logical_size": [
+      338,
+      236
+    ],
+    "pixel_size": [
+      676,
+      472
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "bubble_xiaotao": {
+    "file": "nine_slice_skins/bubble_xiaotao.png",
+    "logical_size": [
+      340,
+      94
+    ],
+    "pixel_size": [
+      340,
+      94
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 28,
+    "patch_margin_top": 22,
+    "patch_margin_right": 22,
+    "patch_margin_bottom": 22
+  },
+  "bubble_player": {
+    "file": "nine_slice_skins/bubble_player.png",
+    "logical_size": [
+      340,
+      92
+    ],
+    "pixel_size": [
+      340,
+      92
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 22,
+    "patch_margin_top": 22,
+    "patch_margin_right": 28,
+    "patch_margin_bottom": 22
+  },
+  "chat_input_quill_bar": {
+    "file": "nine_slice_skins/chat_input_quill_bar.png",
+    "logical_size": [
+      380,
+      48
+    ],
+    "pixel_size": [
+      380,
+      48
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 48,
+    "patch_margin_top": 12,
+    "patch_margin_right": 20,
+    "patch_margin_bottom": 12
+  },
+  "toggle_pill_warm": {
+    "file": "nine_slice_skins/toggle_pill_warm.png",
+    "logical_size": [
+      122,
+      46
+    ],
+    "pixel_size": [
+      244,
+      92
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "affinity_pill_gold": {
+    "file": "nine_slice_skins/affinity_pill_gold.png",
+    "logical_size": [
+      162,
+      26
+    ],
+    "pixel_size": [
+      162,
+      26
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 6,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 8
+  },
+  "settings_gear_btn": {
+    "file": "nine_slice_skins/settings_gear_btn.png",
+    "logical_size": [
+      46,
+      46
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "item_slot_idle": {
+    "file": "nine_slice_skins/item_slot_idle.png",
+    "logical_size": [
+      72,
+      72
+    ],
+    "pixel_size": [
+      72,
+      72
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 16,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 16
+  },
+  "item_slot_selected": {
+    "file": "nine_slice_skins/item_slot_selected.png",
+    "logical_size": [
+      72,
+      72
+    ],
+    "pixel_size": [
+      72,
+      72
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 16,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 16
+  },
+  "setting_row_card": {
+    "file": "nine_slice_skins/setting_row_card.png",
+    "logical_size": [
+      360,
+      50
+    ],
+    "pixel_size": [
+      360,
+      50
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 16,
+    "patch_margin_top": 12,
+    "patch_margin_right": 16,
+    "patch_margin_bottom": 12
+  },
+  "slider_knob_gold": {
+    "file": "nine_slice_skins/slider_knob_gold.png",
+    "logical_size": [
+      32,
+      32
+    ],
+    "pixel_size": [
+      64,
+      64
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "toggle_switch_off": {
+    "file": "nine_slice_skins/toggle_switch_off.png",
+    "logical_size": [
+      62,
+      30
+    ],
+    "pixel_size": [
+      124,
+      60
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "toggle_switch_on": {
+    "file": "nine_slice_skins/toggle_switch_on.png",
+    "logical_size": [
+      62,
+      30
+    ],
+    "pixel_size": [
+      124,
+      60
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "hud_pill_frame": {
+    "file": "nine_slice_skins/hud_pill_frame.png",
+    "logical_size": [
+      260,
+      48
+    ],
+    "pixel_size": [
+      260,
+      48
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 24,
+    "patch_margin_top": 14,
+    "patch_margin_right": 24,
+    "patch_margin_bottom": 16
+  },
+  "wheel_node_idle": {
+    "file": "nine_slice_skins/wheel_node_idle.png",
+    "logical_size": [
+      96,
+      96
+    ],
+    "pixel_size": [
+      192,
+      192
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "wheel_node_active": {
+    "file": "nine_slice_skins/wheel_node_active.png",
+    "logical_size": [
+      96,
+      96
+    ],
+    "pixel_size": [
+      192,
+      192
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 0,
+    "patch_margin_top": 0,
+    "patch_margin_right": 0,
+    "patch_margin_bottom": 0
+  },
+  "stat_fill_energy": {
+    "file": "nine_slice_skins/stat_fill_energy.png",
+    "logical_size": [
+      200,
+      20
+    ],
+    "pixel_size": [
+      200,
+      20
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 12,
+    "patch_margin_top": 6,
+    "patch_margin_right": 12,
+    "patch_margin_bottom": 6
+  },
+  "stat_fill_hunger": {
+    "file": "nine_slice_skins/stat_fill_hunger.png",
+    "logical_size": [
+      200,
+      20
+    ],
+    "pixel_size": [
+      200,
+      20
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 12,
+    "patch_margin_top": 6,
+    "patch_margin_right": 12,
+    "patch_margin_bottom": 6
+  },
+  "stat_fill_mood": {
+    "file": "nine_slice_skins/stat_fill_mood.png",
+    "logical_size": [
+      200,
+      20
+    ],
+    "pixel_size": [
+      200,
+      20
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 12,
+    "patch_margin_top": 6,
+    "patch_margin_right": 12,
+    "patch_margin_bottom": 6
+  },
+  "qty_pill_cocoa": {
+    "file": "nine_slice_skins/qty_pill_cocoa.png",
+    "logical_size": [
+      42,
+      22
+    ],
+    "pixel_size": [
+      42,
+      22
+    ],
+    "supersampled_2x": true,
+    "patch_margin_left": 10,
+    "patch_margin_top": 6,
+    "patch_margin_right": 10,
+    "patch_margin_bottom": 6
+  }
+}

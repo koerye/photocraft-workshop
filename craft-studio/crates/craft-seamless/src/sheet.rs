@@ -105,24 +105,22 @@ pub fn render_diagnostic_sheet(
     let bg = [0.11, 0.115, 0.13, 1.0];
 
     let report = analyze_seams(img, axis, true);
-    let heat = render_seam_heatmap_overlay(img, &report);
-    let p1 = heat.resize_bilinear(panel, panel, TileAxis::Both)?;
+    let mut p1 = render_tiled_panel(img, 1, 1, panel, false)?;
+    apply_panel_heatmap_overlay(&mut p1, &report);
 
     let (nx2, ny2) = match axis {
         TileAxis::Both => (2, 2),
         TileAxis::Horizontal => (2, 1),
         TileAxis::Vertical => (1, 2),
     };
-    let tile2 = render_tiled(img, nx2, ny2, true)?;
-    let p2 = tile2.resize_bilinear(panel, panel, TileAxis::Both)?;
+    let p2 = render_tiled_panel(img, nx2, ny2, panel, true)?;
 
     let (nx3, ny3) = match axis {
         TileAxis::Both => (3, 3),
         TileAxis::Horizontal => (3, 1),
         TileAxis::Vertical => (1, 3),
     };
-    let tile3 = render_tiled(img, nx3, ny3, false)?;
-    let p3 = tile3.resize_bilinear(panel, panel, TileAxis::Both)?;
+    let p3 = render_tiled_panel(img, nx3, ny3, panel, false)?;
 
     let total_w = pad * 4 + panel * 3;
     let total_h = pad * 2 + panel;
@@ -200,6 +198,121 @@ fn draw_rect_border(dst: &mut ImageF32, x0: u32, y0: u32, w: u32, h: u32, col: [
     for y in y0..=y1 {
         dst.set(x0, y, col);
         dst.set(x1, y, col);
+    }
+}
+
+/// Directly sample an `nx × ny` periodic tiling of `img` into a `panel × panel` buffer via
+/// wrapped UV sampling (with area-averaged multi-tap filtering when downsampling) to avoid
+/// allocating giant `nx*W × ny*H` intermediate buffers at 2K/4K.
+fn render_tiled_panel(
+    img: &ImageF32,
+    nx: u32,
+    ny: u32,
+    panel: u32,
+    show_seam_guides: bool,
+) -> Result<ImageF32> {
+    let nx = nx.clamp(1, 6);
+    let ny = ny.clamp(1, 6);
+    let mut out = ImageF32::new(panel, panel, [0.0, 0.0, 0.0, 1.0])?;
+
+    let foot_x = (img.width as f32 * nx as f32) / panel as f32;
+    let foot_y = (img.height as f32 * ny as f32) / panel as f32;
+    let taps_x = (foot_x.ceil() as u32).clamp(1, 4);
+    let taps_y = (foot_y.ceil() as u32).clamp(1, 4);
+    let inv_taps = 1.0 / (taps_x * taps_y) as f32;
+    let scale_x = nx as f32 * img.width as f32 / panel as f32;
+    let scale_y = ny as f32 * img.height as f32 / panel as f32;
+
+    for py in 0..panel {
+        for px in 0..panel {
+            let mut acc = [0.0f32; 4];
+            for ty in 0..taps_y {
+                let sy_f = (py as f32 + (ty as f32 + 0.5) / taps_y as f32) * scale_y - 0.5;
+                let y0 = sy_f.floor() as i64;
+                let fy = sy_f - y0 as f32;
+                for tx in 0..taps_x {
+                    let sx_f = (px as f32 + (tx as f32 + 0.5) / taps_x as f32) * scale_x - 0.5;
+                    let x0 = sx_f.floor() as i64;
+                    let fx = sx_f - x0 as f32;
+
+                    let p00 = img.get_axis(x0, y0, TileAxis::Both);
+                    let p10 = img.get_axis(x0 + 1, y0, TileAxis::Both);
+                    let p01 = img.get_axis(x0, y0 + 1, TileAxis::Both);
+                    let p11 = img.get_axis(x0 + 1, y0 + 1, TileAxis::Both);
+                    for c in 0..4 {
+                        let top = p00[c] + (p10[c] - p00[c]) * fx;
+                        let bot = p01[c] + (p11[c] - p01[c]) * fx;
+                        acc[c] += top + (bot - top) * fy;
+                    }
+                }
+            }
+            out.set(
+                px,
+                py,
+                [
+                    (acc[0] * inv_taps).clamp(0.0, 1.0),
+                    (acc[1] * inv_taps).clamp(0.0, 1.0),
+                    (acc[2] * inv_taps).clamp(0.0, 1.0),
+                    (acc[3] * inv_taps).clamp(0.0, 1.0),
+                ],
+            );
+        }
+    }
+
+    if show_seam_guides {
+        let guide_color = [1.0, 0.25, 0.2, 0.85];
+        for tx in 1..nx {
+            let x = ((tx as f32 / nx as f32) * panel as f32).round() as u32;
+            let x = x.min(panel.saturating_sub(1));
+            for y in 0..panel {
+                if (y / 6) % 2 == 0 {
+                    blend_pixel(&mut out, x.saturating_sub(1), y, guide_color);
+                    blend_pixel(&mut out, x, y, guide_color);
+                }
+            }
+        }
+        for ty in 1..ny {
+            let y = ((ty as f32 / ny as f32) * panel as f32).round() as u32;
+            let y = y.min(panel.saturating_sub(1));
+            for x in 0..panel {
+                if (x / 6) % 2 == 0 {
+                    blend_pixel(&mut out, x, y.saturating_sub(1), guide_color);
+                    blend_pixel(&mut out, x, y, guide_color);
+                }
+            }
+        }
+    }
+
+    Ok(out)
+}
+
+fn apply_panel_heatmap_overlay(panel: &mut ImageF32, report: &SeamReport) {
+    let w = panel.width;
+    let h = panel.height;
+    let ribbon = (w.min(h) / 36).clamp(3, 12);
+
+    if report.horizontal.active && !report.horizontal.profile.is_empty() {
+        let prof_len = report.horizontal.profile.len();
+        for y in 0..h {
+            let src_y = ((y as usize) * prof_len / (h as usize)).min(prof_len - 1);
+            let col = heat_color(report.horizontal.profile[src_y], 0.78);
+            for dx in 0..ribbon {
+                blend_pixel(panel, dx, y, col);
+                blend_pixel(panel, w - 1 - dx, y, col);
+            }
+        }
+    }
+
+    if report.vertical.active && !report.vertical.profile.is_empty() {
+        let prof_len = report.vertical.profile.len();
+        for x in 0..w {
+            let src_x = ((x as usize) * prof_len / (w as usize)).min(prof_len - 1);
+            let col = heat_color(report.vertical.profile[src_x], 0.78);
+            for dy in 0..ribbon {
+                blend_pixel(panel, x, dy, col);
+                blend_pixel(panel, x, h - 1 - dy, col);
+            }
+        }
     }
 }
 

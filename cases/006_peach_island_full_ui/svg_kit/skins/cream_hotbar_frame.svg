@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cream-hotbar-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE9C7"/>
+      <stop offset="24%" stop-color="#F6D5A1"/>
+      <stop offset="78%" stop-color="#EBC184"/>
+      <stop offset="100%" stop-color="#D8A362"/>
+    </linearGradient>
+    <linearGradient id="cream-hotbar-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#FFF6E5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#9A622E" stop-opacity="0.30"/>
+    </linearGradient>
+    <pattern id="hotbar-wood-grain" width="280" height="88" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,16 C 70,12 145,21 220,15 C 252,13 268,16 280,16" stroke="#9C622E" stroke-width="1.8" opacity="0.26"/>
+        <path d="M 0,34 C 75,39 160,29 240,35 C 262,37 272,34 280,34" stroke="#8E5524" stroke-width="2.1" opacity="0.24"/>
+        <path d="M 0,54 C 80,49 170,59 250,53 C 268,52 275,54 280,54" stroke="#9E6531" stroke-width="1.8" opacity="0.26"/>
+        <path d="M 0,72 C 95,77 195,67 280,72" stroke="#8A5222" stroke-width="2.0" opacity="0.25"/>
+        <path d="M 0,25 C 100,21 190,29 280,25" stroke="#FFF6E2" stroke-width="1.6" opacity="0.38"/>
+        <path d="M 0,63 C 100,59 190,67 280,63" stroke="#FFF4DC" stroke-width="1.5" opacity="0.32"/>
+      </g>
+    </pattern>
+    <clipPath id="hotbar-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="{{h/2}}" ry="{{h/2}}"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#hotbar-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#cream-hotbar-grad)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#hotbar-wood-grain)"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="{{h/2}}" ry="{{h/2}}" fill="none" stroke="#5C3820" stroke-width="3"/>
+  <rect x="5" y="5" width="{{w-10}}" height="{{h-10}}" rx="{{h/2}}" ry="{{h/2}}" fill="none" stroke="url(#cream-hotbar-rim)" stroke-width="2"/>
+  <line x1="46" y1="6.8" x2="{{w-46}}" y2="6.8" stroke="#FFFDF7" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+</svg>

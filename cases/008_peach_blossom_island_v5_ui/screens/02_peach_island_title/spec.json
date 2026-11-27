@@ -1,0 +1,233 @@
+{
+  "canvas_width": 600,
+  "canvas_height": 660,
+  "backdrop_color": "#64C6E8",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "column",
+    "id": "t8_outer",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 54.0,
+        "right": 60.0,
+        "bottom": 42.0,
+        "left": 60.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "t8_card",
+        "title": "桃花岛 · 晴日归屿",
+        "panel_style": "elevated",
+        "close_button": false,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 26.0,
+            "right": 30.0,
+            "bottom": 24.0,
+            "left": 30.0
+          },
+          "gap": 12.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [
+          {
+            "type": "panel",
+            "id": "t8_logo",
+            "title": null,
+            "panel_style": "frameless",
+            "close_button": false,
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 168.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            },
+            "children": [],
+            "skin": {
+              "ornaments": [
+                {
+                  "path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/asset_kit/title_logo_plaque.png",
+                  "anchor": "center_fill",
+                  "offset": [
+                    0.0,
+                    0.0
+                  ],
+                  "scale": 1.1628,
+                  "opacity": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "type": "label",
+            "id": "t8_sub",
+            "text": "───  PEACH BLOSSOM ISLE  ───",
+            "role": "caption",
+            "align": "center",
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 22.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "t8_b1",
+            "label": "继续海岛生活",
+            "variant": "primary",
+            "state": "normal",
+            "skin": {
+              "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/svg_kit/skins/btn_gold_normal.svg"
+            },
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 56.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "t8_b2",
+            "label": "开启全新海岛",
+            "variant": "secondary",
+            "state": "normal",
+            "skin": {
+              "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/svg_kit/skins/btn_ivory_normal.svg"
+            },
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 52.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "t8_b3",
+            "label": "声画与系统设置",
+            "variant": "secondary",
+            "state": "normal",
+            "skin": {
+              "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/svg_kit/skins/btn_ivory_normal.svg"
+            },
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 52.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          },
+          {
+            "type": "button",
+            "id": "t8_b4",
+            "label": "离开海岛",
+            "variant": "secondary",
+            "state": "normal",
+            "skin": {
+              "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/svg_kit/skins/btn_ivory_normal.svg"
+            },
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 52.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0
+            }
+          }
+        ],
+        "skin": {
+          "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/008_peach_blossom_island_v5_ui/svg_kit/skins/peach_modal_frame.svg"
+        }
+      }
+    ]
+  }
+}

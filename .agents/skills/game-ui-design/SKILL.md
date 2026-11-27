@@ -18,8 +18,8 @@ Use this workflow whenever a user requests commercial Game UI screens, HUDs, UI 
 - **Standalone high-speed CLI**: `e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe`
 - **Rust core crate**: `e:\YYeGame\Github\PhotoCraft\craft-studio\crates\craft-ui-composer`
 - **PhotoCraft CLI / Desktop (UI Studio + PS AssetKit Live Bridge + Layered PSD)**:
-  - `e:\YYeGame\Github\PhotoCraft\photocraft\target\debug\photocraft-cli.exe`
-  - `e:\YYeGame\Github\PhotoCraft\photocraft\target\debug\photocraft.exe`
+  - `e:\YYeGame\Github\PhotoCraft\photocraft\target\release\photocraft-cli.exe`
+  - `e:\YYeGame\Github\PhotoCraft\photocraft\target\release\photocraft.exe`
 
 ## Finalized Hybrid Game UI Production Architecture (v5)
 
@@ -29,7 +29,7 @@ Proven with zero genre-specific engine branches across 3 contrasting commercial 
 | :--- | :--- | :--- | :--- |
 | **`003` Comic Xianxia** | Bold `#111111` comic ink + hard extrusion (`+4.0–4.4px`) | Dark obsidian `#0A0B0F` + vermilion lacquer scroll | Stem ratio `0.655`, 12/12 die-cut torture `0` fallbacks, `79.3 ms` 1× bake |
 | **`004` Cozy Woodgrain Island** | Soft warm cocoa hairline + caramel 2.5D lip (`+3.8px`) | Sunlit woodgrain planks + cream biscuit cards | 44 SVG kit files, 28 stamps, stem ratio `0.526`, 5/5 screens `100/100` Lint |
-| **`005` Tiki-Sandstone Island** | Zero-outline bevelled tonal step shading | Carved sandstone + tattered papyrus parchment | 38 SVG skins, 16 painterly assets, 3/3 screens `100/100` Lint, WCAG `>= 7.65:1` |
+| **`005` Tiki-Sandstone Island** | Zero-outline bevelled tonal step shading | Carved sandstone + tattered papyrus parchment | 6/6 screens `100/100` Lint, 46 SVG skins, 20 painterly assets, 6×7-layer PSDs, WCAG `>= 7.65:1` |
 
 ### 1. Reference StyleDNA Grammar Lock
 Before writing a single SVG skin or painterly prompt, decompose the reference image(s) into `*_style.json` along five mandatory axes:
@@ -113,7 +113,7 @@ Never hand-compute pixel coordinates or pack every widget into equal-weight boxe
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" ui nine-slice --style xianxia_chibi --width 180 --height 140 --out-dir out_panel --stem frame_panel
 ```
 
-### 3. Modular CraftSVG Validation, Render & Layer Split (`resvg 0.48.1`, 64 MiB LRU Cache)
+### 3. Modular CraftSVG Validation, Render & Layer Split (`resvg 0.48.1`, 192 MiB LRU Cache)
 ```powershell
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg validate --in master.svg
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg render --in master.svg --out preview.png
@@ -121,7 +121,8 @@ Never hand-compute pixel coordinates or pack every widget into equal-weight boxe
 ```
 (Author 5–6 semantic 4–10 KB partial SVGs rather than one monolithic file; `svg split` emits full-canvas RGBA layers, cropped standalone SVGs, `ui_bounds.json`, and `photocraft_recipe.json`.)
 
-### 4. Adaptive Reference-Driven Design Engine (`design_engine`)
+### 4. Adaptive Reference-Driven Design Engine (`design_engine` — Archived / Maintenance-Mode v3 Prototype)
+> Note: `design_engine/` is archived in maintenance mode (see `design_engine/README.md`). Production v4/v5 pipelines invoke `craft-studio.exe` + `photocraft-cli.exe` directly.
 ```powershell
 python -m design_engine run `
   --brief <request.json> `

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.00 46.00" width="122.00" height="46.00">
+  <defs>
+    <linearGradient id="tog-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#F6E4C6"/>
+    </linearGradient>
+    <linearGradient id="tog-on" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#96EE58"/>
+      <stop offset="100%" stop-color="#58C434"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="118.00" height="39.00" rx="21.16" fill="#C29868" stroke="#5C341A" stroke-width="2.6"/>
+  <rect x="2" y="2" width="118.00" height="38.00" rx="21.16" fill="url(#tog-bg)" stroke="#5C341A" stroke-width="2.6"/>
+  <rect x="70.00" y="11.04" width="40" height="22.08" rx="11.04" fill="url(#tog-on)" stroke="#5C341A" stroke-width="2.2"/>
+  <circle cx="98.00" cy="22.08" r="9.20" fill="#FFFFFF" stroke="#5C341A" stroke-width="2.2"/>
+</svg>

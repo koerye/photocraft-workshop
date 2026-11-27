@@ -47,19 +47,22 @@ pub use color_intel::{
     detect_inner_screen_rect, evaluate_color_guardrails, extract_palette_from_image,
     extract_palette_from_path, gamut_map_srgb, inspect_glyph_legibility_from_paths,
     inspect_glyph_legibility_pixels, luma_srgb, oklab_delta_e,
-    relative_luminance_y, resolve_button_style_v2, resolve_control_style_v2,
-    resolve_progress_fill_v2, rgb_to_oklch, shade_oklch, srgb_to_oklab,
+    relative_luminance_y, resolve_button_style_v2, resolve_button_style_v2_scaled,
+    resolve_control_style_v2, resolve_progress_fill_v2, rgb_to_oklch, shade_oklch, srgb_to_oklab,
     synthesize_palettes_from_intent, theme_chromatic_dark_ink,
 };
 pub use craft_primitives::{
-    ContourPolicy, DEFAULT_DIECUT_CACHE_MAX_ENTRIES, DieCutCache, DieCutConstraints,
-    DieCutTelemetry, EndAnchorSpec, InteractionModifiers, ResolvedContour, SandwichDockSkin,
-    StretchRailSpec, SurfaceEdgeSpec, WidgetInteractionState, chaikin_closed, circle_svg_path,
-    clear_global_diecut_cache, diecut_cache_stats, edt_1d_into, edt_2d, edt_sq_2d,
+    ContourPolicy, DEFAULT_DIECUT_CACHE_MAX_ENTRIES, DepthRolePolicy, DieCutCache,
+    DieCutConstraints, DieCutTelemetry, EndAnchorSpec, ExtrusionRenderMode, InnerCreaseMode,
+    InteractionModifiers, ResolvedContour, SandwichDockSkin, StretchRailSpec, SurfaceEdgeSpec,
+    SurfaceRole, WidgetInteractionState, chaikin_closed, circle_svg_path, clear_global_diecut_cache, diecut_cache_stats, edt_1d_into, edt_2d, edt_sq_2d,
     local_points_to_svg_path, rdp_closed, render_craft_contour_surface,
-    render_interaction_state_veil, render_sandwich_dock_back, render_sandwich_dock_front,
+    render_craft_contour_surface_scaled, render_interaction_state_veil,
+    render_interaction_state_veil_scaled, render_sandwich_dock_back, render_sandwich_dock_front,
     rgba_to_alpha_mask, rounded_rect_svg_path, solve_constrained_die_cut_with_cache,
-    solve_contour_policy, solve_contour_policy_with_cache, trace_outer_contour,
+    solve_constrained_die_cut_with_cache_scaled, solve_contour_policy,
+    solve_contour_policy_scaled, solve_contour_policy_with_cache,
+    solve_contour_policy_with_cache_scaled, trace_outer_contour,
 };
 pub use director::{
     ActionBrief, ActionEmphasis, HeroBrief, ItemBrief, LayoutCandidate, QuestBrief,
@@ -78,7 +81,7 @@ pub use linter::{
 };
 pub use nineslice::{
     GodotPatchMargin, NineSliceBorder, NineSliceMetadata, compute_nine_slice_border,
-    compute_nine_slice_metadata, render_nine_slice,
+    compute_nine_slice_metadata, compute_nine_slice_metadata_scaled, render_nine_slice,
 };
 pub use node_skin::{
     NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
@@ -106,7 +109,7 @@ pub use svg_skin::{
     shared_fontdb, split_svg_layers, svg_raster_cache_stats, validate_svg_safe_subset,
 };
 pub use verify::{
-    ExportManifest, StressSheetOutcome, UiComponentBound, export_layered_output,
+    ExportManifest, StressSheetOutcome, UiBoundsManifest, UiComponentBound, export_layered_output,
     render_component_stress_sheet, render_dialog_showcase, verify_corners_pixel_exact,
 };
 
@@ -2401,6 +2404,486 @@ mod tests {
             std::fs::create_dir_all(&dir)?;
             out.composite.save(dir.join("v4_widgets_smoke.png"))?;
         }
+        Ok(())
+    }
+
+    #[test]
+    fn retina_2x_preserves_grain_scale_zero_borders_v2_color_policy_and_export_metadata() -> Result<()> {
+        let mut style = xianxia_chibi();
+        style.hierarchy.color_policy_version = 2;
+        style.hierarchy.luminance_key = Some(LuminanceKey::HighKeySunlit);
+        // Set body_size = 14.0 (< 18.0 threshold at 1x, becomes 28.0 >= 18.0 when scaled 2x!)
+        style.typography.body_size = 14.0;
+        style.surface.grain_scale = 1.25;
+
+        // 1) scale_style_for_preview: grain_scale multiplies by s (not divides), and 0.0 borders stay 0.0
+        let scaled_2x = crate::baker::scale_style_for_preview(&style, 2.0);
+        assert!(
+            (scaled_2x.surface.grain_scale - 2.5).abs() < 1e-4,
+            "grain_scale must multiply by scale (expected 2.5, got {})",
+            scaled_2x.surface.grain_scale
+        );
+        let mut zero_border_style = style.clone();
+        zero_border_style.geometry.outer_border_width = 0.0;
+        zero_border_style.lighting.bevel_width = 0.0;
+        let scaled_zero = crate::baker::scale_style_for_preview(&zero_border_style, 2.0);
+        assert_eq!(scaled_zero.geometry.outer_border_width, 0.0);
+        assert_eq!(scaled_zero.lighting.bevel_width, 0.0);
+
+        // 2) color_policy_version = 2 resolution must be identical at 1x and 2x!
+        let bg = style.palette.bg_primary;
+        let btn_1x = resolve_button_style_v2(
+            ButtonVariant::Primary,
+            InteractionState::Normal,
+            bg,
+            &style,
+        );
+        let btn_2x = resolve_button_style_v2_scaled(
+            ButtonVariant::Primary,
+            InteractionState::Normal,
+            bg,
+            &scaled_2x,
+            2.0,
+        );
+        assert_eq!(btn_1x.fill_mid, btn_2x.fill_mid);
+        assert_eq!(btn_1x.text_fg, btn_2x.text_fg);
+        assert_eq!(btn_1x.text_stroke, btn_2x.text_stroke);
+        assert_eq!(btn_1x.text_stroke_px, btn_2x.text_stroke_px);
+
+        let tab_1x = crate::layout::effective_tab_style_v2(true, bg, &style);
+        let tab_2x = crate::layout::effective_tab_style_v2_scaled(true, bg, &scaled_2x, 2.0);
+        assert_eq!(tab_1x.text_fg, tab_2x.text_fg);
+        assert_eq!(tab_1x.text_stroke, tab_2x.text_stroke);
+
+        // Dark theme v2 title banner compiles cleanly at both 1x and 2x
+        let mut dark_v2 = dark_fantasy_gold();
+        dark_v2.hierarchy.color_policy_version = 2;
+        dark_v2.hierarchy.luminance_key = Some(LuminanceKey::LowKeyLuminous);
+        let dark_spec = sample_dialog_spec(&dark_v2);
+        let dark_out_2x = compile_ui_scaled(&dark_spec, &dark_v2, 2.0)?;
+        assert_eq!(dark_out_2x.composite.width(), dark_spec.canvas_width * 2);
+        assert_eq!(dark_out_2x.composite.height(), dark_spec.canvas_height * 2);
+
+        // 3) compile_ui_scaled(..., 2.0) + export_layered_output metadata
+        let spec = xianxia_chibi_dialog_spec(&style);
+        let out_1x = compile_ui_scaled(&spec, &style, 1.0)?;
+        let out_2x = compile_ui_scaled(&spec, &style, 2.0)?;
+        assert_eq!(out_1x.nine_slice.scale, 1.0);
+        assert_eq!(out_2x.nine_slice.scale, 2.0);
+        assert_eq!(
+            out_2x.nine_slice.unity_border, out_1x.nine_slice.unity_border,
+            "1x logical unity_border must stay backward-compatible"
+        );
+        let scaled_unity = out_2x.nine_slice.scaled_unity_border;
+        assert_eq!(
+            scaled_unity,
+            Some([
+                out_1x.nine_slice.unity_border[0] * 2,
+                out_1x.nine_slice.unity_border[1] * 2,
+                out_1x.nine_slice.unity_border[2] * 2,
+                out_1x.nine_slice.unity_border[3] * 2,
+            ])
+        );
+        assert!(out_2x.nine_slice.scaled_godot_patch_margin.is_some());
+        assert!(out_2x.nine_slice.scaled_unreal_slate_margin.is_some());
+
+        // Verify ui_bounds.json carries scale + physical pixel dimensions
+        let tmp_dir = std::env::temp_dir().join(format!(
+            "craft_ui_retina_2x_{}",
+            std::process::id()
+        ));
+        let manifest = export_layered_output(&out_2x, &tmp_dir, "retina_test")?;
+        let bounds_raw = std::fs::read_to_string(&manifest.ui_bounds_json)?;
+        let bounds: UiBoundsManifest = serde_json::from_str(&bounds_raw)?;
+        assert_eq!(bounds.scale, 2.0);
+        assert_eq!(bounds.canvas_width, spec.canvas_width);
+        assert_eq!(bounds.canvas_height, spec.canvas_height);
+        assert_eq!(bounds.pixel_width, spec.canvas_width * 2);
+        assert_eq!(bounds.pixel_height, spec.canvas_height * 2);
+        let _ = std::fs::remove_dir_all(&tmp_dir);
+
+        // 4) Unified 3x scale clamp works (not clamped at 2.0)
+        let small_spec = UISpec {
+            canvas_width: 120,
+            canvas_height: 80,
+            backdrop_color: Some(Color::rgb(240, 235, 224)),
+            backdrop_vignette: false,
+            root: UINode::Button {
+                id: "b3".to_owned(),
+                label: "OK".to_owned(),
+                variant: ButtonVariant::Primary,
+                state: InteractionState::Normal,
+                widget_state: None,
+                contour: None,
+                surface_edge: None,
+                text_align: None,
+                layout: LayoutProps {
+                    width: SizeSpec::Fill,
+                    height: SizeSpec::Fill,
+                    ..LayoutProps::default()
+                },
+            },
+        };
+        let out_3x = compile_ui_scaled(&small_spec, &style, 3.0)?;
+        assert_eq!(out_3x.composite.width(), 360);
+        assert_eq!(out_3x.composite.height(), 240);
+        assert_eq!(out_3x.nine_slice.scale, 3.0);
+        Ok(())
+    }
+
+    #[test]
+    fn svg_safe_subset_hardening_blocks_bypass_vectors_and_escapes_tokens() {
+        let vectors = [
+            (
+                "namespaced_script",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><svg:script>alert(1)</svg:script></svg>"#,
+                "FORBIDDEN_SCRIPT",
+            ),
+            (
+                "namespaced_foreign_object",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><x:foreignObject width="10" height="10"/></svg>"#,
+                "FORBIDDEN_FOREIGN_OBJECT",
+            ),
+            (
+                "doctype_dtd",
+                r#"<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="10" height="10"/></svg>"#,
+                "XML_PARSE_ERROR",
+            ),
+            (
+                "event_handler_onclick",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="10" height="10" onclick="alert(1)"/></svg>"#,
+                "FORBIDDEN_EVENT_HANDLER",
+            ),
+            (
+                "file_uri",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><a href="file:///etc/passwd"><rect width="10" height="10"/></a></svg>"#,
+                "FORBIDDEN_EXTERNAL_URL",
+            ),
+            (
+                "ftp_uri",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><a href="ftp://evil.example/a"><rect width="10" height="10"/></a></svg>"#,
+                "FORBIDDEN_EXTERNAL_URL",
+            ),
+            (
+                "protocol_relative_uri",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><a href="//evil.example/payload"><rect width="10" height="10"/></a></svg>"#,
+                "FORBIDDEN_EXTERNAL_URL",
+            ),
+            (
+                "javascript_uri",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><a href="&#x6a;avascript:alert(1)"><rect width="10" height="10"/></a></svg>"#,
+                "FORBIDDEN_JAVASCRIPT_URI",
+            ),
+            (
+                "image_local_file_href",
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><image href="secret.png" width="16" height="16"/></svg>"#,
+                "FORBIDDEN_IMAGE_HREF",
+            ),
+        ];
+
+        for (label, svg, expected_code) in vectors {
+            let report = validate_svg_safe_subset(svg);
+            assert!(!report.valid, "{label} MUST fail safe subset validation");
+            assert!(
+                report.issues.iter().any(|i| i.code == expected_code),
+                "{label} expected issue code `{expected_code}`, got {:?}",
+                report.issues
+            );
+        }
+
+        // data:image/ inside <image> stays a warning (not an error)
+        let data_img_svg = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><image href="data:image/png;base64,AAAA" width="16" height="16"/></svg>"#;
+        let data_rep = validate_svg_safe_subset(data_img_svg);
+        assert!(data_rep.valid, "data:image/ should be warning-only: {:?}", data_rep.issues);
+        assert!(data_rep.issues.iter().any(|i| i.code == "EMBEDDED_DATA_IMAGE"));
+
+        // Template token XML attribute escaping eliminates injection
+        let mut tokens = std::collections::BTreeMap::new();
+        tokens.insert(
+            "label".to_owned(),
+            r#"" onclick="alert(1)" <script>&'"#.to_owned(),
+        );
+        let tpl = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32"><rect width="64" height="32" id="{{label}}"/></svg>"#;
+        let evaluated = eval_svg_template(tpl, 64.0, 32.0, &tokens);
+        assert!(evaluated.is_ok());
+        if let Ok(svg_out) = evaluated {
+            assert!(svg_out.contains("&quot;"));
+            assert!(svg_out.contains("&apos;"));
+            assert!(svg_out.contains("&lt;script&gt;"));
+            let rep = validate_svg_safe_subset(&svg_out);
+            assert!(rep.valid, "escaped template output must remain valid safe SVG: {:?}", rep.issues);
+        }
+
+        // Max dim cap 4096 enforced in render_svg_to_rgba
+        let tiny_ok = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#fff"/></svg>"##;
+        assert!(render_svg_to_rgba(tiny_ok, 4097, 16).is_err());
+
+        // Unsafe InlineSvg stamp & NodeSkin SVG template are rejected cleanly before rasterization
+        let unsafe_svg = r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><svg:script>alert(1)</svg:script><rect width="32" height="32" fill="#f00"/></svg>"##;
+        let stamp = SpriteStampSpec::from_svg_inline(unsafe_svg, AssetAnchor::CenterFill);
+        assert!(stamp.resolve_image().is_none(), "unsafe SVG stamp must be rejected");
+
+        let layer_res = LayerBuffer::new(64, 64);
+        assert!(layer_res.is_ok());
+        if let Ok(mut layer) = layer_res {
+            let skin = NodeSkin {
+                svg_template: Some(unsafe_svg.to_owned()),
+                ..NodeSkin::default()
+            };
+            let style = chibi_cartoon_pop();
+            assert!(
+                !composite_node_svg_skin(&mut layer, Rect::new(0.0, 0.0, 64.0, 64.0), &skin, &style),
+                "unsafe NodeSkin SVG template must be rejected"
+            );
+        }
+    }
+
+    #[test]
+    fn style_dna_validate_rejects_non_finite_numeric_fields() {
+        let base = xianxia_chibi();
+        assert!(base.validate().is_ok());
+
+        let mut nan_title = base.clone();
+        nan_title.typography.title_size = f32::NAN;
+        assert!(nan_title.validate().is_err());
+
+        let mut inf_body = base.clone();
+        inf_body.typography.body_size = f32::INFINITY;
+        assert!(inf_body.validate().is_err());
+
+        let mut nan_grain = base.clone();
+        nan_grain.surface.grain_scale = f32::NAN;
+        assert!(nan_grain.validate().is_err());
+
+        let mut neg_inf_rad = base;
+        neg_inf_rad.geometry.corner_radius = f32::NEG_INFINITY;
+        assert!(neg_inf_rad.validate().is_err());
+    }
+
+    #[test]
+    fn layout_memoizes_deep_tree_and_handles_overflow_with_fill_sibling() -> Result<()> {
+        let style = chibi_cartoon_pop();
+
+        // 1) Deep 26-level alternating Column/Row tree would take O(2^26) without memoization!
+        let mut node = UINode::Label {
+            id: "leaf".to_owned(),
+            text: "Deep".to_owned(),
+            role: LabelRole::Title,
+            align: TextAlign::Center,
+            color_override: None,
+            layout: LayoutProps::default(),
+        };
+        for depth in 0..26 {
+            node = if depth % 2 == 0 {
+                UINode::Column {
+                    id: format!("c_{depth}"),
+                    layout: LayoutProps::default(),
+                    children: vec![node],
+                }
+            } else {
+                UINode::Row {
+                    id: format!("r_{depth}"),
+                    skin: None,
+                    layout: LayoutProps::default(),
+                    children: vec![node],
+                }
+            };
+        }
+        let deep_spec = UISpec {
+            canvas_width: 400,
+            canvas_height: 200,
+            backdrop_color: None,
+            backdrop_vignette: false,
+            root: node,
+        };
+        let fonts = FontEngine::from_typography(&style.typography, &style.name);
+        let t0 = std::time::Instant::now();
+        let deep_layout = solve_layout(&deep_spec, &style, &fonts);
+        assert!(
+            t0.elapsed().as_millis() < 500,
+            "memoized deep layout should complete rapidly, took {:?}",
+            t0.elapsed()
+        );
+        assert!(deep_layout.find_by_id("leaf").is_some());
+
+        // 2) Overflow in Row that also contains a Fill sibling: non-fill siblings shrink cleanly!
+        let overflow_spec = UISpec {
+            canvas_width: 200,
+            canvas_height: 60,
+            backdrop_color: None,
+            backdrop_vignette: false,
+            root: UINode::Row {
+                id: "row".to_owned(),
+                skin: None,
+                layout: LayoutProps {
+                    width: SizeSpec::Fill,
+                    height: SizeSpec::Fill,
+                    gap: 0.0,
+                    ..LayoutProps::default()
+                },
+                children: vec![
+                    UINode::Button {
+                        id: "fixed_a".to_owned(),
+                        label: "A".to_owned(),
+                        variant: ButtonVariant::Primary,
+                        state: InteractionState::Normal,
+                        widget_state: None,
+                        contour: None,
+                        surface_edge: None,
+                        text_align: None,
+                        layout: LayoutProps {
+                            width: SizeSpec::Fixed(120.0),
+                            height: SizeSpec::Fixed(40.0),
+                            min_width: 60.0,
+                            ..LayoutProps::default()
+                        },
+                    },
+                    UINode::Button {
+                        id: "fixed_b".to_owned(),
+                        label: "B".to_owned(),
+                        variant: ButtonVariant::Secondary,
+                        state: InteractionState::Normal,
+                        widget_state: None,
+                        contour: None,
+                        surface_edge: None,
+                        text_align: None,
+                        layout: LayoutProps {
+                            width: SizeSpec::Fixed(120.0),
+                            height: SizeSpec::Fixed(40.0),
+                            min_width: 60.0,
+                            ..LayoutProps::default()
+                        },
+                    },
+                    UINode::Button {
+                        id: "fill_c".to_owned(),
+                        label: "C".to_owned(),
+                        variant: ButtonVariant::Ghost,
+                        state: InteractionState::Normal,
+                        widget_state: None,
+                        contour: None,
+                        surface_edge: None,
+                        text_align: None,
+                        layout: LayoutProps {
+                            width: SizeSpec::Fill,
+                            height: SizeSpec::Fixed(40.0),
+                            min_width: 20.0,
+                            ..LayoutProps::default()
+                        },
+                    },
+                ],
+            },
+        };
+        let ov_layout = solve_layout(&overflow_spec, &style, &fonts);
+        assert!(ov_layout.warnings.is_empty(), "shrunk overflow must not overlap: {:?}", ov_layout.warnings);
+        let a = ov_layout.find_by_id("fixed_a").map(|n| n.rect);
+        let b = ov_layout.find_by_id("fixed_b").map(|n| n.rect);
+        let c = ov_layout.find_by_id("fill_c").map(|n| n.rect);
+        if let (Some(ra), Some(rb), Some(rc)) = (a, b, c) {
+            assert!(ra.width >= 59.9 && rb.width >= 59.9 && rc.width >= 19.9);
+            assert!(
+                (ra.width + rb.width + rc.width - 200.0).abs() < 1.5,
+                "row children should fit cleanly within 200px, got {:.1}+{:.1}+{:.1}",
+                ra.width,
+                rb.width,
+                rc.width
+            );
+        } else {
+            return Err(ComposerError::InvalidSpec {
+                node_id: "row".to_owned(),
+                reason: "missing row children".to_owned(),
+            });
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn stamp_png_cache_invalidates_on_disk_edit_and_premultiplied_bilinear_avoids_dark_fringe() -> Result<()> {
+        let tmp_path = std::env::temp_dir().join(format!(
+            "craft_stamp_cache_test_{}.png",
+            std::process::id()
+        ));
+        let red_img = image::RgbaImage::from_pixel(8, 8, image::Rgba([240, 20, 20, 255]));
+        red_img.save(&tmp_path)?;
+
+        let stamp = SpriteStampSpec::from_path(tmp_path.display().to_string(), AssetAnchor::CenterFill);
+        let first = stamp.resolve_image();
+        assert!(first.is_some());
+        if let Some(img1) = first {
+            assert!(img1.get_pixel(4, 4).0[0] > 200);
+        }
+
+        // Overwrite the exact same file path with different dimensions/bytes (green 12x12)
+        let green_img = image::RgbaImage::from_pixel(12, 12, image::Rgba([20, 230, 40, 255]));
+        green_img.save(&tmp_path)?;
+        let second = stamp.resolve_image();
+        let _ = std::fs::remove_file(&tmp_path);
+        assert!(second.is_some());
+        if let Some(img2) = second {
+            assert_eq!(img2.width(), 12);
+            assert!(
+                img2.get_pixel(6, 6).0[1] > 200 && img2.get_pixel(6, 6).0[0] < 60,
+                "disk overwrite must invalidate PNG cache, got {:?}",
+                img2.get_pixel(6, 6).0
+            );
+        }
+
+        // Premultiplied bilinear sampling check: white interior bordered by transparent black (0,0,0,0)
+        // composited onto white background must NOT produce dark fringe!
+        let mut sprite = image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 0, 0, 0]));
+        for y in 2..6 {
+            for x in 2..6 {
+                sprite.put_pixel(x, y, image::Rgba([255, 255, 255, 255]));
+            }
+        }
+        let inline = SpriteStampSpec::from_rgba(std::sync::Arc::new(sprite), AssetAnchor::CenterFill);
+        let mut dst = LayerBuffer::new(24, 24)?;
+        dst.pixels.fill([1.0, 1.0, 1.0, 1.0]);
+        let ok = composite_stamp_into_layer(&mut dst, Rect::new(0.0, 0.0, 24.0, 24.0), &inline, 1.0);
+        assert!(ok);
+        let min_luma = dst
+            .pixels
+            .iter()
+            .map(|p| p[0].min(p[1]).min(p[2]))
+            .fold(1.0_f32, f32::min);
+        assert!(
+            min_luma > 0.98,
+            "premultiplied bilinear sampling of white sprite over white must not create dark fringe (min_luma={min_luma:.4})"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn linter_penalizes_empty_anchor_overlay_screen() -> Result<()> {
+        let style = chibi_cartoon_pop();
+        let empty_spec = UISpec {
+            canvas_width: 800,
+            canvas_height: 450,
+            backdrop_color: Some(Color::rgb(240, 235, 224)),
+            backdrop_vignette: false,
+            root: UINode::AnchorOverlay {
+                id: "empty_root".to_owned(),
+                layout: LayoutProps::default(),
+                items: vec![],
+            },
+        };
+        let fonts = FontEngine::from_typography(&style.typography, &style.name);
+        let layout = solve_layout(&empty_spec, &style, &fonts);
+        let contrast = evaluate_contrast(&empty_spec, &style);
+        let report = evaluate_aesthetics(&empty_spec, &style, &layout, &contrast);
+        assert!(!report.has_focal_point, "empty screen must not claim has_focal_point");
+        assert!(
+            report
+                .issues
+                .iter()
+                .any(|i| i.code == "EMPTY_SCREEN" && i.severity == LintSeverity::Error),
+            "empty AnchorOverlay must emit EMPTY_SCREEN error, got {:?}",
+            report.issues
+        );
+        assert!(
+            report.overall_score <= 60,
+            "empty screen must be heavily penalized, got score {}",
+            report.overall_score
+        );
         Ok(())
     }
 }

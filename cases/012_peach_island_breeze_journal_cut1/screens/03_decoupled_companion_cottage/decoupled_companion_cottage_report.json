@@ -1,0 +1,240 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "cot_title",
+        "text": "家园 [H] · 海景木屋蓝图与设施",
+        "role": "label_title",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "cot_sub",
+        "text": "储备木板 120 · 已完工 · 由顶栏家园入口独立承接",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_0",
+        "text": "桃花软木床  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_1",
+        "text": "原木茶餐桌  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_2",
+        "text": "桃木储物箱  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_3",
+        "text": "东坡梯田菜园  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_4",
+        "text": "炊烟料理灶  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_5",
+        "text": "青石净水井  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "fac_t_6",
+        "text": "庭院花盆摆件  ·  点击定位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cot_r1_t",
+        "text": "木屋选址：临海观景位",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cot_r2_t",
+        "text": "外墙材质：杉木白墙 · 南向海景窗",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cot_r3_t",
+        "text": "室内休闲偏好：室内茶席布置",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cot_apply_t",
+        "text": "应用木屋方案",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cmp_title",
+        "text": "小桃 [T] · 正在浅湾采珍珠",
+        "role": "label_title",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "cmp_sub",
+        "text": "仅承接陪伴、找她、牵手、送礼与谈心",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_l_0",
+        "text": "元气精力 96%",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_l_1",
+        "text": "饱足温暖 78%",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_l_2",
+        "text": "清爽心情 92%",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "act_t_0",
+        "text": "看看她",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "act_t_1",
+        "text": "牵手漫步",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "act_t_2",
+        "text": "送份礼物",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "act_t_3",
+        "text": "自由⇄暂歇",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cmp_chat_t",
+        "text": "和她聊聊",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.550573,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 4.660291,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.5771685,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 1.8518518,
+  "border_density_ratio": 0.5,
+  "visual_weight_spread": 6.427508,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 4.66:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（1 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（58%）。"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "j_frame",
+        "text": "桃花岛手账 · 海岛委托",
+        "role": "panel_title",
+        "fg": "#4A2710",
+        "bg": "#D88E46",
+        "ratio": 4.9579153,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "j_tabs[0]",
+        "text": "全部 4",
+        "role": "tab_active",
+        "fg": "#4A2710",
+        "bg": "#D88E46",
+        "ratio": 4.9579153,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "j_tabs[1]",
+        "text": "进行中 3",
+        "role": "tab_inactive",
+        "fg": "#5D3B20",
+        "bg": "#FFFDF8",
+        "ratio": 9.781631,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "j_tabs[2]",
+        "text": "可领奖 1",
+        "role": "tab_inactive",
+        "fg": "#5D3B20",
+        "bg": "#FFFDF8",
+        "ratio": 9.781631,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "qc1_a",
+        "text": "木工台手作或庭院布置家具",
+        "role": "label_subtitle",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "qc1_b",
+        "text": "阳光庭院 · 进度 0/1",
+        "role": "label_caption",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "qc2_a",
+        "text": "陪小桃去海边拍张落日照",
+        "role": "label_subtitle",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "qc2_b",
+        "text": "南湾栈桥 · 进度 0/1",
+        "role": "label_caption",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "qc3_a",
+        "text": "品尝热腾腾的海岛料理",
+        "role": "label_subtitle",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "qc3_b",
+        "text": "海风木屋 · 已完成",
+        "role": "label_caption",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "qc4_a",
+        "text": "修缮远岸灯塔海景木窗",
+        "role": "label_subtitle",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "qc4_b",
+        "text": "灯塔小岛 · 进度 2/3",
+        "role": "label_caption",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_title",
+        "text": "木工台手作或庭院布置家具",
+        "role": "label_title",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "jr_desc",
+        "text": "暖融融的海风吹过桃花广场，在东坡木工台手作一套原木长椅或庭院灯笼，让海风小院焕然一新！",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#E5F7FC",
+        "ratio": 11.984427,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_div",
+        "text": "手账清单",
+        "role": "divider_title",
+        "fg": "#4A2710",
+        "bg": "#FFFAE2",
+        "ratio": 12.603033,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_li1",
+        "text": "确认行囊内蜜糖杉木板与卵石充足",
+        "role": "list_title",
+        "fg": "#4A2710",
+        "bg": "#FAE5C6",
+        "ratio": 10.7548685,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_li1",
+        "text": "状态：已完成",
+        "role": "list_subtitle",
+        "fg": "#5D3B20",
+        "bg": "#FAE5C6",
+        "ratio": 8.091378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_li2",
+        "text": "前往东坡木工台制作或摆放任意家具 (0/1)",
+        "role": "list_title",
+        "fg": "#4A2710",
+        "bg": "#FAE5C6",
+        "ratio": 10.7548685,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_li2",
+        "text": "状态：进行中",
+        "role": "list_subtitle",
+        "fg": "#5D3B20",
+        "bg": "#FAE5C6",
+        "ratio": 8.091378,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_prog",
+        "text": "委托进度 1 / 2 (50%)",
+        "role": "progress_label",
+        "fg": "#FFFDF5",
+        "bg": "#8C7429",
+        "ratio": 4.439063,
+        "required_ratio": 4.5,
+        "passed": false
+      },
+      {
+        "node_id": "jr_div2",
+        "text": "完成奖励",
+        "role": "divider_title",
+        "fg": "#4A2710",
+        "bg": "#FFFAE2",
+        "ratio": 12.603033,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw1",
+        "text": "×5",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#6B3B1AEC",
+        "ratio": 9.101369,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw1",
+        "text": "种子袋",
+        "role": "slot_label",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw2",
+        "text": "×3",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#6B3B1AEC",
+        "ratio": 9.101369,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw2",
+        "text": "海岛鲜奶",
+        "role": "slot_label",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw3",
+        "text": "×2",
+        "role": "slot_badge",
+        "fg": "#FFFDF5",
+        "bg": "#6B3B1AEC",
+        "ratio": 9.101369,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rw3",
+        "text": "海景木窗",
+        "role": "slot_label",
+        "fg": "#5D3B20",
+        "bg": "#E5F7FC",
+        "ratio": 9.016431,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_b1",
+        "text": "取消追踪",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#D88E46",
+        "ratio": 4.9579153,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jr_b2",
+        "text": "前往木工台",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#FFD34A",
+        "ratio": 9.232154,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 4.439063,
+    "all_passed": false,
+    "warnings": [
+      "WCAG contrast warning on `jr_prog` (progress_label): 4.44:1 < 4.5:1 (fg=#FFFDF5, bg=#8C7429)"
+    ]
+  }
+}

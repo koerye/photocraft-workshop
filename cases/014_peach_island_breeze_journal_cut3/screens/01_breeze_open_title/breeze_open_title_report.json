@@ -1,0 +1,100 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "t_kicker",
+        "text": "PEACH BLOSSOM ISLE",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_hero",
+        "text": "桃花岛",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "t_sub",
+        "text": "在海风与花瓣之间，与小桃共度悠闲慢生活",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_prit",
+        "text": "继续海岛生活",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_pris",
+        "text": "西湾木屋区 · 晴天 14:35",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_newt",
+        "text": "开启全新海岛",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_sett",
+        "text": "声画与系统设置",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_qt",
+        "text": "离开海岛",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_tagl",
+        "text": "晴日微风 · 桃源小岛",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8183637,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="hbi-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="35%" stop-color="#FFF2DC"/>
+      <stop offset="100%" stop-color="#F2D4A6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="{{w-4}}" height="{{h-6}}" rx="{{h/2}}" ry="{{h/2}}" fill="#B67E46" stroke="#6E3E1E" stroke-width="2.8"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-7}}" rx="{{h/2}}" ry="{{h/2}}" fill="url(#hbi-bg)" stroke="#6E3E1E" stroke-width="2.8"/>
+  <line x1="46" y1="6.4" x2="{{w-46}}" y2="6.4" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.90"/>
+</svg>

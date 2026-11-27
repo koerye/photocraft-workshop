@@ -1,0 +1,110 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "cok_rn0",
+        "text": "香煎金黄海鲷",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_rn1",
+        "text": "翡翠海鲜浓汤",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_rn2",
+        "text": "海风薄荷冰茶",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_rn3",
+        "text": "落英桃花酥饼",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_rn4",
+        "text": "椰香海岛鲜奶冻",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_rn5",
+        "text": "焦糖鲜奶鸡蛋布丁",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_dn",
+        "text": "香煎金黄海鲷",
+        "role": "label_title",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "cok_dd",
+        "text": "任意鲜活海鱼慢火香煎至金黄酥脆，外焦里嫩！\n进入灶台体验切菜生火与黄金翻面～",
+        "role": "label_body",
+        "fg": "#6E411E",
+        "bg": "#FFFBF2",
+        "ratio": 8.340507,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_ct",
+        "text": "所需材料：任意鲜鱼  15 / 1",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cok_ft",
+        "text": "出锅后可在行囊右键品尝，或摆上木桌与小桃共享！",
+        "role": "label_caption",
+        "fg": "#227622",
+        "bg": "#FFFBF2",
+        "ratio": 5.5215473,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.5215473,
+    "all_passed": true,
+    "warnings": []
+  }
+}

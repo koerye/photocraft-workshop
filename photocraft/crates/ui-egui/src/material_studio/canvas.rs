@@ -85,7 +85,8 @@ pub struct GraphCanvasState {
     pub wiring: Option<ActiveWire>,
     pub dragging_node: Option<DragNodeState>,
     pub context_menu: Option<CanvasContextMenu>,
-    pub thumb_cache: HashMap<String, (usize, TextureHandle)>,
+    /// Per-node & sink GPU thumbnails keyed by `(eval_generation, Arc pointer identity)` to avoid ABA collisions.
+    pub thumb_cache: HashMap<String, ((u64, usize), TextureHandle)>,
 }
 
 impl Default for GraphCanvasState {
@@ -129,12 +130,21 @@ impl GraphCanvasState {
             viewport_size.y * 0.5 - center_g.y * z,
         );
     }
+
+    /// Evict cached thumbnails belonging to node IDs that no longer exist in `graph`.
+    pub fn prune_thumb_cache(&mut self, graph: &MaterialGraph) {
+        self.thumb_cache.retain(|key, _| {
+            PbrChannel::ALL.iter().any(|ch| ch.sink_id() == key)
+                || graph.nodes.iter().any(|n| n.id == *key)
+        });
+    }
 }
 
 /// Output events produced by the Node Graph canvas during a frame.
 #[derive(Default)]
 pub struct CanvasEvents {
     pub graph_dirty: bool,
+    pub node_moved: bool,
     pub selection_changed: bool,
     pub warning: Option<String>,
     pub bridge_action: Option<BridgeAction>,
@@ -146,6 +156,7 @@ pub struct CanvasContext<'a> {
     pub positions: &'a mut HashMap<String, Pos2>,
     pub node_outputs: &'a HashMap<String, NodeOutput>,
     pub material: Option<&'a PbrMaterialSet>,
+    pub eval_generation: u64,
     pub selected: &'a mut Selection,
     pub canvas: &'a mut GraphCanvasState,
     pub bridge: &'a BridgeViewSnapshot,
@@ -196,6 +207,10 @@ pub fn show_graph_canvas(ui: &mut Ui, rect: Rect, ctx: &mut CanvasContext<'_>) -
         .and_then(|p| hit_test(p, origin, ctx));
 
     handle_pointer_interactions(ui, &resp, origin, pointer, hovered.as_ref(), ctx, &mut events);
+
+    if ctx.canvas.thumb_cache.len() > ctx.graph.nodes.len() + PbrChannel::ALL.len() {
+        ctx.canvas.prune_thumb_cache(ctx.graph);
+    }
 
     let painter = ui.painter().with_clip_rect(body_rect);
     draw_grid(&painter, body_rect, ctx.canvas);
@@ -360,7 +375,11 @@ fn handle_pointer_interactions(
         if let Some(drag) = &ctx.canvas.dragging_node {
             if let Some(p) = pointer {
                 let g = ctx.canvas.screen_to_graph(origin, p);
-                ctx.positions.insert(drag.id.clone(), g - drag.grab_offset_graph);
+                let next_pos = g - drag.grab_offset_graph;
+                let prev = ctx.positions.insert(drag.id.clone(), next_pos);
+                if prev != Some(next_pos) {
+                    events.node_moved = true;
+                }
             }
         } else if ctx.canvas.wiring.is_none() && resp.dragged_by(egui::PointerButton::Primary) {
             ctx.canvas.pan += delta;
@@ -778,7 +797,13 @@ fn draw_all_nodes(
             continue;
         }
         let selected = matches!(&*ctx.selected, Selection::Node(id) if id == &node.id);
-        let tex_id = ensure_node_thumb(egui_ctx, &node.id, ctx.node_outputs, &mut ctx.canvas.thumb_cache);
+        let tex_id = ensure_node_thumb(
+            egui_ctx,
+            &node.id,
+            ctx.node_outputs,
+            ctx.eval_generation,
+            &mut ctx.canvas.thumb_cache,
+        );
         let is_color = ctx
             .node_outputs
             .get(&node.id)
@@ -833,7 +858,13 @@ fn draw_all_sinks(
             continue;
         }
         let selected = matches!(*ctx.selected, Selection::OutputSink(c) if c == ch);
-        let tex_id = ensure_sink_thumb(egui_ctx, ch, ctx.material, &mut ctx.canvas.thumb_cache);
+        let tex_id = ensure_sink_thumb(
+            egui_ctx,
+            ch,
+            ctx.material,
+            ctx.eval_generation,
+            &mut ctx.canvas.thumb_cache,
+        );
         let has_live_link = ctx.bridge.sink_links.contains_key(&ch);
         let footer = format!("{}×{} · {}", res, res, if ch.is_color() { "色彩" } else { "灰度" });
         draw_card_frame(
@@ -1097,10 +1128,11 @@ fn ensure_node_thumb(
     egui_ctx: &egui::Context,
     node_id: &str,
     node_outputs: &HashMap<String, NodeOutput>,
-    cache: &mut HashMap<String, (usize, TextureHandle)>,
+    eval_generation: u64,
+    cache: &mut HashMap<String, ((u64, usize), TextureHandle)>,
 ) -> Option<egui::TextureId> {
     let val = node_outputs.get(node_id)?.resolve(node_id, None).ok()?;
-    let ident = value_identity(val);
+    let ident = (eval_generation, value_identity(val));
     if let Some((cached_id, handle)) = cache.get(node_id)
         && *cached_id == ident
     {
@@ -1131,12 +1163,13 @@ fn ensure_sink_thumb(
     egui_ctx: &egui::Context,
     ch: PbrChannel,
     material: Option<&PbrMaterialSet>,
-    cache: &mut HashMap<String, (usize, TextureHandle)>,
+    eval_generation: u64,
+    cache: &mut HashMap<String, ((u64, usize), TextureHandle)>,
 ) -> Option<egui::TextureId> {
     let mat = material?;
     let val = pbr_channel_value(mat, ch);
     let key = ch.sink_id();
-    let ident = value_identity(&val);
+    let ident = (eval_generation, value_identity(&val));
     if let Some((cached_id, handle)) = cache.get(key)
         && *cached_id == ident
     {

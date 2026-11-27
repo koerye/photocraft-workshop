@@ -1,0 +1,461 @@
+{
+  "journal_book_frame": {
+    "file": "nine_slice_skins/journal_book_frame.png",
+    "logical_size": [
+      560,
+      360
+    ],
+    "pixel_size": [
+      560,
+      360
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "journal_tab_teal": {
+    "file": "nine_slice_skins/journal_tab_teal.png",
+    "logical_size": [
+      160,
+      46
+    ],
+    "pixel_size": [
+      160,
+      46
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "journal_tab_sage": {
+    "file": "nine_slice_skins/journal_tab_sage.png",
+    "logical_size": [
+      160,
+      46
+    ],
+    "pixel_size": [
+      160,
+      46
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "journal_tab_sakura": {
+    "file": "nine_slice_skins/journal_tab_sakura.png",
+    "logical_size": [
+      160,
+      46
+    ],
+    "pixel_size": [
+      160,
+      46
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "journal_tab_gold": {
+    "file": "nine_slice_skins/journal_tab_gold.png",
+    "logical_size": [
+      160,
+      46
+    ],
+    "pixel_size": [
+      160,
+      46
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "journal_tab_idle": {
+    "file": "nine_slice_skins/journal_tab_idle.png",
+    "logical_size": [
+      160,
+      46
+    ],
+    "pixel_size": [
+      160,
+      46
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "journal_card_idle": {
+    "file": "nine_slice_skins/journal_card_idle.png",
+    "logical_size": [
+      340,
+      78
+    ],
+    "pixel_size": [
+      340,
+      78
+    ],
+    "margins": [
+      16,
+      14,
+      16,
+      14
+    ]
+  },
+  "journal_card_selected": {
+    "file": "nine_slice_skins/journal_card_selected.png",
+    "logical_size": [
+      340,
+      78
+    ],
+    "pixel_size": [
+      340,
+      78
+    ],
+    "margins": [
+      16,
+      14,
+      16,
+      14
+    ]
+  },
+  "journal_stamp_frame": {
+    "file": "nine_slice_skins/journal_stamp_frame.png",
+    "logical_size": [
+      84,
+      92
+    ],
+    "pixel_size": [
+      84,
+      92
+    ],
+    "margins": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  "journal_checklist_row": {
+    "file": "nine_slice_skins/journal_checklist_row.png",
+    "logical_size": [
+      440,
+      56
+    ],
+    "pixel_size": [
+      440,
+      56
+    ],
+    "margins": [
+      14,
+      12,
+      14,
+      12
+    ]
+  },
+  "journal_checklist_done": {
+    "file": "nine_slice_skins/journal_checklist_done.png",
+    "logical_size": [
+      440,
+      56
+    ],
+    "pixel_size": [
+      440,
+      56
+    ],
+    "margins": [
+      14,
+      12,
+      14,
+      12
+    ]
+  },
+  "journal_reward_slot": {
+    "file": "nine_slice_skins/journal_reward_slot.png",
+    "logical_size": [
+      200,
+      64
+    ],
+    "pixel_size": [
+      200,
+      64
+    ],
+    "margins": [
+      14,
+      12,
+      14,
+      12
+    ]
+  },
+  "cooking_modal_frame": {
+    "file": "nine_slice_skins/cooking_modal_frame.png",
+    "logical_size": [
+      520,
+      340
+    ],
+    "pixel_size": [
+      520,
+      340
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "recipe_card_surface": {
+    "file": "nine_slice_skins/recipe_card_surface.png",
+    "logical_size": [
+      440,
+      400
+    ],
+    "pixel_size": [
+      440,
+      400
+    ],
+    "margins": [
+      22,
+      22,
+      22,
+      22
+    ]
+  },
+  "recipe_row_idle": {
+    "file": "nine_slice_skins/recipe_row_idle.png",
+    "logical_size": [
+      380,
+      72
+    ],
+    "pixel_size": [
+      380,
+      72
+    ],
+    "margins": [
+      16,
+      14,
+      16,
+      14
+    ]
+  },
+  "recipe_row_selected": {
+    "file": "nine_slice_skins/recipe_row_selected.png",
+    "logical_size": [
+      380,
+      72
+    ],
+    "pixel_size": [
+      380,
+      72
+    ],
+    "margins": [
+      16,
+      14,
+      16,
+      14
+    ]
+  },
+  "ritual_bar_frame": {
+    "file": "nine_slice_skins/ritual_bar_frame.png",
+    "logical_size": [
+      680,
+      120
+    ],
+    "pixel_size": [
+      680,
+      120
+    ],
+    "margins": [
+      24,
+      20,
+      24,
+      20
+    ]
+  },
+  "ritual_result_card": {
+    "file": "nine_slice_skins/ritual_result_card.png",
+    "logical_size": [
+      740,
+      168
+    ],
+    "pixel_size": [
+      740,
+      168
+    ],
+    "margins": [
+      24,
+      20,
+      24,
+      20
+    ]
+  },
+  "btn_gold": {
+    "file": "nine_slice_skins/btn_gold.png",
+    "logical_size": [
+      220,
+      48
+    ],
+    "pixel_size": [
+      220,
+      48
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "chat_modal_frame": {
+    "file": "nine_slice_skins/chat_modal_frame.png",
+    "logical_size": [
+      560,
+      360
+    ],
+    "pixel_size": [
+      560,
+      360
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "chat_context_ribbon": {
+    "file": "nine_slice_skins/chat_context_ribbon.png",
+    "logical_size": [
+      640,
+      46
+    ],
+    "pixel_size": [
+      640,
+      46
+    ],
+    "margins": [
+      16,
+      10,
+      16,
+      10
+    ]
+  },
+  "chat_bubble_xiaotao": {
+    "file": "nine_slice_skins/chat_bubble_xiaotao.png",
+    "logical_size": [
+      460,
+      74
+    ],
+    "pixel_size": [
+      460,
+      74
+    ],
+    "margins": [
+      18,
+      16,
+      18,
+      16
+    ]
+  },
+  "chat_bubble_player": {
+    "file": "nine_slice_skins/chat_bubble_player.png",
+    "logical_size": [
+      460,
+      74
+    ],
+    "pixel_size": [
+      460,
+      74
+    ],
+    "margins": [
+      18,
+      16,
+      18,
+      16
+    ]
+  },
+  "chat_bubble_sending": {
+    "file": "nine_slice_skins/chat_bubble_sending.png",
+    "logical_size": [
+      320,
+      50
+    ],
+    "pixel_size": [
+      320,
+      50
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "chat_notice_amber": {
+    "file": "nine_slice_skins/chat_notice_amber.png",
+    "logical_size": [
+      640,
+      52
+    ],
+    "pixel_size": [
+      640,
+      52
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "chat_notice_coral": {
+    "file": "nine_slice_skins/chat_notice_coral.png",
+    "logical_size": [
+      640,
+      52
+    ],
+    "pixel_size": [
+      640,
+      52
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "chat_input_box": {
+    "file": "nine_slice_skins/chat_input_box.png",
+    "logical_size": [
+      520,
+      50
+    ],
+    "pixel_size": [
+      520,
+      50
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  }
+}

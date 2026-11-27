@@ -55,12 +55,27 @@ pub const MATERIAL_PRESETS: &[PresetEntry] = &[
     },
 ];
 
-/// Built-in commercial Game UI StyleDNA presets (`craft-studio ui showcase`).
+/// Built-in commercial Game UI StyleDNA presets (in-process `craft-ui-composer`).
 pub const UI_PRESETS: &[PresetEntry] = &[
     PresetEntry {
         command_id: "workshop.ui.xianxia_chibi",
         preset: "xianxia_chibi",
         label: "Generate: Xianxia Chibi UI (xianxia_chibi)",
+    },
+    PresetEntry {
+        command_id: "workshop.ui.wuxia_ink",
+        preset: "wuxia_ink",
+        label: "Generate: Wuxia Ink UI (wuxia_ink)",
+    },
+    PresetEntry {
+        command_id: "workshop.ui.vintage_emerald_rpg",
+        preset: "vintage_emerald_rpg",
+        label: "Generate: Vintage Emerald RPG UI (vintage_emerald_rpg)",
+    },
+    PresetEntry {
+        command_id: "workshop.ui.chibi_cartoon_pop",
+        preset: "chibi_cartoon_pop",
+        label: "Generate: Chibi Cartoon Pop UI (chibi_cartoon_pop)",
     },
     PresetEntry {
         command_id: "workshop.ui.dark_fantasy_gold",
@@ -266,29 +281,42 @@ fn run_ui(_app: &mut PhotocraftApp, _entry: &PresetEntry) -> Result<Value, Strin
 
 #[cfg(not(target_arch = "wasm32"))]
 fn run_material(app: &mut PhotocraftApp, entry: &PresetEntry, params: &Value) -> Result<Value, String> {
-    let resolution = params.get("resolution").and_then(Value::as_u64).filter(|&r| (128..=2048).contains(&r)).unwrap_or(512);
+    let resolution = params
+        .get("resolution")
+        .and_then(Value::as_u64)
+        .filter(|&r| (128..=2048).contains(&r))
+        .unwrap_or(512) as u32;
     let out_dir = output_dir(entry.preset)?;
     let preview_path = out_dir.join(format!("{}_3d_preview.png", entry.preset));
-    let args = vec![
-        "material".to_string(),
-        "eval".to_string(),
-        entry.preset.to_string(),
-        "--out-dir".to_string(),
-        out_dir.to_string_lossy().into_owned(),
-        "--resolution".to_string(),
-        resolution.to_string(),
-        "--pack".to_string(),
-        "all".to_string(),
-        "--preview-out".to_string(),
-        preview_path.to_string_lossy().into_owned(),
-    ];
-    let output = match exec_craft_studio(&args) {
-        Ok(val) => val,
-        Err(err) => {
+
+    let Some(graph) = craft_matgraph::get_preset(entry.preset, resolution) else {
+        let err = format!("Unknown material preset `{}`", entry.preset);
+        report_error(app, &err);
+        return Err(err);
+    };
+    let (mat, _report) = match craft_matgraph::evaluate_graph(&graph, None) {
+        Ok(res) => res,
+        Err(e) => {
+            let err = e.to_string();
             report_error(app, &err);
             return Err(err);
         }
     };
+    if let Err(e) = mat.save_to_dir(&out_dir, craft_matgraph::EnginePack::All) {
+        let err = e.to_string();
+        report_error(app, &err);
+        return Err(err);
+    }
+    let opts = craft_pbr_preview::PreviewOptions {
+        sphere_size: 440,
+        material_name: Some(mat.name.clone()),
+        ..Default::default()
+    };
+    if let Err(e) = craft_pbr_preview::save_pbr_sheet(&mat, &opts, &preview_path) {
+        let err = e.to_string();
+        report_error(app, &err);
+        return Err(err);
+    }
 
     let mut opened = Vec::new();
     let base_color = out_dir.join("base_color.png");
@@ -298,14 +326,8 @@ fn run_material(app: &mut PhotocraftApp, entry: &PresetEntry, params: &Value) ->
             opened.push(p);
         }
     }
-    let sheet_path = output
-        .get("preview_sheet")
-        .and_then(Value::as_str)
-        .map(std::path::PathBuf::from)
-        .filter(|p| p.is_file())
-        .unwrap_or(preview_path);
-    if sheet_path.is_file() {
-        let p = sheet_path.to_string_lossy().into_owned();
+    if preview_path.is_file() {
+        let p = preview_path.to_string_lossy().into_owned();
         if app.open_path(&p).is_ok() {
             opened.push(p);
         }
@@ -328,40 +350,57 @@ fn run_material(app: &mut PhotocraftApp, entry: &PresetEntry, params: &Value) ->
 }
 
 #[cfg(not(target_arch = "wasm32"))]
+fn build_ui_preset_style(slug: &str) -> Result<craft_ui_composer::StyleDNA, String> {
+    match slug {
+        "xianxia_chibi" => Ok(craft_ui_composer::xianxia_chibi()),
+        "wuxia_ink" => Ok(craft_ui_composer::wuxia_ink()),
+        "vintage_emerald_rpg" => Ok(craft_ui_composer::vintage_emerald_rpg()),
+        "chibi_cartoon_pop" => Ok(craft_ui_composer::chibi_cartoon_pop()),
+        "dark_fantasy_gold" => Ok(craft_ui_composer::dark_fantasy_gold()),
+        "scifi_mecha_neon" => Ok(craft_ui_composer::scifi_mecha_neon()),
+        "stylized_glass_rpg" => Ok(craft_ui_composer::stylized_glass_rpg()),
+        other => Err(format!("Unknown UI preset `{other}`")),
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 fn run_ui(app: &mut PhotocraftApp, entry: &PresetEntry) -> Result<Value, String> {
     let out_dir = output_dir(entry.preset)?;
-    let args = vec![
-        "ui".to_string(),
-        "showcase".to_string(),
-        "--style".to_string(),
-        entry.preset.to_string(),
-        "--out-dir".to_string(),
-        out_dir.to_string_lossy().into_owned(),
-    ];
-    let output = match exec_craft_studio(&args) {
-        Ok(val) => val,
+    let style = match build_ui_preset_style(entry.preset) {
+        Ok(s) => s,
         Err(err) => {
             report_error(app, &err);
             return Err(err);
         }
     };
+    let spec = craft_ui_composer::compose_screen(craft_ui_composer::ScreenArchetype::Guild, &style, 0);
+    let outcome = match craft_ui_composer::compile_ui(&spec, &style) {
+        Ok(o) => o,
+        Err(e) => {
+            let err = e.to_string();
+            report_error(app, &err);
+            return Err(err);
+        }
+    };
+    let manifest = match craft_ui_composer::export_layered_output(&outcome, &out_dir, entry.preset) {
+        Ok(m) => m,
+        Err(e) => {
+            let err = e.to_string();
+            report_error(app, &err);
+            return Err(err);
+        }
+    };
 
-    let layer_paths: Vec<String> = output
-        .pointer("/manifest/layer_pngs")
-        .and_then(Value::as_array)
-        .map(|arr| {
-            arr.iter()
-                .filter_map(Value::as_str)
-                .filter(|p| std::path::Path::new(p).is_file())
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default();
-    let composite = output
-        .pointer("/manifest/composite_png")
-        .and_then(Value::as_str)
-        .filter(|p| std::path::Path::new(p).is_file())
-        .map(str::to_string);
+    let layer_paths: Vec<String> = manifest
+        .layer_pngs
+        .iter()
+        .filter(|p| p.is_file())
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect();
+    let composite = manifest
+        .composite_png
+        .is_file()
+        .then(|| manifest.composite_png.to_string_lossy().into_owned());
 
     let mut opened_layers = 0usize;
     if !layer_paths.is_empty()
@@ -402,82 +441,6 @@ fn report_error(app: &mut PhotocraftApp, err: &str) {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn exec_craft_studio(args: &[String]) -> Result<Value, String> {
-    let exe = resolve_craft_studio();
-    let mut cmd = std::process::Command::new(&exe);
-    cmd.args(args);
-    #[cfg(target_os = "windows")]
-    {
-        use std::os::windows::process::CommandExt as _;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        cmd.creation_flags(CREATE_NO_WINDOW);
-    }
-    let output = cmd.output().map_err(|e| {
-        crate::i18n::fmt(
-            tl!("Could not run craft-studio ({exe}): {error}"),
-            &[("exe", &exe.display().to_string()), ("error", &e.to_string())],
-        )
-    })?;
-    if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
-        let stdout = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        let detail = if !stderr.is_empty() { stderr } else if !stdout.is_empty() { stdout } else { format!("exit {}", output.status) };
-        return Err(detail);
-    }
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    Ok(serde_json::from_str(&stdout).unwrap_or(Value::Null))
-}
-
-#[cfg(not(target_arch = "wasm32"))]
-fn resolve_craft_studio() -> std::path::PathBuf {
-    use std::path::{Path, PathBuf};
-
-    if let Some(env_exe) = std::env::var_os("CRAFT_STUDIO_EXE").filter(|v| !v.is_empty()) {
-        let path = PathBuf::from(env_exe);
-        if path.is_file() {
-            return path;
-        }
-    }
-    let bin_name = if cfg!(windows) { "craft-studio.exe" } else { "craft-studio" };
-    if let Ok(exe) = std::env::current_exe()
-        && let Some(dir) = exe.parent()
-    {
-        let beside = dir.join(bin_name);
-        if beside.is_file() {
-            return beside;
-        }
-        for anc in dir.ancestors().take(6) {
-            for rel in [
-                Path::new("craft-studio").join("target").join("release").join(bin_name),
-                Path::new("craft-studio").join("target").join("debug").join(bin_name),
-                PathBuf::from(bin_name),
-            ] {
-                let cand = anc.join(rel);
-                if cand.is_file() {
-                    return cand;
-                }
-            }
-        }
-    }
-    if let Some(ws_parent) = Path::new(env!("CARGO_MANIFEST_DIR")).parent().and_then(Path::parent).and_then(Path::parent) {
-        for profile in ["release", "debug"] {
-            let cand = ws_parent.join("craft-studio").join("target").join(profile).join(bin_name);
-            if cand.is_file() {
-                return cand;
-            }
-        }
-    }
-    #[cfg(windows)]
-    {
-        let fallback = PathBuf::from(r"e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe");
-        if fallback.is_file() {
-            return fallback;
-        }
-    }
-    PathBuf::from(bin_name)
-}
-
-#[cfg(not(target_arch = "wasm32"))]
 fn output_dir(preset: &str) -> Result<std::path::PathBuf, String> {
     use std::path::PathBuf;
     let base = std::env::var_os("USERPROFILE")
@@ -499,4 +462,26 @@ fn output_dir(preset: &str) -> Result<std::path::PathBuf, String> {
     let dir = base.join(format!("{preset}_{ts}"));
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     Ok(dir)
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests {
+    use super::{MATERIAL_PRESETS, UI_PRESETS, build_ui_preset_style};
+
+    #[test]
+    fn all_workshop_presets_resolve_in_process_without_subprocess() {
+        assert_eq!(UI_PRESETS.len(), 7);
+        for entry in UI_PRESETS {
+            let style = build_ui_preset_style(entry.preset);
+            assert!(style.is_ok(), "UI preset `{}` must resolve in-process", entry.preset);
+        }
+        for entry in MATERIAL_PRESETS {
+            let graph = craft_matgraph::get_preset(entry.preset, 64);
+            assert!(
+                graph.is_some(),
+                "Material preset `{}` must resolve in-process",
+                entry.preset
+            );
+        }
+    }
 }

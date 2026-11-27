@@ -1,5 +1,7 @@
 use std::f32::consts::TAU;
 
+use rayon::prelude::*;
+
 /// Deterministic 64-bit SplitMix64 mixing function (platform & thread independent).
 #[inline]
 pub const fn hash_u64(mut x: u64) -> u64 {
@@ -296,30 +298,50 @@ pub fn hsl_to_rgb(hsl: [f32; 3]) -> [f32; 3] {
 }
 
 /// Exact O(N) 1D periodic squared Euclidean distance transform via Felzenszwalb-Huttenlocher
-/// parabolic lower envelope on a 3× periodically extended ring.
-pub fn periodic_edt_1d(f: &[f32], out: &mut [f32]) {
+/// parabolic lower envelope in `f64` on a 3× periodically extended ring (avoids `f32` ULP loss).
+fn periodic_edt_1d_f64_scratch(
+    f: &[f64],
+    out: &mut [f64],
+    v: &mut Vec<usize>,
+    z: &mut Vec<f64>,
+) {
     let n = f.len();
     if n == 0 {
         return;
     }
     let ext = n * 3;
-    let mut v = vec![0usize; ext];
-    let mut z = vec![0.0f32; ext + 1];
+    v.clear();
+    v.resize(ext, 0);
+    z.clear();
+    z.resize(ext + 1, 0.0);
+
     let mut k = 0usize;
     v[0] = 0;
-    z[0] = f32::NEG_INFINITY;
-    z[1] = f32::INFINITY;
+    z[0] = f64::NEG_INFINITY;
+    z[1] = f64::INFINITY;
 
     for q in 1..ext {
         let fq = f[q % n];
+        if !fq.is_finite() {
+            continue;
+        }
+        if k == 0 && !f[v[0] % n].is_finite() {
+            v[0] = q;
+            z[0] = f64::NEG_INFINITY;
+            z[1] = f64::INFINITY;
+            continue;
+        }
+        let qf = q as f64;
         loop {
             let vk = v[k];
             let fvk = f[vk % n];
-            let qf = q as f32;
-            let vkf = vk as f32;
+            let vkf = vk as f64;
             let s = ((fq + qf * qf) - (fvk + vkf * vkf)) / (2.0 * (qf - vkf));
             if s <= z[k] {
                 if k == 0 {
+                    v[0] = q;
+                    z[0] = f64::NEG_INFINITY;
+                    z[1] = f64::INFINITY;
                     break;
                 }
                 k -= 1;
@@ -327,54 +349,138 @@ pub fn periodic_edt_1d(f: &[f32], out: &mut [f32]) {
                 k += 1;
                 v[k] = q;
                 z[k] = s;
-                z[k + 1] = f32::INFINITY;
+                z[k + 1] = f64::INFINITY;
                 break;
             }
         }
     }
 
+    if !f[v[0] % n].is_finite() {
+        for dst in out.iter_mut().take(n) {
+            *dst = f64::INFINITY;
+        }
+        return;
+    }
+
     let mut idx = 0usize;
     for (i, dst) in out.iter_mut().enumerate().take(n) {
-        let q = (i + n) as f32;
+        let q = (i + n) as f64;
         while z[idx + 1] < q {
             idx += 1;
         }
-        let d = q - v[idx] as f32;
+        let d = q - v[idx] as f64;
         *dst = d * d + f[v[idx] % n];
     }
 }
 
+/// Exact O(N) 1D periodic squared Euclidean distance transform via Felzenszwalb-Huttenlocher
+/// parabolic lower envelope on a 3× periodically extended ring (internally computed in `f64`).
+pub fn periodic_edt_1d(f: &[f32], out: &mut [f32]) {
+    let n = f.len();
+    if n == 0 {
+        return;
+    }
+    let f64_in: Vec<f64> = f
+        .iter()
+        .map(|&val| {
+            if !val.is_finite() || val >= 1e30 {
+                f64::INFINITY
+            } else {
+                f64::from(val)
+            }
+        })
+        .collect();
+    let mut f64_out = vec![0.0f64; n];
+    let mut v = Vec::with_capacity(n * 3);
+    let mut z = Vec::with_capacity(n * 3 + 1);
+    periodic_edt_1d_f64_scratch(&f64_in, &mut f64_out, &mut v, &mut z);
+    for (dst, &val) in out.iter_mut().take(n).zip(f64_out.iter()) {
+        *dst = if val.is_finite() {
+            val as f32
+        } else {
+            f32::INFINITY
+        };
+    }
+}
+
 /// Exact 2D periodic Torus Euclidean Distance Transform (returns distance in pixels from `mask == false` pixels).
+///
+/// Uses `f64` parabola intersections (zero large-image ULP precision loss), guards all-inside /
+/// all-outside masks cleanly, and runs rows and columns in parallel via `rayon` with per-thread scratch buffers.
 pub fn periodic_edt_2d_pixels(width: u32, height: u32, inside_mask: &[bool]) -> Vec<f32> {
     let w = width as usize;
     let h = height as usize;
-    let inf = 1e12f32;
-
-    // Pass 1: horizontal 1D squared EDT per row
-    let mut temp = vec![0.0f32; w * h];
-    let mut row_in = vec![0.0f32; w];
-    let mut row_out = vec![0.0f32; w];
-    for y in 0..h {
-        let off = y * w;
-        for x in 0..w {
-            row_in[x] = if inside_mask[off + x] { inf } else { 0.0 };
-        }
-        periodic_edt_1d(&row_in, &mut row_out);
-        temp[off..off + w].copy_from_slice(&row_out);
+    let total = w * h;
+    if total == 0 {
+        return Vec::new();
     }
 
-    // Pass 2: vertical 1D squared EDT per column
-    let mut dist = vec![0.0f32; w * h];
-    let mut col_in = vec![0.0f32; h];
-    let mut col_out = vec![0.0f32; h];
-    for x in 0..w {
-        for y in 0..h {
-            col_in[y] = temp[y * w + x];
-        }
-        periodic_edt_1d(&col_in, &mut col_out);
-        for y in 0..h {
-            dist[y * w + x] = col_out[y].max(0.0).sqrt();
-        }
+    let max_dim_f = width.max(height) as f32;
+    let has_outside = inside_mask.iter().any(|&inside| !inside);
+    if !has_outside {
+        return vec![max_dim_f; total];
     }
+    let has_inside = inside_mask.iter().any(|&inside| inside);
+    if !has_inside {
+        return vec![0.0f32; total];
+    }
+
+    // Pass 1: parallel horizontal 1D squared EDT per row with per-thread scratch buffers
+    let mut temp = vec![0.0f64; total];
+    temp.par_chunks_mut(w).enumerate().for_each_init(
+        || {
+            (
+                vec![0.0f64; w],
+                Vec::<usize>::with_capacity(w * 3),
+                Vec::<f64>::with_capacity(w * 3 + 1),
+            )
+        },
+        |(row_in, v, z), (y, row_out)| {
+            let off = y * w;
+            for x in 0..w {
+                row_in[x] = if inside_mask[off + x] {
+                    f64::INFINITY
+                } else {
+                    0.0
+                };
+            }
+            periodic_edt_1d_f64_scratch(row_in, row_out, v, z);
+        },
+    );
+
+    // Pass 2: parallel vertical 1D squared EDT per column into transposed buffer, then parallel scatter
+    let mut dist_t = vec![0.0f32; total];
+    dist_t.par_chunks_mut(h).enumerate().for_each_init(
+        || {
+            (
+                vec![0.0f64; h],
+                vec![0.0f64; h],
+                Vec::<usize>::with_capacity(h * 3),
+                Vec::<f64>::with_capacity(h * 3 + 1),
+            )
+        },
+        |(col_in, col_out, v, z), (x, dst_col)| {
+            for y in 0..h {
+                col_in[y] = temp[y * w + x];
+            }
+            periodic_edt_1d_f64_scratch(col_in, col_out, v, z);
+            for y in 0..h {
+                let val = col_out[y];
+                dst_col[y] = if val.is_finite() {
+                    val.max(0.0).sqrt() as f32
+                } else {
+                    max_dim_f
+                };
+            }
+        },
+    );
+    drop(temp);
+
+    let mut dist = vec![0.0f32; total];
+    dist.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+        for (x, dst) in row.iter_mut().enumerate() {
+            *dst = dist_t[x * h + y];
+        }
+    });
     dist
 }

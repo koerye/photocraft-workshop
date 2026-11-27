@@ -287,6 +287,7 @@ impl PhotocraftApp {
         // hosted dialog, then the other OS windows' contents.
         jobs_ui::dialog(self, ui);
         updates_ui::show(self, &ctx);
+        crate::case_manager::show_if_open(self, &ctx);
         // The Keyboard Shortcuts dialog draws while its session is open.
         prefs_ui::show_shortcuts(self, ui);
         crate::dialogs::run(self, ui);

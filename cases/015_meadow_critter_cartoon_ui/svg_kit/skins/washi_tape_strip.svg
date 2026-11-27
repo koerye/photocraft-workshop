@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <g transform="rotate(-3 {{w*0.5}} {{h*0.5}})">
+    <rect x="4" y="3" width="{{w-8}}" height="{{h-6}}" rx="3" fill="#FCE268" stroke="#C59B28" stroke-width="1.6" opacity="0.90"/>
+    <line x1="10" y1="8" x2="{{w-10}}" y2="8" stroke="#FFF7C2" stroke-width="2.2" opacity="0.72"/>
+  </g>
+</svg>

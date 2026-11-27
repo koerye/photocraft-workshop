@@ -1,0 +1,30 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ttl_en",
+        "text": "PEACH BLOSSOM ISLE",
+        "role": "label_caption",
+        "fg": "#7A4C24",
+        "bg": "#FFFBF2",
+        "ratio": 7.0435324,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_sub",
+        "text": "晴日微风 · 桃源小岛",
+        "role": "label_caption",
+        "fg": "#5C341A",
+        "bg": "#FFFBF2",
+        "ratio": 10.36778,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.0435324,
+    "all_passed": true,
+    "warnings": []
+  }
+}

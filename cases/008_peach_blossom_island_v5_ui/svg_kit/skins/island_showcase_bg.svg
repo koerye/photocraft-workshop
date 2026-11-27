@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="bg8-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58C4EA"/>
+      <stop offset="48%" stop-color="#9BE4F6"/>
+      <stop offset="76%" stop-color="#6DD0DE"/>
+      <stop offset="100%" stop-color="#76CC68"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="{{w}}" height="{{h}}" fill="url(#bg8-sky)"/>
+  <ellipse cx="{{w*0.18}}" cy="{{h*0.16}}" rx="180" ry="52" fill="#FFFFFF" opacity="0.34"/>
+  <ellipse cx="{{w*0.80}}" cy="{{h*0.14}}" rx="220" ry="58" fill="#FFFFFF" opacity="0.30"/>
+</svg>

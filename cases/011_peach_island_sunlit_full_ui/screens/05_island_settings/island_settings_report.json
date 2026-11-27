@@ -1,0 +1,70 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "set_sl0",
+        "text": "主音量",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl1",
+        "text": "背景音乐",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl2",
+        "text": "自然海浪",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_sl3",
+        "text": "交互音效",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tl0",
+        "text": "全屏沉浸画面",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_tl1",
+        "text": "岛屿创意编辑模式（地形与植被布置）",
+        "role": "label_body",
+        "fg": "#4A2610",
+        "bg": "#FFFBF2",
+        "ratio": 12.902517,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 12.902517,
+    "all_passed": true,
+    "warnings": []
+  }
+}

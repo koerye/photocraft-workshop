@@ -2205,4 +2205,36 @@ mod tests {
             tokio::time::sleep(std::time::Duration::from_millis(5)).await;
         }
     }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn studio_read_only_tools_advertise_read_only_annotations() {
+        use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+        let mcp = PhotocraftMcp::headless();
+        let (mut input, server_in) = tokio::io::duplex(65536);
+        let (server_out, output) = tokio::io::duplex(65536);
+        let server = tokio::spawn(mcp.serve_io(server_in, server_out));
+        let mut lines = BufReader::new(output).lines();
+        input
+            .write_all(
+                format!(
+                    "{}\n",
+                    json!({"jsonrpc":"2.0", "id":1, "method":"initialize", "params":{"protocolVersion":"2025-06-18", "capabilities":{}, "clientInfo":{"name":"test", "version":"1"}}})
+                )
+                .as_bytes(),
+            )
+            .await
+            .unwrap();
+        let _ = lines.next_line().await.unwrap().unwrap();
+        input.write_all(format!("{}\n", json!({"jsonrpc":"2.0", "method":"notifications/initialized"})).as_bytes()).await.unwrap();
+        input.write_all(format!("{}\n", json!({"jsonrpc":"2.0", "id":2, "method":"tools/list", "params":{}})).as_bytes()).await.unwrap();
+        let reply: Value = serde_json::from_str(&lines.next_line().await.unwrap().unwrap()).unwrap();
+        let tools = reply["result"]["tools"].as_array().unwrap();
+        for name in ["studio_status", "studio_cases_list"] {
+            let tool = tools.iter().find(|t| t["name"] == name).unwrap_or_else(|| panic!("missing tool {name}"));
+            assert_eq!(tool["annotations"]["readOnlyHint"], true, "{name}: {tool}");
+            assert_eq!(tool["annotations"]["destructiveHint"], false, "{name}: {tool}");
+        }
+        drop(input);
+        server.await.unwrap().unwrap();
+    }
 }

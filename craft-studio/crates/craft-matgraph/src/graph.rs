@@ -130,14 +130,14 @@ impl MaterialGraph {
         Ok(serde_json::to_string_pretty(self)?)
     }
 
-    /// Update an exposed parameter value (validating range if `min`/`max` are set).
+    /// Update an exposed parameter value (validating type match and clamping numeric `min`/`max`).
     pub fn set_param(&mut self, name: &str, value: ParamValue) -> Result<()> {
         let param = self
             .exposed_params
             .get_mut(name)
             .ok_or_else(|| MatGraphError::UnknownParam(name.to_string()))?;
-        let clamped = match value {
-            ParamValue::Float { value: mut v } => {
+        let clamped = match (&param.value, value) {
+            (ParamValue::Float { .. }, ParamValue::Float { value: mut v }) => {
                 if let Some(lo) = param.min {
                     v = v.max(lo);
                 }
@@ -146,7 +146,33 @@ impl MaterialGraph {
                 }
                 ParamValue::Float { value: v }
             }
-            other => other,
+            (ParamValue::Int { .. }, ParamValue::Int { value: mut v }) => {
+                if let Some(lo) = param.min {
+                    v = v.max(lo.ceil() as i64);
+                }
+                if let Some(hi) = param.max {
+                    v = v.min(hi.floor() as i64);
+                }
+                ParamValue::Int { value: v }
+            }
+            (ParamValue::Bool { .. }, ParamValue::Bool { value: b }) => {
+                ParamValue::Bool { value: b }
+            }
+            (ParamValue::Color { .. }, ParamValue::Color { value: c }) => {
+                ParamValue::Color { value: c }
+            }
+            (expected, got) => {
+                let kind = |pv: &ParamValue| match pv {
+                    ParamValue::Float { .. } => "float",
+                    ParamValue::Int { .. } => "int",
+                    ParamValue::Bool { .. } => "bool",
+                    ParamValue::Color { .. } => "color",
+                };
+                return Err(MatGraphError::InvalidParameter {
+                    name: name.to_string(),
+                    reason: format!("expected {} value, got {}", kind(expected), kind(&got)),
+                });
+            }
         };
         param.value = clamped;
         Ok(())

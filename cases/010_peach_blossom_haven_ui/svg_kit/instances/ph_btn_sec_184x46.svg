@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184.00 46.00" width="184.00" height="46.00">
+  <defs>
+    <linearGradient id="clg-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FC6DE"/>
+      <stop offset="48%" stop-color="#1496B2"/>
+      <stop offset="100%" stop-color="#0D758E"/>
+    </linearGradient>
+    <linearGradient id="clg-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09566B"/>
+      <stop offset="100%" stop-color="#063F50"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="176.00" height="36.00" rx="18" fill="#0A2E3A" opacity="0.28"/>
+  <rect x="2" y="7" width="180.00" height="37.00" rx="18" fill="url(#clg-lip)"/>
+  <rect x="2" y="2" width="180.00" height="36.00" rx="18" fill="url(#clg-face)"/>
+  <rect x="12" y="4.5" width="160.00" height="5" rx="2.5" fill="#9CF4FF" opacity="0.72"/>
+  <ellipse cx="92.00" cy="16.56" rx="62.56" ry="9.20" fill="#6AE2F2" opacity="0.22"/>
+  <text x="92.0" y="22.4" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="17.5" font-weight="700" letter-spacing="1.6" fill="#063E50" opacity="0.72">去找小桃</text>
+  <text x="92.0" y="21.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="17.5" font-weight="700" letter-spacing="1.6" fill="#FFFFFF">去找小桃</text>
+</svg>

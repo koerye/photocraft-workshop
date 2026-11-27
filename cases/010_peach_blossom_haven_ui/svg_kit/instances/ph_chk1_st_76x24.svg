@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76.00 24.00" width="76.00" height="24.00">
+  <defs><linearGradient id="bg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D8F8AC"/><stop offset="52%" stop-color="#BFE892"/><stop offset="100%" stop-color="#A4DF6C"/></linearGradient></defs>
+  <rect x="1" y="3" width="74.00" height="20.00" rx="11.04" fill="#7CC04A"/>
+  <rect x="1" y="1" width="74.00" height="19.00" rx="11.04" fill="url(#bg-g)"/>
+  <path d="M 12,3.5 L 64.00,3.5" stroke="#F4FFE4" stroke-width="2" stroke-linecap="round" opacity="0.92"/>
+  <text x="38.0" y="11.0" text-anchor="middle" dominant-baseline="central" font-family="MaokenZhuyuanTi, MaoKenZhuYuanTi, Microsoft YaHei" font-size="12.2" font-weight="400" letter-spacing="0.3" fill="#1E5C16">✓ 已完成</text>
+</svg>

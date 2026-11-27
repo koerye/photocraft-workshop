@@ -1,0 +1,399 @@
+{
+  "name": "peach_blossom_lagoon",
+  "description": "《桃花岛》桃源碧海 · 绘本手账风原创 UI 主题 (PhotoCraft Case 007 · V7.1): 采样海岛真实主色（樱粉桃花 #FF85B0 + 果冻碧海晴空 #24C7DF/#E5F7FC + 蜂蜜原木绳结外框 #DC934B + 奶白手账信笺 #FFFDF8 + 嫩芽草甸绿 #64C92E + 暖阳蜜金 #FFD34A），去重描边厚重感，通透明亮。",
+  "palette": {
+    "bg_primary": "#E5F7FC",
+    "bg_secondary": "#FFFDF8",
+    "surface_elevated": "#D88E46",
+    "frame_outer": "#D88E46",
+    "frame_inner": "#FFFDF8",
+    "frame_highlight": "#FFFFFF",
+    "accent_primary": "#FFD34A",
+    "accent_secondary": "#16B8D2",
+    "accent_glow": "#FFF096",
+    "text_primary": "#4A2710",
+    "text_secondary": "#5D3B20",
+    "text_disabled": "#A5886E",
+    "shadow_color": "#6A3A1A",
+    "danger": "#F0484A",
+    "success": "#3A921A"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 24.0,
+    "outer_border_width": 6.5,
+    "inner_border_width": 2.0,
+    "inner_inset": 2.2,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 2.4,
+    "ink_outline_color": "#6B3B1A",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.12,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.03,
+    "gradient_bottom_shade": 0.04,
+    "seed": 7107
+  },
+  "lighting": {
+    "light_azimuth_deg": -125.0,
+    "light_elevation_deg": 65.0,
+    "bevel_width": 4.8,
+    "bevel_height": 1.5,
+    "bevel_profile": "pillow",
+    "metallic": 0.06,
+    "roughness": 0.34,
+    "specular_strength": 0.42,
+    "rim_light_strength": 0.65,
+    "inner_ao_strength": 0.1,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      4.0
+    ],
+    "drop_shadow_blur": 9.0,
+    "drop_shadow_opacity": 0.18
+  },
+  "typography": {
+    "font_path": null,
+    "title_font_path": null,
+    "title_size": 26.0,
+    "body_size": 16.0,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.5,
+      1.0
+    ],
+    "text_outline_width": 1.0
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.22,
+    "subpanel_ink_scale": 0.18,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#6E4624",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.18,
+    "target_whitespace_max": 0.66,
+    "visual_budget": {
+      "emphasis": 0.7,
+      "ornament": 0.34,
+      "boundary": 0.28,
+      "density": 0.48,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    }
+  },
+  "asset_kit": {
+    "name": "peach_blossom_lagoon_v71_kit",
+    "hero_crown": null,
+    "corner_tl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/ornaments/corner_tl_peach_branch.png",
+      "svg_inline": null,
+      "anchor": "top_left_outset",
+      "offset": [
+        -10.0,
+        -10.0
+      ],
+      "scale": 0.56,
+      "opacity": 1.0
+    },
+    "corner_tr": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/ornaments/corner_tr_leaves_blossom.png",
+      "svg_inline": null,
+      "anchor": "top_right_outset",
+      "offset": [
+        -22.0,
+        -12.0
+      ],
+      "scale": 0.54,
+      "opacity": 1.0
+    },
+    "corner_bl": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/ornaments/corner_bl_blossom_pebbles.png",
+      "svg_inline": null,
+      "anchor": "bottom_left_outset",
+      "offset": [
+        -8.0,
+        -4.0
+      ],
+      "scale": 0.58,
+      "opacity": 1.0
+    },
+    "corner_br": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/ornaments/corner_br_starfish_wave.png",
+      "svg_inline": null,
+      "anchor": "bottom_right_outset",
+      "offset": [
+        8.0,
+        -4.0
+      ],
+      "scale": 0.58,
+      "opacity": 1.0
+    },
+    "close_badge": null,
+    "footer_crest": null,
+    "icon_stamps": {
+      "avatar_island_girl": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/avatar_island_girl.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.16,
+        "opacity": 1.0
+      },
+      "icon_backpack": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_backpack.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_blossom": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_blossom.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_cloud_sun": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_cloud_sun.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_companions": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_companions.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_handbook": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_handbook.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_heart": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_heart.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_homestead": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_homestead.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_hot_dish": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_hot_dish.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_search": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_search.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_settings": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_settings.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_sun": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_sun.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "icon_wardrobe": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/icon_wardrobe.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_corner_wood": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_corner_wood.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_ladder": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_ladder.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_logs": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_logs.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_milk": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_milk.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_pebbles": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_pebbles.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_plank": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_plank.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_seed_sack": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_seed_sack.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_stone_block": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_stone_block.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "item_window": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/icons/item_window.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.06,
+        "opacity": 1.0
+      },
+      "stamp_peach_lighthouse": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/007_peach_blossom_lagoon_ui/asset_kit/ornaments/stamp_peach_lighthouse.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.14,
+        "opacity": 1.0
+      }
+    }
+  }
+}

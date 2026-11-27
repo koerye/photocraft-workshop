@@ -1,0 +1,30 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "bag_tip1",
+        "text": "拖拽可自由换位 · 右键品尝料理、布置家具或赠予小桃",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFFBF2",
+        "ratio": 8.340507,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bag_tip2",
+        "text": "按数字键 1-9 或鼠标滚轮随时切换手持物品",
+        "role": "label_caption",
+        "fg": "#6E411E",
+        "bg": "#FFFBF2",
+        "ratio": 8.340507,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.340507,
+    "all_passed": true,
+    "warnings": []
+  }
+}

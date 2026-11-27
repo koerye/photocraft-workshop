@@ -23,6 +23,10 @@ pub struct GodotPatchMargin {
     pub bottom: u32,
 }
 
+const fn default_one() -> f32 {
+    1.0
+}
+
 /// Engine-ready 9-slice metadata for Unity, Godot, and Unreal Slate.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NineSliceMetadata {
@@ -36,6 +40,18 @@ pub struct NineSliceMetadata {
     pub unreal_slate_margin: [u32; 4],
     /// Unreal Engine `FSlateBrush::Margin` UV-normalized `[left/w, top/h, right/w, bottom/h]`.
     pub unreal_slate_margin_uv: [f32; 4],
+    /// HiDPI/Retina bake pixel scale multiplier (`1.0` for logical 1× exports, `2.0` for 2× Retina).
+    #[serde(default = "default_one")]
+    pub scale: f32,
+    /// Physical Unity `Sprite.border` `[left, bottom, right, top]` scaled by `scale` (populated when `scale != 1.0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scaled_unity_border: Option<[u32; 4]>,
+    /// Physical Godot `NinePatchRect` margins scaled by `scale` (populated when `scale != 1.0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scaled_godot_patch_margin: Option<GodotPatchMargin>,
+    /// Physical Unreal `FMargin` `[left, top, right, bottom]` scaled by `scale` (populated when `scale != 1.0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scaled_unreal_slate_margin: Option<[u32; 4]>,
 }
 
 /// Derive exact 9-slice border margins strictly from `StyleDNA` geometry, ornament reach,
@@ -105,11 +121,48 @@ pub fn compute_nine_slice_border(style: &StyleDNA, src_w: u32, src_h: u32) -> Ni
     }
 }
 
-/// Build full engine-ready `NineSliceMetadata` from `StyleDNA` and source dimensions.
+/// Build full engine-ready `NineSliceMetadata` from `StyleDNA` and source dimensions at `1.0×` scale.
 pub fn compute_nine_slice_metadata(style: &StyleDNA, src_w: u32, src_h: u32) -> NineSliceMetadata {
+    compute_nine_slice_metadata_scaled(style, src_w, src_h, 1.0)
+}
+
+/// Build full engine-ready `NineSliceMetadata` at an explicit HiDPI/Retina `scale` multiplier.
+/// Preserves logical 1× `border`, `unity_border`, `godot_patch_margin`, and `unreal_slate_margin`
+/// for backward compatibility, while populating `scale` and `scaled_*` physical pixel borders
+/// whenever `scale != 1.0`.
+pub fn compute_nine_slice_metadata_scaled(
+    style: &StyleDNA,
+    src_w: u32,
+    src_h: u32,
+    scale: f32,
+) -> NineSliceMetadata {
     let border = compute_nine_slice_border(style, src_w, src_h);
     let wf = src_w.max(1) as f32;
     let hf = src_h.max(1) as f32;
+    let s = if scale.is_finite() {
+        scale.clamp(0.25, 3.0)
+    } else {
+        1.0
+    };
+    let (scaled_unity_border, scaled_godot_patch_margin, scaled_unreal_slate_margin) =
+        if (s - 1.0).abs() >= 0.01 {
+            let sl = (border.left as f32 * s).round().max(1.0) as u32;
+            let sr = (border.right as f32 * s).round().max(1.0) as u32;
+            let st = (border.top as f32 * s).round().max(1.0) as u32;
+            let sb = (border.bottom as f32 * s).round().max(1.0) as u32;
+            (
+                Some([sl, sb, sr, st]),
+                Some(GodotPatchMargin {
+                    left: sl,
+                    top: st,
+                    right: sr,
+                    bottom: sb,
+                }),
+                Some([sl, st, sr, sb]),
+            )
+        } else {
+            (None, None, None)
+        };
     NineSliceMetadata {
         source_size: [src_w, src_h],
         border,
@@ -127,6 +180,10 @@ pub fn compute_nine_slice_metadata(style: &StyleDNA, src_w: u32, src_h: u32) -> 
             border.right as f32 / wf,
             border.bottom as f32 / hf,
         ],
+        scale: s,
+        scaled_unity_border,
+        scaled_godot_patch_margin,
+        scaled_unreal_slate_margin,
     }
 }
 

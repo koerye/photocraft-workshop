@@ -4,12 +4,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::asset_kit::composite_stamp_into_layer;
 use crate::color::Color;
-use crate::color_intel::{ResolvedControlStyle, resolve_button_style_v2};
+use crate::color_intel::{ResolvedControlStyle, resolve_button_style_v2_scaled};
 use crate::craft_primitives::{
     ContourPolicy, DieCutTelemetry, SurfaceEdgeSpec, WidgetInteractionState,
-    load_silhouette_override_alpha, render_craft_contour_surface, render_interaction_state_veil,
-    render_sandwich_dock_back, render_sandwich_dock_front, rgba_to_alpha_mask,
-    solve_contour_policy,
+    load_silhouette_override_alpha, render_craft_contour_surface_scaled,
+    render_interaction_state_veil_scaled, render_sandwich_dock_back, render_sandwich_dock_front,
+    rgba_to_alpha_mask, solve_contour_policy_scaled,
 };
 use crate::crowns_widgets::{
     draw_flat_pill, render_eq_curve, render_hero_crown_and_assets, render_hero_stage,
@@ -19,14 +19,16 @@ use crate::crowns_widgets::{
 use crate::error::{Result, UiComposerError};
 use crate::layout::{
     ContrastReport, LayoutNode, LayoutTree, Rect, best_text_on, effective_badge_colors,
-    effective_badge_style_v2, effective_button_colors, effective_progress_style_v2,
+    effective_badge_style_v2_scaled, effective_button_colors, effective_progress_style_v2_scaled,
     effective_progress_text_color, effective_slot_badge_colors, effective_tab_colors,
-    effective_tab_style_v2, effective_timeline_clip_colors, effective_timeline_header_bg,
-    effective_timeline_lane_bg, effective_title_colors, effective_title_style_v2,
+    effective_tab_style_v2_scaled, effective_timeline_clip_colors, effective_timeline_header_bg,
+    effective_timeline_lane_bg, effective_title_colors, effective_title_style_v2_scaled,
     evaluate_contrast, label_font_size, measure_rich_text_spans, panel_surface_color,
     panel_title_bar_height, progress_fill_color, progress_trough_color, solve_layout,
 };
-use crate::nineslice::{NineSliceMetadata, compute_nine_slice_metadata};
+use crate::nineslice::{
+    NineSliceMetadata, compute_nine_slice_metadata, compute_nine_slice_metadata_scaled,
+};
 use crate::node_skin::{
     NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
     composite_node_svg_skin_scaled,
@@ -415,8 +417,9 @@ pub fn compile_ui(spec: &UISpec, style: &StyleDNA) -> Result<RenderOutcome> {
 }
 
 /// Compile a declarative `UISpec` + `StyleDNA` into full 7-layer output at an explicit HiDPI/Retina
-/// pixel multiplier (`scale` in `[0.5, 3.0]`, e.g. `2.0` for crisp `2560×1440` 2K exports).
-/// Always solves and returns exact logical `1.0×` `layout`, `contrast`, and `nine_slice` metadata
+/// pixel multiplier (`scale` in `[0.25, 3.0]`, e.g. `2.0` for crisp `2560×1440` 2K exports).
+/// Always solves and returns exact logical `1.0×` `layout` and `contrast`, plus `nine_slice`
+/// metadata carrying both 1× logical borders and physical `scale×` borders when `scale != 1.0`,
 /// while rasterizing vector SVGs, typography, bevels, and sprites at full `scale×` sharpness.
 pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<RenderOutcome> {
     style.validate()?;
@@ -428,7 +431,11 @@ pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<
         });
     }
 
-    let s = scale.clamp(0.5, 3.0);
+    let s = if scale.is_finite() {
+        scale.clamp(0.25, 3.0)
+    } else {
+        1.0
+    };
     let fonts = FontEngine::from_typography(&style.typography, &style.name);
     let layout = solve_layout(spec, style, &fonts);
     let contrast = evaluate_contrast(spec, style);
@@ -464,7 +471,8 @@ pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<
 
     let die_cut_telemetry = std::mem::take(&mut stack.die_cut_telemetry);
     let (composite, layers, recipe) = stack.finalize("game_ui_screen", &style.name);
-    let nine_slice = compute_nine_slice_metadata(style, spec.canvas_width, spec.canvas_height);
+    let nine_slice =
+        compute_nine_slice_metadata_scaled(style, spec.canvas_width, spec.canvas_height, s);
 
     Ok(RenderOutcome {
         composite,
@@ -513,16 +521,26 @@ fn scale_layout_node(node: &LayoutNode, s: f32) -> LayoutNode {
     }
 }
 
-fn scale_style_for_preview(style: &StyleDNA, s: f32) -> StyleDNA {
+pub(crate) fn scale_style_for_preview(style: &StyleDNA, s: f32) -> StyleDNA {
     let mut out = style.clone();
     out.geometry.corner_radius *= s;
-    out.geometry.outer_border_width = (out.geometry.outer_border_width * s).max(0.5);
+    out.geometry.outer_border_width = if out.geometry.outer_border_width > 0.0 {
+        (out.geometry.outer_border_width * s).max(0.5)
+    } else {
+        0.0
+    };
     out.geometry.inner_border_width *= s;
     out.geometry.inner_inset *= s;
     out.geometry.ornament_size *= s;
     out.geometry.ink_outline_width *= s;
-    out.surface.grain_scale = (out.surface.grain_scale / s.max(0.25)).clamp(0.1, 12.0);
-    out.lighting.bevel_width = (out.lighting.bevel_width * s).max(0.5);
+    // `surface.rs` divides pixel coordinates by `(24.0 * grain_scale)`, so multiply by `s` to keep
+    // micro-texture spatial frequency invariant across 1×, 2×, and 3× Retina bakes.
+    out.surface.grain_scale = (out.surface.grain_scale * s).clamp(0.1, 16.0);
+    out.lighting.bevel_width = if out.lighting.bevel_width > 0.0 {
+        (out.lighting.bevel_width * s).max(0.5)
+    } else {
+        0.0
+    };
     out.lighting.outer_glow_radius *= s;
     out.lighting.drop_shadow_offset = [
         out.lighting.drop_shadow_offset[0] * s,
@@ -540,10 +558,10 @@ fn scale_style_for_preview(style: &StyleDNA, s: f32) -> StyleDNA {
     out
 }
 
-/// Fast composite-only UI bake for interactive editors (`scale` in `[0.25, 2.0]`, supporting `0.5×`
-/// live slider scrubbing, `1.0×` standard, and `2.0×` crisp HiDPI/Retina 2K previews).
-/// Always solves and returns exact `1.0×` `layout`, `contrast`, and `nine_slice` so selection
-/// boxes and hit-testing remain 100% pixel-accurate at any bake scale.
+/// Fast composite-only UI bake for interactive editors (`scale` in `[0.25, 3.0]`, supporting `0.5×`
+/// live slider scrubbing, `1.0×` standard, and `2.0×`/`3.0×` crisp HiDPI/Retina previews).
+/// Always solves and returns exact `1.0×` `layout` and `contrast`, plus scale-aware `nine_slice`,
+/// so selection boxes and hit-testing remain 100% pixel-accurate at any bake scale.
 pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<FastUiPreview> {
     style.validate()?;
     if spec.canvas_width < 16 || spec.canvas_height < 16 {
@@ -553,11 +571,16 @@ pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<Fa
             reason: "canvas must be at least 16x16".to_owned(),
         });
     }
-    let s = scale.clamp(0.25, 2.0);
+    let s = if scale.is_finite() {
+        scale.clamp(0.25, 3.0)
+    } else {
+        1.0
+    };
     let fonts = FontEngine::from_typography(&style.typography, &style.name);
     let layout = solve_layout(spec, style, &fonts);
     let contrast = evaluate_contrast(spec, style);
-    let nine_slice = compute_nine_slice_metadata(style, spec.canvas_width, spec.canvas_height);
+    let nine_slice =
+        compute_nine_slice_metadata_scaled(style, spec.canvas_width, spec.canvas_height, s);
 
     let (render_w, render_h, render_root, render_style) = if (s - 1.0).abs() < 0.01 {
         (spec.canvas_width, spec.canvas_height, layout.root.clone(), style.clone())
@@ -668,6 +691,7 @@ pub fn bake_button_standalone(
         &fonts,
         parent_bg,
         true,
+        1.0,
         &mut stack,
     );
     let (composite, layers, recipe) = stack.finalize("ui_button", &style.name);
@@ -851,11 +875,19 @@ fn render_node_recursive(
                         preview_scale,
                     );
                 } else if sk.has_contour_policy() || sk.has_surface_edge() {
+                    let ps = preview_scale.clamp(0.25, 3.0);
                     let policy = sk.contour.clone().unwrap_or(ContourPolicy::FixedRounded {
-                        radius_px: style.geometry.corner_radius,
+                        radius_px: style.geometry.corner_radius / ps,
                     });
                     let local_rect = Rect::new(0.0, 0.0, lnode.rect.width, lnode.rect.height);
-                    let resolved = solve_contour_policy(&policy, None, local_rect, local_rect, id);
+                    let resolved = solve_contour_policy_scaled(
+                        &policy,
+                        None,
+                        local_rect,
+                        local_rect,
+                        id,
+                        ps,
+                    );
                     if matches!(policy, ContourPolicy::ConstrainedDieCut(_)) {
                         stack.die_cut_telemetry.push(resolved.telemetry.clone());
                     }
@@ -865,13 +897,14 @@ fn render_node_recursive(
                     } else {
                         &mut stack.components_overlay
                     };
-                    render_craft_contour_surface(
+                    render_craft_contour_surface_scaled(
                         lnode.rect,
                         &resolved,
                         sk.surface_edge.as_ref(),
                         WidgetInteractionState::Default,
                         [base_c.brighten(0.05), base_c.darken(0.06)],
                         style,
+                        ps,
                         &mut stack.drop_shadow,
                         surface_target,
                     );
@@ -975,11 +1008,19 @@ fn render_node_recursive(
                 && let Some(sk) = skin_ref
                 && (sk.has_contour_policy() || sk.has_surface_edge())
             {
+                let ps = preview_scale.clamp(0.25, 3.0);
                 let policy = sk.contour.clone().unwrap_or(ContourPolicy::FixedRounded {
-                    radius_px: style.geometry.corner_radius,
+                    radius_px: style.geometry.corner_radius / ps,
                 });
                 let local_rect = Rect::new(0.0, 0.0, lnode.rect.width, lnode.rect.height);
-                let resolved = solve_contour_policy(&policy, None, local_rect, local_rect, id);
+                let resolved = solve_contour_policy_scaled(
+                    &policy,
+                    None,
+                    local_rect,
+                    local_rect,
+                    id,
+                    ps,
+                );
                 if matches!(policy, ContourPolicy::ConstrainedDieCut(_)) {
                     stack.die_cut_telemetry.push(resolved.telemetry.clone());
                 }
@@ -988,13 +1029,14 @@ fn render_node_recursive(
                 } else {
                     &mut stack.components_overlay
                 };
-                skin_bg_rendered = render_craft_contour_surface(
+                skin_bg_rendered = render_craft_contour_surface_scaled(
                     lnode.rect,
                     &resolved,
                     sk.surface_edge.as_ref(),
                     WidgetInteractionState::Default,
                     [panel_bg.brighten(0.06), panel_bg.darken(0.06)],
                     style,
+                    ps,
                     &mut stack.drop_shadow,
                     target_layer,
                 );
@@ -1112,6 +1154,7 @@ fn render_node_recursive(
                     style,
                     fonts,
                     is_root_panel_tier,
+                    preview_scale,
                     stack,
                 );
             }
@@ -1168,6 +1211,7 @@ fn render_node_recursive(
                     fonts,
                     parent_bg,
                     false,
+                    preview_scale,
                     stack,
                 );
             } else {
@@ -1185,6 +1229,7 @@ fn render_node_recursive(
                     style,
                     fonts,
                     parent_bg,
+                    preview_scale,
                     stack,
                 );
             }
@@ -1205,6 +1250,7 @@ fn render_node_recursive(
                 style,
                 fonts,
                 parent_bg,
+                preview_scale,
                 stack,
             );
         }
@@ -1275,11 +1321,21 @@ fn render_node_recursive(
                 parent_bg,
                 style,
                 fonts,
+                preview_scale,
                 stack,
             );
         }
         UINode::Badge { text, accent, .. } => {
-            render_badge(lnode.rect, text, *accent, style, fonts, parent_bg, stack);
+            render_badge(
+                lnode.rect,
+                text,
+                *accent,
+                style,
+                fonts,
+                parent_bg,
+                preview_scale,
+                stack,
+            );
         }
         UINode::Divider { title, .. } => {
             if let Some(t) = title {
@@ -2161,11 +2217,11 @@ struct BakedBoxBuffers {
     y0: i32,
     w: usize,
     h: usize,
-    shadow: Vec<[f32; 4]>,
+    shadow: Option<Vec<[f32; 4]>>,
     base: Vec<[f32; 4]>,
-    texture: Vec<[f32; 4]>,
-    lighting: Vec<[f32; 4]>,
-    ornament: Vec<[f32; 4]>,
+    texture: Option<Vec<[f32; 4]>>,
+    lighting: Option<Vec<[f32; 4]>>,
+    ornament: Option<Vec<[f32; 4]>>,
 }
 
 /// Core `rayon`-parallelized SDF + Heightfield Pseudo-3D Lighting Baker.
@@ -2382,21 +2438,46 @@ fn bake_box_buffers(
         None
     };
 
-    let mut shadow_buf = vec![[0.0_f32; 4]; w * h];
+    let need_shadow = params.drop_shadow_opacity > 0.004
+        || (params.outer_glow_strength > 0.004 && params.outer_glow_radius > 0.5);
+    let need_tex = params.grain_strength > 0.002;
+    let need_lit = !is_flat_box;
+    let need_orn = params.ornament != OrnamentKind::None;
+
+    let mut shadow_buf = need_shadow.then(|| vec![[0.0_f32; 4]; w * h]);
     let mut base_buf = vec![[0.0_f32; 4]; w * h];
-    let mut tex_buf = vec![[0.0_f32; 4]; w * h];
-    let mut lit_buf = vec![[0.0_f32; 4]; w * h];
-    let mut orn_buf = vec![[0.0_f32; 4]; w * h];
+    let mut tex_buf = need_tex.then(|| vec![[0.0_f32; 4]; w * h]);
+    let mut lit_buf = need_lit.then(|| vec![[0.0_f32; 4]; w * h]);
+    let mut orn_buf = need_orn.then(|| vec![[0.0_f32; 4]; w * h]);
+
+    // Build optional per-row slices so skipped buffers incur zero pixel allocation
+    // while keeping `rayon` parallel iteration 100% safe.
+    let mut sh_rows: Vec<Option<&mut [[f32; 4]]>> = match shadow_buf.as_mut() {
+        Some(buf) => buf.chunks_mut(w).map(Some).collect(),
+        None => (0..h).map(|_| None).collect(),
+    };
+    let mut tx_rows: Vec<Option<&mut [[f32; 4]]>> = match tex_buf.as_mut() {
+        Some(buf) => buf.chunks_mut(w).map(Some).collect(),
+        None => (0..h).map(|_| None).collect(),
+    };
+    let mut lt_rows: Vec<Option<&mut [[f32; 4]]>> = match lit_buf.as_mut() {
+        Some(buf) => buf.chunks_mut(w).map(Some).collect(),
+        None => (0..h).map(|_| None).collect(),
+    };
+    let mut or_rows: Vec<Option<&mut [[f32; 4]]>> = match orn_buf.as_mut() {
+        Some(buf) => buf.chunks_mut(w).map(Some).collect(),
+        None => (0..h).map(|_| None).collect(),
+    };
 
     // Pass 2 (parallel): shade drop shadow, base gradient, micro-texture, 3D bevel normals + GGX + rim + AO, and ornaments!
-    shadow_buf
+    base_buf
         .par_chunks_mut(w)
-        .zip(base_buf.par_chunks_mut(w))
-        .zip(tex_buf.par_chunks_mut(w))
-        .zip(lit_buf.par_chunks_mut(w))
-        .zip(orn_buf.par_chunks_mut(w))
+        .zip(sh_rows.par_iter_mut())
+        .zip(tx_rows.par_iter_mut())
+        .zip(lt_rows.par_iter_mut())
+        .zip(or_rows.par_iter_mut())
         .enumerate()
-        .for_each(|(ly, ((((sh_row, ba_row), tx_row), lt_row), or_row))| {
+        .for_each(|(ly, ((((ba_row, sh_row), tx_row), lt_row), or_row))| {
             let py_world = (y0 + ly as i32) as f32 + 0.5;
             let py = py_world - cy;
             let v = ((py_world - rect.y) / rect.height).clamp(0.0, 1.0);
@@ -2411,48 +2492,53 @@ fn bake_box_buffers(
                 let u = ((px_world - rect.x) / rect.width).clamp(0.0, 1.0);
 
                 // --- Layer 01: Drop Shadow + Outer Glow ---
-                let mut sh_px = [0.0_f32; 4];
-                if params.drop_shadow_opacity > 0.004 {
-                    let sd_sh = if params.bubble_tail != BubbleTail::None {
-                        sd_speech_bubble(
-                            px - params.drop_shadow_offset[0],
-                            py - params.drop_shadow_offset[1],
-                            hx,
-                            hy,
-                            params.corner_style,
-                            params.corner_radius,
-                            params.bubble_tail,
-                        )
-                    } else {
-                        sd_ui_shape(
-                            px - params.drop_shadow_offset[0],
-                            py - params.drop_shadow_offset[1],
-                            hx,
-                            hy,
-                            params.corner_style,
-                            params.corner_radius,
-                        )
-                    };
-                    let blur = params.drop_shadow_blur.max(1.0);
-                    let fall = if sd_sh <= 0.0 {
-                        1.0
-                    } else {
-                        (-(sd_sh / (blur * 0.65)).powi(2)).exp()
-                    };
-                    let sa = (fall * params.drop_shadow_opacity).clamp(0.0, 1.0);
-                    if sa > 0.003 {
-                        sh_px = [shadow_rgb[0], shadow_rgb[1], shadow_rgb[2], sa];
+                if let Some(sh_row_mut) = sh_row.as_deref_mut() {
+                    let mut sh_px = [0.0_f32; 4];
+                    if params.drop_shadow_opacity > 0.004 {
+                        let sd_sh = if params.bubble_tail != BubbleTail::None {
+                            sd_speech_bubble(
+                                px - params.drop_shadow_offset[0],
+                                py - params.drop_shadow_offset[1],
+                                hx,
+                                hy,
+                                params.corner_style,
+                                params.corner_radius,
+                                params.bubble_tail,
+                            )
+                        } else {
+                            sd_ui_shape(
+                                px - params.drop_shadow_offset[0],
+                                py - params.drop_shadow_offset[1],
+                                hx,
+                                hy,
+                                params.corner_style,
+                                params.corner_radius,
+                            )
+                        };
+                        let blur = params.drop_shadow_blur.max(1.0);
+                        let fall = if sd_sh <= 0.0 {
+                            1.0
+                        } else {
+                            (-(sd_sh / (blur * 0.65)).powi(2)).exp()
+                        };
+                        let sa = (fall * params.drop_shadow_opacity).clamp(0.0, 1.0);
+                        if sa > 0.003 {
+                            sh_px = [shadow_rgb[0], shadow_rgb[1], shadow_rgb[2], sa];
+                        }
                     }
-                }
-                let glow_sd_gate = if has_ink { 0.0 } else { -1.0 };
-                if params.outer_glow_strength > 0.004 && params.outer_glow_radius > 0.5 && cell.sd > glow_sd_gate {
-                    let g_fall = (-(cell.sd.max(0.0) / (params.outer_glow_radius * 0.55)).powi(2)).exp();
-                    let ga = (g_fall * params.outer_glow_strength * 0.72).clamp(0.0, 1.0);
-                    if ga > 0.003 {
-                        sh_px = blend_over([glow_rgb[0], glow_rgb[1], glow_rgb[2], ga], sh_px);
+                    let glow_sd_gate = if has_ink { 0.0 } else { -1.0 };
+                    if params.outer_glow_strength > 0.004
+                        && params.outer_glow_radius > 0.5
+                        && cell.sd > glow_sd_gate
+                    {
+                        let g_fall = (-(cell.sd.max(0.0) / (params.outer_glow_radius * 0.55)).powi(2)).exp();
+                        let ga = (g_fall * params.outer_glow_strength * 0.72).clamp(0.0, 1.0);
+                        if ga > 0.003 {
+                            sh_px = blend_over([glow_rgb[0], glow_rgb[1], glow_rgb[2], ga], sh_px);
+                        }
                     }
+                    sh_row_mut[lx] = sh_px;
                 }
-                sh_row[lx] = sh_px;
 
                 // Crisp offset outer comic sketch halo (DoubleInkHalo / ComicWobble with outer_halo_color)
                 let mut halo_px = [0.0_f32; 4];
@@ -2480,18 +2566,24 @@ fn bake_box_buffers(
                 }
 
                 // --- Analytic Surface Normal from Heightfield ---
-                let xm = lx.saturating_sub(1);
-                let xp = (lx + 1).min(w - 1);
-                let dhdx = (field[ly * w + xp].height - field[ly * w + xm].height) * 0.5;
-                let dhdy = (field[yp * w + lx].height - field[ym * w + lx].height) * 0.5;
-                let nx_raw = -dhdx * height_scale;
-                let ny_raw = -dhdy * height_scale;
-                let n_len = (nx_raw * nx_raw + ny_raw * ny_raw + 1.0).sqrt();
-                let normal = [nx_raw / n_len, ny_raw / n_len, 1.0 / n_len];
+                let (ndotl, ndotb, ndoth) = if need_lit || need_orn {
+                    let xm = lx.saturating_sub(1);
+                    let xp = (lx + 1).min(w - 1);
+                    let dhdx = (field[ly * w + xp].height - field[ly * w + xm].height) * 0.5;
+                    let dhdy = (field[yp * w + lx].height - field[ym * w + lx].height) * 0.5;
+                    let nx_raw = -dhdx * height_scale;
+                    let ny_raw = -dhdy * height_scale;
+                    let n_len = (nx_raw * nx_raw + ny_raw * ny_raw + 1.0).sqrt();
+                    let normal = [nx_raw / n_len, ny_raw / n_len, 1.0 / n_len];
 
-                let ndotl = (normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2]).clamp(0.0, 1.0);
-                let ndotb = (normal[0] * bounce[0] + normal[1] * bounce[1] + normal[2] * bounce[2]).clamp(0.0, 1.0);
-                let ndoth = (normal[0] * half_v[0] + normal[1] * half_v[1] + normal[2] * half_v[2]).clamp(0.0, 1.0);
+                    (
+                        (normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2]).clamp(0.0, 1.0),
+                        (normal[0] * bounce[0] + normal[1] * bounce[1] + normal[2] * bounce[2]).clamp(0.0, 1.0),
+                        (normal[0] * half_v[0] + normal[1] * half_v[1] + normal[2] * half_v[2]).clamp(0.0, 1.0),
+                    )
+                } else {
+                    (light[2], bounce[2], half_v[2])
+                };
 
                 if cov > 0.001 {
                     let d_in = (-cell.sd).max(0.0);
@@ -2625,30 +2717,35 @@ fn bake_box_buffers(
                     };
 
                     // --- Layer 03: Procedural Micro-Texture ---
-                    let tex_scale = if ink_mask > 0.5 || params.grain_strength <= 0.002 {
-                        0.0
-                    } else if outer_frame_mask > 0.5 {
-                        0.55
-                    } else {
-                        1.0
-                    };
-                    let delta = cell.albedo_delta * tex_scale * (1.0 - ink_mask);
-                    let mut tex_rgb = [
-                        (base_rgb[0] + delta).clamp(0.0, 1.0),
-                        (base_rgb[1] + delta).clamp(0.0, 1.0),
-                        (base_rgb[2] + delta).clamp(0.0, 1.0),
-                    ];
-                    // Add frosted glass translucent sheen tint cleanly onto texture layer
-                    if cell.sheen_boost > 0.005 {
-                        let s = cell.sheen_boost * (1.0 - outer_frame_mask * 0.65) * (1.0 - ink_mask);
-                        for c in 0..3 {
-                            tex_rgb[c] = (tex_rgb[c] + frame_hi_rgb[c] * s * 0.45).clamp(0.0, 1.0);
+                    let tex_rgb = if let Some(tx_row_mut) = tx_row.as_deref_mut() {
+                        let tex_scale = if ink_mask > 0.5 || params.grain_strength <= 0.002 {
+                            0.0
+                        } else if outer_frame_mask > 0.5 {
+                            0.55
+                        } else {
+                            1.0
+                        };
+                        let delta = cell.albedo_delta * tex_scale * (1.0 - ink_mask);
+                        let mut tr = [
+                            (base_rgb[0] + delta).clamp(0.0, 1.0),
+                            (base_rgb[1] + delta).clamp(0.0, 1.0),
+                            (base_rgb[2] + delta).clamp(0.0, 1.0),
+                        ];
+                        // Add frosted glass translucent sheen tint cleanly onto texture layer
+                        if cell.sheen_boost > 0.005 {
+                            let s = cell.sheen_boost * (1.0 - outer_frame_mask * 0.65) * (1.0 - ink_mask);
+                            for c in 0..3 {
+                                tr[c] = (tr[c] + frame_hi_rgb[c] * s * 0.45).clamp(0.0, 1.0);
+                            }
                         }
-                    }
-                    tx_row[lx] = solve_over_delta(base_rgb, tex_rgb, cov);
+                        tx_row_mut[lx] = solve_over_delta(base_rgb, tr, cov);
+                        tr
+                    } else {
+                        base_rgb
+                    };
 
                     // --- Layer 04: Pseudo-3D Bevel Normals + GGX Specular + Rim + Inner AO ---
-                    if !is_flat_box {
+                    if let Some(lt_row_mut) = lt_row.as_deref_mut() {
                         let is_metal_zone = outer_frame_mask.max(inner_trim_mask * 0.8);
                         let metal = (params.metallic * lerp(0.28, 1.0, is_metal_zone)).clamp(0.0, 1.0);
                         let rough = (params.roughness + cell.roughness_delta).clamp(0.06, 0.96);
@@ -2727,75 +2824,82 @@ fn bake_box_buffers(
                         if params.desaturate > 0.01 {
                             lit_rgb = desaturate_rgb(lit_rgb, params.desaturate);
                         }
-                        lt_row[lx] = solve_over_delta(tex_rgb, lit_rgb, cov);
+                        lt_row_mut[lx] = solve_over_delta(tex_rgb, lit_rgb, cov);
                     }
                 } else if halo_px[3] > 0.004 {
                     ba_row[lx] = halo_px;
                 }
 
                 // --- Layer 05: Sculpted 3D Architectural Ornaments ---
-                let has_ink_socket = has_ink && cell.orn_ao > 0.02;
-                if cell.orn_metal > 0.002 || cell.orn_glow > 0.002 || has_ink_socket {
-                    let mut orn_px = [0.0_f32; 4];
-                    if has_ink_socket {
-                        // Crisp warm hand-inked outline around Ruyi cloud scrollwork!
-                        orn_px = [ink_rgb[0], ink_rgb[1], ink_rgb[2], (cell.orn_ao * 0.92).clamp(0.0, 1.0)];
-                    }
-                    if cell.orn_metal > 0.002 {
-                        let orn_base = if params.ornament == OrnamentKind::RuyiClouds && has_ink {
-                            // Imperial gold Ruyi cloud brackets pop vividly against celadon frame & rice paper!
-                            accent_gold_rgb
-                        } else if params.ornament == OrnamentKind::InkCrossCorners {
-                            ink_rgb
-                        } else if params.ornament == OrnamentKind::EmeraldFiligree {
-                            frame_inner_rgb
-                        } else {
-                            frame_outer_rgb
-                        };
-                        let shade = if has_ink || params.ornament == OrnamentKind::InkCrossCorners {
-                            (0.84 + ndotl * 0.32 + ndotb * 0.08).clamp(0.68, 1.22)
-                        } else {
-                            (0.58 + ndotl * 0.65 + ndotb * 0.16).clamp(0.35, 1.45)
-                        };
-                        let spec = ndoth.powf(28.0) * params.specular_strength * (if has_ink { 0.45 } else { 0.85 });
-                        let mut rgb = [
-                            (orn_base[0] * shade + frame_hi_rgb[0] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
-                            (orn_base[1] * shade + frame_hi_rgb[1] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
-                            (orn_base[2] * shade + frame_hi_rgb[2] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
-                        ];
-                        if params.desaturate > 0.01 {
-                            rgb = desaturate_rgb(rgb, params.desaturate);
+                if let Some(or_row_mut) = or_row.as_deref_mut() {
+                    let has_ink_socket = has_ink && cell.orn_ao > 0.02;
+                    if cell.orn_metal > 0.002 || cell.orn_glow > 0.002 || has_ink_socket {
+                        let mut orn_px = [0.0_f32; 4];
+                        if has_ink_socket {
+                            // Crisp warm hand-inked outline around Ruyi cloud scrollwork!
+                            orn_px = [ink_rgb[0], ink_rgb[1], ink_rgb[2], (cell.orn_ao * 0.92).clamp(0.0, 1.0)];
                         }
-                        orn_px = blend_over([rgb[0], rgb[1], rgb[2], cell.orn_metal.clamp(0.0, 1.0)], orn_px);
-                    }
-                    if cell.orn_glow > 0.002 {
-                        let g = cell.orn_glow.clamp(0.0, 1.0);
-                        let mut g_rgb = if params.ornament == OrnamentKind::InkCrossCorners {
-                            style.palette.danger.to_rgb_f32()
-                        } else if params.ornament == OrnamentKind::RuyiClouds && has_ink {
-                            // Jade-ivory highlight pearl inside the Ruyi cloud curl
-                            [
-                                lerp(frame_outer_rgb[0], 1.0, 0.38),
-                                lerp(frame_outer_rgb[1], 1.0, 0.44),
-                                lerp(frame_outer_rgb[2], 1.0, 0.36),
-                            ]
-                        } else {
-                            let core = (g - 0.55).max(0.0) / 0.45;
-                            [
-                                lerp(glow_rgb[0], 1.0, core * 0.58),
-                                lerp(glow_rgb[1], 1.0, core * 0.58),
-                                lerp(glow_rgb[2], 1.0, core * 0.58),
-                            ]
-                        };
-                        if params.desaturate > 0.01 {
-                            g_rgb = desaturate_rgb(g_rgb, params.desaturate);
+                        if cell.orn_metal > 0.002 {
+                            let orn_base = if params.ornament == OrnamentKind::RuyiClouds && has_ink {
+                                // Imperial gold Ruyi cloud brackets pop vividly against celadon frame & rice paper!
+                                accent_gold_rgb
+                            } else if params.ornament == OrnamentKind::InkCrossCorners {
+                                ink_rgb
+                            } else if params.ornament == OrnamentKind::EmeraldFiligree {
+                                frame_inner_rgb
+                            } else {
+                                frame_outer_rgb
+                            };
+                            let shade = if has_ink || params.ornament == OrnamentKind::InkCrossCorners {
+                                (0.84 + ndotl * 0.32 + ndotb * 0.08).clamp(0.68, 1.22)
+                            } else {
+                                (0.58 + ndotl * 0.65 + ndotb * 0.16).clamp(0.35, 1.45)
+                            };
+                            let spec = ndoth.powf(28.0) * params.specular_strength * (if has_ink { 0.45 } else { 0.85 });
+                            let mut rgb = [
+                                (orn_base[0] * shade + frame_hi_rgb[0] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
+                                (orn_base[1] * shade + frame_hi_rgb[1] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
+                                (orn_base[2] * shade + frame_hi_rgb[2] * (spec + cell.orn_height * 0.22)).clamp(0.0, 1.0),
+                            ];
+                            if params.desaturate > 0.01 {
+                                rgb = desaturate_rgb(rgb, params.desaturate);
+                            }
+                            orn_px = blend_over([rgb[0], rgb[1], rgb[2], cell.orn_metal.clamp(0.0, 1.0)], orn_px);
                         }
-                        orn_px = blend_over([g_rgb[0], g_rgb[1], g_rgb[2], g], orn_px);
+                        if cell.orn_glow > 0.002 {
+                            let g = cell.orn_glow.clamp(0.0, 1.0);
+                            let mut g_rgb = if params.ornament == OrnamentKind::InkCrossCorners {
+                                style.palette.danger.to_rgb_f32()
+                            } else if params.ornament == OrnamentKind::RuyiClouds && has_ink {
+                                // Jade-ivory highlight pearl inside the Ruyi cloud curl
+                                [
+                                    lerp(frame_outer_rgb[0], 1.0, 0.38),
+                                    lerp(frame_outer_rgb[1], 1.0, 0.44),
+                                    lerp(frame_outer_rgb[2], 1.0, 0.36),
+                                ]
+                            } else {
+                                let core = (g - 0.55).max(0.0) / 0.45;
+                                [
+                                    lerp(glow_rgb[0], 1.0, core * 0.58),
+                                    lerp(glow_rgb[1], 1.0, core * 0.58),
+                                    lerp(glow_rgb[2], 1.0, core * 0.58),
+                                ]
+                            };
+                            if params.desaturate > 0.01 {
+                                g_rgb = desaturate_rgb(g_rgb, params.desaturate);
+                            }
+                            orn_px = blend_over([g_rgb[0], g_rgb[1], g_rgb[2], g], orn_px);
+                        }
+                        or_row_mut[lx] = orn_px;
                     }
-                    or_row[lx] = orn_px;
                 }
             }
         });
+
+    drop(sh_rows);
+    drop(tx_rows);
+    drop(lt_rows);
+    drop(or_rows);
 
     Some(BakedBoxBuffers {
         x0,
@@ -2825,11 +2929,19 @@ fn bake_sculpted_box_separated(
     ) else {
         return;
     };
-    blit_local(&baked.shadow, baked.x0, baked.y0, baked.w, baked.h, &mut stack.drop_shadow);
+    if let Some(ref shadow) = baked.shadow {
+        blit_local(shadow, baked.x0, baked.y0, baked.w, baked.h, &mut stack.drop_shadow);
+    }
     blit_local(&baked.base, baked.x0, baked.y0, baked.w, baked.h, &mut stack.base_surface);
-    blit_local(&baked.texture, baked.x0, baked.y0, baked.w, baked.h, &mut stack.micro_texture);
-    blit_local(&baked.lighting, baked.x0, baked.y0, baked.w, baked.h, &mut stack.bevel_lighting);
-    blit_local(&baked.ornament, baked.x0, baked.y0, baked.w, baked.h, &mut stack.ornaments);
+    if let Some(ref texture) = baked.texture {
+        blit_local(texture, baked.x0, baked.y0, baked.w, baked.h, &mut stack.micro_texture);
+    }
+    if let Some(ref lighting) = baked.lighting {
+        blit_local(lighting, baked.x0, baked.y0, baked.w, baked.h, &mut stack.bevel_lighting);
+    }
+    if let Some(ref ornament) = baked.ornament {
+        blit_local(ornament, baked.x0, baked.y0, baked.w, baked.h, &mut stack.ornaments);
+    }
 }
 
 fn bake_sculpted_box_into_overlay(
@@ -2841,11 +2953,19 @@ fn bake_sculpted_box_into_overlay(
     let Some(baked) = bake_box_buffers(rect, params, style, overlay.width, overlay.height) else {
         return;
     };
-    blit_local(&baked.shadow, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    if let Some(ref shadow) = baked.shadow {
+        blit_local(shadow, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    }
     blit_local(&baked.base, baked.x0, baked.y0, baked.w, baked.h, overlay);
-    blit_local(&baked.texture, baked.x0, baked.y0, baked.w, baked.h, overlay);
-    blit_local(&baked.lighting, baked.x0, baked.y0, baked.w, baked.h, overlay);
-    blit_local(&baked.ornament, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    if let Some(ref texture) = baked.texture {
+        blit_local(texture, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    }
+    if let Some(ref lighting) = baked.lighting {
+        blit_local(lighting, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    }
+    if let Some(ref ornament) = baked.ornament {
+        blit_local(ornament, baked.x0, baked.y0, baked.w, baked.h, overlay);
+    }
 }
 
 fn blit_local(src: &[[f32; 4]], x0: i32, y0: i32, w: usize, h: usize, dst: &mut LayerBuffer) {
@@ -2870,6 +2990,7 @@ fn blit_local(src: &[[f32; 4]], x0: i32, y0: i32, w: usize, h: usize, dst: &mut 
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn render_panel_title_banner(
     panel_rect: Rect,
     title: &str,
@@ -2877,22 +2998,33 @@ fn render_panel_title_banner(
     style: &StyleDNA,
     fonts: &FontEngine,
     is_root: bool,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let frame_pad = (style.geometry.ink_outline_width
         + style.geometry.outer_border_width
         + style.geometry.inner_inset
-        + 2.0)
-        .max(6.0);
+        + 2.0 * ps)
+        .max(6.0 * ps);
     let bar_h = panel_title_bar_height(style);
     let bar_rect = Rect::new(
         panel_rect.x + frame_pad,
         panel_rect.y + frame_pad,
-        (panel_rect.width - frame_pad * 2.0).max(20.0),
-        bar_h - 6.0,
+        (panel_rect.width - frame_pad * 2.0).max(20.0 * ps),
+        bar_h - 6.0 * ps,
     );
 
-    let (header_bg, title_fg) = effective_title_colors(panel_bg, style);
+    let v2_res = if style.uses_color_policy_v2() {
+        Some(effective_title_style_v2_scaled(panel_bg, style, ps))
+    } else {
+        None
+    };
+    let (header_bg, title_fg) = if let Some(ref res_v2) = v2_res {
+        (res_v2.fill_mid, res_v2.text_fg)
+    } else {
+        effective_title_colors(panel_bg, style)
+    };
 
     if matches!(
         style.geometry.stroke_grammar,
@@ -3017,24 +3149,24 @@ fn render_panel_title_banner(
             draw_plaque_gold_stud(stud_x, stud_y, 4.4, style, target);
         }
 
-        if style.uses_color_policy_v2() {
-            let res_v2 = effective_title_style_v2(panel_bg, style);
+        if let Some(ref res_v2) = v2_res {
             draw_styled_text_v2(
                 &mut stack.typography,
                 fonts,
                 title,
-                plaque_rect.inset(1.0, 34.0, 1.0, 34.0),
+                plaque_rect.inset(1.0 * ps, 34.0 * ps, 1.0 * ps, 34.0 * ps),
                 style.typography.title_size,
-                &res_v2,
+                res_v2,
                 TextAlign::Center,
                 true,
+                ps,
             );
         } else {
             draw_styled_text_role(
                 &mut stack.typography,
                 fonts,
                 title,
-                plaque_rect.inset(1.0, 34.0, 1.0, 34.0),
+                plaque_rect.inset(1.0 * ps, 34.0 * ps, 1.0 * ps, 34.0 * ps),
                 style.typography.title_size,
                 title_fg,
                 TextAlign::Center,
@@ -3077,17 +3209,31 @@ fn render_panel_title_banner(
         }
     }
 
-    draw_styled_text_role(
-        &mut stack.typography,
-        fonts,
-        title,
-        bar_rect,
-        style.typography.title_size,
-        title_fg,
-        TextAlign::Center,
-        style,
-        true,
-    );
+    if let Some(ref res_v2) = v2_res {
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            title,
+            bar_rect,
+            style.typography.title_size,
+            res_v2,
+            TextAlign::Center,
+            true,
+            ps,
+        );
+    } else {
+        draw_styled_text_role(
+            &mut stack.typography,
+            fonts,
+            title,
+            bar_rect,
+            style.typography.title_size,
+            title_fg,
+            TextAlign::Center,
+            style,
+            true,
+        );
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -3101,15 +3247,26 @@ fn render_button_separated(
     fonts: &FontEngine,
     parent_bg: Color,
     use_separated_layers: bool,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let shift_y = if state == InteractionState::Pressed {
-        2.0
+        2.0 * ps
     } else {
         0.0
     };
     let eff_rect = Rect::new(rect.x, rect.y + shift_y, rect.width, rect.height);
-    let (body_col, text_col) = effective_button_colors(variant, state, parent_bg, style);
+    let v2_res = if style.uses_color_policy_v2() {
+        Some(resolve_button_style_v2_scaled(variant, state, parent_bg, style, ps))
+    } else {
+        None
+    };
+    let (body_col, text_col) = if let Some(ref res_v2) = v2_res {
+        (res_v2.fill_mid, res_v2.text_fg)
+    } else {
+        effective_button_colors(variant, state, parent_bg, style)
+    };
     let is_ink = style.has_ink_outline();
 
     let frame_outer = if is_ink {
@@ -3354,21 +3511,21 @@ fn render_button_separated(
 
     let eff_align = text_align.unwrap_or(TextAlign::Center);
     let text_rect = match eff_align {
-        TextAlign::Left => eff_rect.inset(2.0, 12.0, 2.0, 14.0),
-        TextAlign::Right => eff_rect.inset(2.0, 14.0, 2.0, 12.0),
-        TextAlign::Center => eff_rect.inset(2.0, 12.0, 2.0, 12.0),
+        TextAlign::Left => eff_rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 14.0 * ps),
+        TextAlign::Right => eff_rect.inset(2.0 * ps, 14.0 * ps, 2.0 * ps, 12.0 * ps),
+        TextAlign::Center => eff_rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 12.0 * ps),
     };
-    if style.uses_color_policy_v2() {
-        let res_v2 = resolve_button_style_v2(variant, state, parent_bg, style);
+    if let Some(ref res_v2) = v2_res {
         draw_styled_text_v2(
             &mut stack.typography,
             fonts,
             label,
             text_rect,
             style.typography.body_size,
-            &res_v2,
+            res_v2,
             eff_align,
             false,
+            ps,
         );
     } else {
         draw_styled_text(
@@ -3394,8 +3551,10 @@ fn render_progress_bar(
     style: &StyleDNA,
     fonts: &FontEngine,
     parent_bg: Color,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let frac = value.clamp(0.0, 1.0);
     let trough_col = progress_trough_color(parent_bg, style);
     let is_ink = style.has_ink_outline();
@@ -3551,16 +3710,17 @@ fn render_progress_bar(
     // 4. Crisp centered readout label
     if let Some(text) = label {
         if style.uses_color_policy_v2() {
-            let res_v2 = effective_progress_style_v2(fill_col, trough_col, style);
+            let res_v2 = effective_progress_style_v2_scaled(fill_col, trough_col, style, ps);
             draw_styled_text_v2(
                 &mut stack.typography,
                 fonts,
                 text,
-                rect.inset(1.0, 8.0, 1.0, 8.0),
+                rect.inset(1.0 * ps, 8.0 * ps, 1.0 * ps, 8.0 * ps),
                 style.typography.label_size,
                 &res_v2,
                 TextAlign::Center,
                 false,
+                ps,
             );
         } else {
             let fg = effective_progress_text_color(fill_col, trough_col, style);
@@ -3568,7 +3728,7 @@ fn render_progress_bar(
                 &mut stack.typography,
                 fonts,
                 text,
-                rect.inset(1.0, 8.0, 1.0, 8.0),
+                rect.inset(1.0 * ps, 8.0 * ps, 1.0 * ps, 8.0 * ps),
                 style.typography.label_size,
                 fg,
                 TextAlign::Center,
@@ -4324,8 +4484,10 @@ fn render_button_with_primitives(
     style: &StyleDNA,
     fonts: &FontEngine,
     parent_bg: Color,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let legacy = widget_state.to_legacy();
     let mods = widget_state.modifiers();
 
@@ -4342,39 +4504,50 @@ fn render_button_with_primitives(
             fonts,
             parent_bg,
             false,
+            ps,
             stack,
         );
         let local_rect = Rect::new(0.0, 0.0, rect.width, rect.height);
-        let radius = style.geometry.corner_radius.min(rect.height * 0.44);
-        let resolved = solve_contour_policy(
-            &ContourPolicy::FixedRounded { radius_px: radius },
+        let logical_radius = (style.geometry.corner_radius / ps).min((rect.height / ps) * 0.44);
+        let resolved = solve_contour_policy_scaled(
+            &ContourPolicy::FixedRounded {
+                radius_px: logical_radius,
+            },
             None,
             local_rect,
             local_rect,
             id,
+            ps,
         );
-        let body_rect = Rect::new(rect.x, rect.y + mods.body_offset_y, rect.width, rect.height);
+        let body_rect = Rect::new(
+            rect.x,
+            rect.y + mods.body_offset_y * ps,
+            rect.width,
+            rect.height,
+        );
         if mods.ring_color.is_some() {
             let ring_edge = SurfaceEdgeSpec {
                 stroke_px: 0.0,
                 fill_gradient: Some([Color::TRANSPARENT, Color::TRANSPARENT]),
                 ..SurfaceEdgeSpec::default()
             };
-            render_craft_contour_surface(
+            render_craft_contour_surface_scaled(
                 body_rect,
                 &resolved,
                 Some(&ring_edge),
                 widget_state,
                 [Color::TRANSPARENT, Color::TRANSPARENT],
                 style,
+                ps,
                 &mut stack.drop_shadow,
                 &mut stack.components_overlay,
             );
         }
-        render_interaction_state_veil(
+        render_interaction_state_veil_scaled(
             body_rect,
             &resolved,
             widget_state,
+            ps,
             &mut stack.components_overlay,
         );
         if let Some(ref cd_txt) = mods.cooldown_text {
@@ -4383,7 +4556,7 @@ fn render_button_with_primitives(
                 fonts,
                 cd_txt,
                 rect,
-                (style.typography.body_size * 1.1).max(16.0),
+                (style.typography.body_size * 1.1).max(16.0 * ps),
                 Color::rgb(0xFF, 0xE8, 0x66),
                 TextAlign::Center,
                 style,
@@ -4393,7 +4566,13 @@ fn render_button_with_primitives(
     }
 
     let v2_res = if style.uses_color_policy_v2() {
-        Some(resolve_button_style_v2(variant, legacy, parent_bg, style))
+        Some(resolve_button_style_v2_scaled(
+            variant,
+            legacy,
+            parent_bg,
+            style,
+            ps,
+        ))
     } else {
         None
     };
@@ -4402,12 +4581,30 @@ fn render_button_with_primitives(
     } else {
         effective_button_colors(variant, legacy, parent_bg, style)
     };
-    let body_rect = Rect::new(rect.x, rect.y + mods.body_offset_y, rect.width, rect.height);
+    let eff_mode = surface_edge
+        .and_then(|e| e.render_mode)
+        .unwrap_or_else(|| style.effective_extrusion_mode());
+    let unified_bevel = matches!(
+        eff_mode,
+        crate::craft_primitives::ExtrusionRenderMode::UnifiedSingleContourBevel
+    );
+    // In UnifiedSingleContourBevel, outer contour & hitbox stay strictly fixed on `rect`;
+    // Pressed state shrinks the bottom dark band to 0.40x and sinks top face & content inside.
+    let body_rect = if unified_bevel {
+        rect
+    } else {
+        Rect::new(
+            rect.x,
+            rect.y + mods.body_offset_y * ps,
+            rect.width,
+            rect.height,
+        )
+    };
     let local_rect = Rect::new(0.0, 0.0, body_rect.width, body_rect.height);
     let policy = contour.cloned().unwrap_or(ContourPolicy::FixedRounded {
-        radius_px: style.geometry.corner_radius.min(body_rect.height * 0.44),
+        radius_px: (style.geometry.corner_radius / ps).min((body_rect.height / ps) * 0.44),
     });
-    let resolved = solve_contour_policy(&policy, None, local_rect, local_rect, id);
+    let resolved = solve_contour_policy_scaled(&policy, None, local_rect, local_rect, id, ps);
     if matches!(policy, ContourPolicy::ConstrainedDieCut(_)) {
         stack.die_cut_telemetry.push(resolved.telemetry.clone());
     }
@@ -4418,30 +4615,59 @@ fn render_button_with_primitives(
         [body_col.brighten(0.10), body_col.darken(0.10)]
     };
 
-    render_craft_contour_surface(
+    render_craft_contour_surface_scaled(
         body_rect,
         &resolved,
         surface_edge,
         widget_state,
         fallback_grad,
         style,
+        ps,
         &mut stack.drop_shadow,
         &mut stack.components_overlay,
     );
-    render_interaction_state_veil(
+    render_interaction_state_veil_scaled(
         body_rect,
         &resolved,
         widget_state,
+        ps,
         &mut stack.components_overlay,
     );
 
-    // Label baseline stays strictly locked to `rect` (never shifts with Hover/Pressed!).
-    let eff_align = text_align.unwrap_or(TextAlign::Center);
-    let text_rect = match eff_align {
-        TextAlign::Left => rect.inset(2.0, 12.0, 2.0, 14.0),
-        TextAlign::Right => rect.inset(2.0, 14.0, 2.0, 12.0),
-        TextAlign::Center => rect.inset(2.0, 12.0, 2.0, 12.0),
+    // Compute paint-layer content shift for UnifiedSingleContourBevel (hitbox/layout rect locked!):
+    // center label on the unpressed top face, and gently sink it when Pressed as the band compresses.
+    let paint_text_dy = if unified_bevel {
+        let logical_h = rect.height / ps;
+        let raw_band = surface_edge
+            .map(|e| e.thick_edge_px.max(0.0))
+            .unwrap_or(0.0);
+        let eff_band = if logical_h < style.hierarchy.depth_roles.min_bevel_height_px {
+            0.0
+        } else {
+            (raw_band * ps).min(rect.height * 0.34)
+        };
+        if matches!(widget_state, WidgetInteractionState::Pressed) {
+            let pressed_band = eff_band * mods.thick_scale;
+            (eff_band - pressed_band) * 0.5 - eff_band * 0.5
+        } else {
+            -eff_band * 0.5
+        }
+    } else {
+        0.0
     };
+
+    let eff_align = text_align.unwrap_or(TextAlign::Center);
+    let base_text_rect = match eff_align {
+        TextAlign::Left => rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 14.0 * ps),
+        TextAlign::Right => rect.inset(2.0 * ps, 14.0 * ps, 2.0 * ps, 12.0 * ps),
+        TextAlign::Center => rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 12.0 * ps),
+    };
+    let text_rect = Rect::new(
+        base_text_rect.x,
+        base_text_rect.y + paint_text_dy,
+        base_text_rect.width,
+        base_text_rect.height,
+    );
     if let Some(ref r) = v2_res
         && surface_edge.is_none()
     {
@@ -4454,6 +4680,7 @@ fn render_button_with_primitives(
             r,
             eff_align,
             false,
+            ps,
         );
     } else {
         let fg = if let Some(edge) = surface_edge
@@ -4485,7 +4712,7 @@ fn render_button_with_primitives(
             fonts,
             cd_txt,
             rect,
-            (style.typography.body_size * 1.12).max(16.0),
+            (style.typography.body_size * 1.12).max(16.0 * ps),
             Color::rgb(0xFF, 0xE8, 0x66),
             TextAlign::Center,
             style,
@@ -4513,14 +4740,15 @@ fn render_icon_slot_with_primitives(
     fonts: &FontEngine,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let label_h = if label.is_some() {
-        style.typography.label_size + 6.0
+        style.typography.label_size + 6.0 * ps
     } else {
         0.0
     };
     let use_full_card =
         contour.is_some() || surface_edge.is_some() || frame_style == SlotFrameStyle::ArchTab;
-    let box_sz = rect.width.min((rect.height - label_h).max(24.0));
+    let box_sz = rect.width.min((rect.height - label_h).max(24.0 * ps));
     let slot_rect = if use_full_card {
         rect
     } else {
@@ -4536,21 +4764,21 @@ fn render_icon_slot_with_primitives(
     // Shift ONLY the visual body + icon; hitbox `slot_rect` and label baseline remain 100% locked!
     let body_rect = Rect::new(
         slot_rect.x,
-        slot_rect.y + mods.body_offset_y,
+        slot_rect.y + mods.body_offset_y * ps,
         slot_rect.width,
         slot_rect.height,
     );
 
     let inner = if use_full_card {
-        let icon_h = (body_rect.height - label_h - 10.0).max(20.0);
+        let icon_h = (body_rect.height - label_h - 10.0 * ps).max(20.0 * ps);
         Rect::new(
-            body_rect.x + 6.0,
-            body_rect.y + 6.0,
-            (body_rect.width - 12.0).max(16.0),
+            body_rect.x + 6.0 * ps,
+            body_rect.y + 6.0 * ps,
+            (body_rect.width - 12.0 * ps).max(16.0 * ps),
             icon_h,
         )
     } else {
-        body_rect.inset(6.0, 6.0, 6.0, 6.0)
+        body_rect.inset(6.0 * ps, 6.0 * ps, 6.0 * ps, 6.0 * ps)
     };
 
     let is_light = style.is_light_theme();
@@ -4575,7 +4803,7 @@ fn render_icon_slot_with_primitives(
     };
 
     let policy = contour.cloned().unwrap_or(ContourPolicy::FixedRounded {
-        radius_px: (slot_rect.width.min(slot_rect.height) * 0.22).clamp(10.0, 22.0),
+        radius_px: ((slot_rect.width / ps).min(slot_rect.height / ps) * 0.22).clamp(10.0, 22.0),
     });
 
     // Resolve optional alpha silhouette for `ConstrainedDieCut`:
@@ -4612,7 +4840,7 @@ fn render_icon_slot_with_primitives(
         inner.width,
         inner.height,
     );
-    let resolved = solve_contour_policy(&policy, alpha_ref, local_slot, local_icon, id);
+    let resolved = solve_contour_policy_scaled(&policy, alpha_ref, local_slot, local_icon, id, ps);
     if matches!(policy, ContourPolicy::ConstrainedDieCut(_)) {
         stack.die_cut_telemetry.push(resolved.telemetry.clone());
     }
@@ -4627,13 +4855,14 @@ fn render_icon_slot_with_primitives(
     };
 
     if frame_style != SlotFrameStyle::Borderless || contour.is_some() || surface_edge.is_some() {
-        render_craft_contour_surface(
+        render_craft_contour_surface_scaled(
             body_rect,
             &resolved,
             surface_edge,
             interaction_state,
             default_fill,
             style,
+            ps,
             &mut stack.drop_shadow,
             &mut stack.components_overlay,
         );
@@ -4644,7 +4873,7 @@ fn render_icon_slot_with_primitives(
         .asset_kit
         .find_icon_stamp(stamp_key, id)
         .is_some_and(|st| {
-            composite_stamp_into_layer(&mut stack.components_overlay, inner, st, preview_scale)
+            composite_stamp_into_layer(&mut stack.components_overlay, inner, st, ps)
         });
 
     if !used_custom_stamp && resolved_emblem != SlotEmblem::None {
@@ -4688,10 +4917,11 @@ fn render_icon_slot_with_primitives(
     }
 
     // Apply clipped interaction state veil (Cooldown sweep / Disabled / Pressed dim) strictly inside contour.
-    render_interaction_state_veil(
+    render_interaction_state_veil_scaled(
         body_rect,
         &resolved,
         interaction_state,
+        ps,
         &mut stack.components_overlay,
     );
 
@@ -4700,8 +4930,13 @@ fn render_icon_slot_with_primitives(
             &mut stack.typography,
             fonts,
             cd_txt,
-            Rect::new(slot_rect.x, slot_rect.y + 4.0, slot_rect.width, slot_rect.height - label_h),
-            (style.typography.body_size * 1.15).max(16.0),
+            Rect::new(
+                slot_rect.x,
+                slot_rect.y + 4.0 * ps,
+                slot_rect.width,
+                slot_rect.height - label_h,
+            ),
+            (style.typography.body_size * 1.15).max(16.0 * ps),
             Color::rgb(0xFF, 0xE8, 0x66),
             TextAlign::Center,
             style,
@@ -4710,13 +4945,15 @@ fn render_icon_slot_with_primitives(
 
     // Optional corner badge pill anchored cleanly to `slot_rect` (never shifts hitbox!).
     if let Some(b_text) = badge {
-        let b_size = (style.typography.label_size * 0.88).max(10.0);
+        let b_size = (style.typography.label_size * 0.88).max(10.0 * ps);
         let tm = fonts.measure_line(b_text, b_size);
-        let bw = (tm.width + 10.0).min(slot_rect.width - 6.0).max(24.0);
-        let bh = (tm.height + 4.0).max(16.0);
+        let bw = (tm.width + 10.0 * ps)
+            .min(slot_rect.width - 6.0 * ps)
+            .max(24.0 * ps);
+        let bh = (tm.height + 4.0 * ps).max(16.0 * ps);
         let b_rect = Rect::new(
-            slot_rect.right() - bw - 4.0,
-            slot_rect.bottom() - bh - 4.0,
+            slot_rect.right() - bw - 4.0 * ps,
+            slot_rect.bottom() - bh - 4.0 * ps,
             bw,
             bh,
         );
@@ -4756,9 +4993,9 @@ fn render_icon_slot_with_primitives(
             };
             (
                 Rect::new(
-                    slot_rect.x + 2.0,
-                    slot_rect.bottom() - label_h - 4.0,
-                    (slot_rect.width - 4.0).max(16.0),
+                    slot_rect.x + 2.0 * ps,
+                    slot_rect.bottom() - label_h - 4.0 * ps,
+                    (slot_rect.width - 4.0 * ps).max(16.0 * ps),
                     label_h,
                 ),
                 fg,
@@ -4766,9 +5003,9 @@ fn render_icon_slot_with_primitives(
         } else {
             (
                 Rect::new(
-                    rect.x - 4.0,
-                    slot_rect.bottom() + 2.0,
-                    rect.width + 8.0,
+                    rect.x - 4.0 * ps,
+                    slot_rect.bottom() + 2.0 * ps,
+                    rect.width + 8.0 * ps,
                     label_h,
                 ),
                 style.palette.text_secondary,
@@ -4796,25 +5033,40 @@ fn render_tab_bar(
     parent_bg: Color,
     style: &StyleDNA,
     fonts: &FontEngine,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
     if tabs.is_empty() {
         return;
     }
+    let ps = preview_scale.clamp(0.25, 3.0);
     let is_light = style.is_light_theme();
     let is_ink = style.has_ink_outline();
-    let gap = if is_ink { 8.0_f32 } else { 6.0_f32 };
-    let tab_w = ((rect.width - gap * (tabs.len() - 1) as f32) / tabs.len() as f32).max(24.0);
+    let gap = (if is_ink { 8.0_f32 } else { 6.0_f32 }) * ps;
+    let tab_w = ((rect.width - gap * (tabs.len() - 1) as f32) / tabs.len() as f32).max(24.0 * ps);
 
     for (idx, title) in tabs.iter().enumerate() {
         let active = idx == active_index;
         let t_rect = Rect::new(
             rect.x + idx as f32 * (tab_w + gap),
-            if active { rect.y } else { rect.y + 3.0 },
+            if active { rect.y } else { rect.y + 3.0 * ps },
             tab_w,
-            if active { rect.height } else { (rect.height - 3.0).max(16.0) },
+            if active {
+                rect.height
+            } else {
+                (rect.height - 3.0 * ps).max(16.0 * ps)
+            },
         );
-        let (tab_bg, text_col) = effective_tab_colors(active, parent_bg, style);
+        let v2_res = if style.uses_color_policy_v2() {
+            Some(effective_tab_style_v2_scaled(active, parent_bg, style, ps))
+        } else {
+            None
+        };
+        let (tab_bg, text_col) = if let Some(ref res_v2) = v2_res {
+            (res_v2.fill_mid, res_v2.text_fg)
+        } else {
+            effective_tab_colors(active, parent_bg, style)
+        };
 
         let mut params = BoxStyleParams::for_panel(style, !active, true);
         params.corner_radius = if is_ink {
@@ -4893,24 +5145,24 @@ fn render_tab_bar(
             );
         }
 
-        if style.uses_color_policy_v2() {
-            let res_v2 = effective_tab_style_v2(active, parent_bg, style);
+        if let Some(ref res_v2) = v2_res {
             draw_styled_text_v2(
                 &mut stack.typography,
                 fonts,
                 title,
-                t_rect.inset(2.0, 6.0, 3.0, 6.0),
+                t_rect.inset(2.0 * ps, 6.0 * ps, 3.0 * ps, 6.0 * ps),
                 style.typography.body_size * 0.96,
-                &res_v2,
+                res_v2,
                 TextAlign::Center,
                 false,
+                ps,
             );
         } else {
             draw_styled_text(
                 &mut stack.typography,
                 fonts,
                 title,
-                t_rect.inset(2.0, 6.0, 3.0, 6.0),
+                t_rect.inset(2.0 * ps, 6.0 * ps, 3.0 * ps, 6.0 * ps),
                 style.typography.body_size * 0.96,
                 text_col,
                 TextAlign::Center,
@@ -5011,6 +5263,7 @@ fn draw_notification_dot(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn render_badge(
     rect: Rect,
     text: &str,
@@ -5018,20 +5271,23 @@ fn render_badge(
     style: &StyleDNA,
     fonts: &FontEngine,
     parent_bg: Color,
+    preview_scale: f32,
     stack: &mut LayerStack,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     if style.uses_color_policy_v2() {
-        let res_v2 = effective_badge_style_v2(accent, parent_bg, style);
+        let res_v2 = effective_badge_style_v2_scaled(accent, parent_bg, style, ps);
         draw_mini_pill(rect, res_v2.fill_mid, res_v2.border, &mut stack.components_overlay);
         draw_styled_text_v2(
             &mut stack.typography,
             fonts,
             text,
-            rect.inset(1.0, 8.0, 1.0, 8.0),
+            rect.inset(1.0 * ps, 8.0 * ps, 1.0 * ps, 8.0 * ps),
             style.typography.label_size,
             &res_v2,
             TextAlign::Center,
             false,
+            ps,
         );
         return;
     }
@@ -5041,7 +5297,7 @@ fn render_badge(
         &mut stack.typography,
         fonts,
         text,
-        rect.inset(1.0, 8.0, 1.0, 8.0),
+        rect.inset(1.0 * ps, 8.0 * ps, 1.0 * ps, 8.0 * ps),
         style.typography.label_size,
         fg,
         TextAlign::Center,
@@ -5276,7 +5532,7 @@ pub(crate) fn draw_styled_text_role(
 /// Render text directly from a unified v2 [`ResolvedControlStyle`] (single source of truth
 /// shared identically with `layout` and `linter`).
 #[allow(clippy::too_many_arguments)]
-fn draw_styled_text_v2(
+pub(crate) fn draw_styled_text_v2(
     layer: &mut LayerBuffer,
     fonts: &FontEngine,
     text: &str,
@@ -5285,13 +5541,15 @@ fn draw_styled_text_v2(
     res: &ResolvedControlStyle,
     align: TextAlign,
     use_title_font: bool,
+    preview_scale: f32,
 ) {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let (outline_col, outline_w, shadow_col, shadow_off) = if let Some(sc) = res.text_stroke {
         (
             sc,
-            res.text_stroke_px,
+            res.text_stroke_px * ps,
             sc.with_alpha(230),
-            [0.0, res.text_shadow_dy],
+            [0.0, res.text_shadow_dy * ps],
         )
     } else {
         // Clean Hybrid V1 dark-ink or clean white-on-dark: zero muddy stroke/halo!

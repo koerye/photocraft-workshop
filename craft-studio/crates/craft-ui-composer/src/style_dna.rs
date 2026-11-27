@@ -195,6 +195,16 @@ pub struct VisualHierarchyRules {
     /// Explicit OKLCH hue-shift shadow material family (`WoodCedar`, `CandyEnamel`, `ParchmentPaper`, `CyberMetal`, `GemGloss`).
     #[serde(default)]
     pub shadow_material: Option<crate::color_intel::MaterialShadowProfile>,
+    /// Versioned 2.5D extrusion rendering mode (`None` -> `UnifiedSingleContourBevel` for
+    /// `color_policy_version >= 2`, `LegacyDualStroke` for legacy `< 2`).
+    #[serde(default)]
+    pub extrusion_mode: Option<crate::craft_primitives::ExtrusionRenderMode>,
+    /// Default fold crease treatment for `UnifiedSingleContourBevel` (default `None`).
+    #[serde(default)]
+    pub inner_crease: crate::craft_primitives::InnerCreaseMode,
+    /// Semantic per-role 1× logical bevel depth policy (`primary_cta_px`, `secondary_button_px`, etc.).
+    #[serde(default)]
+    pub depth_roles: crate::craft_primitives::DepthRolePolicy,
 }
 
 const fn default_subpanel_border_scale() -> f32 {
@@ -239,6 +249,9 @@ impl Default for VisualHierarchyRules {
             color_policy_version: 0,
             luminance_key: None,
             shadow_material: None,
+            extrusion_mode: None,
+            inner_crease: crate::craft_primitives::InnerCreaseMode::None,
+            depth_roles: crate::craft_primitives::DepthRolePolicy::default(),
         }
     }
 }
@@ -530,10 +543,54 @@ impl StyleDNA {
                 reason: "must be finite and >= 0".to_owned(),
             });
         }
+        if !self.geometry.inner_border_width.is_finite()
+            || self.geometry.inner_border_width < 0.0
+            || !self.geometry.inner_inset.is_finite()
+            || self.geometry.inner_inset < 0.0
+            || !self.geometry.ornament_size.is_finite()
+            || self.geometry.ornament_size < 0.0
+        {
+            return Err(UiComposerError::InvalidStyle {
+                field: "geometry",
+                reason: "inner_border_width, inner_inset, and ornament_size must be finite and >= 0"
+                    .to_owned(),
+            });
+        }
+        if !self.surface.grain_strength.is_finite()
+            || self.surface.grain_strength < 0.0
+            || !self.surface.grain_scale.is_finite()
+            || self.surface.grain_scale <= 0.0
+            || !self.surface.gradient_top_boost.is_finite()
+            || !self.surface.gradient_bottom_shade.is_finite()
+        {
+            return Err(UiComposerError::InvalidStyle {
+                field: "surface",
+                reason: "surface grain/gradient parameters must be finite (grain_strength >= 0, grain_scale > 0)"
+                    .to_owned(),
+            });
+        }
         if !self.lighting.bevel_width.is_finite() || self.lighting.bevel_width < 0.0 {
             return Err(UiComposerError::InvalidStyle {
                 field: "lighting.bevel_width",
                 reason: "must be finite and >= 0".to_owned(),
+            });
+        }
+        if !self.lighting.light_azimuth_deg.is_finite()
+            || !self.lighting.light_elevation_deg.is_finite()
+            || !self.lighting.bevel_height.is_finite()
+            || !self.lighting.specular_strength.is_finite()
+            || !self.lighting.rim_light_strength.is_finite()
+            || !self.lighting.inner_ao_strength.is_finite()
+            || !self.lighting.outer_glow_radius.is_finite()
+            || !self.lighting.outer_glow_strength.is_finite()
+            || !self.lighting.drop_shadow_offset[0].is_finite()
+            || !self.lighting.drop_shadow_offset[1].is_finite()
+            || !self.lighting.drop_shadow_blur.is_finite()
+            || !self.lighting.drop_shadow_opacity.is_finite()
+        {
+            return Err(UiComposerError::InvalidStyle {
+                field: "lighting",
+                reason: "all lighting parameters must be finite".to_owned(),
             });
         }
         if !(0.0..=1.0).contains(&self.lighting.metallic) {
@@ -548,15 +605,63 @@ impl StyleDNA {
                 reason: "must be within [0.02, 1.0]".to_owned(),
             });
         }
-        if self.typography.title_size <= 4.0
+        if !self.typography.title_size.is_finite()
+            || !self.typography.body_size.is_finite()
+            || !self.typography.label_size.is_finite()
+            || self.typography.title_size <= 4.0
             || self.typography.body_size <= 4.0
             || self.typography.label_size <= 4.0
         {
             return Err(UiComposerError::InvalidStyle {
                 field: "typography",
-                reason: "font sizes must be > 4.0 px".to_owned(),
+                reason: "font sizes must be finite and > 4.0 px".to_owned(),
+            });
+        }
+        if !self.typography.text_shadow_offset[0].is_finite()
+            || !self.typography.text_shadow_offset[1].is_finite()
+            || !self.typography.text_outline_width.is_finite()
+            || self.typography.text_outline_width < 0.0
+        {
+            return Err(UiComposerError::InvalidStyle {
+                field: "typography",
+                reason: "text shadow offset and outline width must be finite (outline >= 0)"
+                    .to_owned(),
+            });
+        }
+        if !self.hierarchy.subpanel_border_scale.is_finite()
+            || !self.hierarchy.subpanel_ink_scale.is_finite()
+            || !self.hierarchy.target_whitespace_min.is_finite()
+            || !self.hierarchy.target_whitespace_max.is_finite()
+            || !self.hierarchy.visual_budget.emphasis.is_finite()
+            || !self.hierarchy.visual_budget.ornament.is_finite()
+            || !self.hierarchy.visual_budget.boundary.is_finite()
+            || !self.hierarchy.visual_budget.density.is_finite()
+        {
+            return Err(UiComposerError::InvalidStyle {
+                field: "hierarchy",
+                reason: "hierarchy and visual_budget numeric parameters must be finite".to_owned(),
             });
         }
         Ok(())
+    }
+
+    /// Resolve effective 2.5D extrusion rendering mode:
+    /// explicit `hierarchy.extrusion_mode` > `UnifiedSingleContourBevel` for `color_policy_version >= 2`
+    /// > `LegacyDualStroke` for archived legacy themes (`color_policy_version < 2`).
+    #[inline]
+    pub fn effective_extrusion_mode(&self) -> crate::craft_primitives::ExtrusionRenderMode {
+        if let Some(m) = self.hierarchy.extrusion_mode {
+            m
+        } else if self.uses_color_policy_v2() {
+            crate::craft_primitives::ExtrusionRenderMode::UnifiedSingleContourBevel
+        } else {
+            crate::craft_primitives::ExtrusionRenderMode::LegacyDualStroke
+        }
+    }
+
+    /// Resolve effective inner fold crease treatment for `UnifiedSingleContourBevel`.
+    #[inline]
+    pub fn effective_inner_crease(&self) -> crate::craft_primitives::InnerCreaseMode {
+        self.hierarchy.inner_crease
     }
 }

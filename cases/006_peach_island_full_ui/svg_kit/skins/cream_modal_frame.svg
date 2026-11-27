@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <!-- Warm sunlit island cedar timber outer molding -->
+    <linearGradient id="modal-timber-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6B276"/>
+      <stop offset="20%" stop-color="#D5985B"/>
+      <stop offset="80%" stop-color="#C07E44"/>
+      <stop offset="100%" stop-color="#A66631"/>
+    </linearGradient>
+    <!-- Bright airy bleached coastal maple woodgrain board (keeps >=10:1 cocoa ink contrast) -->
+    <linearGradient id="modal-maple-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="22%" stop-color="#FFF5E1"/>
+      <stop offset="78%" stop-color="#F7E4C2"/>
+      <stop offset="100%" stop-color="#ECD1A6"/>
+    </linearGradient>
+    <!-- Subtle recessed inner shadow under the raised wood frame -->
+    <linearGradient id="modal-inner-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A5424" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8A5424" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Outer timber bezel woodgrain pattern -->
+    <pattern id="outer-timber-grain" width="320" height="80" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,14 C 80,10 160,18 240,13 C 280,11 305,13 320,14" stroke="#7A441B" stroke-width="1.9" opacity="0.28"/>
+        <path d="M 0,32 C 90,37 180,27 270,33 C 295,35 310,33 320,32" stroke="#8A5124" stroke-width="2.2" opacity="0.24"/>
+        <path d="M 0,52 C 75,47 170,56 260,51 C 290,49 308,52 320,52" stroke="#723E18" stroke-width="1.8" opacity="0.26"/>
+        <path d="M 0,68 C 110,73 210,64 320,68" stroke="#FCE5C0" stroke-width="1.5" opacity="0.28"/>
+      </g>
+    </pattern>
+
+    <!-- Airy bleached island maple planks & organic woodgrain for modal interior -->
+    <pattern id="modal-maple-grain" width="480" height="240" patternUnits="userSpaceOnUse">
+      <!-- Subtle wide horizontal bleached-wood plank tint alternation (3 planks of 80px) -->
+      <rect x="0" y="0" width="480" height="80" fill="#FFF7E4" opacity="0.30"/>
+      <rect x="0" y="80" width="480" height="80" fill="#F3DAB1" opacity="0.24"/>
+      <rect x="0" y="160" width="480" height="80" fill="#FBF0D7" opacity="0.26"/>
+      <!-- Soft horizontal plank seams + sunlit edge -->
+      <line x1="0" y1="79.5" x2="480" y2="79.5" stroke="#C0894F" stroke-width="1.2" opacity="0.25"/>
+      <line x1="0" y1="81" x2="480" y2="81" stroke="#FFFFFF" stroke-width="1.2" opacity="0.52"/>
+      <line x1="0" y1="159.5" x2="480" y2="159.5" stroke="#C0894F" stroke-width="1.2" opacity="0.25"/>
+      <line x1="0" y1="161" x2="480" y2="161" stroke="#FFFFFF" stroke-width="1.2" opacity="0.52"/>
+      <line x1="0" y1="239.5" x2="480" y2="239.5" stroke="#C0894F" stroke-width="1.2" opacity="0.25"/>
+      <!-- Flowing hand-painted honey-oak grain waves -->
+      <g fill="none" stroke-linecap="round">
+        <!-- Plank 1 grain -->
+        <path d="M 0,16 C 95,12 190,22 295,15 C 375,10 435,17 480,16" stroke="#B67D44" stroke-width="1.8" opacity="0.20"/>
+        <path d="M 0,37 C 80,42 155,31 245,36 C 325,40 400,30 480,37" stroke="#A96F37" stroke-width="2.1" opacity="0.17"/>
+        <path d="M 0,58 C 115,54 220,63 340,57 C 410,54 450,59 480,58" stroke="#BC854B" stroke-width="1.6" opacity="0.19"/>
+        <path d="M 0,26 C 140,22 290,31 480,26" stroke="#FFFFFF" stroke-width="1.6" opacity="0.44"/>
+        <!-- Plank 2 grain -->
+        <path d="M 0,98 C 105,103 205,92 315,99 C 400,104 445,96 480,98" stroke="#B0773E" stroke-width="1.8" opacity="0.20"/>
+        <path d="M 0,119 C 75,114 150,125 235,120 C 325,115 405,124 480,119" stroke="#A36B35" stroke-width="2.1" opacity="0.17"/>
+        <path d="M 0,141 C 125,145 250,135 375,141 C 430,144 460,140 480,141" stroke="#B78048" stroke-width="1.6" opacity="0.19"/>
+        <path d="M 0,109 C 160,105 330,114 480,109" stroke="#FFFFFF" stroke-width="1.5" opacity="0.40"/>
+        <!-- Plank 3 grain -->
+        <path d="M 0,178 C 120,173 245,184 365,177 C 425,174 458,178 480,178" stroke="#B57C44" stroke-width="1.8" opacity="0.20"/>
+        <path d="M 0,199 C 95,204 205,193 310,200 C 395,205 445,197 480,199" stroke="#A86E37" stroke-width="2.1" opacity="0.17"/>
+        <path d="M 0,220 C 130,216 260,225 390,219 C 438,217 462,220 480,220" stroke="#BA824A" stroke-width="1.6" opacity="0.19"/>
+        <path d="M 0,189 C 170,185 340,194 480,189" stroke="#FFFFFF" stroke-width="1.6" opacity="0.42"/>
+      </g>
+    </pattern>
+
+    <clipPath id="modal-outer-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="28" ry="28"/>
+    </clipPath>
+    <clipPath id="modal-inner-clip">
+      <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" rx="18" ry="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sculpted warm island cedar outer timber frame (explicit rx=28 wraps all 4 corners!) -->
+  <g clip-path="url(#modal-outer-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#modal-timber-outer)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#outer-timber-grain)"/>
+  </g>
+  <!-- Top sunlit bevel highlight on cedar timber molding -->
+  <line x1="36" y1="6.2" x2="{{w-36}}" y2="6.2" stroke="#FFF7E2" stroke-width="2.4" stroke-linecap="round" opacity="0.80"/>
+  <!-- Outer cozy cocoa ink outline -->
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="28" ry="28" fill="none" stroke="#5C3820" stroke-width="3.2"/>
+
+  <!-- Inner bleached coastal maple woodgrain board -->
+  <g clip-path="url(#modal-inner-clip)">
+    <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" fill="url(#modal-maple-base)"/>
+    <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" fill="url(#modal-maple-grain)"/>
+    <!-- Soft carved inner bevel shadow along top edge -->
+    <rect x="14" y="14" width="{{w-28}}" height="16" fill="url(#modal-inner-shade)"/>
+  </g>
+  <!-- Carved wooden inner molding rim -->
+  <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" rx="18" ry="18" fill="none" stroke="#9F6734" stroke-width="2.2"/>
+  <rect x="16" y="16" width="{{w-32}}" height="{{h-32}}" rx="16" ry="16" fill="none" stroke="#FFFDF5" stroke-width="1.2" opacity="0.68"/>
+
+  <!-- Hand-carved wooden pegs along top & bottom timber rail -->
+  <g fill="#854E22" stroke="#552F13" stroke-width="1.1" opacity="0.74">
+    <circle cx="98" cy="8.5" r="2.6"/><circle cx="{{w-98}}" cy="8.5" r="2.6"/>
+    <circle cx="98" cy="{{h-8.5}}" r="2.6"/><circle cx="{{w-98}}" cy="{{h-8.5}}" r="2.6"/>
+    <circle cx="8.5" cy="98" r="2.6"/><circle cx="8.5" cy="{{h-98}}" r="2.6"/>
+    <circle cx="{{w-8.5}}" cy="98" r="2.6"/><circle cx="{{w-8.5}}" cy="{{h-98}}" r="2.6"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 56" width="63" height="56">
+  <defs>
+    <linearGradient id="spark-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea4d" />
+      <stop offset="100%" stop-color="#f2a200" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-782.0, -157.0)">
+    <g id="prompt-rays" fill="url(#spark-gold)" stroke="#5a3115" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M 790,163 C 794,161 803,162 805,166 L 800,189 C 799,191.5 791.5,191 791,188 L 787,166 C 787,164.5 788.5,163.5 790,163 Z" />
+      <path d="M 817,171 C 821,170 828,175 828,179 L 812,196 C 810,198 805,194 806,191 L 814,173 C 815,171.6 816,171.2 817,171 Z" />
+      <path d="M 837,191 C 840,192.5 841,199.5 838.5,202 L 818,208 C 815.5,208.5 813.5,203 815.5,201 L 833.5,191.2 C 835,190.5 836,190.6 837,191 Z" />
+    </g>
+  </g>
+</svg>

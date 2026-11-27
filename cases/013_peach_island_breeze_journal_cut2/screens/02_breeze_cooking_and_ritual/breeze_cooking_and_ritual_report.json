@@ -1,0 +1,180 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ck_t",
+        "text": "炊烟料理灶 · 灶火正旺（免重新生火）",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "crt_0",
+        "text": "香煎金黄海鲷",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crs_0",
+        "text": "饱足 +38 · 元气 +12 · 可做",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crt_1",
+        "text": "翡翠海鲜浓汤",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crs_1",
+        "text": "饱足 +42 · 清爽 +15 · 可做",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crt_2",
+        "text": "海风薄荷冰茶",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crs_2",
+        "text": "清爽 +32 · 可做",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crt_3",
+        "text": "蜜烤金秋南瓜盅",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "crs_3",
+        "text": "缺：金秋南瓜",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_nm",
+        "text": "香煎金黄海鲷 · 海岛私房食谱卡",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ck_ef",
+        "text": "品尝功效：饱足 +38 · 元气 +12 · 小桃好感 +12",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_ingt",
+        "text": "所需食材：任意海岛鲜鱼  21 / 1",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_flw",
+        "text": "流程：备菜 → 慢火香煎（黄金火候按 F 出特级）→ 盛盘",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_got",
+        "text": "开始慢火烹制",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_rt1",
+        "text": "★ 特级·金香  香煎金黄海鲷 ×1  ·  已收入行囊（现有 ×3）",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_rt2",
+        "text": "本次出锅已获得：精力 +14 · 清爽 +12  |  6.5s 自动收起（悬停暂停）",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ck_rt3",
+        "text": "下一步：再做一份（重查余料）  ·  [E] 立即品尝  ·  收下继续",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8183637,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338.00 56.00" width="338.00" height="56.00">
+  <defs>
+    <linearGradient id="qidle-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFD"/>
+      <stop offset="72%" stop-color="#FFF7E8"/>
+      <stop offset="100%" stop-color="#F7E8CE"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="7" width="332.00" height="47.00" rx="16" fill="#C9A274" stroke="#6E411E" stroke-width="2.4"/>
+  <rect x="3" y="3" width="332.00" height="46.00" rx="16" fill="url(#qidle-fill)" stroke="#6E411E" stroke-width="2.5"/>
+  <path d="M 18,7 L 320.00,7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.92"/>
+</svg>

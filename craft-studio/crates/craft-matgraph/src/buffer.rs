@@ -3,11 +3,11 @@ use std::path::Path;
 use std::sync::Arc;
 
 use craft_seamless::ImageF32;
-use image::{GrayImage, Luma, Rgba, RgbaImage};
+use image::{GrayImage, ImageBuffer, Luma, RgbaImage};
 use rayon::prelude::*;
 
 use crate::error::{MatGraphError, Result};
-use crate::math::{hash_u64, hash_to_f32, lerp, wrap_i32};
+use crate::math::{hash_u64, hash_to_f32, lerp, linear_to_srgb, srgb_to_linear, wrap_i32};
 
 /// Single-channel 32-bit floating-point periodic Torus image buffer.
 #[derive(Debug, Clone)]
@@ -105,14 +105,38 @@ impl GrayBuf {
         )?)
     }
 
+    pub fn byte_size(&self) -> usize {
+        self.data.len() * std::mem::size_of::<f32>()
+    }
+
     pub fn save_png(&self, path: impl AsRef<Path>) -> Result<()> {
-        let mut img = GrayImage::new(self.width, self.height);
-        for (i, &v) in self.data.iter().enumerate() {
-            let x = (i % self.width as usize) as u32;
-            let y = (i / self.width as usize) as u32;
-            let byte = (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-            img.put_pixel(x, y, Luma([byte]));
+        let mut raw = Vec::with_capacity(self.data.len());
+        for &v in &self.data {
+            raw.push((v.clamp(0.0, 1.0) * 255.0).round() as u8);
         }
+        let img = GrayImage::from_raw(self.width, self.height, raw).ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "GrayBuf data length does not match dimensions",
+            )
+        })?;
+        img.save(path)?;
+        Ok(())
+    }
+
+    /// Save as lossless 16-bit grayscale PNG (`L16`) to preserve micro-relief without 8-bit terracing.
+    pub fn save_png_16(&self, path: impl AsRef<Path>) -> Result<()> {
+        let mut raw: Vec<u16> = Vec::with_capacity(self.data.len());
+        for &v in &self.data {
+            raw.push((v.clamp(0.0, 1.0) * 65535.0).round() as u16);
+        }
+        let img: ImageBuffer<Luma<u16>, Vec<u16>> =
+            ImageBuffer::from_raw(self.width, self.height, raw).ok_or_else(|| {
+                std::io::Error::new(
+                    std::io::ErrorKind::InvalidData,
+                    "GrayBuf data length does not match dimensions",
+                )
+            })?;
         img.save(path)?;
         Ok(())
     }
@@ -194,11 +218,18 @@ impl ColorBuf {
         out
     }
 
+    /// Convert sRGB RGBA buffer to perceptual grayscale via linear-space Rec.709 luminance
+    /// (`linear_to_srgb(0.2126 * lin(R) + 0.7152 * lin(G) + 0.0722 * lin(B))`).
     pub fn to_gray(&self) -> GrayBuf {
         let data = self
             .data
             .par_iter()
-            .map(|p| 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2])
+            .map(|p| {
+                let lin_y = 0.2126 * srgb_to_linear(p[0])
+                    + 0.7152 * srgb_to_linear(p[1])
+                    + 0.0722 * srgb_to_linear(p[2]);
+                linear_to_srgb(lin_y)
+            })
             .collect::<Vec<_>>();
         GrayBuf {
             width: self.width,
@@ -249,22 +280,24 @@ impl ColorBuf {
         }))
     }
 
+    pub fn byte_size(&self) -> usize {
+        self.data.len() * std::mem::size_of::<[f32; 4]>()
+    }
+
     pub fn save_png(&self, path: impl AsRef<Path>) -> Result<()> {
-        let mut img = RgbaImage::new(self.width, self.height);
-        for (i, p) in self.data.iter().enumerate() {
-            let x = (i % self.width as usize) as u32;
-            let y = (i / self.width as usize) as u32;
-            img.put_pixel(
-                x,
-                y,
-                Rgba([
-                    (p[0].clamp(0.0, 1.0) * 255.0).round() as u8,
-                    (p[1].clamp(0.0, 1.0) * 255.0).round() as u8,
-                    (p[2].clamp(0.0, 1.0) * 255.0).round() as u8,
-                    (p[3].clamp(0.0, 1.0) * 255.0).round() as u8,
-                ]),
-            );
+        let mut raw = Vec::with_capacity(self.data.len() * 4);
+        for p in &self.data {
+            raw.push((p[0].clamp(0.0, 1.0) * 255.0).round() as u8);
+            raw.push((p[1].clamp(0.0, 1.0) * 255.0).round() as u8);
+            raw.push((p[2].clamp(0.0, 1.0) * 255.0).round() as u8);
+            raw.push((p[3].clamp(0.0, 1.0) * 255.0).round() as u8);
         }
+        let img = RgbaImage::from_raw(self.width, self.height, raw).ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "ColorBuf data length does not match dimensions",
+            )
+        })?;
         img.save(path)?;
         Ok(())
     }
@@ -345,6 +378,10 @@ impl TileLayoutBuf {
         let x = (u.rem_euclid(1.0) * (self.width as f32)).floor() as i32;
         let y = (v.rem_euclid(1.0) * (self.height as f32)).floor() as i32;
         self.get_wrap(x, y)
+    }
+
+    pub fn byte_size(&self) -> usize {
+        self.data.len() * std::mem::size_of::<TileLayoutSample>()
     }
 
     /// Deterministic grayscale visualization of integer tile IDs (for thumbnails / fallback display).
@@ -429,6 +466,14 @@ impl Value {
             Self::Layout(l) => (l.width, l.height),
         }
     }
+
+    pub fn byte_size(&self) -> usize {
+        match self {
+            Self::Gray(g) => g.byte_size(),
+            Self::Color(c) => c.byte_size(),
+            Self::Layout(l) => l.byte_size(),
+        }
+    }
 }
 
 /// Output bundle for a single evaluated node (supports single-port and multi-port nodes).
@@ -439,6 +484,12 @@ pub struct NodeOutput {
 }
 
 impl NodeOutput {
+    pub fn byte_size(&self) -> usize {
+        self.ports
+            .values()
+            .map(Value::byte_size)
+            .fold(0usize, usize::saturating_add)
+    }
     pub fn single(value: Value) -> Self {
         let mut ports = BTreeMap::new();
         ports.insert("out".to_string(), value);

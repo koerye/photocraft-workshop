@@ -1,0 +1,260 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "hud_tl_txt",
+        "text": "14:02  ·  西湾木屋区",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_note_t1",
+        "text": "手记 · 开启海岛慢生活",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_note_t2",
+        "text": "小桃心愿 · 一起看海拍照",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_t_0",
+        "text": "手账",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_k_0",
+        "text": "J",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_t_1",
+        "text": "行囊",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_k_1",
+        "text": "I",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_t_2",
+        "text": "家园",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_k_2",
+        "text": "H",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_t_3",
+        "text": "小桃",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_k_3",
+        "text": "T",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_t_4",
+        "text": "设置",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_k_4",
+        "text": "Esc",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_tgt_lbl",
+        "text": "庭院餐桌",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_int_lbl",
+        "text": "[F] 享用热腾腾的料理  ·  [G] 切换目标",
+        "role": "label_body",
+        "fg": "#2E2A25",
+        "bg": "#FAF6EE",
+        "ratio": 13.216291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_bld_lbl",
+        "text": "建造模式 · 手持：蜜糖杉木板 ×5 · 右键放置 / 左键拆除 · [B] 退出",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_0",
+        "text": "1",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_1",
+        "text": "2",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_2",
+        "text": "3",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_3",
+        "text": "4",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_4",
+        "text": "5",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_5",
+        "text": "6",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_6",
+        "text": "7",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_7",
+        "text": "8",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hb_k_8",
+        "text": "9",
+        "role": "label_caption",
+        "fg": "#6B6257",
+        "bg": "#FAF6EE",
+        "ratio": 5.550573,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.550573,
+    "all_passed": true,
+    "warnings": []
+  }
+}

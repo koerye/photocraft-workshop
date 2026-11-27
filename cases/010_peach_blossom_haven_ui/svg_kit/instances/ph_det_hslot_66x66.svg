@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66.00 66.00" width="66.00" height="66.00">
+  <defs>
+    <linearGradient id="rf-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE688"/>
+      <stop offset="100%" stop-color="#F8BC54"/>
+    </linearGradient>
+    <linearGradient id="rf-bed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF3D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="62.00" height="62.00" rx="16" fill="url(#rf-rim)" stroke="#A86016" stroke-width="2.2"/>
+  <rect x="5.5" y="5.5" width="55.00" height="55.00" rx="12.5" fill="url(#rf-bed)" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

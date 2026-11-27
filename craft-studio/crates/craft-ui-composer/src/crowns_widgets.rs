@@ -6,18 +6,42 @@ use tiny_skia::{
 use crate::asset_kit::composite_stamp_into_layer;
 use crate::baker::{
     LayerBuffer, LayerStack, blend_over, draw_mini_pill, draw_styled_text, draw_styled_text_role,
+    draw_styled_text_v2,
 };
 use crate::color::Color;
 use crate::layout::{
     Rect, effective_badge_colors, effective_button_colors, effective_divider_pill_colors,
     effective_eq_curve_colors, effective_hero_stage_bg, effective_hero_stat_colors,
     effective_list_item_bg, effective_mini_radar_footer_colors, effective_slot_badge_colors,
-    effective_title_colors, panel_title_bar_height,
+    effective_title_colors, effective_title_style_v2_scaled, panel_title_bar_height,
 };
 use crate::sdf::{coverage, eval_slot_emblem, sd_rounded_box};
 use crate::spec::{ButtonVariant, InteractionState, SlotEmblem, TextAlign};
 use crate::style_dna::{HeroCrownStyle, StrokeGrammar, StyleDNA};
 use crate::text::FontEngine;
+
+/// Allocate a tight bounding-box `tiny_skia::Pixmap` clamped to `(canvas_w, canvas_h)`
+/// so crown & badge rendering never allocates redundant full-canvas RGBA scratch buffers.
+fn alloc_bounded_pixmap(
+    min_x: f32,
+    min_y: f32,
+    max_x: f32,
+    max_y: f32,
+    canvas_w: u32,
+    canvas_h: u32,
+) -> Option<(Pixmap, i32, i32)> {
+    let x0 = (min_x.floor() as i32).clamp(0, canvas_w as i32);
+    let y0 = (min_y.floor() as i32).clamp(0, canvas_h as i32);
+    let x1 = (max_x.ceil() as i32).clamp(0, canvas_w as i32);
+    let y1 = (max_y.ceil() as i32).clamp(0, canvas_h as i32);
+    if x1 <= x0 || y1 <= y0 {
+        return None;
+    }
+    let pw = (x1 - x0) as u32;
+    let ph = (y1 - y0) as u32;
+    let pixmap = Pixmap::new(pw, ph)?;
+    Some((pixmap, x0, y0))
+}
 
 /// Blit a `tiny_skia::Pixmap` (premultiplied RGBA) onto a straight-alpha `LayerBuffer`.
 fn composite_pixmap_over(dst: &mut LayerBuffer, pixmap: &Pixmap, ox: i32, oy: i32) {
@@ -172,7 +196,7 @@ pub(crate) fn render_hero_crown_and_assets(
     preview_scale: f32,
     stack: &mut LayerStack,
 ) -> bool {
-    let ps = preview_scale.clamp(0.25, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
     let mut title_handled = false;
 
     // 1. Composite optional artist/PS-painted AssetKit corner decals first
@@ -255,9 +279,6 @@ fn render_xianxia_eave_crown(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
-        return;
-    };
 
     let ink = style.effective_ink_outline_color();
     let wood_mid = Color::rgb(168, 114, 68);
@@ -271,6 +292,40 @@ fn render_xianxia_eave_crown(
     let right_x = panel_rect.right() + 10.0 * ps;
     let arch_lift = (22.0 * ps).min((top_y - 10.0 * ps).max(8.0));
     let beam_h = 15.0 * ps;
+
+    let title_v2 = if style.uses_color_policy_v2() {
+        Some(effective_title_style_v2_scaled(panel_bg, style, ps))
+    } else {
+        None
+    };
+    let (header_bg, title_fg) = if let Some(ref r) = title_v2 {
+        (r.fill_mid, r.text_fg)
+    } else {
+        effective_title_colors(panel_bg, style)
+    };
+    let title_w = fonts
+        .measure_line_with_role(title, style.typography.title_size, true)
+        .width;
+    let plaque_w = (title_w + 88.0 * ps)
+        .max(panel_rect.width * 0.42)
+        .min(panel_rect.width * 0.72);
+    let plaque_h = (panel_title_bar_height(style) * 0.86).clamp(36.0 * ps, 52.0 * ps);
+    let plaque_x = cx - plaque_w * 0.5;
+    let plaque_y = (top_y - plaque_h * 0.38).max(6.0 * ps);
+    let plaque_rect = Rect::new(plaque_x, plaque_y, plaque_w, plaque_h);
+
+    let lan_x = left_x + 4.0 * ps;
+    let lan_top = top_y + 18.0 * ps;
+    let lan_cy = lan_top + 13.0 * ps;
+
+    let min_x = (left_x - 16.0 * ps).min(plaque_x - 36.0 * ps);
+    let max_x = (right_x + 16.0 * ps).max(plaque_x + plaque_w + 36.0 * ps);
+    let min_y = (top_y - arch_lift - 8.0 * ps).min(plaque_y - 24.0 * ps);
+    let max_y = (lan_cy + 26.0 * ps).max(plaque_y + plaque_h + 24.0 * ps);
+    let Some((mut pixmap, ox, oy)) = alloc_bounded_pixmap(min_x, min_y, max_x, max_y, w, h) else {
+        return;
+    };
+    let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
 
     // 1. Curved cedar-wood roof eave spanning across the top border with upturned tips (`飞檐`)
     let mut pb = PathBuilder::new();
@@ -318,18 +373,18 @@ fn render_xianxia_eave_crown(
             &eave_path,
             &make_paint(ink.with_alpha(58)),
             FillRule::Winding,
-            Transform::from_translate(0.0, 4.0 * ps),
+            Transform::from_translate(-(ox as f32), 4.0 * ps - oy as f32),
             None,
         );
         // Main cedar wood fill
-        pixmap.fill_path(&eave_path, &make_paint(wood_mid), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&eave_path, &make_paint(wood_mid), FillRule::Winding, base_tx, None);
         // Subtle lower wooden bevel shade
         let shade_st = Stroke { width: (2.4 * ps).max(1.2), ..Stroke::default() };
         pixmap.stroke_path(
             &eave_path,
             &make_paint(wood_dark.with_alpha(170)),
             &shade_st,
-            Transform::from_translate(0.0, 1.4 * ps),
+            Transform::from_translate(-(ox as f32), 1.4 * ps - oy as f32),
             None,
         );
         // Crisp warm chestnut ink outline
@@ -339,7 +394,7 @@ fn render_xianxia_eave_crown(
             line_cap: LineCap::Round,
             ..Stroke::default()
         };
-        pixmap.stroke_path(&eave_path, &make_paint(ink), &ink_st, Transform::identity(), None);
+        pixmap.stroke_path(&eave_path, &make_paint(ink), &ink_st, base_tx, None);
 
         // Golden upper ridge trim line
         let mut ridge = PathBuilder::new();
@@ -362,45 +417,29 @@ fn render_xianxia_eave_crown(
         );
         if let Some(rp) = ridge.finish() {
             ink_st.width = (2.0 * ps).max(1.0);
-            pixmap.stroke_path(&rp, &make_paint(wood_hi.with_alpha(215)), &ink_st, Transform::identity(), None);
+            pixmap.stroke_path(&rp, &make_paint(wood_hi.with_alpha(215)), &ink_st, base_tx, None);
         }
     }
 
-    // 2. Centered sculpted Bamboo-Jade Title Plaque straddling the arch peak!
-    let (header_bg, title_fg) = effective_title_colors(panel_bg, style);
-    let title_w = fonts
-        .measure_line_with_role(title, style.typography.title_size, true)
-        .width;
-    let plaque_w = (title_w + 88.0 * ps)
-        .max(panel_rect.width * 0.42)
-        .min(panel_rect.width * 0.72);
-    let plaque_h = (panel_title_bar_height(style) * 0.86).clamp(36.0 * ps, 52.0 * ps);
-    let plaque_x = cx - plaque_w * 0.5;
-    let plaque_y = (top_y - plaque_h * 0.38).max(6.0 * ps);
-    let plaque_rect = Rect::new(plaque_x, plaque_y, plaque_w, plaque_h);
-
-    // Peach blossom corner sprigs perched beside the title plaque shoulders (`桃花点缀`)
+    // 2. Peach blossom corner sprigs perched beside the title plaque shoulders (`桃花点缀`)
     draw_flower_sprig(
         &mut pixmap,
-        plaque_x - 10.0 * ps,
-        plaque_y + plaque_h * 0.44,
+        plaque_x - 10.0 * ps - ox as f32,
+        plaque_y + plaque_h * 0.44 - oy as f32,
         1.16 * ps,
         -1.0,
         ink,
     );
     draw_flower_sprig(
         &mut pixmap,
-        plaque_x + plaque_w + 10.0 * ps,
-        plaque_y + plaque_h * 0.40,
+        plaque_x + plaque_w + 10.0 * ps - ox as f32,
+        plaque_y + plaque_h * 0.40 - oy as f32,
         1.16 * ps,
         1.0,
         ink,
     );
 
     // Mini hanging cinnabar-gold paper lantern dangling gently beneath the left upturned eave (`飞檐宫灯`)
-    let lan_x = left_x + 4.0 * ps;
-    let lan_top = top_y + 18.0 * ps;
-    let lan_cy = lan_top + 13.0 * ps;
     let mut cord = PathBuilder::new();
     cord.move_to(lan_x, top_y + 11.0 * ps);
     cord.line_to(lan_x, lan_top + 2.0 * ps);
@@ -409,7 +448,7 @@ fn render_xianxia_eave_crown(
             width: (1.4 * ps).max(0.8),
             ..Stroke::default()
         };
-        pixmap.stroke_path(&cp, &make_paint(ink), &st, Transform::identity(), None);
+        pixmap.stroke_path(&cp, &make_paint(ink), &st, base_tx, None);
     }
     // Warm outer lantern glow halo
     if let Some(halo) = PathBuilder::from_circle(lan_x, lan_cy, 15.0 * ps) {
@@ -417,30 +456,30 @@ fn render_xianxia_eave_crown(
             &halo,
             &make_paint(Color::rgba(255, 206, 102, 54)),
             FillRule::Winding,
-            Transform::identity(),
+            base_tx,
             None,
         );
     }
     // Lantern crimson body + warm amber core + gold caps + tassel
     if let Some(body) = build_rounded_rect_path(lan_x - 8.5 * ps, lan_cy - 10.0 * ps, 17.0 * ps, 20.0 * ps, 7.5 * ps) {
-        pixmap.fill_path(&body, &make_paint(Color::rgb(226, 86, 52)), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&body, &make_paint(Color::rgb(226, 86, 52)), FillRule::Winding, base_tx, None);
         if let Some(core) = build_rounded_rect_path(lan_x - 4.5 * ps, lan_cy - 6.0 * ps, 9.0 * ps, 12.0 * ps, 4.5 * ps) {
-            pixmap.fill_path(&core, &make_paint(Color::rgba(255, 224, 118, 210)), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&core, &make_paint(Color::rgba(255, 224, 118, 210)), FillRule::Winding, base_tx, None);
         }
         let st = Stroke {
             width: (1.5 * ps).max(0.9),
             ..Stroke::default()
         };
-        pixmap.stroke_path(&body, &make_paint(ink), &st, Transform::identity(), None);
+        pixmap.stroke_path(&body, &make_paint(ink), &st, base_tx, None);
     }
     for cap_y in [lan_cy - 11.5 * ps, lan_cy + 8.5 * ps] {
         if let Some(cap) = build_rounded_rect_path(lan_x - 5.5 * ps, cap_y, 11.0 * ps, 3.2 * ps, 1.4 * ps) {
-            pixmap.fill_path(&cap, &make_paint(gold), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&cap, &make_paint(gold), FillRule::Winding, base_tx, None);
             let st = Stroke {
                 width: (1.0 * ps).max(0.7),
                 ..Stroke::default()
             };
-            pixmap.stroke_path(&cap, &make_paint(ink), &st, Transform::identity(), None);
+            pixmap.stroke_path(&cap, &make_paint(ink), &st, base_tx, None);
         }
     }
     let mut tassel = PathBuilder::new();
@@ -452,7 +491,7 @@ fn render_xianxia_eave_crown(
             line_cap: LineCap::Round,
             ..Stroke::default()
         };
-        pixmap.stroke_path(&tp, &make_paint(Color::rgb(214, 72, 48)), &st, Transform::identity(), None);
+        pixmap.stroke_path(&tp, &make_paint(Color::rgb(214, 72, 48)), &st, base_tx, None);
     }
 
     // Golden outer bevel frame around the jade plaque
@@ -467,12 +506,12 @@ fn render_xianxia_eave_crown(
             &p_outer,
             &make_paint(ink.with_alpha(64)),
             FillRule::Winding,
-            Transform::from_translate(0.0, 3.5 * ps),
+            Transform::from_translate(-(ox as f32), 3.5 * ps - oy as f32),
             None,
         );
-        pixmap.fill_path(&p_outer, &make_paint(gold), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&p_outer, &make_paint(gold), FillRule::Winding, base_tx, None);
         let st = Stroke { width: (2.1 * ps).max(1.2), ..Stroke::default() };
-        pixmap.stroke_path(&p_outer, &make_paint(ink), &st, Transform::identity(), None);
+        pixmap.stroke_path(&p_outer, &make_paint(ink), &st, base_tx, None);
     }
     if let Some(p_inner) = build_rounded_rect_path(
         plaque_x + 1.0 * ps,
@@ -481,7 +520,7 @@ fn render_xianxia_eave_crown(
         plaque_h - 2.0 * ps,
         plaque_h * 0.42,
     ) {
-        pixmap.fill_path(&p_inner, &make_paint(header_bg), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&p_inner, &make_paint(header_bg), FillRule::Winding, base_tx, None);
         // Subtle top silk highlight strip inside plaque
         if let Some(p_hi) = build_rounded_rect_path(
             plaque_x + 10.0 * ps,
@@ -494,7 +533,7 @@ fn render_xianxia_eave_crown(
                 &p_hi,
                 &make_paint(Color::rgba(255, 252, 236, 48)),
                 FillRule::Winding,
-                Transform::identity(),
+                base_tx,
                 None,
             );
         }
@@ -503,7 +542,7 @@ fn render_xianxia_eave_crown(
             &p_inner,
             &make_paint(Color::rgba(255, 248, 220, 140)),
             &st,
-            Transform::identity(),
+            base_tx,
             None,
         );
     }
@@ -511,25 +550,39 @@ fn render_xianxia_eave_crown(
     // Twin golden end-studs on the jade plaque
     for sx in [plaque_x + 20.0 * ps, plaque_x + plaque_w - 20.0 * ps] {
         if let Some(stud) = PathBuilder::from_circle(sx, plaque_rect.center_y(), 4.2 * ps) {
-            pixmap.fill_path(&stud, &make_paint(gold), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&stud, &make_paint(gold), FillRule::Winding, base_tx, None);
             let st = Stroke { width: (1.1 * ps).max(0.7), ..Stroke::default() };
-            pixmap.stroke_path(&stud, &make_paint(ink), &st, Transform::identity(), None);
+            pixmap.stroke_path(&stud, &make_paint(ink), &st, base_tx, None);
         }
     }
 
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
+    composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
 
-    draw_styled_text_role(
-        &mut stack.typography,
-        fonts,
-        title,
-        plaque_rect.inset(1.0 * ps, 30.0 * ps, 1.0 * ps, 30.0 * ps),
-        style.typography.title_size,
-        title_fg,
-        TextAlign::Center,
-        style,
-        true,
-    );
+    if let Some(ref res_v2) = title_v2 {
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 30.0 * ps, 1.0 * ps, 30.0 * ps),
+            style.typography.title_size,
+            res_v2,
+            TextAlign::Center,
+            true,
+            ps,
+        );
+    } else {
+        draw_styled_text_role(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 30.0 * ps, 1.0 * ps, 30.0 * ps),
+            style.typography.title_size,
+            title_fg,
+            TextAlign::Center,
+            style,
+            true,
+        );
+    }
 }
 
 /// Classic Fantasy / Vintage RPG folded 3D scroll ribbon with swallowtail tails straddling the top border.
@@ -544,11 +597,17 @@ fn render_scroll_ribbon_crown(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
-        return;
-    };
 
-    let (header_bg, title_fg) = effective_title_colors(panel_bg, style);
+    let title_v2 = if style.uses_color_policy_v2() {
+        Some(effective_title_style_v2_scaled(panel_bg, style, ps))
+    } else {
+        None
+    };
+    let (header_bg, title_fg) = if let Some(ref r) = title_v2 {
+        (r.fill_mid, r.text_fg)
+    } else {
+        effective_title_colors(panel_bg, style)
+    };
     let title_w = fonts
         .measure_line_with_role(title, style.typography.title_size, true)
         .width;
@@ -561,6 +620,18 @@ fn render_scroll_ribbon_crown(
     let py = (panel_rect.y - plaque_h * 0.34).max(6.0 * ps);
     let tail_w = 40.0 * ps;
     let tail_drop = 8.0 * ps;
+
+    let Some((mut pixmap, ox, oy)) = alloc_bounded_pixmap(
+        px - tail_w - 8.0 * ps,
+        py - 8.0 * ps,
+        px + plaque_w + tail_w + 8.0 * ps,
+        py + tail_drop + plaque_h + 12.0 * ps,
+        w,
+        h,
+    ) else {
+        return;
+    };
+    let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
 
     let ribbon_body = header_bg;
     let ribbon_tail = header_bg.darken(0.24);
@@ -589,12 +660,12 @@ fn render_scroll_ribbon_crown(
                 &tp,
                 &make_paint(Color::rgba(0, 0, 0, 75)),
                 FillRule::Winding,
-                Transform::from_translate(0.0, 3.5 * ps),
+                Transform::from_translate(-(ox as f32), 3.5 * ps - oy as f32),
                 None,
             );
-            pixmap.fill_path(&tp, &make_paint(ribbon_tail), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&tp, &make_paint(ribbon_tail), FillRule::Winding, base_tx, None);
             let st = Stroke { width: (1.6 * ps).max(1.0), ..Stroke::default() };
-            pixmap.stroke_path(&tp, &make_paint(trim), &st, Transform::identity(), None);
+            pixmap.stroke_path(&tp, &make_paint(trim), &st, base_tx, None);
         }
 
         // Fold shadow triangle tucked under the main banner corners
@@ -604,7 +675,7 @@ fn render_scroll_ribbon_crown(
         fold.line_to(base_x, y1);
         fold.close();
         if let Some(fp) = fold.finish() {
-            pixmap.fill_path(&fp, &make_paint(ribbon_fold), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&fp, &make_paint(ribbon_fold), FillRule::Winding, base_tx, None);
         }
     }
 
@@ -614,12 +685,12 @@ fn render_scroll_ribbon_crown(
             &main_p,
             &make_paint(Color::rgba(0, 0, 0, 92)),
             FillRule::Winding,
-            Transform::from_translate(0.0, 4.0 * ps),
+            Transform::from_translate(-(ox as f32), 4.0 * ps - oy as f32),
             None,
         );
-        pixmap.fill_path(&main_p, &make_paint(ribbon_body), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&main_p, &make_paint(ribbon_body), FillRule::Winding, base_tx, None);
         let st = Stroke { width: (2.6 * ps).max(1.4), ..Stroke::default() };
-        pixmap.stroke_path(&main_p, &make_paint(border), &st, Transform::identity(), None);
+        pixmap.stroke_path(&main_p, &make_paint(border), &st, base_tx, None);
     }
     if let Some(inner_p) = build_rounded_rect_path(
         px + 3.5 * ps,
@@ -629,7 +700,7 @@ fn render_scroll_ribbon_crown(
         7.0 * ps,
     ) {
         let st = Stroke { width: (1.3 * ps).max(0.8), ..Stroke::default() };
-        pixmap.stroke_path(&inner_p, &make_paint(trim), &st, Transform::identity(), None);
+        pixmap.stroke_path(&inner_p, &make_paint(trim), &st, base_tx, None);
     }
 
     // Flanking brass diamond rivets
@@ -642,24 +713,38 @@ fn render_scroll_ribbon_crown(
         dp.line_to(rx - 4.5 * ps, ry);
         dp.close();
         if let Some(p) = dp.finish() {
-            pixmap.fill_path(&p, &make_paint(trim), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&p, &make_paint(trim), FillRule::Winding, base_tx, None);
         }
     }
 
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
+    composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
 
     let plaque_rect = Rect::new(px, py, plaque_w, plaque_h);
-    draw_styled_text_role(
-        &mut stack.typography,
-        fonts,
-        title,
-        plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
-        style.typography.title_size,
-        title_fg,
-        TextAlign::Center,
-        style,
-        true,
-    );
+    if let Some(ref res_v2) = title_v2 {
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            res_v2,
+            TextAlign::Center,
+            true,
+            ps,
+        );
+    } else {
+        draw_styled_text_role(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            title_fg,
+            TextAlign::Center,
+            style,
+            true,
+        );
+    }
 }
 
 /// Chinese Wuxia ink-wash extended intersecting corner strokes (`井`字出头墨线) outside the HeroFrame.
@@ -671,9 +756,6 @@ fn render_ink_brush_outset_corners(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
-        return;
-    };
 
     let ink = style.effective_ink_outline_color();
     let over = 13.0 * ps;
@@ -682,53 +764,64 @@ fn render_ink_brush_outset_corners(
     let x1 = panel_rect.right() - 2.0 * ps;
     let y1 = panel_rect.bottom() - 2.0 * ps;
 
-    let mut st = Stroke {
-        width: (3.2 * ps).max(1.8),
-        line_cap: LineCap::Round,
-        ..Stroke::default()
-    };
+    let st_w = (3.2 * ps).max(1.8);
+    let pad = st_w + 4.0 * ps;
 
-    // Extended intersecting ink brush rails (`井`字出头) at all four corners
-    let segments = [
-        (x0 - over, y0, x0 + 36.0 * ps, y0),
-        (x0, y0 - over, x0, y0 + 36.0 * ps),
-        (x1 + over, y0, x1 - 36.0 * ps, y0),
-        (x1, y0 - over, x1, y0 + 36.0 * ps),
-        (x0 - over, y1, x0 + 36.0 * ps, y1),
-        (x0, y1 + over, x0, y1 - 36.0 * ps),
-        (x1 + over, y1, x1 - 36.0 * ps, y1),
-        (x1, y1 + over, x1, y1 - 36.0 * ps),
+    // Render each of the 4 corners inside its own tight bounding-box pixmap (~60x60px instead of full canvas).
+    type CornerSpec = ([(f32, f32, f32, f32); 2], bool);
+    let corners: [CornerSpec; 4] = [
+        ([(x0 - over, y0, x0 + 36.0 * ps, y0), (x0, y0 - over, x0, y0 + 36.0 * ps)], false),
+        ([(x1 + over, y0, x1 - 36.0 * ps, y0), (x1, y0 - over, x1, y0 + 36.0 * ps)], false),
+        ([(x0 - over, y1, x0 + 36.0 * ps, y1), (x0, y1 + over, x0, y1 - 36.0 * ps)], true),
+        ([(x1 + over, y1, x1 - 36.0 * ps, y1), (x1, y1 + over, x1, y1 - 36.0 * ps)], false),
     ];
-    for (ax, ay, bx, by) in segments {
-        let mut pb = PathBuilder::new();
-        pb.move_to(ax, ay);
-        pb.line_to(bx, by);
-        if let Some(p) = pb.finish() {
-            pixmap.stroke_path(&p, &make_paint(ink), &st, Transform::identity(), None);
+
+    for (segs, has_seal) in corners {
+        let min_x = segs[0].0.min(segs[0].2).min(segs[1].0).min(segs[1].2) - pad;
+        let max_x = segs[0].0.max(segs[0].2).max(segs[1].0).max(segs[1].2) + pad;
+        let min_y = segs[0].1.min(segs[0].3).min(segs[1].1).min(segs[1].3) - pad;
+        let max_y = segs[0].1.max(segs[0].3).max(segs[1].1).max(segs[1].3) + pad;
+        let Some((mut pixmap, ox, oy)) = alloc_bounded_pixmap(min_x, min_y, max_x, max_y, w, h)
+        else {
+            continue;
+        };
+        let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
+        let mut st = Stroke {
+            width: st_w,
+            line_cap: LineCap::Round,
+            ..Stroke::default()
+        };
+        for (ax, ay, bx, by) in segs {
+            let mut pb = PathBuilder::new();
+            pb.move_to(ax, ay);
+            pb.line_to(bx, by);
+            if let Some(p) = pb.finish() {
+                pixmap.stroke_path(&p, &make_paint(ink), &st, base_tx, None);
+            }
         }
+        if has_seal {
+            // Subtle vermilion square wax seal stamp near bottom-left corner of the outer frame
+            let seal_sz = 14.0 * ps;
+            if let Some(seal) = build_rounded_rect_path(
+                x0 - seal_sz * 0.35,
+                y1 - seal_sz * 0.65,
+                seal_sz,
+                seal_sz,
+                2.0 * ps,
+            ) {
+                pixmap.fill_path(&seal, &make_paint(style.palette.danger), FillRule::Winding, base_tx, None);
+                st.width = (1.1 * ps).max(0.7);
+                pixmap.stroke_path(
+                    &seal,
+                    &make_paint(Color::rgba(255, 246, 232, 200)),
+                    &st,
+                    base_tx,
+                    None,
+                );
+            }
+        }
+        composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
     }
-
-    // Subtle vermilion square wax seal stamp near bottom-left corner of the outer frame
-    let seal_sz = 14.0 * ps;
-    if let Some(seal) = build_rounded_rect_path(
-        x0 - seal_sz * 0.35,
-        y1 - seal_sz * 0.65,
-        seal_sz,
-        seal_sz,
-        2.0 * ps,
-    ) {
-        pixmap.fill_path(&seal, &make_paint(style.palette.danger), FillRule::Winding, Transform::identity(), None);
-        st.width = (1.1 * ps).max(0.7);
-        pixmap.stroke_path(
-            &seal,
-            &make_paint(Color::rgba(255, 246, 232, 200)),
-            &st,
-            Transform::identity(),
-            None,
-        );
-    }
-
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
 }
 
 /// Ink-wash calligraphic header bar straddling top-center with vermilion seal mark.
@@ -743,11 +836,17 @@ fn render_ink_title_plaque(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
-        return;
-    };
 
-    let (header_bg, title_fg) = effective_title_colors(panel_bg, style);
+    let title_v2 = if style.uses_color_policy_v2() {
+        Some(effective_title_style_v2_scaled(panel_bg, style, ps))
+    } else {
+        None
+    };
+    let (header_bg, title_fg) = if let Some(ref r) = title_v2 {
+        (r.fill_mid, r.text_fg)
+    } else {
+        effective_title_colors(panel_bg, style)
+    };
     let title_w = fonts
         .measure_line_with_role(title, style.typography.title_size, true)
         .width;
@@ -759,22 +858,34 @@ fn render_ink_title_plaque(
     let px = cx - plaque_w * 0.5;
     let py = (panel_rect.y - plaque_h * 0.34).max(6.0 * ps);
 
+    let Some((mut pixmap, ox, oy)) = alloc_bounded_pixmap(
+        px - 8.0 * ps,
+        py - 8.0 * ps,
+        px + plaque_w + 8.0 * ps,
+        py + plaque_h + 10.0 * ps,
+        w,
+        h,
+    ) else {
+        return;
+    };
+    let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
+
     // Tapered ink-wash brush banner behind the title
     if let Some(p) = build_rounded_rect_path(px, py, plaque_w, plaque_h, 4.0 * ps) {
         pixmap.fill_path(
             &p,
             &make_paint(Color::rgba(28, 25, 22, 52)),
             FillRule::Winding,
-            Transform::from_translate(0.0, 3.0 * ps),
+            Transform::from_translate(-(ox as f32), 3.0 * ps - oy as f32),
             None,
         );
-        pixmap.fill_path(&p, &make_paint(header_bg), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&p, &make_paint(header_bg), FillRule::Winding, base_tx, None);
         let st = Stroke { width: (2.0 * ps).max(1.1), ..Stroke::default() };
         pixmap.stroke_path(
             &p,
             &make_paint(style.effective_ink_outline_color()),
             &st,
-            Transform::identity(),
+            base_tx,
             None,
         );
     }
@@ -783,24 +894,38 @@ fn render_ink_title_plaque(
     for sx in [px + 18.0 * ps, px + plaque_w - 18.0 * ps] {
         let sy = py + plaque_h * 0.5;
         if let Some(dot) = build_rounded_rect_path(sx - 4.0 * ps, sy - 4.0 * ps, 8.0 * ps, 8.0 * ps, 1.5 * ps) {
-            pixmap.fill_path(&dot, &make_paint(style.palette.danger), FillRule::Winding, Transform::identity(), None);
+            pixmap.fill_path(&dot, &make_paint(style.palette.danger), FillRule::Winding, base_tx, None);
         }
     }
 
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
+    composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
 
     let plaque_rect = Rect::new(px, py, plaque_w, plaque_h);
-    draw_styled_text_role(
-        &mut stack.typography,
-        fonts,
-        title,
-        plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
-        style.typography.title_size,
-        title_fg,
-        TextAlign::Center,
-        style,
-        true,
-    );
+    if let Some(ref res_v2) = title_v2 {
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            res_v2,
+            TextAlign::Center,
+            true,
+            ps,
+        );
+    } else {
+        draw_styled_text_role(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            title_fg,
+            TextAlign::Center,
+            style,
+            true,
+        );
+    }
 }
 
 /// Chunky Q-version casual cartoon plaque straddling top border with 3D extrusion & golden sparkles.
@@ -815,11 +940,17 @@ fn render_cartoon_plaque_crown(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
-        return;
-    };
 
-    let (header_bg, title_fg) = effective_title_colors(panel_bg, style);
+    let title_v2 = if style.uses_color_policy_v2() {
+        Some(effective_title_style_v2_scaled(panel_bg, style, ps))
+    } else {
+        None
+    };
+    let (header_bg, title_fg) = if let Some(ref r) = title_v2 {
+        (r.fill_mid, r.text_fg)
+    } else {
+        effective_title_colors(panel_bg, style)
+    };
     let ink = style.effective_ink_outline_color();
     let title_w = fonts
         .measure_line_with_role(title, style.typography.title_size, true)
@@ -833,14 +964,26 @@ fn render_cartoon_plaque_crown(
     let py = (panel_rect.y - plaque_h * 0.40).max(6.0 * ps);
     let radius = plaque_h * 0.46;
 
+    let Some((mut pixmap, ox, oy)) = alloc_bounded_pixmap(
+        px - 24.0 * ps,
+        py - 12.0 * ps,
+        px + plaque_w + 24.0 * ps,
+        py + plaque_h + 14.0 * ps,
+        w,
+        h,
+    ) else {
+        return;
+    };
+    let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
+
     // Chunky bottom 3D extrusion lip (signature of `110112.png` & `110817.png`)
     if let Some(extrude) = build_rounded_rect_path(px, py + 5.0 * ps, plaque_w, plaque_h, radius) {
-        pixmap.fill_path(&extrude, &make_paint(header_bg.darken(0.36)), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&extrude, &make_paint(header_bg.darken(0.36)), FillRule::Winding, base_tx, None);
         let st = Stroke { width: (2.8 * ps).max(1.5), ..Stroke::default() };
-        pixmap.stroke_path(&extrude, &make_paint(ink), &st, Transform::identity(), None);
+        pixmap.stroke_path(&extrude, &make_paint(ink), &st, base_tx, None);
     }
     if let Some(face) = build_rounded_rect_path(px, py, plaque_w, plaque_h, radius) {
-        pixmap.fill_path(&face, &make_paint(header_bg), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&face, &make_paint(header_bg), FillRule::Winding, base_tx, None);
         // Glossy top candy highlight band
         if let Some(gloss) = build_rounded_rect_path(
             px + 12.0 * ps,
@@ -853,12 +996,12 @@ fn render_cartoon_plaque_crown(
                 &gloss,
                 &make_paint(Color::rgba(255, 255, 255, 76)),
                 FillRule::Winding,
-                Transform::identity(),
+                base_tx,
                 None,
             );
         }
         let st = Stroke { width: (2.6 * ps).max(1.4), ..Stroke::default() };
-        pixmap.stroke_path(&face, &make_paint(ink), &st, Transform::identity(), None);
+        pixmap.stroke_path(&face, &make_paint(ink), &st, base_tx, None);
     }
 
     // Flanking playful golden 4-point stars (suppressed when visual_budget.ornament <= 0.05)
@@ -868,27 +1011,41 @@ fn render_cartoon_plaque_crown(
             (px + plaque_w + 10.0 * ps, py + plaque_h * 0.36, 9.5 * ps),
         ] {
             if let Some(star) = build_star_path(sx, sy, rad, rad * 0.42, 4) {
-                pixmap.fill_path(&star, &make_paint(style.palette.accent_primary), FillRule::Winding, Transform::identity(), None);
+                pixmap.fill_path(&star, &make_paint(style.palette.accent_primary), FillRule::Winding, base_tx, None);
                 let st = Stroke { width: (1.5 * ps).max(0.9), ..Stroke::default() };
-                pixmap.stroke_path(&star, &make_paint(ink), &st, Transform::identity(), None);
+                pixmap.stroke_path(&star, &make_paint(ink), &st, base_tx, None);
             }
         }
     }
 
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
+    composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
 
     let plaque_rect = Rect::new(px, py, plaque_w, plaque_h);
-    draw_styled_text_role(
-        &mut stack.typography,
-        fonts,
-        title,
-        plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
-        style.typography.title_size,
-        title_fg,
-        TextAlign::Center,
-        style,
-        true,
-    );
+    if let Some(ref res_v2) = title_v2 {
+        draw_styled_text_v2(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            res_v2,
+            TextAlign::Center,
+            true,
+            ps,
+        );
+    } else {
+        draw_styled_text_role(
+            &mut stack.typography,
+            fonts,
+            title,
+            plaque_rect.inset(1.0 * ps, 28.0 * ps, 1.0 * ps, 28.0 * ps),
+            style.typography.title_size,
+            title_fg,
+            TextAlign::Center,
+            style,
+            true,
+        );
+    }
 }
 
 /// Crisp circular straddling top-right close badge (`×`), directly inspired by `110905.png` / `110112.png` / `110603.png`.
@@ -900,13 +1057,18 @@ fn render_straddling_close_badge(
 ) {
     let w = stack.ornaments.width;
     let h = stack.ornaments.height;
-    let Some(mut pixmap) = Pixmap::new(w, h) else {
+
+    let r = (18.0 * ps).clamp(10.0, 22.0 * ps.max(1.0));
+    let cx = (panel_rect.right() - 4.0 * ps).min(w as f32 - r - 4.0 * ps);
+    let cy = (panel_rect.y + 4.0 * ps).max(r + 4.0 * ps);
+    let pad = r + 10.0 * ps;
+    let Some((mut pixmap, ox, oy)) =
+        alloc_bounded_pixmap(cx - pad, cy - pad, cx + pad, cy + pad, w, h)
+    else {
         return;
     };
+    let base_tx = Transform::from_translate(-(ox as f32), -(oy as f32));
 
-    let r = (18.0 * ps).clamp(10.0, 22.0);
-    let cx = (panel_rect.right() - 4.0 * ps).min(w as f32 - r - 4.0);
-    let cy = (panel_rect.y + 4.0 * ps).max(r + 4.0);
     let ink = style.effective_ink_outline_color();
     let badge_fill = style.palette.danger;
     let ring_col = if style.is_light_theme() {
@@ -917,26 +1079,26 @@ fn render_straddling_close_badge(
 
     // Soft drop shadow
     if let Some(sh) = PathBuilder::from_circle(cx, cy + 3.0 * ps, r + 2.0 * ps) {
-        pixmap.fill_path(&sh, &make_paint(Color::rgba(20, 14, 10, 72)), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&sh, &make_paint(Color::rgba(20, 14, 10, 72)), FillRule::Winding, base_tx, None);
     }
     // Outer ring + ink contour
     if let Some(outer) = PathBuilder::from_circle(cx, cy, r + 2.5 * ps) {
-        pixmap.fill_path(&outer, &make_paint(ring_col), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&outer, &make_paint(ring_col), FillRule::Winding, base_tx, None);
         if style.has_ink_outline() {
             let st = Stroke { width: (1.8 * ps).max(1.0), ..Stroke::default() };
-            pixmap.stroke_path(&outer, &make_paint(ink), &st, Transform::identity(), None);
+            pixmap.stroke_path(&outer, &make_paint(ink), &st, base_tx, None);
         }
     }
     // Inner vermilion/coral circle + subtle top sheen
     if let Some(inner) = PathBuilder::from_circle(cx, cy, r - 1.2 * ps) {
-        pixmap.fill_path(&inner, &make_paint(badge_fill), FillRule::Winding, Transform::identity(), None);
+        pixmap.fill_path(&inner, &make_paint(badge_fill), FillRule::Winding, base_tx, None);
     }
     if let Some(sheen) = PathBuilder::from_circle(cx, cy - r * 0.28, r * 0.52) {
         pixmap.fill_path(
             &sheen,
             &make_paint(Color::rgba(255, 255, 255, 42)),
             FillRule::Winding,
-            Transform::identity(),
+            base_tx,
             None,
         );
     }
@@ -958,14 +1120,14 @@ fn render_straddling_close_badge(
             &xp,
             &make_paint(Color::rgba(40, 14, 10, 80)),
             &st,
-            Transform::from_translate(0.0, 1.2 * ps),
+            Transform::from_translate(-(ox as f32), 1.2 * ps - oy as f32),
             None,
         );
         st.width = (2.8 * ps).max(1.6);
-        pixmap.stroke_path(&xp, &make_paint(Color::rgb(255, 253, 248)), &st, Transform::identity(), None);
+        pixmap.stroke_path(&xp, &make_paint(Color::rgb(255, 253, 248)), &st, base_tx, None);
     }
 
-    composite_pixmap_over(&mut stack.ornaments, &pixmap, 0, 0);
+    composite_pixmap_over(&mut stack.ornaments, &pixmap, ox, oy);
 }
 
 /// Delicate inner dashed craft stitch for `SectionCard` (inspired by `110514.png`).

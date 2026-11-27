@@ -1,0 +1,70 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "t8_card",
+        "text": "桃花岛 · 晴日归屿",
+        "role": "panel_title",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "t8_sub",
+        "text": "───  PEACH BLOSSOM ISLE  ───",
+        "role": "label_caption",
+        "fg": "#5E3B20",
+        "bg": "#FBF2E1",
+        "ratio": 8.900363,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t8_b1",
+        "text": "继续海岛生活",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#F8C232",
+        "ratio": 8.027186,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t8_b2",
+        "text": "开启全新海岛",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t8_b3",
+        "text": "声画与系统设置",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t8_b4",
+        "text": "离开海岛",
+        "role": "button",
+        "fg": "#4A2710",
+        "bg": "#D48844",
+        "ratio": 4.660291,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 4.660291,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,2828 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#C5935E",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "stack",
+    "id": "peach_hud_stage",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "hud_bg",
+        "title": null,
+        "panel_style": "frameless",
+        "close_button": false,
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "children": [],
+        "skin": {
+          "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/island_wood_backdrop.svg"
+        }
+      },
+      {
+        "type": "anchor_overlay",
+        "id": "peach_hud_overlay",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 14.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 520.0
+            },
+            "height": {
+              "fixed": 138.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_tl_cluster",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_tl_stack",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "column",
+                      "id": "hud_tl_pill_pad",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 34.0,
+                          "right": 24.0,
+                          "bottom": 34.0,
+                          "left": 86.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hud_tl_pill",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 8.0,
+                              "right": 14.0,
+                              "bottom": 8.0,
+                              "left": 52.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "row",
+                              "id": "hud_tl_row",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 8.0,
+                                "align": "center",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "tl_sun",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 34.0
+                                    },
+                                    "height": {
+                                      "fixed": 34.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_sun.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "tl_time",
+                                  "text": "14:35",
+                                  "role": "subtitle",
+                                  "align": "left",
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 66.0
+                                    },
+                                    "height": {
+                                      "fixed": 28.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                },
+                                {
+                                  "type": "panel",
+                                  "id": "tl_wx",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 34.0
+                                    },
+                                    "height": {
+                                      "fixed": 34.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_cloud_sun.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "tl_region",
+                                  "text": "桃花广场",
+                                  "role": "body",
+                                  "align": "left",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 26.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                },
+                                {
+                                  "type": "panel",
+                                  "id": "tl_tool_btn",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 44.0
+                                    },
+                                    "height": {
+                                      "fixed": 44.0
+                                    },
+                                    "padding": {
+                                      "top": 7.0,
+                                      "right": 7.0,
+                                      "bottom": 7.0,
+                                      "left": 7.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [
+                                    {
+                                      "type": "panel",
+                                      "id": "tl_search_ic",
+                                      "title": null,
+                                      "panel_style": "frameless",
+                                      "close_button": false,
+                                      "layout": {
+                                        "width": "fill",
+                                        "height": "fill",
+                                        "padding": {
+                                          "top": 0.0,
+                                          "right": 0.0,
+                                          "bottom": 0.0,
+                                          "left": 0.0
+                                        },
+                                        "gap": 0.0,
+                                        "align": "stretch",
+                                        "justify": "start",
+                                        "weight": 1.0,
+                                        "min_width": 0.0,
+                                        "min_height": 0.0
+                                      },
+                                      "children": [],
+                                      "skin": {
+                                        "ornaments": [
+                                          {
+                                            "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_search.png",
+                                            "anchor": "center_fill",
+                                            "offset": [
+                                              0.0,
+                                              0.0
+                                            ],
+                                            "scale": 1.12,
+                                            "opacity": 1.0
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/hud_square_btn_normal.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.1628,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/cream_biscuit_pill.svg"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "id": "hud_tl_av_pad",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 6.0,
+                          "right": 382.0,
+                          "bottom": 8.0,
+                          "left": 14.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hud_tl_avatar",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/tl_avatar_medallion.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/tl_back_palms_wave.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 18.0,
+            "offset_y": 152.0,
+            "width": {
+              "fixed": 406.0
+            },
+            "height": {
+              "fixed": 124.0
+            },
+            "node": {
+              "type": "column",
+              "id": "hud_quests",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 8.0,
+                "align": "start",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "q_pill_1",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "layout": {
+                    "width": {
+                      "fixed": 406.0
+                    },
+                    "height": {
+                      "fixed": 56.0
+                    },
+                    "padding": {
+                      "top": 8.0,
+                      "right": 22.0,
+                      "bottom": 8.0,
+                      "left": 14.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "q1_row",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 10.0,
+                        "align": "center",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "q1_ic",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 34.0
+                            },
+                            "height": {
+                              "fixed": 34.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_blossom.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.12,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "id": "q1_lb",
+                          "text": "木工台手作或庭院布置家具 (0/1)",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/cream_biscuit_pill.svg"
+                  }
+                },
+                {
+                  "type": "panel",
+                  "id": "q_pill_2",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "layout": {
+                    "width": {
+                      "fixed": 356.0
+                    },
+                    "height": {
+                      "fixed": 56.0
+                    },
+                    "padding": {
+                      "top": 8.0,
+                      "right": 22.0,
+                      "bottom": 8.0,
+                      "left": 14.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "q2_row",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 10.0,
+                        "align": "center",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "q2_ic",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 34.0
+                            },
+                            "height": {
+                              "fixed": 34.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_heart.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.12,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "id": "q2_lb",
+                          "text": "小桃想要一起看海拍照 (0/1)",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/cream_biscuit_pill.svg"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 110.0,
+            "offset_y": 274.0,
+            "width": {
+              "fixed": 62.0
+            },
+            "height": {
+              "fixed": 40.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "q_collapse",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [],
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/quest_collapse_down.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "anchor": "top_right",
+            "offset_x": -14.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 612.0
+            },
+            "height": {
+              "fixed": 130.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_tr_dock",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_tr_sandwich",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "hud_tr_tabs",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 2.0,
+                          "right": 38.0,
+                          "bottom": 12.0,
+                          "left": 46.0
+                        },
+                        "gap": 3.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "dock_journal",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_journal_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_journal_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_handbook.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_journal_lb",
+                                  "text": "手账",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_bag",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_bag_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_bag_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_backpack.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_bag_lb",
+                                  "text": "行囊",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_home",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_home_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_home_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_homestead.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_home_lb",
+                                  "text": "家园",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_xiaotao",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_xiaotao_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_xiaotao_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_companions.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_xiaotao_lb",
+                                  "text": "小桃",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_style",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_style_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_style_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_wardrobe.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_style_lb",
+                                  "text": "画风",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "dock_settings",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 14.0,
+                              "right": 6.0,
+                              "bottom": 12.0,
+                              "left": 6.0
+                            },
+                            "gap": 2.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "column",
+                              "id": "dock_settings_col",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 1.0,
+                                "align": "center",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "panel",
+                                  "id": "dock_settings_ic",
+                                  "title": null,
+                                  "panel_style": "frameless",
+                                  "close_button": false,
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 52.0
+                                    },
+                                    "height": {
+                                      "fixed": 52.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "children": [],
+                                  "skin": {
+                                    "ornaments": [
+                                      {
+                                        "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_settings.png",
+                                        "anchor": "center_fill",
+                                        "offset": [
+                                          0.0,
+                                          0.0
+                                        ],
+                                        "scale": 1.12,
+                                        "opacity": 1.0
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "dock_settings_lb",
+                                  "text": "设置",
+                                  "role": "body",
+                                  "align": "center",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 22.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/pebble_tab_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "id": "hud_tr_front_waves",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 72.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "space_between",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "tr_wl",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 58.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/tr_front_wave_left.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "tr_wr",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 58.0
+                            },
+                            "height": {
+                              "fixed": 58.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/tr_front_wave_right.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/tr_dock_back_wave_palms.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "anchor": "center",
+            "offset_x": 70.0,
+            "offset_y": 24.0,
+            "width": {
+              "fixed": 440.0
+            },
+            "height": {
+              "fixed": 74.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_prompt_bubble",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 10.0,
+                  "right": 26.0,
+                  "bottom": 22.0,
+                  "left": 18.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "prompt_row",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 10.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "prompt_ic",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "layout": {
+                        "width": {
+                          "fixed": 36.0
+                        },
+                        "height": {
+                          "fixed": 36.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [],
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/icon_hot_dish.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.12,
+                            "opacity": 1.0
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "prompt_lb",
+                      "text": "[F] 坐下小憩 · 欣赏海风桃花 (G切换)",
+                      "role": "body",
+                      "align": "left",
+                      "layout": {
+                        "width": "fill",
+                        "height": {
+                          "fixed": 26.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/svg_kit/skins/cream_speech_bubble.svg"
+              }
+            }
+          },
+          {
+            "anchor": "center",
+            "offset_x": 286.0,
+            "offset_y": -20.0,
+            "width": {
+              "fixed": 54.0
+            },
+            "height": {
+              "fixed": 48.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_prompt_rays",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [],
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/hud/prompt_rays.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "anchor": "bottom_center",
+            "offset_x": 0.0,
+            "offset_y": -10.0,
+            "width": {
+              "fixed": 860.0
+            },
+            "height": {
+              "fixed": 136.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "hud_hotbar_root",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "stack",
+                  "id": "hud_hb_sandwich",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "hud_hb_slots",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 32.0,
+                          "right": 114.0,
+                          "bottom": 24.0,
+                          "left": 114.0
+                        },
+                        "gap": 6.0,
+                        "align": "center",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_1",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_1",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_seed_sack.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_selected.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_2",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_2",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_pebbles.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_3",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_3",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_logs.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_4",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_4",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_milk.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_5",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_5",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_plank.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_6",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_6",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_stone_block.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_7",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_7",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_corner_wood.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_8",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_8",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_ladder.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "panel",
+                          "id": "hb_slot_9",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "layout": {
+                            "width": {
+                              "fixed": 66.0
+                            },
+                            "height": {
+                              "fixed": 66.0
+                            },
+                            "padding": {
+                              "top": 8.0,
+                              "right": 8.0,
+                              "bottom": 8.0,
+                              "left": 8.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "panel",
+                              "id": "hb_ic_9",
+                              "title": null,
+                              "panel_style": "frameless",
+                              "close_button": false,
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [],
+                              "skin": {
+                                "ornaments": [
+                                  {
+                                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/icons/item_window.png",
+                                    "anchor": "center_fill",
+                                    "offset": [
+                                      0.0,
+                                      0.0
+                                    ],
+                                    "scale": 1.12,
+                                    "opacity": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/godot_pack/skins/slot_normal.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.1628,
+                                "opacity": 1.0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "hud_hb_front",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [],
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/hb_front_wave_shell.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1628,
+                            "opacity": 1.0
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/006_peach_island_full_ui/asset_kit/hud/hb_back_wave_tray.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.1628,
+                    "opacity": 1.0
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

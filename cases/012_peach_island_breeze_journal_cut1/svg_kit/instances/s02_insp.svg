@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326.00 472.00" width="326.00" height="472.00">
+  <defs>
+    <clipPath id="si-clip">
+      <rect x="2" y="2" width="322.00" height="466.00" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="4" width="322.00" height="467.00" rx="18" fill="#176972" opacity="0.08"/>
+  <g clip-path="url(#si-clip)">
+    <rect x="2" y="2" width="322.00" height="466.00" fill="#FFFDF9"/>
+    <rect x="2" y="2" width="322.00" height="8" fill="#18939F"/>
+  </g>
+  <rect x="2" y="2" width="322.00" height="466.00" rx="18" fill="none" stroke="#CBE3E6" stroke-width="1.6"/>
+</svg>

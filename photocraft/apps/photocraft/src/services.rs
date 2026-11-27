@@ -439,12 +439,16 @@ pub fn automation(workspace: Option<photocraft_automation::AuthorizedWorkspace>)
     });
     let step: photocraft_ui_egui::AutomationAuthorizeFn = photocraft_automation::workspace::authorize_desktop_engine_step;
     let authorize = workspace.is_some().then_some(step);
+    let check_path = workspace.clone().map(|workspace| {
+        std::sync::Arc::new(move |path: &Path, write: bool| workspace.authorize_path(path, write).map_err(|error| error.to_string()))
+            as photocraft_ui_egui::AutomationCheckPathFn
+    });
     let command = workspace.map(|_| {
         Box::new(|id: &str, params: &serde_json::Value| {
             photocraft_automation::workspace::authorize_desktop_engine_command(id, params).map_err(|error| error.to_string())
         }) as photocraft_ui_egui::AutomationCommandFn
     });
-    photocraft_ui_egui::AutomationServices { read, write, open_pcraft, locate, save, command, authorize }
+    photocraft_ui_egui::AutomationServices { read, write, open_pcraft, locate, save, command, authorize, check_path }
 }
 
 /// What agent requests may read, write and run with the agent settings' folders
@@ -493,6 +497,7 @@ pub fn native(automation: Option<photocraft_automation::AuthorizedWorkspace>, wa
         automation_save: automation.save,
         automation_command: automation.command,
         automation_authorize: automation.authorize,
+        automation_check_path: automation.check_path,
         inbox: None,
         open_url: Some(Box::new(|url: &str| open::that(url).map_err(|e| e.to_string()))),
         beep: Some(platform_beep),

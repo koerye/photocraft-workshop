@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212.00 344.00" width="212.00" height="344.00">
+  <defs>
+    <linearGradient id="ps-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEEB"/>
+      <stop offset="100%" stop-color="#FBF6CB"/>
+    </linearGradient>
+  </defs>
+  <!-- Environment-tinted soft meadow shadow (zero stroke) -->
+  <rect x="6" y="10" width="200.00" height="332.00" rx="22" fill="#4E8322" opacity="0.22"/>
+  <!-- Single clean outer contour, 0px bottom lip! -->
+  <rect x="4" y="4" width="204.00" height="332.00" rx="22" fill="url(#ps-c)" stroke="#5C3824" stroke-width="3.0"/>
+  <!-- Subtle warm inner cushion bevel (low-contrast cream) -->
+  <rect x="9.5" y="9.5" width="193.00" height="321.00" rx="17" fill="none" stroke="#EFE6B6" stroke-width="2.4" opacity="0.80"/>
+</svg>

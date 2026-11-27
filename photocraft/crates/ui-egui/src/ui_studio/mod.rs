@@ -22,7 +22,7 @@ mod ops;
 mod style_inspector;
 mod worker;
 
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 use std::path::Path;
 use std::time::Duration;
 
@@ -65,6 +65,13 @@ const PANEL_BORDER: Color32 = Color32::from_rgb(0x33, 0x38, 0x42);
 const FULL_UPGRADE_DELAY: Duration = Duration::from_millis(90);
 /// Repaint wakeup margin for the delayed full-res upgrade check.
 const FULL_UPGRADE_WAKEUP: Duration = Duration::from_millis(95);
+/// Maximum number of Undo/Redo snapshots retained in UI Studio history.
+const MAX_UNDO_HISTORY: usize = 50;
+
+struct UiUndoSnapshot {
+    style: StyleDNA,
+    spec: UISpec,
+}
 
 struct CachedFonts {
     style_name: String,
@@ -101,6 +108,11 @@ pub struct UiStudioState {
     doc_rev: u64,
     style_rev: u64,
     worker_seq: u64,
+
+    // Bounded Undo/Redo history (cap 50 steps)
+    undo_stack: VecDeque<UiUndoSnapshot>,
+    redo_stack: VecDeque<UiUndoSnapshot>,
+    drag_undo_captured: bool,
 
     // Instant UI-thread layout / WCAG / 9-slice / Aesthetic Linter metadata backed by cached FontEngine
     cached_fonts: Option<CachedFonts>,
@@ -166,6 +178,9 @@ impl Default for UiStudioState {
             doc_rev: 1,
             style_rev: 1,
             worker_seq: 0,
+            undo_stack: VecDeque::new(),
+            redo_stack: VecDeque::new(),
+            drag_undo_captured: false,
             cached_fonts: None,
             layout: None,
             contrast: None,
@@ -195,6 +210,89 @@ impl Default for UiStudioState {
 }
 
 impl UiStudioState {
+    fn capture_snapshot(&self) -> UiUndoSnapshot {
+        UiUndoSnapshot {
+            style: self.style.clone(),
+            spec: self.spec.clone(),
+        }
+    }
+
+    fn push_snapshot(&mut self, snap: UiUndoSnapshot) {
+        self.undo_stack.push_back(snap);
+        while self.undo_stack.len() > MAX_UNDO_HISTORY {
+            self.undo_stack.pop_front();
+        }
+        self.redo_stack.clear();
+    }
+
+    /// Record the current `(StyleDNA, UISpec)` as an Undo checkpoint (capped at 50 steps).
+    pub fn push_undo_snapshot(&mut self) {
+        let snap = self.capture_snapshot();
+        self.push_snapshot(snap);
+    }
+
+    pub fn can_undo(&self) -> bool {
+        !self.undo_stack.is_empty()
+    }
+
+    pub fn can_redo(&self) -> bool {
+        !self.redo_stack.is_empty()
+    }
+
+    pub fn undo_len(&self) -> usize {
+        self.undo_stack.len()
+    }
+
+    pub fn redo_len(&self) -> usize {
+        self.redo_stack.len()
+    }
+
+    /// Restore the previous `(StyleDNA, UISpec)` snapshot (`Ctrl+Z`).
+    pub fn undo(&mut self) -> bool {
+        let Some(prev) = self.undo_stack.pop_back() else {
+            return false;
+        };
+        let current = self.capture_snapshot();
+        self.redo_stack.push_back(current);
+        while self.redo_stack.len() > MAX_UNDO_HISTORY {
+            self.redo_stack.pop_front();
+        }
+        self.apply_history_snapshot(prev);
+        true
+    }
+
+    /// Re-apply the most recently undone `(StyleDNA, UISpec)` snapshot (`Ctrl+Shift+Z` / `Ctrl+Y`).
+    pub fn redo(&mut self) -> bool {
+        let Some(next) = self.redo_stack.pop_back() else {
+            return false;
+        };
+        let current = self.capture_snapshot();
+        self.undo_stack.push_back(current);
+        while self.undo_stack.len() > MAX_UNDO_HISTORY {
+            self.undo_stack.pop_front();
+        }
+        self.apply_history_snapshot(next);
+        true
+    }
+
+    fn apply_history_snapshot(&mut self, snap: UiUndoSnapshot) {
+        self.style = snap.style;
+        self.spec = snap.spec;
+        if ops::node_at(&self.spec.root, &self.selected_path).is_none() {
+            self.selected_path = if ops::node_at(&self.spec.root, &[0]).is_some() {
+                vec![0]
+            } else {
+                Vec::new()
+            };
+        }
+        self.hovered_path = None;
+        self.doc_rev = self.doc_rev.saturating_add(1);
+        self.style_rev = self.style_rev.saturating_add(1);
+        self.pending_full_upgrade_at = None;
+        self.last_error = None;
+        self.refresh_live_metadata();
+    }
+
     /// Mutable access to the active `StyleDNA` (used by live PS -> AssetKit stamp bridge).
     pub fn style_mut(&mut self) -> &mut StyleDNA {
         &mut self.style
@@ -245,6 +343,9 @@ impl UiStudioState {
     /// Inject an arbitrary external `StyleDNA` (e.g. from disk JSON, Case Library, or live MCP)
     /// without touching Rust presets or recompiling.
     pub fn load_custom_style(&mut self, style: StyleDNA, label: Option<String>) {
+        if self.initialized {
+            self.push_undo_snapshot();
+        }
         self.style = style;
         if let Some(lbl) = label {
             self.custom_source_label = Some(lbl);
@@ -261,6 +362,9 @@ impl UiStudioState {
 
     /// Inject an arbitrary external `UISpec` into the live canvas and hierarchy inspector.
     pub fn load_custom_spec(&mut self, spec: UISpec, label: Option<String>) {
+        if self.initialized {
+            self.push_undo_snapshot();
+        }
         self.spec = spec;
         self.active_brief = None;
         if let Some(lbl) = label {
@@ -284,6 +388,9 @@ impl UiStudioState {
     /// Compile an arbitrary semantic `UIBrief` via Route C Design Director (`compose_candidates`)
     /// and keep it attached so the user can live-switch between Layout Candidates A / B / C!
     pub fn load_custom_brief(&mut self, brief: UIBrief, variant: usize, label: Option<String>) {
+        if self.initialized {
+            self.push_undo_snapshot();
+        }
         let candidates = compose_candidates(&brief, &self.style);
         let idx = variant % candidates.len().max(1);
         if let Some(chosen) = candidates.get(idx) {
@@ -350,6 +457,9 @@ impl UiStudioState {
     /// Switch the canonical screen archetype (`Guild` / `Inventory` / `Character` / `QuestLog` / `Settings`)
     /// while preserving the active `StyleDNA` (including any live custom colors or AssetKit stamps!).
     pub fn apply_archetype(&mut self, archetype: ScreenArchetype, variant: usize) {
+        if self.initialized {
+            self.push_undo_snapshot();
+        }
         self.archetype = archetype;
         self.layout_variant = variant % 3;
         self.active_brief = None;
@@ -382,6 +492,9 @@ impl UiStudioState {
     }
 
     fn apply_preset(&mut self, key: PresetKey) {
+        if self.initialized {
+            self.push_undo_snapshot();
+        }
         let (style, spec) = key.build_style_and_screen(self.archetype, self.layout_variant);
         self.preset = key;
         self.custom_source_label = None;
@@ -888,11 +1001,13 @@ impl UiStudioState {
                 self.inspector_tab = InspectorTab::Widget;
             }
             HierarchyAction::AddWidget(kind) => {
+                let snap = self.capture_snapshot();
                 let serial = self.widget_serial;
                 self.widget_serial = self.widget_serial.saturating_add(1);
                 if let Some(new_path) =
                     add_widget(&mut self.spec.root, &self.selected_path, kind, &self.style, serial)
                 {
+                    self.push_snapshot(snap);
                     if let Some((_, parent)) = new_path.split_last() {
                         self.collapsed_paths.remove(parent);
                     }
@@ -902,30 +1017,38 @@ impl UiStudioState {
                 }
             }
             HierarchyAction::Duplicate => {
+                let snap = self.capture_snapshot();
                 let serial = self.widget_serial;
                 self.widget_serial = self.widget_serial.saturating_add(1);
                 if let Some(new_path) =
                     duplicate_widget(&mut self.spec.root, &self.selected_path, serial)
                 {
+                    self.push_snapshot(snap);
                     self.selected_path = new_path;
                     self.inspector_tab = InspectorTab::Widget;
                     self.mark_spec_changed(dragging);
                 }
             }
             HierarchyAction::MoveUp => {
+                let snap = self.capture_snapshot();
                 if let Some(next) = move_widget_up(&mut self.spec.root, &self.selected_path) {
+                    self.push_snapshot(snap);
                     self.selected_path = next;
                     self.mark_spec_changed(dragging);
                 }
             }
             HierarchyAction::MoveDown => {
+                let snap = self.capture_snapshot();
                 if let Some(next) = move_widget_down(&mut self.spec.root, &self.selected_path) {
+                    self.push_snapshot(snap);
                     self.selected_path = next;
                     self.mark_spec_changed(dragging);
                 }
             }
             HierarchyAction::Delete => {
+                let snap = self.capture_snapshot();
                 if let Some(parent) = delete_widget(&mut self.spec.root, &self.selected_path) {
+                    self.push_snapshot(snap);
                     self.selected_path = parent;
                     self.mark_spec_changed(dragging);
                 }
@@ -965,10 +1088,13 @@ fn should_replace_main(prev: Option<&BakeResult>, next: &BakeResult) -> bool {
 enum ToolbarAction {
     #[default]
     None,
+    Undo,
+    Redo,
     SwitchPreset(PresetKey),
     SwitchArchetype(ScreenArchetype),
     SwitchVariant(usize),
     OpenCase { case_id: String, screen_id: Option<String> },
+    OpenCaseManager,
     RefreshCases,
     OpenProjectJson,
     SaveProjectJson,
@@ -979,12 +1105,47 @@ enum ToolbarAction {
     ResetPreset,
 }
 
+fn handle_undo_redo_shortcuts(ctx: &egui::Context) -> ToolbarAction {
+    if ctx.egui_wants_keyboard_input() {
+        return ToolbarAction::None;
+    }
+    ctx.input_mut(|i| {
+        if i.consume_key(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::Z)
+            || i.consume_key(egui::Modifiers::COMMAND, egui::Key::Y)
+        {
+            ToolbarAction::Redo
+        } else if i.consume_key(egui::Modifiers::COMMAND, egui::Key::Z) {
+            ToolbarAction::Undo
+        } else {
+            ToolbarAction::None
+        }
+    })
+}
+
+fn input_may_mutate_state(ctx: &egui::Context) -> (bool, bool) {
+    ctx.input(|i| {
+        let pointer_down = i.pointer.any_down();
+        let active = pointer_down
+            || i.pointer.any_pressed()
+            || i.pointer.any_released()
+            || i.events
+                .iter()
+                .any(|e| !matches!(e, egui::Event::PointerMoved(_) | egui::Event::MouseMoved(_)));
+        (pointer_down, active)
+    })
+}
+
 /// Renders the full-window Commercial Game UI Studio workspace.
 pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let ctx = ui.ctx().clone();
-    let dragging = ui.input(|i| i.pointer.any_down());
+    let (dragging, may_mutate) = input_may_mutate_state(&ctx);
 
     app.ui_studio.begin_frame(&ctx);
+
+    let key_action = handle_undo_redo_shortcuts(&ctx);
+    if key_action != ToolbarAction::None {
+        dispatch_toolbar_action(app, &ctx, key_action, dragging);
+    }
 
     let total_w = ui.available_width().max(640.0);
     let left_default = (total_w * 0.22).clamp(210.0, 340.0);
@@ -1028,6 +1189,13 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         })
         .inner;
 
+    // Capture pre-inspector undo checkpoint lazily (coalescing continuous slider drags into 1 step)
+    let pre_insp_snap = if may_mutate && !app.ui_studio.drag_undo_captured {
+        Some(app.ui_studio.capture_snapshot())
+    } else {
+        None
+    };
+
     // Pane 3 (Right ~30% W): Dual-tab Property Inspector (`当前控件` + `风格 DNA`)
     let insp_out = egui::Panel::right("ui_studio_right_inspector")
         .resizable(true)
@@ -1059,6 +1227,17 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     // kicking off the background pixel bake immediately!
     if insp_out.select_parent {
         app.ui_studio.selected_path.pop();
+    }
+    if insp_out.style_changed || insp_out.spec_changed {
+        if let Some(snap) = pre_insp_snap {
+            app.ui_studio.push_snapshot(snap);
+        }
+        if dragging {
+            app.ui_studio.drag_undo_captured = true;
+        }
+    }
+    if !dragging {
+        app.ui_studio.drag_undo_captured = false;
     }
     if insp_out.style_changed {
         app.ui_studio.mark_style_changed(dragging);
@@ -1125,6 +1304,18 @@ fn dispatch_toolbar_action(
 ) {
     match action {
         ToolbarAction::None => {}
+        ToolbarAction::Undo => {
+            if app.ui_studio.undo() {
+                app.ui_studio.schedule_bakes(ctx, false);
+                ctx.request_repaint();
+            }
+        }
+        ToolbarAction::Redo => {
+            if app.ui_studio.redo() {
+                app.ui_studio.schedule_bakes(ctx, false);
+                ctx.request_repaint();
+            }
+        }
         ToolbarAction::SwitchPreset(key) => {
             app.ui_studio.apply_preset(key);
             app.ui_studio.schedule_bakes(ctx, dragging);
@@ -1154,6 +1345,11 @@ fn dispatch_toolbar_action(
                 crate::notices::post(app, "载入 UI 案例失败", vec![err], Tone::Bad, None);
             }
         }
+        ToolbarAction::OpenCaseManager => {
+            app.case_manager
+                .open_for(crate::case_manager::CaseFilterTab::GameUi);
+            ctx.request_repaint();
+        }
         ToolbarAction::RefreshCases => {
             app.ui_studio.refresh_case_library();
             let count = app.ui_studio.case_library.len();
@@ -1182,7 +1378,9 @@ fn dispatch_toolbar_action(
             }
         }
         ToolbarAction::ImportPsStamp(target) => {
+            let snap = app.ui_studio.capture_snapshot();
             if import_ps_stamp_into_asset_kit(app, target) {
+                app.ui_studio.push_snapshot(snap);
                 app.ui_studio.mark_style_changed(false);
                 app.ui_studio.schedule_bakes(ctx, false);
                 ctx.request_repaint();
@@ -1347,6 +1545,18 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
             );
             egui::Popup::menu(&cases_btn).show(|ui| {
                 ui.set_min_width(236.0);
+                if ui
+                    .button(
+                        RichText::new("打开缩略图案例库管理...")
+                            .strong()
+                            .color(Color32::from_rgb(0x8E, 0xCA, 0xFF)),
+                    )
+                    .clicked()
+                {
+                    action = ToolbarAction::OpenCaseManager;
+                    ui.close();
+                }
+                ui.separator();
                 if st.case_library.is_empty() {
                     ui.label(
                         RichText::new("暂未在 cases/ 发现 UI 案例")
@@ -1383,6 +1593,24 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
                     ui.close();
                 }
             });
+
+            if ui
+                .add(
+                    egui::Button::new(
+                        RichText::new("案例库管理")
+                            .strong()
+                            .size(11.5)
+                            .color(Color32::from_rgb(0xD8, 0xF3, 0xFF)),
+                    )
+                    .fill(Color32::from_rgb(0x22, 0x54, 0x73))
+                    .corner_radius(CornerRadius::same(3))
+                    .min_size(egui::Vec2::new(78.0, 22.0)),
+                )
+                .on_hover_text("打开可视化 UI 案例库缩略图界面，支持大图预览、切换子界面与删除管理")
+                .clicked()
+            {
+                action = ToolbarAction::OpenCaseManager;
+            }
 
             if ui
                 .button(RichText::new("打开 JSON").size(11.5))
@@ -1472,6 +1700,10 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
 
             ui.separator();
 
+            show_toolbar_history_buttons(ui, st, &mut action);
+
+            ui.separator();
+
             ui.checkbox(&mut st.show_selection_overlay, "选中框");
             ui.checkbox(&mut st.show_nine_slice_guides, "9-Slice线");
             if ui.button("适应视图").clicked() {
@@ -1550,6 +1782,30 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
     });
 
     action
+}
+
+fn show_toolbar_history_buttons(
+    ui: &mut egui::Ui,
+    st: &UiStudioState,
+    action: &mut ToolbarAction,
+) {
+    if ui
+        .add_enabled(st.can_undo(), egui::Button::new(RichText::new("撤销").size(11.5)))
+        .on_hover_text(format!("撤销 UI 修改 (Ctrl+Z) · 可撤销 {} 步", st.undo_len()))
+        .clicked()
+    {
+        *action = ToolbarAction::Undo;
+    }
+    if ui
+        .add_enabled(st.can_redo(), egui::Button::new(RichText::new("重做").size(11.5)))
+        .on_hover_text(format!(
+            "重做 UI 修改 (Ctrl+Shift+Z / Ctrl+Y) · 可重做 {} 步",
+            st.redo_len()
+        ))
+        .clicked()
+    {
+        *action = ToolbarAction::Redo;
+    }
 }
 
 fn draw_quality_badges(
@@ -2049,6 +2305,51 @@ mod tests {
         let main_dialog_layout = layout_at(&outcome.layout.root, &[0])
             .ok_or_else(|| "main_dialog layout must exist".to_owned())?;
         assert_eq!(panel_rect, main_dialog_layout.rect);
+        Ok(())
+    }
+
+    #[test]
+    fn undo_redo_roundtrip_and_bounded_50_step_cap() -> Result<(), String> {
+        let mut state = UiStudioState::default();
+        state.load_preset("xianxia_chibi");
+        assert!(!state.can_undo(), "initial preset load should not push a dummy undo step");
+        assert!(!state.can_redo());
+
+        let orig_width = state.spec.canvas_width;
+        let orig_style_name = state.style.name.clone();
+
+        state.push_undo_snapshot();
+        state.spec.canvas_width = 1440;
+        state.style.name = "CustomModifiedStyle".to_owned();
+        state.mark_style_changed(false);
+        assert_eq!(state.undo_len(), 1);
+
+        // Undo restores both StyleDNA and UISpec and populates redo stack
+        assert!(state.undo());
+        assert_eq!(state.spec.canvas_width, orig_width);
+        assert_eq!(state.style.name, orig_style_name);
+        assert!(!state.can_undo());
+        assert!(state.can_redo());
+        assert_eq!(state.redo_len(), 1);
+
+        // Redo re-applies both StyleDNA and UISpec
+        assert!(state.redo());
+        assert_eq!(state.spec.canvas_width, 1440);
+        assert_eq!(state.style.name, "CustomModifiedStyle");
+        assert!(!state.can_redo());
+
+        // New edit after undo clears redo stack
+        assert!(state.undo());
+        assert!(state.can_redo());
+        state.push_undo_snapshot();
+        assert!(!state.can_redo());
+
+        // History is bounded at MAX_UNDO_HISTORY (50) steps
+        for step in 0..65_u32 {
+            state.push_undo_snapshot();
+            state.spec.canvas_width = 800 + step;
+        }
+        assert_eq!(state.undo_len(), super::MAX_UNDO_HISTORY);
         Ok(())
     }
 }

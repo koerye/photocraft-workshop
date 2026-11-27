@@ -1,0 +1,130 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ch_t",
+        "text": "与小桃谈心",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ch_nm",
+        "text": "小桃 · Lv.5 桃源挚友",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ctl_0",
+        "text": "抓到什么蝴蝶啦？",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ctl_1",
+        "text": "海边牵手漫步",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ctl_2",
+        "text": "拍张甜蜜合照",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ctl_3",
+        "text": "请她帮忙浇菜",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_ctxt",
+        "text": "小桃正在：挥捕虫网追蝴蝶（东坡菜园）  ·  今日心愿：想看你钓起一条鱼",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_b1t",
+        "text": "刚才在东坡花丛里追到一只翡翠蓝闪蝶，我已经轻轻放回花海啦～",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_b2t",
+        "text": "待会儿一起去南湾栈桥钓条海鱼吧！",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_sdt",
+        "text": "小桃正在想怎么回你 · · ·",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_ntt",
+        "text": "连接暂时不稳，小桃已用岛上默契回复  ·  连接设置",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ch_int",
+        "text": "挑份礼物（开行囊）  ·  写点想对小桃说的心里话吧……",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8183637,
+    "all_passed": true,
+    "warnings": []
+  }
+}

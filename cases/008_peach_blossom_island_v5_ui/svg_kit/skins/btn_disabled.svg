@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="tb-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2ECE2"/>
+      <stop offset="48%" stop-color="#E4DBCE"/>
+      <stop offset="100%" stop-color="#D4C9B8"/>
+    </linearGradient>
+    <linearGradient id="tb-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <!-- Grounded soft contact AO -->
+  <rect x="3.5" y="5.4" width="{{w-7}}" height="{{h-7.0}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="#3B1E0D" opacity="0.24"/>
+  <!-- Chunky 2.5D directional bottom extrusion lip -->
+  <rect x="2.0" y="3.8" width="{{w-4}}" height="{{h-5.8}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="#B2A594" stroke="#8C7D6A" stroke-width="1.6"/>
+  <!-- Satin sculpted button face -->
+  <rect x="2.0" y="1.6" width="{{w-4}}" height="{{h-6.4}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="url(#tb-face)" stroke="#8C7D6A" stroke-width="1.6"/>
+  <!-- Gentle top warmth glow + razor-crisp sunlit top rim catchlight -->
+  <ellipse cx="{{w*0.5}}" cy="{{h*0.30}}" rx="{{w*0.36}}" ry="{{h*0.20}}" fill="url(#tb-warm)"/>
+  <line x1="22" y1="4.4" x2="{{w-22}}" y2="4.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+</svg>

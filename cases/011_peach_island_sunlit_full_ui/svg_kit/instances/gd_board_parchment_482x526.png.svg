@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.00 526.00" width="482.00" height="526.00">
+  <defs>
+    <linearGradient id="page-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEFA"/>
+      <stop offset="68%" stop-color="#FFF9ED"/>
+      <stop offset="100%" stop-color="#FAEFD4"/>
+    </linearGradient>
+    <linearGradient id="page-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8F4FC" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7EE2F6" stop-opacity="0.26"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M 18,12 L 464.00,12 Q 478.00,12 478.00,26 L 477.00,506.00 Q 477.00,521.00 462.00,520.00
+           Q 375.96,524.00 298.84,519.00 Q 212.08,524.00 125.32,518.00 Q 48,523.00 20,519.00
+           Q 6,518.00 7,502.00 L 6,26 Q 6,12 18,12 Z"
+        fill="#8E5B2B" opacity="0.24"/>
+
+  <path d="M 16,6 L 464.00,6 Q 476.00,6 476.00,20 L 476.00,502.00
+           Q 476.00,516.00 460.00,516.00
+           L 428.00,514.00 Q 404.00,519.00 374.00,514.00
+           Q 327.76,510.00 279.56,516.00
+           Q 221.72,520.00 173.52,514.00
+           Q 106.04,510.00 67.48,516.00
+           Q 32,518.00 18,515.00
+           Q 5,514.00 6,500.00
+           L 5,336.64 L 11,320.86 L 5,305.08
+           L 6,20 Q 6,6 16,6 Z"
+        fill="url(#page-paper)" stroke="#865224" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <path d="M 22,10 L 458.00,10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="48" cy="36" r="2.2" fill="#E3C498" opacity="0.38"/>
+  <circle cx="438.00" cy="112" r="2.6" fill="#E3C498" opacity="0.34"/>
+  <circle cx="34" cy="398.00" r="2.0" fill="#E3C498" opacity="0.36"/>
+  <circle cx="444.00" cy="434.00" r="2.4" fill="#E3C498" opacity="0.36"/>
+
+  <path d="M 14,454.00 Q 134.96,436.00 260.28,458.00 T 468.00,450.00 L 468.00,510.00 L 14,510.00 Z"
+        fill="url(#page-water)"/>
+</svg>

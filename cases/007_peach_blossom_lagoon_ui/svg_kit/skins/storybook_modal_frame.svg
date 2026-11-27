@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="dw-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0B56C"/>
+      <stop offset="22%" stop-color="#DC934B"/>
+      <stop offset="78%" stop-color="#C07433"/>
+      <stop offset="100%" stop-color="#9E5722"/>
+    </linearGradient>
+    <linearGradient id="sky-lagoon-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5FDFF"/>
+      <stop offset="48%" stop-color="#E5F7FC"/>
+      <stop offset="82%" stop-color="#C7EDF8"/>
+      <stop offset="100%" stop-color="#9BE0F2"/>
+    </linearGradient>
+    <linearGradient id="inner-top-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B3318" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#5B3318" stop-opacity="0.0"/>
+    </linearGradient>
+    <pattern id="dw-grain" width="240" height="64" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,14 C 65,10 140,18 240,14" stroke="#85451B" stroke-width="1.8" opacity="0.24"/>
+        <path d="M 0,34 C 85,39 165,29 240,34" stroke="#7A3E17" stroke-width="2.0" opacity="0.20"/>
+        <path d="M 0,50 C 90,46 175,54 240,50" stroke="#FFF0D2" stroke-width="1.4" opacity="0.30"/>
+      </g>
+    </pattern>
+    <clipPath id="st-outer-clip">
+      <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="26" ry="26"/>
+    </clipPath>
+    <clipPath id="st-inner-clip">
+      <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" rx="16" ry="16"/>
+    </clipPath>
+  </defs>
+  <!-- Sculpted warm honey-driftwood frame -->
+  <g clip-path="url(#st-outer-clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#dw-outer)"/>
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#dw-grain)"/>
+  </g>
+  <!-- Sunlit golden highlight along top rail -->
+  <line x1="34" y1="5.8" x2="{{w-34}}" y2="5.8" stroke="#FFF6DF" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="26" ry="26" fill="none" stroke="#6B3B1A" stroke-width="3.0"/>
+
+  <!-- Airy sunlit sky-lagoon interior board + subtle painted seafoam waves at bottom -->
+  <g clip-path="url(#st-inner-clip)">
+    <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" fill="url(#sky-lagoon-bg)"/>
+    <rect x="14" y="14" width="{{w-28}}" height="16" fill="url(#inner-top-ao)"/>
+    <!-- Painted coastal seafoam shimmer along bottom edge -->
+    <path d="M 14,{{h-28}} Q {{w*0.25}},{{h-38}} {{w*0.50}},{{h-26}} T {{w-14}},{{h-28}} L {{w-14}},{{h-14}} L 14,{{h-14}} Z" fill="#FFFFFF" opacity="0.62"/>
+    <path d="M 14,{{h-22}} Q {{w*0.30}},{{h-30}} {{w*0.60}},{{h-21}} T {{w-14}},{{h-23}} L {{w-14}},{{h-14}} L 14,{{h-14}} Z" fill="#46D6EA" opacity="0.34"/>
+  </g>
+  <!-- Inner carved timber bezel rim -->
+  <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" rx="16" ry="16" fill="none" stroke="#A6612B" stroke-width="2.2"/>
+  <rect x="16.2" y="16.2" width="{{w-32.4}}" height="{{h-32.4}}" rx="14" ry="14" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.78"/>
+  <!-- Cute coiled hemp rope wraps near top corners (like reference!) -->
+  <g fill="#F0D098" stroke="#7A4820" stroke-width="1.4">
+    <rect x="52" y="2" width="7" height="13" rx="3"/>
+    <rect x="59" y="2" width="7" height="13" rx="3"/>
+    <rect x="{{w-66}}" y="2" width="7" height="13" rx="3"/>
+    <rect x="{{w-59}}" y="2" width="7" height="13" rx="3"/>
+  </g>
+</svg>

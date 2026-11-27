@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cta-l-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B4EE54"/>
+      <stop offset="100%" stop-color="#86CC28"/>
+    </linearGradient>
+    <clipPath id="cta-l-env">
+      <rect x="3" y="3.00" width="{{w-6}}" height="{{h-8.00}}" rx="22.0"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="7.00" width="{{w-8}}" height="{{h-8.00}}" rx="22.0" fill="#3D7010" opacity="0.24"/>
+  <g clip-path="url(#cta-l-env)">
+    <!-- Full envelope filled with bottom shade band -->
+    <rect x="3" y="3.00" width="{{w-6}}" height="{{h-8.00}}" rx="22.0" fill="#4D9A08"/>
+    <!-- Unstroked top face: bottom edge compresses cleanly, zero dark top eyebrow! -->
+    <rect x="3" y="3.00" width="{{w-6}}" height="{{h-17.50}}" rx="20.0" fill="url(#cta-l-face)"/>
+    <!-- Gentle sunlit top-edge gloss pill -->
+    <rect x="18" y="7.00" width="{{w-36}}" height="6.0" rx="3.0" fill="#E6FCB0" opacity="0.62"/>
+  </g>
+  <!-- Single unified outer contour stroke (bottom stays planted, top sinks when pressed!) -->
+  <rect x="3" y="3.00" width="{{w-6}}" height="{{h-8.00}}" rx="22.0" fill="none" stroke="#4E2A1A" stroke-width="3.2"/>
+</svg>

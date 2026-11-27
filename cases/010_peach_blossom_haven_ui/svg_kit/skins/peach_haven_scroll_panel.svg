@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cedar-bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C186"/>
+      <stop offset="30%" stop-color="#E59F62"/>
+      <stop offset="82%" stop-color="#D28549"/>
+      <stop offset="100%" stop-color="#BA6E36"/>
+    </linearGradient>
+    <linearGradient id="washi-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="46%" stop-color="#FFFBF4"/>
+      <stop offset="86%" stop-color="#FDF5EA"/>
+      <stop offset="100%" stop-color="#F8E9D5"/>
+    </linearGradient>
+    <linearGradient id="top-cast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B87644" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#DDA272" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#DDA272" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curl-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F5DFC4" stop-opacity="0.45"/>
+    </linearGradient>
+    <clipPath id="board-outer-clip">
+      <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="28"/>
+    </clipPath>
+    <clipPath id="washi-clip">
+      <rect x="20" y="20" width="{{w-40}}" height="{{h-42}}" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft breezy drop shadow -->
+  <rect x="10" y="14" width="{{w-20}}" height="{{h-14}}" rx="30" fill="#1C3448" opacity="0.28"/>
+
+  <!-- Single unified wooden board body (bevel lip INSIDE the single outer contour!) -->
+  <g clip-path="url(#board-outer-clip)">
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" fill="#A45824"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-18}}" rx="26" fill="url(#cedar-bezel)"/>
+    <!-- Bright morning sunlight top & left bevel highlight -->
+    <path d="M 32,8.5 L {{w-32}},8.5" stroke="#FFF5DA" stroke-width="3.2" stroke-linecap="round" opacity="0.94"/>
+    <path d="M 8.5,32 L 8.5,{{h-42}}" stroke="#FDE6C4" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+    <!-- Subtle crisp wood plank seams -->
+    <line x1="210" y1="5" x2="210" y2="20" stroke="#7A3E1D" stroke-width="1.8" opacity="0.48"/>
+    <line x1="{{w-210}}" y1="5" x2="{{w-210}}" y2="20" stroke="#7A3E1D" stroke-width="1.8" opacity="0.48"/>
+    <line x1="290" y1="{{h-24}}" x2="290" y2="{{h-8}}" stroke="#6E3618" stroke-width="1.8" opacity="0.44"/>
+    <line x1="{{w-290}}" y1="{{h-24}}" x2="{{w-290}}" y2="{{h-8}}" stroke="#6E3618" stroke-width="1.8" opacity="0.44"/>
+  </g>
+  <!-- Single crisp outer #542812 storybook outline -->
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="28" fill="none" stroke="#542812" stroke-width="3.2"/>
+
+  <!-- Bright sunlit milk-cream paper canvas -->
+  <g clip-path="url(#washi-clip)">
+    <rect x="19" y="19" width="{{w-38}}" height="{{h-40}}" fill="url(#washi-body)"/>
+    <ellipse cx="{{w*0.52}}" cy="{{h*0.36}}" rx="{{w*0.42}}" ry="{{h*0.30}}" fill="#FFFFFF" opacity="0.70"/>
+    <ellipse cx="64" cy="{{h-54}}" rx="110" ry="56" fill="#FFC2D6" opacity="0.16"/>
+    <ellipse cx="{{w-64}}" cy="{{h-54}}" rx="124" ry="58" fill="#9EE5FF" opacity="0.18"/>
+    <ellipse cx="{{w-80}}" cy="92" rx="90" ry="48" fill="#FFE6B8" opacity="0.18"/>
+    <rect x="19" y="19" width="{{w-38}}" height="34" fill="url(#top-cast)"/>
+    <ellipse cx="{{w-110}}" cy="{{h-112}}" rx="16" ry="9" fill="#FF98BC" opacity="0.14" transform="rotate(-24 {{w-110}} {{h-112}})"/>
+    <ellipse cx="{{w-84}}" cy="{{h-134}}" rx="11" ry="6" fill="#FF98BC" opacity="0.12" transform="rotate(18 {{w-84}} {{h-134}})"/>
+    <ellipse cx="98" cy="118" rx="12" ry="6.5" fill="#FF98BC" opacity="0.11" transform="rotate(-18 98 118)"/>
+    <path d="M 24,{{h-32}} Q {{w*0.5}},{{h-36}} {{w-24}},{{h-32}} L {{w-20}},{{h-22}} L 20,{{h-22}} Z" fill="url(#curl-sheen)" opacity="0.72"/>
+  </g>
+  <!-- Crisp inner wood-to-paper storybook outline -->
+  <rect x="20" y="20" width="{{w-40}}" height="{{h-42}}" rx="18" fill="none" stroke="#703B1D" stroke-width="2.4"/>
+  <path d="M 40,22.5 L {{w-40}},22.5" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/>
+</svg>

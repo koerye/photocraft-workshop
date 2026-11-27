@@ -1,17 +1,25 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::time::Instant;
+use std::time::{Instant, UNIX_EPOCH};
 
 use craft_seamless::{SeamReport, TileAxis, analyze_seams};
-use image::{Rgba, RgbaImage};
+use image::RgbaImage;
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::buffer::{ColorBuf, GrayBuf, NodeOutput, Value};
 use crate::error::{MatGraphError, Result};
-use crate::graph::{ExposedParam, InputRef, MaterialGraph, NodeDef, NodeOp, ParamValue};
+use crate::graph::{
+    ExposedParam, InputRef, MaterialGraph, NodeDef, NodeOp, NormalFormat, ParamValue,
+};
 use crate::math::FnvHasher64;
 use crate::ops::evaluate_node;
+
+/// Default memory budget for [`EvalCache`] (`512 MiB`).
+pub const DEFAULT_EVAL_CACHE_MAX_BYTES: usize = 512 * 1024 * 1024;
+
+const MAX_SEAM_CACHE_ENTRIES: usize = 256;
 
 /// Target game engine channel-packing preset for exported PBR maps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -21,11 +29,11 @@ pub enum EnginePack {
     None,
     /// Unity HDRP/URP MaskMap (`R=Metallic, G=AO, B=DetailMask(1.0), A=Smoothness(1.0-Roughness)`).
     UnityMaskMap,
-    /// Unreal Engine ORM (`R=AO, G=Roughness, B=Metallic`).
+    /// Unreal Engine ORM (`R=AO, G=Roughness, B=Metallic`) + DirectX `-Y` normal map.
     UnrealOrm,
     /// Godot 4 ORM (`R=AO, G=Roughness, B=Metallic`).
     GodotOrm,
-    /// Export both `mask_map.png` (Unity) and `orm.png` (Unreal/Godot).
+    /// Export both `mask_map.png` (Unity) and `orm.png` (Unreal/Godot) plus companion normal convention (`normal_dx.png` / `normal_gl.png`).
     All,
 }
 
@@ -35,6 +43,7 @@ pub struct PbrMaterialSet {
     pub name: String,
     pub resolution: u32,
     pub seed: u64,
+    pub normal_format: NormalFormat,
     pub base_color: Arc<ColorBuf>,
     pub height: Arc<GrayBuf>,
     pub normal: Arc<ColorBuf>,
@@ -50,10 +59,13 @@ pub struct MaterialExportManifest {
     pub directory: String,
     pub files: Vec<String>,
     pub pack: EnginePack,
+    #[serde(default)]
+    pub normal_format: NormalFormat,
 }
 
 impl PbrMaterialSet {
-    /// Save all individual PBR maps plus optional packed engine maps (`mask_map.png`, `orm.png`).
+    /// Save all individual PBR maps (`height.png` as 16-bit grayscale PNG) plus optional packed
+    /// engine maps (`mask_map.png`, `orm.png`) and engine-appropriate normal-map conventions.
     pub fn save_to_dir(
         &self,
         dir: impl AsRef<Path>,
@@ -78,8 +90,41 @@ impl PbrMaterialSet {
         };
 
         save_color("base_color.png", &self.base_color, &mut files)?;
-        save_gray("height.png", &self.height, &mut files)?;
-        save_color("normal.png", &self.normal, &mut files)?;
+
+        // Save height map as lossless 16-bit grayscale PNG to eliminate 8-bit terracing.
+        let height_path = dir_path.join("height.png");
+        self.height.save_png_16(&height_path)?;
+        files.push(height_path);
+
+        // Export normal map adhering to engine convention:
+        // - UnrealOrm writes DirectX (-Y) to `normal.png` (flipping G if graph is OpenGL).
+        // - All keeps `normal.png` in graph format AND also exports companion `normal_dx.png` or `normal_gl.png`.
+        let manifest_normal_format = match pack {
+            EnginePack::UnrealOrm => {
+                if self.normal_format == NormalFormat::Opengl {
+                    let dx_normal = flip_normal_green(&self.normal);
+                    save_color("normal.png", &dx_normal, &mut files)?;
+                } else {
+                    save_color("normal.png", &self.normal, &mut files)?;
+                }
+                NormalFormat::Directx
+            }
+            EnginePack::All => {
+                save_color("normal.png", &self.normal, &mut files)?;
+                let flipped = flip_normal_green(&self.normal);
+                let companion_name = match self.normal_format {
+                    NormalFormat::Opengl => "normal_dx.png",
+                    NormalFormat::Directx => "normal_gl.png",
+                };
+                save_color(companion_name, &flipped, &mut files)?;
+                self.normal_format
+            }
+            EnginePack::None | EnginePack::UnityMaskMap | EnginePack::GodotOrm => {
+                save_color("normal.png", &self.normal, &mut files)?;
+                self.normal_format
+            }
+        };
+
         save_gray("roughness.png", &self.roughness, &mut files)?;
         save_gray("metallic.png", &self.metallic, &mut files)?;
         save_gray("ao.png", &self.ao, &mut files)?;
@@ -107,6 +152,7 @@ impl PbrMaterialSet {
             directory: dir_path.display().to_string(),
             files: files.into_iter().map(|p| p.display().to_string()).collect(),
             pack,
+            normal_format: manifest_normal_format,
         })
     }
 
@@ -114,49 +160,100 @@ impl PbrMaterialSet {
     pub fn pack_unity_mask_map(&self) -> RgbaImage {
         let w = self.resolution;
         let h = self.resolution;
-        let mut img = RgbaImage::new(w, h);
-        for y in 0..h {
-            for x in 0..w {
-                let i = (y as usize) * (w as usize) + (x as usize);
-                let r = (self.metallic.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                let g = (self.ao.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                let b = 255u8; // Detail mask = 1.0
-                let a = ((1.0 - self.roughness.data[i].clamp(0.0, 1.0)) * 255.0).round() as u8;
-                img.put_pixel(x, y, Rgba([r, g, b, a]));
-            }
+        let len = (w as usize) * (h as usize);
+        let mut raw = Vec::with_capacity(len * 4);
+        for i in 0..len {
+            let r = (self.metallic.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
+            let g = (self.ao.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
+            let b = 255u8; // Detail mask = 1.0
+            let a = ((1.0 - self.roughness.data[i].clamp(0.0, 1.0)) * 255.0).round() as u8;
+            raw.push(r);
+            raw.push(g);
+            raw.push(b);
+            raw.push(a);
         }
-        img
+        RgbaImage::from_raw(w, h, raw).unwrap_or_else(|| RgbaImage::new(w, h))
     }
 
     /// Pack Unreal/Godot ORM map: `R = AO, G = Roughness, B = Metallic, A = 1.0`.
     pub fn pack_orm(&self) -> RgbaImage {
         let w = self.resolution;
         let h = self.resolution;
-        let mut img = RgbaImage::new(w, h);
-        for y in 0..h {
-            for x in 0..w {
-                let i = (y as usize) * (w as usize) + (x as usize);
-                let r = (self.ao.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                let g = (self.roughness.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                let b = (self.metallic.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                img.put_pixel(x, y, Rgba([r, g, b, 255]));
-            }
+        let len = (w as usize) * (h as usize);
+        let mut raw = Vec::with_capacity(len * 4);
+        for i in 0..len {
+            let r = (self.ao.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
+            let g = (self.roughness.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
+            let b = (self.metallic.data[i].clamp(0.0, 1.0) * 255.0).round() as u8;
+            raw.push(r);
+            raw.push(g);
+            raw.push(b);
+            raw.push(255u8);
         }
-        img
+        RgbaImage::from_raw(w, h, raw).unwrap_or_else(|| RgbaImage::new(w, h))
     }
 }
 
-/// Content-hash node evaluation cache.
+/// Flip the tangent-space normal green channel (`1.0 - G`) to convert between OpenGL (`+Y`) and DirectX (`-Y`).
+fn flip_normal_green(normal: &ColorBuf) -> ColorBuf {
+    let data = normal
+        .data
+        .par_iter()
+        .map(|p| [p[0], (1.0 - p[1]).clamp(0.0, 1.0), p[2], p[3]])
+        .collect();
+    ColorBuf {
+        width: normal.width,
+        height: normal.height,
+        data,
+    }
+}
+
+#[derive(Debug, Clone)]
+struct CacheEntry {
+    output: NodeOutput,
+    bytes: usize,
+    last_used: u64,
+}
+
+#[derive(Debug, Clone)]
+struct SeamCacheEntry {
+    base_color_seam: SeamReport,
+    height_seam: SeamReport,
+    last_used: u64,
+}
+
+/// Byte-bounded LRU content-hash node evaluation cache (plus seam-report memoization).
 /// Keyed by `(canonical_op_json, graph_seed, resolution, upstream_hashes)` so tweaking downstream
-/// color/roughness/normal nodes reuses cached upstream height/noise nodes with zero recomputation.
-#[derive(Debug, Default)]
+/// color/roughness/normal nodes reuses cached upstream height/noise nodes with zero recomputation
+/// and skips redundant `analyze_seams` checks when `base_color` and `height` are unchanged.
+#[derive(Debug)]
 pub struct EvalCache {
-    entries: HashMap<u64, NodeOutput>,
+    entries: HashMap<u64, CacheEntry>,
+    seam_entries: HashMap<(u64, u64), SeamCacheEntry>,
+    current_bytes: usize,
+    max_bytes: usize,
+    tick: u64,
+}
+
+impl Default for EvalCache {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl EvalCache {
     pub fn new() -> Self {
-        Self::default()
+        Self::with_max_bytes(DEFAULT_EVAL_CACHE_MAX_BYTES)
+    }
+
+    pub fn with_max_bytes(max_bytes: usize) -> Self {
+        Self {
+            entries: HashMap::new(),
+            seam_entries: HashMap::new(),
+            current_bytes: 0,
+            max_bytes,
+            tick: 0,
+        }
     }
 
     pub fn len(&self) -> usize {
@@ -167,12 +264,93 @@ impl EvalCache {
         self.entries.is_empty()
     }
 
+    pub fn current_bytes(&self) -> usize {
+        self.current_bytes
+    }
+
+    pub fn max_bytes(&self) -> usize {
+        self.max_bytes
+    }
+
+    pub fn seam_cache_len(&self) -> usize {
+        self.seam_entries.len()
+    }
+
     pub fn clear(&mut self) {
         self.entries.clear();
+        self.seam_entries.clear();
+        self.current_bytes = 0;
     }
 
     pub fn contains_hash(&self, hash: u64) -> bool {
         self.entries.contains_key(&hash)
+    }
+
+    fn next_tick(&mut self) -> u64 {
+        self.tick = self.tick.wrapping_add(1);
+        self.tick
+    }
+
+    fn get_node(&mut self, hash: u64) -> Option<NodeOutput> {
+        let tick = self.next_tick();
+        let entry = self.entries.get_mut(&hash)?;
+        entry.last_used = tick;
+        Some(entry.output.clone())
+    }
+
+    fn insert_node(&mut self, hash: u64, output: NodeOutput) {
+        let bytes = output.byte_size();
+        if self.max_bytes == 0 || bytes > self.max_bytes {
+            return;
+        }
+        if let Some(old) = self.entries.remove(&hash) {
+            self.current_bytes = self.current_bytes.saturating_sub(old.bytes);
+        }
+        while self.current_bytes.saturating_add(bytes) > self.max_bytes {
+            let Some((&victim_key, _)) = self.entries.iter().min_by_key(|(_, e)| e.last_used)
+            else {
+                break;
+            };
+            if let Some(removed) = self.entries.remove(&victim_key) {
+                self.current_bytes = self.current_bytes.saturating_sub(removed.bytes);
+            }
+        }
+        let tick = self.next_tick();
+        self.current_bytes = self.current_bytes.saturating_add(bytes);
+        self.entries.insert(
+            hash,
+            CacheEntry {
+                output,
+                bytes,
+                last_used: tick,
+            },
+        );
+    }
+
+    fn get_seams(&mut self, key: (u64, u64)) -> Option<(SeamReport, SeamReport)> {
+        let tick = self.next_tick();
+        let entry = self.seam_entries.get_mut(&key)?;
+        entry.last_used = tick;
+        Some((entry.base_color_seam.clone(), entry.height_seam.clone()))
+    }
+
+    fn insert_seams(&mut self, key: (u64, u64), base_color_seam: SeamReport, height_seam: SeamReport) {
+        if self.seam_entries.len() >= MAX_SEAM_CACHE_ENTRIES
+            && !self.seam_entries.contains_key(&key)
+            && let Some((&victim_key, _)) =
+                self.seam_entries.iter().min_by_key(|(_, e)| e.last_used)
+        {
+            self.seam_entries.remove(&victim_key);
+        }
+        let tick = self.next_tick();
+        self.seam_entries.insert(
+            key,
+            SeamCacheEntry {
+                base_color_seam,
+                height_seam,
+                last_used: tick,
+            },
+        );
     }
 }
 
@@ -223,13 +401,68 @@ pub fn evaluate_graph(
 /// (for interactive node-graph thumbnail previews and 2D inspection).
 ///
 /// When `include_disconnected` is `true`, nodes not currently connected to a PBR output are also
-/// evaluated best-effort (nodes missing required inputs are skipped rather than failing the graph).
+/// evaluated best-effort (nodes missing required inputs or in disconnected cycles are skipped
+/// independently without discarding other valid disconnected nodes).
 pub fn evaluate_graph_with_nodes(
     graph: &MaterialGraph,
     cache: Option<&mut EvalCache>,
     include_disconnected: bool,
 ) -> Result<(PbrMaterialSet, MaterialEvalReport, HashMap<String, NodeOutput>)> {
     evaluate_graph_with_assets(graph, cache, include_disconnected, None)
+}
+
+/// Canonicalize `InputRef::port` so implicit default (`None`) and explicit single-port (`Some("out")`)
+/// produce identical content hashes.
+#[inline]
+fn canonical_port(port: Option<&str>) -> &str {
+    match port {
+        None | Some("out") => "",
+        Some(p) => p,
+    }
+}
+
+fn hash_file_metadata(hasher: &mut FnvHasher64, path: &str) {
+    if let Ok(meta) = std::fs::metadata(path) {
+        hasher.write_u64(0x4649_4C45_0000_0001);
+        hasher.write_u64(meta.len());
+        if let Ok(mtime) = meta.modified()
+            && let Ok(dur) = mtime.duration_since(UNIX_EPOCH)
+        {
+            hasher.write_u64(dur.as_secs());
+            hasher.write_u32(dur.subsec_nanos());
+        } else {
+            hasher.write_u64(0);
+            hasher.write_u32(0);
+        }
+    } else {
+        hasher.write_u64(0);
+    }
+}
+
+fn detect_normal_format(
+    normal_ref: Option<&InputRef>,
+    effective_ops: &HashMap<String, NodeOp>,
+    node_map: &HashMap<&str, &NodeDef>,
+) -> NormalFormat {
+    let Some(root) = normal_ref else {
+        return NormalFormat::Opengl;
+    };
+    let mut stack = vec![root.node.as_str()];
+    let mut visited = HashSet::new();
+    while let Some(id) = stack.pop() {
+        if !visited.insert(id) {
+            continue;
+        }
+        if let Some(NodeOp::HeightToNormal { format, .. }) = effective_ops.get(id) {
+            return *format;
+        }
+        if let Some(def) = node_map.get(id) {
+            for input in def.inputs.values() {
+                stack.push(input.node.as_str());
+            }
+        }
+    }
+    NormalFormat::Opengl
 }
 
 /// Full evaluator supporting both per-node output inspection and live external textures
@@ -275,17 +508,34 @@ pub fn evaluate_graph_with_assets(
         roots.push(r.node.as_str());
     }
 
-    // Topological sort of all nodes reachable from PBR outputs (with cycle detection)
+    // Topological sort of all nodes reachable from PBR outputs (with strict cycle detection)
     let order = topo_sort_reachable(&roots, &node_map)?;
     let reachable_set: HashSet<&str> = order.iter().map(String::as_str).collect();
+
+    // When `include_disconnected` is true, resolve each disconnected subgraph independently
+    // best-effort so one invalid/cyclic disconnected island never suppresses valid ones.
     let all_order = if include_disconnected {
-        let all_roots: Vec<&str> = graph.nodes.iter().map(|n| n.id.as_str()).collect();
-        topo_sort_reachable(&all_roots, &node_map).unwrap_or_else(|_| order.clone())
+        let mut combined = order.clone();
+        let mut added: HashSet<String> = order.iter().cloned().collect();
+        for node in &graph.nodes {
+            if added.contains(&node.id) {
+                continue;
+            }
+            if let Ok(sub_order) = topo_sort_reachable(&[node.id.as_str()], &node_map) {
+                for id in sub_order {
+                    if added.insert(id.clone()) {
+                        combined.push(id);
+                    }
+                }
+            }
+        }
+        combined
     } else {
         order.clone()
     };
 
     let mut resolved_outputs: HashMap<String, NodeOutput> = HashMap::with_capacity(all_order.len());
+    let mut effective_ops: HashMap<String, NodeOp> = HashMap::with_capacity(all_order.len());
     let mut node_hashes: HashMap<String, u64> = HashMap::with_capacity(all_order.len());
     let mut cache_hits = 0usize;
     let mut cache_misses = 0usize;
@@ -301,37 +551,60 @@ pub fn evaluate_graph_with_assets(
 
         // Apply exposed_params overrides to this node's op (returns effective NodeOp + canonical JSON)
         let (effective_op, op_json) =
-            resolve_node_op_with_params(node_def, &graph.exposed_params)?;
+            match resolve_node_op_with_params(node_def, &graph.exposed_params) {
+                Ok(pair) => pair,
+                Err(e) => {
+                    if is_reachable {
+                        return Err(e);
+                    }
+                    continue;
+                }
+            };
 
-        // Compute deterministic content hash
+        // Compute deterministic content hash (folding external asset revisions & file mtime/len)
         let mut hasher = FnvHasher64::new();
         hasher.write_str(&op_json);
         hasher.write_u64(graph.seed);
         hasher.write_u32(res);
-        if let NodeOp::LiveImage { asset_id, .. } = &effective_op {
-            if let Some(ext) = external_assets.and_then(|m| m.get(asset_id)) {
-                hasher.write_u64(0x4C49_5645_0000_0001);
-                hasher.write_u64(ext.revision);
-                hasher.write_u32(ext.image.width);
-                hasher.write_u32(ext.image.height);
-            } else {
-                hasher.write_u64(0);
+        match &effective_op {
+            NodeOp::LiveImage {
+                asset_id,
+                fallback_path,
+                ..
+            } => {
+                if let Some(ext) = external_assets.and_then(|m| m.get(asset_id)) {
+                    hasher.write_u64(0x4C49_5645_0000_0001);
+                    hasher.write_u64(ext.revision);
+                    hasher.write_u32(ext.image.width);
+                    hasher.write_u32(ext.image.height);
+                } else if let Some(path) = fallback_path
+                    && !path.is_empty()
+                {
+                    hash_file_metadata(&mut hasher, path);
+                } else {
+                    hasher.write_u64(0);
+                }
             }
+            NodeOp::BitmapInput { path } => {
+                hash_file_metadata(&mut hasher, path);
+            }
+            _ => {}
         }
         for (slot, input_ref) in &node_def.inputs {
             hasher.write_str(slot);
             let up_hash = node_hashes.get(&input_ref.node).copied().unwrap_or(0);
             hasher.write_u64(up_hash);
-            hasher.write_str(input_ref.port.as_deref().unwrap_or(""));
+            hasher.write_str(canonical_port(input_ref.port.as_deref()));
         }
         let content_hash = hasher.finish();
         node_hashes.insert(node_id.clone(), content_hash);
+        effective_ops.insert(node_id.clone(), effective_op.clone());
 
-        // Check persistent content-hash cache first
-        if let Some(c) = cache.as_deref()
-            && let Some(cached) = c.entries.get(&content_hash)
+        // Check persistent byte-bounded LRU content-hash cache first
+        if let Some(c) = cache.as_deref_mut()
+            && let Some(cached) = c.get_node(content_hash)
         {
-            resolved_outputs.insert(node_id.clone(), cached.clone());
+            resolved_outputs.insert(node_id.clone(), cached);
             cache_hits += 1;
             continue;
         }
@@ -383,7 +656,7 @@ pub fn evaluate_graph_with_assets(
         match eval_res {
             Ok(output) => {
                 if let Some(c) = cache.as_deref_mut() {
-                    c.entries.insert(content_hash, output.clone());
+                    c.insert_node(content_hash, output.clone());
                 }
                 resolved_outputs.insert(node_id.clone(), output);
                 cache_misses += 1;
@@ -435,11 +708,48 @@ pub fn evaluate_graph_with_assets(
     };
     let emissive = resolve_ref(graph.outputs.emissive.as_ref())?.map(|v| v.as_color());
 
-    // Run quantitative torus seamlessness verification via craft-seamless
-    let bc_img = base_color.to_image_f32()?;
-    let h_img = height.to_image_f32()?;
-    let base_color_seam = analyze_seams(&bc_img, TileAxis::Both, false);
-    let height_seam = analyze_seams(&h_img, TileAxis::Both, false);
+    let normal_format =
+        detect_normal_format(graph.outputs.normal.as_ref(), &effective_ops, &node_map);
+
+    // Memoize quantitative torus seamlessness verification by `(base_color_hash, height_hash)`
+    // inside `EvalCache` so tweaking downstream normal/roughness/ao skips `analyze_seams` (0 ms!).
+    let output_channel_hash = |opt: Option<&InputRef>, default_tag: &str| -> u64 {
+        let mut h = FnvHasher64::new();
+        h.write_u32(res);
+        match opt {
+            Some(r) => {
+                h.write_u64(1);
+                h.write_u64(node_hashes.get(&r.node).copied().unwrap_or(0));
+                h.write_str(canonical_port(r.port.as_deref()));
+            }
+            None => {
+                h.write_u64(0);
+                h.write_str(default_tag);
+            }
+        }
+        h.finish()
+    };
+    let seam_key = (
+        output_channel_hash(graph.outputs.base_color.as_ref(), "__default_bc__"),
+        output_channel_hash(graph.outputs.height.as_ref(), "__default_h__"),
+    );
+
+    let (base_color_seam, height_seam) = if let Some(c) = cache.as_deref_mut()
+        && let Some(cached_seams) = c.get_seams(seam_key)
+    {
+        cached_seams
+    } else {
+        let bc_img = base_color.to_image_f32()?;
+        let h_img = height.to_image_f32()?;
+        let (bc_rep, h_rep) = rayon::join(
+            || analyze_seams(&bc_img, TileAxis::Both, false),
+            || analyze_seams(&h_img, TileAxis::Both, false),
+        );
+        if let Some(c) = cache {
+            c.insert_seams(seam_key, bc_rep.clone(), h_rep.clone());
+        }
+        (bc_rep, h_rep)
+    };
 
     let eval_ms = t0.elapsed().as_secs_f64() * 1000.0;
     let has_emissive = emissive.is_some();
@@ -448,6 +758,7 @@ pub fn evaluate_graph_with_assets(
         name: graph.name.clone(),
         resolution: res,
         seed: graph.seed,
+        normal_format,
         base_color,
         height,
         normal,
@@ -462,7 +773,7 @@ pub fn evaluate_graph_with_assets(
         resolution: res,
         seed: graph.seed,
         stats: EvalStats {
-            total_nodes_evaluated: order.len(),
+            total_nodes_evaluated: cache_hits + cache_misses,
             cache_hits,
             cache_misses,
             eval_ms: (eval_ms * 100.0).round() / 100.0,

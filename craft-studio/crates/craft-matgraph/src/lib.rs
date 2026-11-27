@@ -12,9 +12,9 @@ pub mod presets;
 pub use buffer::{ColorBuf, EMPTY_TILE_ID, GrayBuf, NodeOutput, TileLayoutBuf, TileLayoutSample, Value};
 pub use error::{MatGraphError, Result};
 pub use eval::{
-    EnginePack, EvalCache, EvalStats, ExternalAssetMap, ExternalImageAsset, MaterialEvalReport,
-    MaterialExportManifest, PbrMaterialSet, evaluate_graph, evaluate_graph_with_assets,
-    evaluate_graph_with_nodes,
+    DEFAULT_EVAL_CACHE_MAX_BYTES, EnginePack, EvalCache, EvalStats, ExternalAssetMap,
+    ExternalImageAsset, MaterialEvalReport, MaterialExportManifest, PbrMaterialSet, evaluate_graph,
+    evaluate_graph_with_assets, evaluate_graph_with_nodes,
 };
 pub use graph::{
     BevelCornerMode, BlendMode, ExposedParam, GradientKind, InputRef, MaterialGraph, MultiWarpMode,
@@ -89,8 +89,10 @@ mod tests {
         assert_eq!(mat.resolution, 256);
         assert!(
             rep.base_color_seam.overall_seam_score < 0.05,
-            "stylized_painted_tiles base_color seam score >= 0.05: {}",
-            rep.base_color_seam.overall_seam_score
+            "stylized_painted_tiles base_color seam score >= 0.05: {} (h={:?}, v={:?})",
+            rep.base_color_seam.overall_seam_score,
+            rep.base_color_seam.horizontal,
+            rep.base_color_seam.vertical
         );
         assert!(
             rep.height_seam.overall_seam_score < 0.05,
@@ -321,16 +323,57 @@ mod tests {
 
         let g = scifi_brushed_metal_panel(64);
         let (mat, _) = evaluate_graph(&g, None).unwrap_or_else(|e| unreachable!("eval: {e}"));
+        assert_eq!(mat.normal_format, NormalFormat::Opengl);
         let manifest = mat
             .save_to_dir(&dir, EnginePack::All)
             .unwrap_or_else(|e| unreachable!("save_to_dir: {e}"));
 
-        // 6 base maps + emissive + mask_map + orm = 9 files
-        assert_eq!(manifest.files.len(), 9);
+        // 6 base maps + normal_dx + emissive + mask_map + orm = 10 files
+        assert_eq!(manifest.files.len(), 10);
+        assert_eq!(manifest.normal_format, NormalFormat::Opengl);
         assert!(dir.join("base_color.png").exists());
+        assert!(dir.join("height.png").exists());
+        assert!(dir.join("normal.png").exists());
+        assert!(dir.join("normal_dx.png").exists());
         assert!(dir.join("mask_map.png").exists());
         assert!(dir.join("orm.png").exists());
         assert!(dir.join("emissive.png").exists());
+
+        // Verify height.png is 16-bit grayscale PNG (`L16`)
+        let h_dyn = image::open(dir.join("height.png"))
+            .unwrap_or_else(|e| unreachable!("open height.png: {e}"));
+        assert_eq!(h_dyn.color(), image::ColorType::L16);
+
+        // Verify exact G-channel flip between normal.png (OpenGL) and normal_dx.png (DirectX)
+        let n_gl = image::open(dir.join("normal.png"))
+            .unwrap_or_else(|e| unreachable!("open normal.png: {e}"))
+            .to_rgba8();
+        let n_dx = image::open(dir.join("normal_dx.png"))
+            .unwrap_or_else(|e| unreachable!("open normal_dx.png: {e}"))
+            .to_rgba8();
+        for (p_gl, p_dx) in n_gl.pixels().zip(n_dx.pixels()) {
+            assert_eq!(p_gl.0[0], p_dx.0[0], "R channel must match");
+            assert_eq!(p_gl.0[2], p_dx.0[2], "B channel must match");
+            assert_eq!(p_gl.0[3], p_dx.0[3], "A channel must match");
+            let g_sum = i32::from(p_gl.0[1]) + i32::from(p_dx.0[1]);
+            assert!(
+                (g_sum - 255).abs() <= 1,
+                "expected G flip (sum ~255), got gl={} dx={}",
+                p_gl.0[1],
+                p_dx.0[1]
+            );
+        }
+
+        // Verify EnginePack::UnrealOrm writes DirectX normal directly to normal.png
+        let ue_dir = dir.join("unreal");
+        let ue_manifest = mat
+            .save_to_dir(&ue_dir, EnginePack::UnrealOrm)
+            .unwrap_or_else(|e| unreachable!("save unreal: {e}"));
+        assert_eq!(ue_manifest.normal_format, NormalFormat::Directx);
+        let ue_n = image::open(ue_dir.join("normal.png"))
+            .unwrap_or_else(|e| unreachable!("open unreal normal: {e}"))
+            .to_rgba8();
+        assert_eq!(ue_n.as_raw(), n_dx.as_raw());
 
         // Reload base_color.png via BitmapInput node
         let bmp_graph = MaterialGraph {
@@ -925,5 +968,443 @@ mod tests {
             }
         }
         assert!(max_err < 1e-6, "WindDriftBlend shift-restore error: {max_err}");
+    }
+
+    #[test]
+    fn eval_cache_lru_bounds_memory_and_memoizes_seams() {
+        let mut g = weathered_mossy_bricks(64);
+        // Each 64x64 GrayBuf = 16 KiB, ColorBuf = 64 KiB -> cap at 192 KiB forces LRU eviction!
+        let max_bytes = 192 * 1024;
+        let mut cache = EvalCache::with_max_bytes(max_bytes);
+        let (_, r1) = evaluate_graph(&g, Some(&mut cache)).unwrap_or_else(|e| unreachable!("{e}"));
+        assert!(
+            cache.current_bytes() <= max_bytes,
+            "cache bytes {} exceeded max {}",
+            cache.current_bytes(),
+            max_bytes
+        );
+        assert_eq!(cache.seam_cache_len(), 1);
+        assert!(cache.len() < r1.stats.total_nodes_evaluated);
+
+        // Full budget cache: tweaking downstream normal_strength hits seam cache without adding entry
+        let mut big_cache = EvalCache::new();
+        assert_eq!(big_cache.max_bytes(), DEFAULT_EVAL_CACHE_MAX_BYTES);
+        let (_, rep_a) =
+            evaluate_graph(&g, Some(&mut big_cache)).unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(big_cache.seam_cache_len(), 1);
+        g.set_param("normal_strength", ParamValue::Float { value: 4.2 })
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        let (_, rep_b) =
+            evaluate_graph(&g, Some(&mut big_cache)).unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(big_cache.seam_cache_len(), 1, "seam report must hit cache");
+        assert_eq!(
+            rep_a.base_color_seam.overall_seam_score,
+            rep_b.base_color_seam.overall_seam_score
+        );
+        assert_eq!(
+            rep_a.height_seam.overall_seam_score,
+            rep_b.height_seam.overall_seam_score
+        );
+    }
+
+    #[test]
+    fn eval_cache_canonicalizes_out_port_and_tracks_bitmap_file_changes() {
+        let dir = std::env::temp_dir().join("craft_matgraph_bitmap_hash_test");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap_or_else(|e| unreachable!("{e}"));
+        let img_path = dir.join("tex.png");
+
+        ColorBuf::new(16, 16, [0.9, 0.1, 0.1, 1.0])
+            .save_png(&img_path)
+            .unwrap_or_else(|e| unreachable!("{e}"));
+
+        let make_g = |port_explicit: bool| MaterialGraph {
+            name: "bmp_canon".to_string(),
+            seed: 1,
+            resolution: 32,
+            exposed_params: Default::default(),
+            nodes: vec![
+                NodeDef::new(
+                    "bmp",
+                    NodeOp::BitmapInput {
+                        path: img_path.display().to_string(),
+                    },
+                ),
+                NodeDef::new("inv", NodeOp::Invert).with_input(
+                    "input",
+                    if port_explicit {
+                        InputRef::port("bmp", "out")
+                    } else {
+                        InputRef::node("bmp")
+                    },
+                ),
+            ],
+            outputs: PbrOutputMap {
+                base_color: Some(InputRef::node("inv")),
+                ..Default::default()
+            },
+        };
+
+        let mut cache = EvalCache::new();
+        let (m1, r1) = evaluate_graph(&make_g(false), Some(&mut cache))
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(r1.stats.cache_misses, 2);
+
+        // Explicit `.out` port must hit exact same cache hash as implicit `None` port!
+        let (_, r2) = evaluate_graph(&make_g(true), Some(&mut cache))
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(r2.stats.cache_hits, 2);
+        assert_eq!(r2.stats.cache_misses, 0);
+
+        // Overwrite PNG with different content and different byte length -> cache must invalidate!
+        ColorBuf::new(32, 32, [0.1, 0.2, 0.95, 1.0])
+            .save_png(&img_path)
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        let (m3, r3) = evaluate_graph(&make_g(false), Some(&mut cache))
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(r3.stats.cache_misses, 2, "modified bitmap on disk must invalidate cache");
+        assert!(
+            (m3.base_color.data[0][0] - m1.base_color.data[0][0]).abs() > 0.5,
+            "reloaded bitmap content must reflect new file"
+        );
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn disconnected_nodes_eval_independently_and_stats_are_consistent() {
+        let g = MaterialGraph {
+            name: "disc_test".to_string(),
+            seed: 5,
+            resolution: 32,
+            exposed_params: Default::default(),
+            nodes: vec![
+                NodeDef::new("main_h", NodeOp::ConstantGray { value: 0.6 }),
+                NodeDef::new("good_orphan", NodeOp::ConstantGray { value: 0.3 }),
+                // Disconnected cycle must NOT suppress `good_orphan`!
+                NodeDef::new("cyc_a", NodeOp::Invert).with_input("input", "cyc_b"),
+                NodeDef::new("cyc_b", NodeOp::Invert).with_input("input", "cyc_a"),
+            ],
+            outputs: PbrOutputMap {
+                height: Some(InputRef::node("main_h")),
+                ..Default::default()
+            },
+        };
+
+        let (_, rep, outs) = evaluate_graph_with_nodes(&g, None, true)
+            .unwrap_or_else(|e| unreachable!("eval: {e}"));
+        assert!(outs.contains_key("main_h"));
+        assert!(
+            outs.contains_key("good_orphan"),
+            "valid disconnected node must still evaluate despite unrelated disconnected cycle"
+        );
+        assert!(!outs.contains_key("cyc_a"));
+        assert_eq!(
+            rep.stats.total_nodes_evaluated,
+            rep.stats.cache_hits + rep.stats.cache_misses
+        );
+        assert_eq!(rep.stats.total_nodes_evaluated, 2);
+    }
+
+    #[test]
+    fn voronoi_edge_distance_and_f2_minus_f1_are_continuous_across_cell_boundaries() {
+        let res = 256u32;
+        let out = crate::ops::generators::eval_voronoi_cells(res, 4.0, 4.0, 1.0, 1337);
+        let edge = out
+            .resolve("v", Some("edge_distance"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let f2f1 = out
+            .resolve("v", Some("f2_minus_f1"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+
+        // Cell step in Voronoi coordinates is scale/res = 4/256 = 0.015625.
+        // `f2_minus_f1` is 2-Lipschitz (<= 2*sqrt(2)*step ~ 0.044) and `edge_distance` is scaled *2
+        // (<= 2*sqrt(2)*step ~ 0.044). Any missing neighbor in Pass 2 causes huge jumps (> 0.15)!
+        let mut max_edge_jump = 0.0f32;
+        let mut max_f2f1_jump = 0.0f32;
+        for y in 0..res {
+            for x in 0..res {
+                let x_next = (x + 1) % res;
+                let y_next = (y + 1) % res;
+                let i = (y * res + x) as usize;
+                let ir = (y * res + x_next) as usize;
+                let id = (y_next * res + x) as usize;
+                max_edge_jump = max_edge_jump
+                    .max((edge.data[i] - edge.data[ir]).abs())
+                    .max((edge.data[i] - edge.data[id]).abs());
+                max_f2f1_jump = max_f2f1_jump
+                    .max((f2f1.data[i] - f2f1.data[ir]).abs())
+                    .max((f2f1.data[i] - f2f1.data[id]).abs());
+            }
+        }
+        assert!(
+            max_edge_jump < 0.06,
+            "Voronoi edge_distance discontinuity detected: max jump = {max_edge_jump}"
+        );
+        assert!(
+            max_f2f1_jump < 0.06,
+            "Voronoi f2_minus_f1 discontinuity detected: max jump = {max_f2f1_jump}"
+        );
+    }
+
+    #[test]
+    fn slope_blur_is_resolution_independent_between_128_and_512() {
+        let run = |res: u32| {
+            let src = crate::ops::generators::eval_perlin_noise(res, 4.0, 4.0, 2, 0.5, 2.0, 11, false)
+                .resolve("s", None)
+                .unwrap_or_else(|e| unreachable!("{e}"))
+                .as_gray();
+            let slope = crate::ops::generators::eval_perlin_noise(res, 3.0, 3.0, 1, 0.5, 2.0, 99, false)
+                .resolve("sl", None)
+                .unwrap_or_else(|e| unreachable!("{e}"))
+                .as_gray();
+            crate::ops::sculpt::eval_slope_blur(
+                &Value::Gray(src),
+                &slope,
+                0.04,
+                10,
+                SlopeBlurMode::Min,
+            )
+            .resolve("sb", None)
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray()
+        };
+
+        let low = run(128);
+        let high = run(512);
+        let mut mae = 0.0f64;
+        for y in 0..128 {
+            let v = (y as f32 + 0.5) / 128.0;
+            for x in 0..128 {
+                let u = (x as f32 + 0.5) / 128.0;
+                mae += (low.data[(y * 128 + x) as usize] - high.sample_uv(u, v)).abs() as f64;
+            }
+        }
+        mae /= (128 * 128) as f64;
+        assert!(
+            mae < 0.03,
+            "SlopeBlur should match closely across 128px vs 512px, got MAE={mae:.4}"
+        );
+    }
+
+    #[test]
+    fn blur_color_blends_in_linear_rgb_and_supports_large_sigma() {
+        // 1. Alternating pure red & pure green columns -> large blur must average to linear 0.5
+        //    (`linear_to_srgb(0.5) ~ 0.735`), NOT dark sRGB 0.5!
+        let w = 256u32;
+        let stripes = ColorBuf::from_fn(w, w, |x, _, _, _| {
+            if x % 2 == 0 {
+                [1.0, 0.0, 0.0, 1.0]
+            } else {
+                [0.0, 1.0, 0.0, 1.0]
+            }
+        });
+        let blurred_lin = crate::ops::sculpt::blur_color(&stripes, 0.04);
+        let expected = crate::math::linear_to_srgb(0.5);
+        assert!(
+            (blurred_lin.data[0][0] - expected).abs() < 0.03
+                && (blurred_lin.data[0][1] - expected).abs() < 0.03,
+            "expected linear-RGB average ~{expected:.3}, got {:?}",
+            blurred_lin.data[0]
+        );
+
+        // 2. Large sigma (`radius = 0.16` -> `sigma = 41 > 24`) must blur significantly further than `radius = 0.09` (`sigma = 23`)
+        let half_split = ColorBuf::from_fn(w, w, |x, _, _, _| {
+            if x < w / 2 {
+                [1.0, 1.0, 1.0, 1.0]
+            } else {
+                [0.0, 0.0, 0.0, 1.0]
+            }
+        });
+        let b23 = crate::ops::sculpt::blur_color(&half_split, 0.09);
+        let b41 = crate::ops::sculpt::blur_color(&half_split, 0.18);
+        // At center of white half (x = 64), larger sigma pulls down brightness noticeably more than sigma=23
+        let c23 = b23.data[(w / 2 * w + w / 4) as usize][0];
+        let c41 = b41.data[(w / 2 * w + w / 4) as usize][0];
+        assert!(
+            c41 < c23 - 0.03,
+            "large sigma blur appears capped: sigma23={c23:.4}, sigma46={c41:.4}"
+        );
+    }
+
+    #[test]
+    fn periodic_edt_2d_exact_f64_and_all_inside_guard() {
+        let w = 64u32;
+        let h = 64u32;
+        let mut mask = vec![true; (w * h) as usize];
+        mask[0] = false; // single seed at (0, 0)
+        let edt = crate::math::periodic_edt_2d_pixels(w, h, &mask);
+        for y in 0..h {
+            let dy = y.min(h - y) as f32;
+            for x in 0..w {
+                let dx = x.min(w - x) as f32;
+                let expected = (dx * dx + dy * dy).sqrt();
+                let actual = edt[(y * w + x) as usize];
+                assert!(
+                    (actual - expected).abs() < 1e-4,
+                    "EDT mismatch at ({x},{y}): expected {expected}, got {actual}"
+                );
+            }
+        }
+
+        // All-inside and all-outside guards must return finite values without NaN/Inf
+        let all_in = crate::math::periodic_edt_2d_pixels(32, 32, &vec![true; 32 * 32]);
+        assert!(all_in.iter().all(|v| v.is_finite() && *v >= 32.0));
+        let all_out = crate::math::periodic_edt_2d_pixels(32, 32, &vec![false; 32 * 32]);
+        assert!(all_out.iter().all(|&v| v == 0.0));
+    }
+
+    #[test]
+    fn set_param_clamps_int_and_rejects_mismatched_variant() {
+        let mut exposed = std::collections::BTreeMap::new();
+        exposed.insert(
+            "tiles".to_string(),
+            ExposedParam {
+                description: "Tile count".to_string(),
+                value: ParamValue::Int { value: 4 },
+                min: Some(2.0),
+                max: Some(8.0),
+                bindings: vec![],
+            },
+        );
+        let mut g = MaterialGraph {
+            name: "param_test".to_string(),
+            seed: 1,
+            resolution: 32,
+            exposed_params: exposed,
+            nodes: vec![],
+            outputs: PbrOutputMap::default(),
+        };
+
+        // Out-of-range Int gets clamped to [2, 8]
+        g.set_param("tiles", ParamValue::Int { value: 99 })
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(g.exposed_params["tiles"].value, ParamValue::Int { value: 8 });
+        g.set_param("tiles", ParamValue::Int { value: -5 })
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(g.exposed_params["tiles"].value, ParamValue::Int { value: 2 });
+
+        // Mismatched variant fails immediately with InvalidParameter
+        let err = g.set_param("tiles", ParamValue::Float { value: 4.0 });
+        assert!(matches!(err, Err(MatGraphError::InvalidParameter { .. })));
+    }
+
+    #[test]
+    fn directx_graph_exports_normal_gl_companion_and_negative_bevel_expands_outward() {
+        let dir = std::env::temp_dir().join("craft_matgraph_dx_companion_test");
+        let _ = std::fs::remove_dir_all(&dir);
+
+        let g = MaterialGraph {
+            name: "dx_and_neg_bevel".to_string(),
+            seed: 3,
+            resolution: 64,
+            exposed_params: Default::default(),
+            nodes: vec![
+                NodeDef::new(
+                    "sq",
+                    NodeOp::Shape {
+                        kind: ShapeKind::Square,
+                        scale: 0.4,
+                        sides: 4,
+                        rounding: 0.0,
+                        bevel: 0.0,
+                    },
+                ),
+                NodeDef::new(
+                    "bev",
+                    NodeOp::Bevel {
+                        distance: -0.08,
+                        smoothing: 0.0,
+                        corner_mode: BevelCornerMode::Round,
+                        threshold: 0.5,
+                    },
+                )
+                .with_input("input", "sq"),
+                NodeDef::new(
+                    "nm",
+                    NodeOp::HeightToNormal {
+                        strength: 3.0,
+                        format: NormalFormat::Directx,
+                        detail_weight: 0.65,
+                    },
+                )
+                .with_input("input", "bev"),
+            ],
+            outputs: PbrOutputMap {
+                height: Some(InputRef::node("bev")),
+                normal: Some(InputRef::node("nm")),
+                ..Default::default()
+            },
+        };
+
+        let (mat, _) = evaluate_graph(&g, None).unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(mat.normal_format, NormalFormat::Directx);
+        // Negative bevel expands outward from 0.4 square: pixel just outside square (u=0.73, v=0.5) > 0
+        assert!(mat.height.sample_uv(0.73, 0.5) > 0.1);
+        assert!(mat.height.sample_uv(0.5, 0.5) > 0.99);
+
+        let manifest = mat
+            .save_to_dir(&dir, EnginePack::All)
+            .unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(manifest.normal_format, NormalFormat::Directx);
+        assert!(dir.join("normal.png").exists());
+        assert!(dir.join("normal_gl.png").exists());
+
+        let n_dx = image::open(dir.join("normal.png"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .to_rgba8();
+        let n_gl = image::open(dir.join("normal_gl.png"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .to_rgba8();
+        for (p_dx, p_gl) in n_dx.pixels().zip(n_gl.pixels()) {
+            let g_sum = i32::from(p_dx.0[1]) + i32::from(p_gl.0[1]);
+            assert!((g_sum - 255).abs() <= 1);
+        }
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn wind_drift_blend_covers_full_distance_beyond_180_base_steps() {
+        // At res=1024, base_step_px=2.0 -> 180 base steps = 360px = 0.351 UV.
+        // With dist_uv=0.50 (512px > 360px), step_px must scale up proportionally so sand
+        // still reaches past 0.42 UV downwind (would be truncated at 0.35 UV before the fix!).
+        let res = 1024u32;
+        let mut h_data = vec![0.20f32; (res * res) as usize];
+        let mut s_data = vec![0.0f32; (res * res) as usize];
+        // Narrow source strip at x in 32..64 across all rows
+        for y in 0..res {
+            let row = (y * res) as usize;
+            for x in 32..64 {
+                s_data[row + x as usize] = 1.0;
+            }
+        }
+        // Keep floor flat
+        let _ = &mut h_data;
+        let stone = GrayBuf {
+            width: res,
+            height: res,
+            data: h_data,
+        };
+        let source = GrayBuf {
+            width: res,
+            height: res,
+            data: s_data,
+        };
+        let out = crate::ops::drift::eval_wind_drift_blend(
+            &stone, &source, None, 0.0, 0.50, 0.85, 0.30, 0.40, 0.90, 0.0, 0.05, 0.5, 0.0,
+        );
+        let cov = out
+            .resolve("drift", Some("sand_coverage"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        // Check downwind at x = 64 + 450 = 514 (distance = 450/1024 = 0.44 UV > 0.351 UV old cap!)
+        let val = cov.data[(512 * res + 514) as usize];
+        assert!(
+            val > 0.5,
+            "expected sand drift to reach 0.44 UV at 1024px without 180-step truncation, got cov={val}"
+        );
     }
 }

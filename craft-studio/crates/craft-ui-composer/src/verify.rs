@@ -44,6 +44,26 @@ pub struct UiComponentBound {
     pub data_binding: Option<String>,
 }
 
+const fn default_bounds_scale() -> f32 {
+    1.0
+}
+
+/// Complete engine-ready `ui_bounds.json` manifest recording logical canvas bounds,
+/// HiDPI export scale & physical pixel dimensions, 9-slice metadata, and component rects.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UiBoundsManifest {
+    pub canvas_width: u32,
+    pub canvas_height: u32,
+    #[serde(default = "default_bounds_scale")]
+    pub scale: f32,
+    #[serde(default)]
+    pub pixel_width: u32,
+    #[serde(default)]
+    pub pixel_height: u32,
+    pub nine_slice: NineSliceMetadata,
+    pub components: Vec<UiComponentBound>,
+}
+
 /// Summary manifest returned by `export_layered_output`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExportManifest {
@@ -526,19 +546,15 @@ pub fn export_layered_output(
     }
 
     let ui_bounds_json = out_dir.join(format!("{stem}_ui_bounds.json"));
-    #[derive(Serialize)]
-    struct UiBoundsPayload<'a> {
-        canvas_width: u32,
-        canvas_height: u32,
-        nine_slice: &'a NineSliceMetadata,
-        components: Vec<UiComponentBound>,
-    }
     let mut components = Vec::new();
     flatten_layout_bounds(&outcome.layout.root, &mut components);
-    let bounds_payload = UiBoundsPayload {
+    let bounds_payload = UiBoundsManifest {
         canvas_width: outcome.layout.canvas_width,
         canvas_height: outcome.layout.canvas_height,
-        nine_slice: &outcome.nine_slice,
+        scale: outcome.nine_slice.scale,
+        pixel_width: outcome.composite.width(),
+        pixel_height: outcome.composite.height(),
+        nine_slice: outcome.nine_slice.clone(),
         components,
     };
     std::fs::write(

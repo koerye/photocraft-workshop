@@ -2,12 +2,13 @@ use std::path::{Path, PathBuf};
 
 use clap::{Subcommand, ValueEnum};
 use craft_ui_composer::{
-    AestheticLintReport, ButtonVariant, ContrastReport, ExportManifest, FiveScreenBenchmarkOutcome,
-    InteractionState, NineSliceMetadata, ScreenArchetype, StyleDNA, UIBrief, UISpec,
-    bake_button_standalone, bake_panel_standalone, canonical_brief, compile_ui, compile_ui_scaled,
-    evaluate_aesthetics_with_telemetry, export_layered_output, list_presets,
-    render_candidate_comparison_sheet, render_component_stress_sheet, render_dialog_showcase,
-    render_five_screen_benchmark, sample_dialog_spec, style_by_name,
+    AestheticLintReport, ButtonVariant, ContourPolicy, ContrastReport, ExportManifest,
+    FiveScreenBenchmarkOutcome, InteractionState, NineSliceMetadata, ScreenArchetype, StyleDNA,
+    UIBrief, UINode, UISpec, bake_button_standalone, bake_panel_standalone, canonical_brief,
+    compile_ui, compile_ui_scaled, evaluate_aesthetics, evaluate_aesthetics_with_telemetry,
+    evaluate_contrast, export_layered_output, list_presets, render_candidate_comparison_sheet,
+    render_component_stress_sheet, render_dialog_showcase, render_five_screen_benchmark,
+    sample_dialog_spec, solve_layout, style_by_name,
 };
 use serde::Serialize;
 
@@ -62,7 +63,7 @@ pub enum UiCmd {
         out_dir: PathBuf,
         #[arg(long, default_value = "ui_screen")]
         stem: String,
-        /// Optional HiDPI/Retina pixel multiplier (e.g. `2.0` for crisp 2560x1440 2K output; clamped to [0.5, 3.0]).
+        /// Optional HiDPI/Retina pixel multiplier (e.g. `2.0` for crisp 2560x1440 2K output; clamped to [0.25, 3.0]).
         #[arg(long, default_value_t = 1.0)]
         scale: f32,
     },
@@ -455,16 +456,57 @@ pub fn run_ui(cmd: UiCmd) -> Result<String, String> {
         }
         UiCmd::Lint { style, spec } => {
             let dna = load_style(&style)?;
+            dna.validate().map_err(|e| e.to_string())?;
             let ui_spec = UISpec::from_json_file(&spec).map_err(|e| e.to_string())?;
-            let outcome = compile_ui(&ui_spec, &dna).map_err(|e| e.to_string())?;
-            let report = evaluate_aesthetics_with_telemetry(
-                &ui_spec,
-                &dna,
-                &outcome.layout,
-                &outcome.contrast,
-                &outcome.die_cut_telemetry,
-            );
+            let report = if tree_has_die_cut(&ui_spec.root) {
+                let outcome = compile_ui(&ui_spec, &dna).map_err(|e| e.to_string())?;
+                evaluate_aesthetics_with_telemetry(
+                    &ui_spec,
+                    &dna,
+                    &outcome.layout,
+                    &outcome.contrast,
+                    &outcome.die_cut_telemetry,
+                )
+            } else {
+                // Fast path: skip full pixel baking when no `ConstrainedDieCut` node needs EDT telemetry.
+                let fonts = craft_ui_composer::text::FontEngine::from_typography(
+                    &dna.typography,
+                    &dna.name,
+                );
+                let layout = solve_layout(&ui_spec, &dna, &fonts);
+                let contrast = evaluate_contrast(&ui_spec, &dna);
+                evaluate_aesthetics(&ui_spec, &dna, &layout, &contrast)
+            };
             serde_json::to_string_pretty(&report).map_err(|e| e.to_string())
         }
+    }
+}
+
+fn tree_has_die_cut(node: &UINode) -> bool {
+    match node {
+        UINode::Button { contour, .. } | UINode::IconSlot { contour, .. } => {
+            matches!(contour, Some(ContourPolicy::ConstrainedDieCut(_)))
+        }
+        UINode::Column { children, .. }
+        | UINode::Row { children, .. }
+        | UINode::Stack { children, .. }
+        | UINode::Grid { children, .. }
+        | UINode::Panel { children, .. } => children.iter().any(tree_has_die_cut),
+        UINode::AnchorOverlay { items, .. } => items.iter().any(|it| tree_has_die_cut(&it.node)),
+        UINode::DockSplit { panes, .. } => panes.iter().any(|p| tree_has_die_cut(&p.node)),
+        UINode::ProgressBar { .. }
+        | UINode::TabBar { .. }
+        | UINode::Badge { .. }
+        | UINode::Divider { .. }
+        | UINode::Label { .. }
+        | UINode::ToggleSwitch { .. }
+        | UINode::Slider { .. }
+        | UINode::ListItem { .. }
+        | UINode::HeroStage { .. }
+        | UINode::RichText { .. }
+        | UINode::TimelineTrack { .. }
+        | UINode::MiniRadar { .. }
+        | UINode::HeroStat { .. }
+        | UINode::EqCurve { .. } => false,
     }
 }

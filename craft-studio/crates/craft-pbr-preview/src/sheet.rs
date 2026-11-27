@@ -1,11 +1,12 @@
 use std::path::Path;
 
-use craft_matgraph::PbrMaterialSet;
-use craft_seamless::{ImageF32, TileAxis};
+use craft_matgraph::{ColorBuf, GrayBuf, PbrMaterialSet};
+use craft_seamless::ImageF32;
+use rayon::prelude::*;
 
-use crate::{PreviewOptions, Result};
 use crate::font::draw_text;
 use crate::scene::{render_pbr_sphere, render_pbr_tiled_plane};
+use crate::{PreviewOptions, Result};
 
 /// Render the comprehensive 3D PBR Material Verification Contact Sheet:
 /// - **Large Left Panel**: High-res supersampled 3D Lit PBR Sphere (Cook-Torrance GGX + Studio IBL + Parallax)
@@ -92,35 +93,144 @@ pub fn render_pbr_sheet(mat: &PbrMaterialSet, opts: &PreviewOptions) -> Result<I
     fill_rect(&mut sheet, right_x.saturating_sub(4), mid_py.saturating_sub(1), 4, 3, seam_tick_col);
     fill_rect(&mut sheet, right_x + right_w, mid_py.saturating_sub(1), 4, 3, seam_tick_col);
 
-    // 3. Render Bottom-Right 6 PBR Channel Thumbnails
+    // 3. Render Bottom-Right 6 PBR Channel Thumbnails directly from ColorBuf / GrayBuf
+    //    via area-box averaging (eliminates 6 full-res ImageF32 allocations + thumbnail aliasing!).
     let strip_label_y = plane_y + plane_h + pad;
     let thumb_y = strip_label_y + label_h;
 
-    let bc_img = mat.base_color.to_image_f32()?;
-    let nm_img = mat.normal.to_image_f32()?;
-    let rg_img = mat.roughness.to_image_f32()?;
-    let mt_img = mat.metallic.to_image_f32()?;
-    let ao_img = mat.ao.to_image_f32()?;
-    let ht_img = mat.height.to_image_f32()?;
+    enum ChannelRef<'a> {
+        Color(&'a ColorBuf),
+        Gray(&'a GrayBuf),
+    }
 
-    let channels: [(&str, &ImageF32); 6] = [
-        ("BASE COLOR", &bc_img),
-        ("NORMAL", &nm_img),
-        ("ROUGHNESS", &rg_img),
-        ("METALLIC", &mt_img),
-        ("AO", &ao_img),
-        ("HEIGHT", &ht_img),
+    let channels: [(&str, ChannelRef<'_>); 6] = [
+        ("BASE COLOR", ChannelRef::Color(&mat.base_color)),
+        ("NORMAL", ChannelRef::Color(&mat.normal)),
+        ("ROUGHNESS", ChannelRef::Gray(&mat.roughness)),
+        ("METALLIC", ChannelRef::Gray(&mat.metallic)),
+        ("AO", ChannelRef::Gray(&mat.ao)),
+        ("HEIGHT", ChannelRef::Gray(&mat.height)),
     ];
 
-    for (i, (label, img)) in channels.iter().enumerate() {
+    for (i, (label, chan)) in channels.iter().enumerate() {
         let tx = right_x + (i as u32) * (thumb_sz + thumb_gap);
         draw_text(&mut sheet, tx, strip_label_y + 6, label, 1, label_col);
-        let resized = img.resize_bilinear(thumb_sz, thumb_sz, TileAxis::Both)?;
-        blit(&mut sheet, &resized, tx, thumb_y);
+        let thumb = match chan {
+            ChannelRef::Color(buf) => sample_color_thumbnail(buf, thumb_sz, thumb_sz)?,
+            ChannelRef::Gray(buf) => sample_gray_thumbnail(buf, thumb_sz, thumb_sz)?,
+        };
+        blit(&mut sheet, &thumb, tx, thumb_y);
         draw_border(&mut sheet, tx, thumb_y, thumb_sz, thumb_sz, border);
     }
 
     Ok(sheet)
+}
+
+/// Area-box downsampler (with bilinear fallback when upsampling) directly from [`ColorBuf`].
+fn sample_color_thumbnail(buf: &ColorBuf, dst_w: u32, dst_h: u32) -> Result<ImageF32> {
+    let dw = dst_w as usize;
+    let dh = dst_h as usize;
+    let sw = buf.width as usize;
+    let sh = buf.height as usize;
+
+    let mut pixels = vec![[0.0f32; 4]; dw * dh];
+    if sw <= dw && sh <= dh {
+        pixels.par_chunks_mut(dw).enumerate().for_each(|(dy, row)| {
+            let v = (dy as f32 + 0.5) / dst_h as f32;
+            for (dx, dst) in row.iter_mut().enumerate() {
+                let u = (dx as f32 + 0.5) / dst_w as f32;
+                let p = buf.sample_uv(u, v);
+                *dst = [
+                    p[0].clamp(0.0, 1.0),
+                    p[1].clamp(0.0, 1.0),
+                    p[2].clamp(0.0, 1.0),
+                    1.0,
+                ];
+            }
+        });
+    } else {
+        let sx_ratio = sw as f64 / dw as f64;
+        let sy_ratio = sh as f64 / dh as f64;
+        pixels.par_chunks_mut(dw).enumerate().for_each(|(dy, row)| {
+            let y0 = (dy as f64 * sy_ratio).floor() as usize;
+            let y1 = (((dy + 1) as f64 * sy_ratio).ceil() as usize)
+                .max(y0 + 1)
+                .min(sh);
+            for (dx, dst) in row.iter_mut().enumerate() {
+                let x0 = (dx as f64 * sx_ratio).floor() as usize;
+                let x1 = (((dx + 1) as f64 * sx_ratio).ceil() as usize)
+                    .max(x0 + 1)
+                    .min(sw);
+                let mut sum = [0.0f64; 3];
+                let mut cnt = 0usize;
+                for sy in y0..y1 {
+                    let off = sy * sw;
+                    for sx in x0..x1 {
+                        let p = buf.data[off + sx];
+                        sum[0] += p[0].clamp(0.0, 1.0) as f64;
+                        sum[1] += p[1].clamp(0.0, 1.0) as f64;
+                        sum[2] += p[2].clamp(0.0, 1.0) as f64;
+                        cnt += 1;
+                    }
+                }
+                let inv = 1.0 / cnt.max(1) as f64;
+                *dst = [
+                    (sum[0] * inv) as f32,
+                    (sum[1] * inv) as f32,
+                    (sum[2] * inv) as f32,
+                    1.0,
+                ];
+            }
+        });
+    }
+    Ok(ImageF32::from_pixels(dst_w, dst_h, pixels)?)
+}
+
+/// Area-box downsampler (with bilinear fallback when upsampling) directly from [`GrayBuf`].
+fn sample_gray_thumbnail(buf: &GrayBuf, dst_w: u32, dst_h: u32) -> Result<ImageF32> {
+    let dw = dst_w as usize;
+    let dh = dst_h as usize;
+    let sw = buf.width as usize;
+    let sh = buf.height as usize;
+
+    let mut pixels = vec![[0.0f32; 4]; dw * dh];
+    if sw <= dw && sh <= dh {
+        pixels.par_chunks_mut(dw).enumerate().for_each(|(dy, row)| {
+            let v = (dy as f32 + 0.5) / dst_h as f32;
+            for (dx, dst) in row.iter_mut().enumerate() {
+                let u = (dx as f32 + 0.5) / dst_w as f32;
+                let g = buf.sample_uv(u, v).clamp(0.0, 1.0);
+                *dst = [g, g, g, 1.0];
+            }
+        });
+    } else {
+        let sx_ratio = sw as f64 / dw as f64;
+        let sy_ratio = sh as f64 / dh as f64;
+        pixels.par_chunks_mut(dw).enumerate().for_each(|(dy, row)| {
+            let y0 = (dy as f64 * sy_ratio).floor() as usize;
+            let y1 = (((dy + 1) as f64 * sy_ratio).ceil() as usize)
+                .max(y0 + 1)
+                .min(sh);
+            for (dx, dst) in row.iter_mut().enumerate() {
+                let x0 = (dx as f64 * sx_ratio).floor() as usize;
+                let x1 = (((dx + 1) as f64 * sx_ratio).ceil() as usize)
+                    .max(x0 + 1)
+                    .min(sw);
+                let mut sum = 0.0f64;
+                let mut cnt = 0usize;
+                for sy in y0..y1 {
+                    let off = sy * sw;
+                    for sx in x0..x1 {
+                        sum += buf.data[off + sx].clamp(0.0, 1.0) as f64;
+                        cnt += 1;
+                    }
+                }
+                let g = (sum / cnt.max(1) as f64) as f32;
+                *dst = [g, g, g, 1.0];
+            }
+        });
+    }
+    Ok(ImageF32::from_pixels(dst_w, dst_h, pixels)?)
 }
 
 /// Convenience helper: render the 3D PBR verification contact sheet and save directly as PNG.
@@ -140,21 +250,19 @@ pub fn save_pbr_sheet(
 
 /// Save an `ImageF32` as an 8-bit sRGB PNG using `image`.
 pub fn save_image_f32_png(img: &ImageF32, path: impl AsRef<Path>) -> Result<()> {
-    let mut out = image::RgbaImage::new(img.width, img.height);
-    for (i, p) in img.pixels.iter().enumerate() {
-        let x = (i % img.width as usize) as u32;
-        let y = (i / img.width as usize) as u32;
-        out.put_pixel(
-            x,
-            y,
-            image::Rgba([
-                (p[0].clamp(0.0, 1.0) * 255.0).round() as u8,
-                (p[1].clamp(0.0, 1.0) * 255.0).round() as u8,
-                (p[2].clamp(0.0, 1.0) * 255.0).round() as u8,
-                (p[3].clamp(0.0, 1.0) * 255.0).round() as u8,
-            ]),
-        );
+    let mut raw = Vec::with_capacity(img.pixels.len() * 4);
+    for p in &img.pixels {
+        raw.push((p[0].clamp(0.0, 1.0) * 255.0).round() as u8);
+        raw.push((p[1].clamp(0.0, 1.0) * 255.0).round() as u8);
+        raw.push((p[2].clamp(0.0, 1.0) * 255.0).round() as u8);
+        raw.push((p[3].clamp(0.0, 1.0) * 255.0).round() as u8);
     }
+    let out = image::RgbaImage::from_raw(img.width, img.height, raw).ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "ImageF32 pixel buffer size does not match dimensions",
+        )
+    })?;
     out.save(path)?;
     Ok(())
 }

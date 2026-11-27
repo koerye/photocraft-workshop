@@ -137,4 +137,159 @@ mod tests {
         }
         assert!(max_l - min_l > 0.4, "expected rich tonal contrast, got {}..{}", min_l, max_l);
     }
+
+    #[test]
+    fn env_brdf_split_sum_avoids_double_fresnel_and_stays_bounded() {
+        use crate::math3d::Vec3;
+        use crate::pbr::env_brdf_reflectance;
+
+        let f0_dielectric = Vec3::splat(0.04);
+        // Check across full grazing-to-normal angles and roughness range
+        for r_i in 1..=20 {
+            let r = (r_i as f32 / 20.0).clamp(0.045, 1.0);
+            for ndv_i in 1..=50 {
+                let n_dot_v = ndv_i as f32 / 50.0;
+                let refl = env_brdf_reflectance(f0_dielectric, r, n_dot_v);
+                assert!(
+                    refl.x >= 0.0 && refl.x <= 1.0,
+                    "grazing dielectric reflectance out of physical [0, 1] bounds: r={r} ndv={n_dot_v} refl={}",
+                    refl.x
+                );
+            }
+        }
+
+        // At normal incidence (n_dot_v = 1.0, smooth dielectric r = 0.05), reflectance must be close to F0 = 0.04
+        let normal_refl = env_brdf_reflectance(f0_dielectric, 0.05, 1.0);
+        assert!(
+            (normal_refl.x - 0.04).abs() < 0.02,
+            "expected smooth dielectric normal reflectance ~0.04, got {}",
+            normal_refl.x
+        );
+
+        // At mid-grazing (n_dot_v = 0.25, r = 0.05), Karis F0*scale + bias (~0.23) is strictly
+        // well below the old double-Fresnel bug (~0.40) and <= 1.0!
+        let mid_grazing = env_brdf_reflectance(f0_dielectric, 0.05, 0.25);
+        assert!(
+            mid_grazing.x > 0.15 && mid_grazing.x < 0.30,
+            "expected physical mid-grazing dielectric reflectance in (0.15, 0.30), got {}",
+            mid_grazing.x
+        );
+    }
+
+    #[test]
+    fn directx_and_opengl_normal_formats_render_identical_lighting() {
+        use craft_matgraph::{
+            InputRef, MaterialGraph, NodeDef, NodeOp, NormalFormat, PbrOutputMap, ShapeKind,
+        };
+
+        let build = |fmt: NormalFormat| MaterialGraph {
+            name: "normal_fmt_check".to_string(),
+            seed: 7,
+            resolution: 64,
+            exposed_params: Default::default(),
+            nodes: vec![
+                NodeDef::new(
+                    "bump",
+                    NodeOp::Shape {
+                        kind: ShapeKind::Paraboloid,
+                        scale: 0.75,
+                        sides: 6,
+                        rounding: 0.0,
+                        bevel: 0.0,
+                    },
+                ),
+                NodeDef::new(
+                    "nm",
+                    NodeOp::HeightToNormal {
+                        strength: 3.5,
+                        format: fmt,
+                        detail_weight: 0.7,
+                    },
+                )
+                .with_input("input", "bump"),
+            ],
+            outputs: PbrOutputMap {
+                height: Some(InputRef::node("bump")),
+                normal: Some(InputRef::node("nm")),
+                ..Default::default()
+            },
+        };
+
+        let (mat_gl, _) =
+            evaluate_graph(&build(NormalFormat::Opengl), None).unwrap_or_else(|e| unreachable!("{e}"));
+        let (mat_dx, _) =
+            evaluate_graph(&build(NormalFormat::Directx), None).unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(mat_gl.normal_format, NormalFormat::Opengl);
+        assert_eq!(mat_dx.normal_format, NormalFormat::Directx);
+
+        let opts = PreviewOptions {
+            sphere_size: 128,
+            msaa_2x2: false,
+            ..Default::default()
+        };
+        let img_gl = render_pbr_sphere(&mat_gl, 128, 128, &opts)
+            .unwrap_or_else(|e| unreachable!("gl: {e}"));
+        let img_dx = render_pbr_sphere(&mat_dx, 128, 128, &opts)
+            .unwrap_or_else(|e| unreachable!("dx: {e}"));
+
+        let mut max_diff = 0.0f32;
+        for (a, b) in img_gl.pixels.iter().zip(img_dx.pixels.iter()) {
+            for c in 0..3 {
+                max_diff = max_diff.max((a[c] - b[c]).abs());
+            }
+        }
+        assert!(
+            max_diff < 1e-4,
+            "OpenGL and DirectX normal maps of identical bump must preview identically, max_diff={max_diff}"
+        );
+    }
+
+    #[test]
+    fn rotated_key_light_moves_cast_floor_shadow() {
+        let g = weathered_mossy_bricks(64);
+        let (mat, _) = evaluate_graph(&g, None).unwrap_or_else(|e| unreachable!("{e}"));
+
+        let opts_a = PreviewOptions {
+            sphere_size: 128,
+            msaa_2x2: false,
+            light_azimuth_deg: 0.0,
+            ..Default::default()
+        };
+        let opts_b = PreviewOptions {
+            sphere_size: 128,
+            msaa_2x2: false,
+            light_azimuth_deg: 90.0,
+            ..Default::default()
+        };
+
+        let img_a = render_pbr_sphere(&mat, 128, 128, &opts_a)
+            .unwrap_or_else(|e| unreachable!("a: {e}"));
+        let img_b = render_pbr_sphere(&mat, 128, 128, &opts_b)
+            .unwrap_or_else(|e| unreachable!("b: {e}"));
+
+        // Compare left vs right pedestal floor wings strictly outside the sphere silhouette
+        // (`y in 102..124`, `x in 4..26` vs `x in 102..124`).
+        // At azimuth=0 key light is front-left (-0.58, 0.66, +0.48) -> shadow falls on back-right (+X).
+        // At azimuth=90 key light rotates to front-right (+0.48, 0.66, +0.58) -> shadow falls on back-left (-X).
+        let floor_balance = |img: &craft_seamless::ImageF32| -> f32 {
+            let mut left_sum = 0.0f32;
+            let mut right_sum = 0.0f32;
+            for y in 102..124 {
+                for x in 4..26 {
+                    left_sum += img.get(x, y)[0];
+                }
+                for x in 102..124 {
+                    right_sum += img.get(x, y)[0];
+                }
+            }
+            right_sum - left_sum
+        };
+
+        let bal_a = floor_balance(&img_a);
+        let bal_b = floor_balance(&img_b);
+        assert!(
+            bal_a < -0.5 && bal_b > 0.5,
+            "expected floor cast shadow to shift from right to left with +90deg azimuth: bal_0={bal_a:.3}, bal_90={bal_b:.3}"
+        );
+    }
 }

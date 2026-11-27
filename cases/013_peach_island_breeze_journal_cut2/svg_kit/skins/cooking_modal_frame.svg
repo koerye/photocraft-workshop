@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="ck-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F7EFE1"/>
+    </linearGradient>
+    <linearGradient id="ck-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8A23C"/>
+      <stop offset="100%" stop-color="#D9822B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="{{w-8}}" height="{{h-10}}" rx="26" fill="#2A2016" opacity="0.16"/>
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="25" fill="url(#ck-bg)" stroke="#E2CEAF" stroke-width="2"/>
+  <rect x="26" y="4" width="{{w-52}}" height="6" rx="3" fill="url(#ck-top)"/>
+</svg>

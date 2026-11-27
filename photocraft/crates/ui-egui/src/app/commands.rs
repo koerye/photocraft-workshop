@@ -118,6 +118,9 @@ impl PhotocraftApp {
         if let Some(r) = crate::crop_ui::intercept(self, id) {
             return r;
         }
+        if let Some(r) = self.intercept_studio_undo_redo(id) {
+            return r;
+        }
         if id == "edit.undo" && actions::library::edit_undo_label(self).is_some() {
             return actions::library::undo(self);
         }
@@ -414,6 +417,8 @@ impl PhotocraftApp {
         if !closed.is_empty() {
             let ctx = self.ctx().clone();
             crate::dialogs::cancel_for_closed(self, &ctx, &closed);
+            crate::canvas::seam_overlay::prune_closed(&ctx, &closed);
+            crate::studio_bridge::on_documents_closed(self, &closed);
         }
         self.view_docs = ids;
         self.sync_mask_targets();
@@ -423,6 +428,36 @@ impl PhotocraftApp {
         }
         // Commands may close and reopen a preserved-ID document before the next repaint.
         canvas::retain_gpu_documents(self);
+    }
+
+    /// Route top-menu / keymap `edit.undo` and `edit.redo` to the active Studio workspace when not
+    /// in Photo mode so studio Undo/Redo works uniformly without mutating background PS documents.
+    fn intercept_studio_undo_redo(&mut self, id: &str) -> Option<Result<Value, String>> {
+        if !matches!(id, "edit.undo" | "edit.redo") {
+            return None;
+        }
+        let is_undo = id == "edit.undo";
+        match self.studio_mode {
+            crate::StudioMode::Photo => None,
+            crate::StudioMode::MaterialGraph => {
+                let changed = if is_undo {
+                    self.material_studio.undo()
+                } else {
+                    self.material_studio.redo()
+                };
+                self.ctx().request_repaint();
+                Some(Ok(json!({ "studio": "material", "changed": changed })))
+            }
+            crate::StudioMode::UiStudio => {
+                let changed = if is_undo {
+                    self.ui_studio.undo()
+                } else {
+                    self.ui_studio.redo()
+                };
+                self.ctx().request_repaint();
+                Some(Ok(json!({ "studio": "ui", "changed": changed })))
+            }
+        }
     }
 }
 

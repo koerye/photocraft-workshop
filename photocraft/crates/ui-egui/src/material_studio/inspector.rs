@@ -1,7 +1,7 @@
 //! Right-hand Substance-Designer-style Properties Inspector (`节点属性 PROPERTIES`):
 //! - Base Parameters: node metadata, live input slot list with disconnect, 1-click PBR output
 //!   channel assignment, global material seed, and preview resolution
-//! - Specific Parameters: full interactive editors for ALL 32 `craft_matgraph::NodeOp` variants
+//! - Specific Parameters: full interactive editors for ALL 36 catalog / 37 total `craft_matgraph::NodeOp` variants
 //! - Exposed Parameters: sliders/controls for all `graph.exposed_params` with Chinese labels
 
 use craft_matgraph::{

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150.00 34.00" width="150.00" height="34.00">
+  <defs>
+    <linearGradient id="rib-leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE8AA"/>
+      <stop offset="100%" stop-color="#F6CE78"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="5" width="138.00" height="27.00" rx="14.96" fill="#C48E44" stroke="#5C341A" stroke-width="2.4"/>
+  <rect x="10" y="2" width="138.00" height="27.00" rx="14.96" fill="url(#rib-leaf)" stroke="#5C341A" stroke-width="2.4"/>
+  <path d="M 16,18.36 Q 2,6.80 8,4 Q 24,10 22,16.32 Z" fill="#82E24E" stroke="#5C341A" stroke-width="2.2"/>
+  <path d="M 19,21.08 Q 3,22.44 7,30.00 Q 22,30.00 23,19.72 Z" fill="#54B836" stroke="#5C341A" stroke-width="2.2"/>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "title_main_card",
+        "text": "桃花岛 · PEACH BLOSSOM ISLE",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "title_sub",
+        "text": "与小桃共度暖阳微风的治愈海岛慢生活",
+        "role": "label_caption",
+        "fg": "#724B2D",
+        "bg": "#FFF8EA",
+        "ratio": 7.198722,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_continue",
+        "text": "继续海岛生活",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_new",
+        "text": "开启全新海岛",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_settings",
+        "text": "声画与系统设置",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "btn_quit",
+        "text": "离开海岛",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#F7E8CC",
+        "ratio": 11.106535,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "title_ver",
+        "text": "───  v7.0 PhotoCraft Edition  ───",
+        "role": "label_caption",
+        "fg": "#724B2D",
+        "bg": "#FFF8EA",
+        "ratio": 7.198722,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.023476,
+    "all_passed": true,
+    "warnings": []
+  }
+}

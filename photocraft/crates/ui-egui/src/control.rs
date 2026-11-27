@@ -130,6 +130,7 @@ pub(super) const METHODS: &[&str] = &[
     "jobs.cancel",
     "jobs.list",
     "studio.case.open",
+    "studio.caseManager.set",
     "studio.cases.list",
     "studio.material.bridge",
     "studio.material.export",

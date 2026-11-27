@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="hd-w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A67E5C"/>
+      <stop offset="100%" stop-color="#875C3D"/>
+    </linearGradient>
+    <clipPath id="hd-env">
+      <rect x="4" y="4" width="{{w-8}}" height="{{h-10}}" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="7" y="10" width="{{w-14}}" height="{{h-10}}" rx="26" fill="#467A1E" opacity="0.24"/>
+  <g clip-path="url(#hd-env)">
+    <!-- 5px internal mahogany wood bottom material shade inside single outer contour -->
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-10}}" rx="26" fill="#643218"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-15}}" rx="24" fill="url(#hd-w)"/>
+    <!-- Continuous buttercream inner carrying surface -->
+    <rect x="13" y="11" width="{{w-26}}" height="{{h-26}}" rx="19" fill="#FFFCE8"/>
+  </g>
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-10}}" rx="26" fill="none" stroke="#4E2A1A" stroke-width="3.2"/>
+</svg>

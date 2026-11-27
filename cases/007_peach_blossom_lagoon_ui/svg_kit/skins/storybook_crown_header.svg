@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cr-wd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2BC74"/>
+      <stop offset="32%" stop-color="#DD934A"/>
+      <stop offset="82%" stop-color="#BD7130"/>
+      <stop offset="100%" stop-color="#9A531E"/>
+    </linearGradient>
+    <linearGradient id="cr-wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#90F5FF"/>
+      <stop offset="55%" stop-color="#22CBE2"/>
+      <stop offset="100%" stop-color="#0E95B0"/>
+    </linearGradient>
+    <linearGradient id="sak-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD8E7"/>
+      <stop offset="55%" stop-color="#FF90B8"/>
+      <stop offset="100%" stop-color="#EA6292"/>
+    </linearGradient>
+    <linearGradient id="cr-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A6EC56"/>
+      <stop offset="100%" stop-color="#48A424"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottom bevel lip -->
+  <rect x="4" y="6" width="{{w-8}}" height="{{h-9}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="#7E4218" stroke="#5E3012" stroke-width="2.6"/>
+  <!-- Main carved honey driftwood plaque -->
+  <rect x="4" y="2.5" width="{{w-8}}" height="{{h-9.5}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="url(#cr-wd)" stroke="#5E3012" stroke-width="2.6"/>
+  <!-- Inner warm cream bevel line -->
+  <rect x="9" y="6.5" width="{{w-18}}" height="{{h-17.5}}" rx="{{h*0.34}}" ry="{{h*0.34}}" fill="none" stroke="#FFF4DA" stroke-width="1.6" opacity="0.72"/>
+  <line x1="28" y1="5.8" x2="{{w-28}}" y2="5.8" stroke="#FFFBF0" stroke-width="2.4" stroke-linecap="round" opacity="0.86"/>
+  <!-- Cute crystal lagoon wave splash centered along bottom lip -->
+  <g transform="translate({{w/2}}, {{h-6}})">
+    <path d="M -26,1 Q -18,-9 -6,-3 Q 2,-12 14,-4 Q 20,-7 26,1 Q 12,7 0,6 Q -14,7 -26,1 Z" fill="url(#cr-wave)" stroke="#0B6175" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M -16,0 Q -4,-5 12,0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.90"/>
+  </g>
+  <!-- Cozy leaves + peach blossom on left end -->
+  <path d="M 22,14 C 12,4 4,8 8,18 C 12,24 22,22 24,18 Z" fill="url(#cr-leaf)" stroke="#3B6414" stroke-width="1.8"/>
+  <g transform="translate(24,{{h/2}}) rotate(-12) scale(0.62)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+</svg>

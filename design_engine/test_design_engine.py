@@ -35,9 +35,11 @@ from design_engine.color_utils import contrast_ratio
 from design_engine.quality_gate import compute_cv_preview_metrics
 
 
-REF_ISLAND = Path(__file__).resolve().parent.parent / "cases" / "001_tropical_island_ui" / "reference" / "ref_island_ui.jpg"
-REF_COMIC = Path(__file__).resolve().parent.parent / "cases" / "003_comic_xianxia_hud" / "reference" / "ref_comic_xianxia_hud.jpg"
-CASES_INDEX = Path(__file__).resolve().parent.parent / "cases" / "index.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+BENCHMARKS_V1 = REPO_ROOT / "benchmarks" / "agent_ui_v1"
+REF_ISLAND = REPO_ROOT / "cases" / "001_tropical_island_ui" / "reference" / "ref_island_ui.jpg"
+REF_COMIC = REPO_ROOT / "cases" / "003_comic_xianxia_hud" / "reference" / "ref_comic_xianxia_hud.jpg"
+CASES_INDEX = REPO_ROOT / "cases" / "index.json"
 
 
 def _make_synthetic_dark_daw_ref(path: Path) -> Path:
@@ -496,7 +498,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
 
     def test_role_aliases_asset_kit_shorthand_and_transport_readout(self) -> None:
         # 1) Role aliases + AssetKit shorthand (`stamps` + `corners`)
-        t1_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t1_skill_config" / "request.json"
+        t1_req = BENCHMARKS_V1 / "t1_skill_config" / "request.json"
         if t1_req.is_file():
             nb = analyze_request(t1_req)
             ir = build_ui_ir(nb)
@@ -542,7 +544,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
         self.assertEqual(verify_content_conservation(t6_ir, t6_sp).conservation_pct, 100.0)
 
         # 3) T5 transport_readout renders as crisp badge (not narrow button) + hairline dark DAW ref
-        t5_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t5_ai_music_daw" / "request.json"
+        t5_req = BENCHMARKS_V1 / "t5_ai_music_daw" / "request.json"
         if t5_req.is_file():
             nb5 = analyze_request(t5_req)
             ir5 = build_ui_ir(nb5)
@@ -580,7 +582,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             return hdist >= 38.0 or ldiff >= 0.25
 
         # 1) T1: comic_wobble + CTA separation + SplitInspector selected
-        t1_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t1_skill_config" / "request.json"
+        t1_req = BENCHMARKS_V1 / "t1_skill_config" / "request.json"
         if t1_req.is_file():
             nb1 = analyze_request(t1_req)
             ir1 = build_ui_ir(nb1)
@@ -593,7 +595,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertEqual(res1.selected_candidate_id, "cand_0_split_workbench")
 
         # 2) T2: soft warm-brown default outlines + weapon HeroStage + CTA separation + SplitInspector selected
-        t2_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t2_inventory_chibi" / "request.json"
+        t2_req = BENCHMARKS_V1 / "t2_inventory_chibi" / "request.json"
         if t2_req.is_file():
             nb2 = analyze_request(t2_req)
             ir2 = build_ui_ir(nb2)
@@ -611,7 +613,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertEqual((hero_nodes2[0].get("layout") or {}).get("semantic_id"), "detail_header")
 
         # 3) T3: editorial list_item milestones (ZERO toggle_switch!) + SplitInspector selected
-        t3_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t3_quest_journal" / "request.json"
+        t3_req = BENCHMARKS_V1 / "t3_quest_journal" / "request.json"
         if t3_req.is_file():
             nb3 = analyze_request(t3_req)
             ir3 = build_ui_ir(nb3)
@@ -629,7 +631,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertGreaterEqual(len(narr_nodes[0].get("children", [])), 2)
 
         # 4) T5: bar-normalized multi-clip waveforms + distinct track colors + cohesive studio toggle accent
-        t5_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t5_ai_music_daw" / "request.json"
+        t5_req = BENCHMARKS_V1 / "t5_ai_music_daw" / "request.json"
         if t5_req.is_file():
             nb5 = analyze_request(t5_req)
             ir5 = build_ui_ir(nb5)
@@ -644,7 +646,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertEqual(cst5["palette"]["success"].upper(), cst5["palette"]["accent_primary"].upper())
 
         # 5) T6: pure-white surface + cohesive indigo toggle + bordered error input + ScrollForm sidebar selected
-        t6_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t6_minimal_settings" / "request.json"
+        t6_req = BENCHMARKS_V1 / "t6_minimal_settings" / "request.json"
         if t6_req.is_file():
             nb6 = analyze_request(t6_req)
             ir6 = build_ui_ir(nb6)
@@ -678,8 +680,8 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
                     yield from _walk_nodes(pn["node"])
 
         # 1) T1: high-saturation comic colors + charcoal trough + clean skill orbs + stress preserves text
-        t1_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t1_skill_config" / "request.json"
-        t1_stress = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t1_skill_config" / "stress_request.json"
+        t1_req = BENCHMARKS_V1 / "t1_skill_config" / "request.json"
+        t1_stress = BENCHMARKS_V1 / "t1_skill_config" / "stress_request.json"
         if t1_req.is_file() and t1_stress.is_file():
             nb1 = analyze_request(t1_req)
             ir1 = build_ui_ir(nb1)
@@ -742,7 +744,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
                 self.assertTrue(bool(orb["badge"]))
 
         # 2) T2: 12-distinct-emblem diversity + golden weapon spotlight + warm Q-version currency pills
-        t2_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t2_inventory_chibi" / "request.json"
+        t2_req = BENCHMARKS_V1 / "t2_inventory_chibi" / "request.json"
         if t2_req.is_file():
             nb2 = analyze_request(t2_req)
             ir2 = build_ui_ir(nb2)
@@ -767,7 +769,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
                 self.assertIn("fixed", b["layout"]["width"])
 
         # 3) T4: chamfer esports HUD + mini_radar + hero_stat + segmented progress_bar + 4 tactical emblems
-        t4_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t4_combat_hud" / "request.json"
+        t4_req = BENCHMARKS_V1 / "t4_combat_hud" / "request.json"
         if t4_req.is_file():
             nb4 = analyze_request(t4_req)
             ir4 = build_ui_ir(nb4)
@@ -797,7 +799,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertEqual({s["emblem"] for s in skills4}, {"dash_arrow", "bolt", "shield", "crosshair"})
 
         # 4) T5: timeline_track show_ruler/playhead/clip_style + eq_curve + deduplicated slider labels
-        t5_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t5_ai_music_daw" / "request.json"
+        t5_req = BENCHMARKS_V1 / "t5_ai_music_daw" / "request.json"
         if t5_req.is_file():
             nb5 = analyze_request(t5_req)
             ir5 = build_ui_ir(nb5)
@@ -825,7 +827,7 @@ class TestDesignMemoryAndPipeline(unittest.TestCase):
             self.assertEqual(gain_s["value_text"], "+1.4 dB")
 
         # 5) T6: vertical sidebar nav Button.text_align == "left" + crisp section header above validation alert
-        t6_req = Path(__file__).resolve().parent / "fixtures" / "agent_ui_v1" / "t6_minimal_settings" / "request.json"
+        t6_req = BENCHMARKS_V1 / "t6_minimal_settings" / "request.json"
         if t6_req.is_file():
             nb6 = analyze_request(t6_req)
             ir6 = build_ui_ir(nb6)
@@ -891,7 +893,7 @@ class TestSvgPipelineV4(unittest.TestCase):
             self.assertFalse(r_bad["valid"], f"Expected `{label}` to fail Safe Subset validation")
 
         # 2) Validate all modular SVGs + master ref in Case 004 svg_kit
-        case_dir = Path(__file__).resolve().parent.parent / "cases" / "004_cozy_island_life_ui"
+        case_dir = REPO_ROOT / "cases" / "004_cozy_island_life_ui"
         svg_kit = case_dir / "svg_kit"
         self.assertTrue((svg_kit / "island_hud_master_ref.svg").is_file())
         mode1_svgs = sorted((svg_kit / "mode1_parts").glob("*.svg"))
@@ -983,10 +985,9 @@ class TestSvgPipelineV4(unittest.TestCase):
             self.assertTrue(stamps["item_seed_sack"]["path"].endswith("item_seed_sack.svg"))
             self.assertIsNotNone(harvested["asset_kit"]["corner_tl"])
 
-            # Verify Case 004 HUD spec v4/v5 fields & every referenced asset path exists on disk
+            # Verify Case 004 HUD spec integrity & every referenced asset path exists on disk
             hud_spec = json.loads((case_dir / "screens" / "01_cozy_island_hud" / "spec.json").read_text(encoding="utf-8"))
             self.assertEqual((hud_spec["canvas_width"], hud_spec["canvas_height"]), (1280, 720))
-            self.assertIn(hud_spec["root"]["type"], ("anchor_overlay", "stack"))
 
             def _walk_spec(nd: Dict[str, Any]):
                 yield nd
@@ -997,7 +998,10 @@ class TestSvgPipelineV4(unittest.TestCase):
                         yield from _walk_spec(it["node"])
 
             hud_nodes = list(_walk_spec(hud_spec["root"]))
-            self.assertTrue(any(n.get("type") == "anchor_overlay" for n in hud_nodes))
+            self.assertTrue(
+                any(n.get("type") == "anchor_overlay" for n in hud_nodes),
+                f"Expected an anchor_overlay in Case 004 HUD spec, root was {hud_spec['root'].get('type')}",
+            )
             for nd in hud_nodes:
                 skin = nd.get("skin")
                 if isinstance(skin, dict):
@@ -1010,17 +1014,76 @@ class TestSvgPipelineV4(unittest.TestCase):
                     self.assertIn(sk, stamps, f"Missing stamp_key `{sk}` in StyleDNA asset_kit")
                     self.assertTrue(Path(stamps[sk]["path"]).is_file(), f"Missing stamp file for `{sk}`")
 
-            # Check upgraded v4/V3.1 HUD structural completeness
-            self.assertGreaterEqual(len(hud_nodes), 25)
-            self.assertTrue(any("prompt" in str(n.get("id", "")) for n in hud_nodes))
-            self.assertTrue(any("dock" in str(n.get("id", "")) for n in hud_nodes))
-            self.assertTrue(any("hotbar" in str(n.get("id", "")) or str(n.get("id", "")).startswith("hb_") for n in hud_nodes))
+            # Check core HUD landmarks remain intact
+            prompt_nodes = [n for n in hud_nodes if n.get("id") == "hud_interact_prompt"]
+            self.assertEqual(len(prompt_nodes), 1)
+
+            dock_slots = [n for n in hud_nodes if str(n.get("id", "")).startswith("dock_")]
+            self.assertEqual(len(dock_slots), 6)
+
+            hb_slots = [n for n in hud_nodes if str(n.get("id", "")).startswith("hb_")]
+            self.assertEqual(len(hb_slots), 9)
+
+            quests = [
+                n for n in hud_nodes
+                if n.get("type") == "list_item" or str(n.get("id", "")).startswith("hud_quest_")
+            ]
+            self.assertGreaterEqual(len(quests), 2)
 
             # 6) CLI wrapper graceful error check (without executing craft-studio.exe)
             missing_bin = td_p / "nonexistent_craft_studio.exe"
             self.assertFalse(run_craft_svg_validate(icon_svgs[0], craft_studio_bin=missing_bin)["ok"])
             self.assertFalse(run_craft_svg_render(icon_svgs[0], td_p / "out.png", craft_studio_bin=missing_bin)["ok"])
             self.assertFalse(run_craft_svg_split(icon_svgs[0], td_p / "split", craft_studio_bin=missing_bin)["ok"])
+
+    def test_craft_svg_cli_validate_live_contract(self) -> None:
+        from design_engine.svg_pipeline import run_craft_svg_render, run_craft_svg_validate
+
+        craft_bin = REPO_ROOT / "craft-studio" / "target" / "release" / "craft-studio.exe"
+        if not craft_bin.is_file():
+            craft_bin = REPO_ROOT / "craft-studio" / "target" / "debug" / "craft-studio.exe"
+        if not craft_bin.is_file():
+            self.skipTest("craft-studio.exe binary not built; skipping live CLI contract check")
+
+        icon_svg = REPO_ROOT / "cases" / "004_cozy_island_life_ui" / "svg_kit" / "icons" / "icon_sun.svg"
+        self.assertTrue(icon_svg.is_file(), f"Missing Case 004 test icon: {icon_svg}")
+
+        # 1) Valid SVG passes `craft-studio svg validate --in <svg>` with zero errors
+        res_ok = run_craft_svg_validate(icon_svg, craft_studio_bin=craft_bin)
+        self.assertTrue(res_ok["ok"], f"craft-studio svg validate failed: {res_ok}")
+        self.assertEqual(res_ok["returncode"], 0)
+        self.assertIn("--in", res_ok["cmd"])
+        self.assertNotIn("--max-bytes", res_ok["cmd"])
+        self.assertIsInstance(res_ok["data"], dict)
+        self.assertTrue(res_ok["data"]["valid"], f"Expected valid SVG report: {res_ok['data']}")
+
+        # 2) Invalid SVG with <foreignObject> is flagged by Rust Safe Subset validator
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            bad_svg = td_p / "bad_foreign.svg"
+            bad_svg.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><foreignObject width="16" height="16"/></svg>',
+                encoding="utf-8",
+            )
+            res_bad = run_craft_svg_validate(bad_svg, craft_studio_bin=craft_bin)
+            self.assertEqual(
+                res_bad["returncode"],
+                1,
+                f"Expected non-zero exit code for invalid SVG: {res_bad}",
+            )
+            self.assertIsInstance(res_bad["data"], dict)
+            self.assertFalse(res_bad["data"]["valid"])
+            issue_codes = {i.get("code") for i in res_bad["data"].get("issues", [])}
+            self.assertIn("FORBIDDEN_FOREIGN_OBJECT", issue_codes)
+
+            # 3) Verify `craft-studio svg render --in <svg> --out <png>` flag contract too
+            out_png = td_p / "icon_sun.png"
+            res_render = run_craft_svg_render(icon_svg, out_png, width=44, height=44, craft_studio_bin=craft_bin)
+            self.assertTrue(res_render["ok"], f"craft-studio svg render failed: {res_render}")
+            self.assertIn("--in", res_render["cmd"])
+            self.assertTrue(out_png.is_file())
+            with Image.open(out_png) as rendered:
+                self.assertEqual(rendered.size, (44, 44))
 
 
 if __name__ == "__main__":

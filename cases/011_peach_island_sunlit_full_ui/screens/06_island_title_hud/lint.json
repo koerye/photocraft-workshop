@@ -1,0 +1,68 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 7.0435324,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 0,
+  "whitespace_ratio": 0.9847222,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 1.6296296,
+  "border_density_ratio": 0.0,
+  "visual_weight_spread": 77.57576,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "high_key_sunlit",
+    "stage_oklab_l": 0.98870444,
+    "stage_oklab_c": 0.01260078,
+    "anchor_oklab_l": 0.7733012,
+    "backdrop_oklab_l": 0.98870444,
+    "stage_anchor_delta_l": 0.21540326,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.16890092,
+    "primary_cta_delta_l_vs_stage": 0.08877665,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 7.04:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 0 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（0 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "HUD 锚点布局（AnchorOverlay）保留清晰主视野。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（98%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.22，主按钮焦距 ΔE=0.17）。"
+    }
+  ]
+}

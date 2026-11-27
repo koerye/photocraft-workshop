@@ -1,0 +1,443 @@
+{
+  "case_id": "006_peach_island_full_ui",
+  "title": "桃花岛全套治愈海岛 UI 套件 (Peach Island Full Cozy Island UI Kit · V7.0)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T09:55:00+08:00",
+  "pipeline": "CraftSVG Safe Subset (28 Validated Skins) + SandwichDockSkin + ConstrainedDieCut Pebbles + Single-Truth resvg 0.48.1 + 6 Screens + 7-Layer PSD + Live Godot 4.6.1 Integration",
+  "reference": "reference/user_ref_peach_island_ui.png",
+  "style_dna": {
+    "name": "peach_island_cozy",
+    "file": "peach_island_cozy_style.json",
+    "hero_crown": "cartoon_plaque",
+    "surface_kind": "parchment",
+    "svg_skins": 28,
+    "nine_slice": {
+      "source_size": [
+        180,
+        140
+      ],
+      "border": {
+        "left": 34,
+        "right": 34,
+        "top": 34,
+        "bottom": 38
+      },
+      "unity_border": [
+        34,
+        38,
+        34,
+        34
+      ],
+      "godot_patch_margin": {
+        "left": 34,
+        "top": 34,
+        "right": 34,
+        "bottom": 38
+      },
+      "unreal_slate_margin": [
+        34,
+        34,
+        34,
+        38
+      ],
+      "unreal_slate_margin_uv": [
+        0.18888889,
+        0.24285714,
+        0.18888889,
+        0.27142859
+      ]
+    },
+    "stress_sheet": "peach_island_stress_sheet.png"
+  },
+  "screens": [
+    {
+      "id": "01_peach_island_hud",
+      "title_zh": "桃花岛主 HUD (海浪椰林 + 六宫导航 + 九格快捷栏)",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/01_peach_island_hud/spec.json",
+      "composite": "screens/01_peach_island_hud/01_peach_island_hud_composite.png",
+      "lint_json": "screens/01_peach_island_hud/lint.json",
+      "nine_slice_json": "screens/01_peach_island_hud/01_peach_island_hud_nine_slice.json",
+      "ui_bounds_json": "screens/01_peach_island_hud/01_peach_island_hud_ui_bounds.json",
+      "report_json": "screens/01_peach_island_hud/01_peach_island_hud_report.json",
+      "layers_dir": "screens/01_peach_island_hud/layers",
+      "psd": "01_peach_island_hud_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 4.9294896,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.9567578,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.0,
+        "visual_weight_spread": 100.0,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 4.93:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 0 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（42 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "HUD 锚点布局（AnchorOverlay）保留清晰主视野。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（96%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02_peach_island_title",
+      "title_zh": "桃花岛主标题界面 (杉木描边 + 暖光按钮)",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/02_peach_island_title/spec.json",
+      "composite": "screens/02_peach_island_title/02_peach_island_title_composite.png",
+      "lint_json": "screens/02_peach_island_title/lint.json",
+      "nine_slice_json": "screens/02_peach_island_title/02_peach_island_title_nine_slice.json",
+      "ui_bounds_json": "screens/02_peach_island_title/02_peach_island_title_ui_bounds.json",
+      "report_json": "screens/02_peach_island_title/02_peach_island_title_report.json",
+      "layers_dir": "screens/02_peach_island_title/layers",
+      "psd": "02_peach_island_title_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.023476,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.6415708,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 1.0,
+        "visual_weight_spread": 1.2083334,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 5.02:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（0 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（64%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03_peach_island_backpack",
+      "title_zh": "随身行囊 · 建造仓库",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/03_peach_island_backpack/spec.json",
+      "composite": "screens/03_peach_island_backpack/03_peach_island_backpack_composite.png",
+      "lint_json": "screens/03_peach_island_backpack/lint.json",
+      "nine_slice_json": "screens/03_peach_island_backpack/03_peach_island_backpack_nine_slice.json",
+      "ui_bounds_json": "screens/03_peach_island_backpack/03_peach_island_backpack_ui_bounds.json",
+      "report_json": "screens/03_peach_island_backpack/03_peach_island_backpack_report.json",
+      "layers_dir": "screens/03_peach_island_backpack/layers",
+      "psd": "03_peach_island_backpack_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.023476,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.50256723,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.25,
+        "visual_weight_spread": 11.920247,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 5.02:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "具备独立主视觉展示台（HeroStage），画面焦点突出。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（50%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04_peach_island_journal",
+      "title_zh": "桃花岛手账 · 安居手记与图鉴",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/04_peach_island_journal/spec.json",
+      "composite": "screens/04_peach_island_journal/04_peach_island_journal_composite.png",
+      "lint_json": "screens/04_peach_island_journal/lint.json",
+      "nine_slice_json": "screens/04_peach_island_journal/04_peach_island_journal_nine_slice.json",
+      "ui_bounds_json": "screens/04_peach_island_journal/04_peach_island_journal_ui_bounds.json",
+      "report_json": "screens/04_peach_island_journal/04_peach_island_journal_report.json",
+      "layers_dir": "screens/04_peach_island_journal/layers",
+      "psd": "04_peach_island_journal_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.023476,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.4527223,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.5,
+        "visual_weight_spread": 20.15636,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 5.02:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（1 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（45%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05_peach_island_cooking_diy",
+      "title_zh": "海岛料理灶 · 手作木工坊",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/05_peach_island_cooking_diy/spec.json",
+      "composite": "screens/05_peach_island_cooking_diy/05_peach_island_cooking_diy_composite.png",
+      "lint_json": "screens/05_peach_island_cooking_diy/lint.json",
+      "nine_slice_json": "screens/05_peach_island_cooking_diy/05_peach_island_cooking_diy_nine_slice.json",
+      "ui_bounds_json": "screens/05_peach_island_cooking_diy/05_peach_island_cooking_diy_ui_bounds.json",
+      "report_json": "screens/05_peach_island_cooking_diy/05_peach_island_cooking_diy_report.json",
+      "layers_dir": "screens/05_peach_island_cooking_diy/layers",
+      "psd": "05_peach_island_cooking_diy_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.023476,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.50778115,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.25,
+        "visual_weight_spread": 11.525664,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 5.02:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "具备独立主视觉展示台（HeroStage），画面焦点突出。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（51%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06_peach_island_settings",
+      "title_zh": "声画与系统设置 · 偏好",
+      "canvas": [
+        860,
+        640
+      ],
+      "spec": "screens/06_peach_island_settings/spec.json",
+      "composite": "screens/06_peach_island_settings/06_peach_island_settings_composite.png",
+      "lint_json": "screens/06_peach_island_settings/lint.json",
+      "nine_slice_json": "screens/06_peach_island_settings/06_peach_island_settings_nine_slice.json",
+      "ui_bounds_json": "screens/06_peach_island_settings/06_peach_island_settings_ui_bounds.json",
+      "report_json": "screens/06_peach_island_settings/06_peach_island_settings_report.json",
+      "layers_dir": "screens/06_peach_island_settings/layers",
+      "psd": "06_peach_island_settings_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.023476,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.584244,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.5,
+        "visual_weight_spread": 10.1089325,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 5.02:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（1 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（58%）。"
+          }
+        ]
+      }
+    }
+  ],
+  "deliverables": {
+    "showcase_board": "peach_island_ui_6screens_showcase.png",
+    "qa_3backdrops": "qa_godot_pack_3backdrops.png",
+    "godot_pack_dir": "godot_pack"
+  }
+}

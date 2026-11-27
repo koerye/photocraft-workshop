@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="tg-on" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84CE2A"/>
+      <stop offset="100%" stop-color="#9EE648"/>
+    </linearGradient>
+    <clipPath id="tgo-tr">
+      <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5"/>
+    </clipPath>
+    <clipPath id="tgo-kn">
+      <circle cx="{{w-18}}" cy="{{h*0.5}}" r="13.5"/>
+    </clipPath>
+  </defs>
+  <!-- Sleek recessed toggle groove (soft top inner shadow, muted rim) -->
+  <g clip-path="url(#tgo-tr)">
+    <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5" fill="url(#tg-on)"/>
+    <rect x="6" y="{{h*0.5-12}}" width="{{w-12}}" height="7" fill="#3B6E10" opacity="0.24"/>
+  </g>
+  <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5" fill="none" stroke="#538620" stroke-width="1.8"/>
+  <!-- Plump convex protruding circular knob (single contour + 3.2px bottom shade, clearly above track!) -->
+  <circle cx="{{w-18}}" cy="{{h*0.5+2.8}}" r="13.5" fill="#3D6B12" opacity="0.24"/>
+  <g clip-path="url(#tgo-kn)">
+    <circle cx="{{w-18}}" cy="{{h*0.5}}" r="13.5" fill="#D4CA9A"/>
+    <circle cx="{{w-18}}" cy="{{h*0.5-3.2}}" r="13.5" fill="#FFFDF4"/>
+    <circle cx="{{w-18}}" cy="{{h*0.5-0.8}}" r="5.0" fill="#78C222"/>
+  </g>
+  <circle cx="{{w-18}}" cy="{{h*0.5}}" r="13.5" fill="none" stroke="#4E2A1A" stroke-width="2.5"/>
+</svg>

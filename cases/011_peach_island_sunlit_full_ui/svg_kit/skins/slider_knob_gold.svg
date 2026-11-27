@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <radialGradient id="sknob" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="55%" stop-color="#FFDA52"/>
+      <stop offset="100%" stop-color="#E29E10"/>
+    </radialGradient>
+  </defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.55}}" r="{{w*0.40}}" fill="#B67608" stroke="#5C341A" stroke-width="2.8"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.48}}" r="{{w*0.40}}" fill="url(#sknob)" stroke="#5C341A" stroke-width="2.8"/>
+  <ellipse cx="{{w*0.42}}" cy="{{h*0.34}}" rx="{{w*0.14}}" ry="{{h*0.09}}" fill="#FFFFFF" opacity="0.86"/>
+</svg>

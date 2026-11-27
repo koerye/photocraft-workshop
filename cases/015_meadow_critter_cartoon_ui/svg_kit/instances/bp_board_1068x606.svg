@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1068.00 606.00" width="1068.00" height="606.00">
+  <defs>
+    <linearGradient id="mb-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEEB"/>
+      <stop offset="60%" stop-color="#FBF9CE"/>
+      <stop offset="100%" stop-color="#F5EEBF"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft sunlit meadow-green grounded shadow (external, zero stroke) -->
+  <path d="M 38,16 L 1030.00,16 Q 1058.00,16 1058.00,44 L 1058.00,351.48 L 1043.00,369.66 L 1058.00,387.84
+           L 1058.00,568.00 Q 1058.00,596.00 1030.00,596.00 L 38,596.00 Q 10,596.00 10,568.00
+           L 10,169.68 L 24,151.50 L 10,133.32 L 10,44 Q 10,16 38,16 Z"
+        fill="#4E8322" opacity="0.24"/>
+  <!-- Single unified hand-cut notched buttercream board (0px extrusion lip!) -->
+  <path d="M 36,8 L 1032.00,8 Q 1058.00,8 1058.00,34 L 1058.00,345.42 L 1044.00,363.60 L 1058.00,381.78
+           L 1058.00,564.00 Q 1058.00,590.00 1032.00,590.00 L 36,590.00 Q 10,590.00 10,564.00
+           L 10,163.62 L 23,145.44 L 10,127.26 L 10,34 Q 10,8 36,8 Z"
+        fill="url(#mb-cream)" stroke="#5C3824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Soft warm inner parchment cushion rim (light low-contrast tint, like REF 2) -->
+  <path d="M 40,17 L 1028.00,17 Q 1049.00,17 1049.00,38 L 1049.00,342.39 L 1037.00,363.60 L 1049.00,384.81
+           L 1049.00,562.00 Q 1049.00,581.00 1028.00,581.00 L 40,581.00 Q 19,581.00 19,562.00
+           L 19,166.65 L 30,145.44 L 19,124.23 L 19,38 Q 19,17 40,17 Z"
+        fill="none" stroke="#EFE6B6" stroke-width="4.0" stroke-linejoin="round" opacity="0.88"/>
+  <!-- Subtle grass sprouts tucked cleanly at bottom corners -->
+  <path d="M 28,586.00 Q 22,572.00 32,568.00 Q 38,576.00 36,586.00 Z" fill="#9CE04B" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+  <path d="M 40,586.00 Q 42,575.00 50,574.00 Q 52,582.00 46,586.00 Z" fill="#8BCE2C" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+  <path d="M 1038.00,586.00 Q 1046.00,572.00 1034.00,568.00 Q 1028.00,576.00 1030.00,586.00 Z" fill="#9CE04B" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+</svg>

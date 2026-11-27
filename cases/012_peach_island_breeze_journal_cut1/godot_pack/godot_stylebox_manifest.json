@@ -1,0 +1,597 @@
+{
+  "hud_frosted_pill": {
+    "file": "nine_slice_skins/hud_frosted_pill.png",
+    "logical_size": [
+      320,
+      56
+    ],
+    "pixel_size": [
+      320,
+      56
+    ],
+    "margins": [
+      28,
+      0,
+      28,
+      0
+    ]
+  },
+  "hud_walk_pill": {
+    "file": "nine_slice_skins/hud_walk_pill.png",
+    "logical_size": [
+      400,
+      54
+    ],
+    "pixel_size": [
+      400,
+      54
+    ],
+    "margins": [
+      27,
+      0,
+      27,
+      0
+    ]
+  },
+  "hud_note_card": {
+    "file": "nine_slice_skins/hud_note_card.png",
+    "logical_size": [
+      320,
+      76
+    ],
+    "pixel_size": [
+      320,
+      76
+    ],
+    "margins": [
+      20,
+      16,
+      20,
+      16
+    ]
+  },
+  "hud_dock_btn_idle": {
+    "file": "nine_slice_skins/hud_dock_btn_idle.png",
+    "logical_size": [
+      76,
+      76
+    ],
+    "pixel_size": [
+      152,
+      152
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "hud_dock_btn_hover": {
+    "file": "nine_slice_skins/hud_dock_btn_hover.png",
+    "logical_size": [
+      76,
+      76
+    ],
+    "pixel_size": [
+      152,
+      152
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "hud_target_chip": {
+    "file": "nine_slice_skins/hud_target_chip.png",
+    "logical_size": [
+      160,
+      38
+    ],
+    "pixel_size": [
+      160,
+      38
+    ],
+    "margins": [
+      19,
+      0,
+      19,
+      0
+    ]
+  },
+  "hud_build_banner": {
+    "file": "nine_slice_skins/hud_build_banner.png",
+    "logical_size": [
+      620,
+      48
+    ],
+    "pixel_size": [
+      620,
+      48
+    ],
+    "margins": [
+      24,
+      0,
+      24,
+      0
+    ]
+  },
+  "hud_hotbar_dock": {
+    "file": "nine_slice_skins/hud_hotbar_dock.png",
+    "logical_size": [
+      660,
+      90
+    ],
+    "pixel_size": [
+      660,
+      90
+    ],
+    "margins": [
+      24,
+      18,
+      24,
+      18
+    ]
+  },
+  "hud_keycap": {
+    "file": "nine_slice_skins/hud_keycap.png",
+    "logical_size": [
+      36,
+      30
+    ],
+    "pixel_size": [
+      36,
+      30
+    ],
+    "margins": [
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  "hud_alert_dot": {
+    "file": "nine_slice_skins/hud_alert_dot.png",
+    "logical_size": [
+      20,
+      20
+    ],
+    "pixel_size": [
+      40,
+      40
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "wheel_ring_bg": {
+    "file": "nine_slice_skins/wheel_ring_bg.png",
+    "logical_size": [
+      440,
+      440
+    ],
+    "pixel_size": [
+      880,
+      880
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "wheel_hub_idle": {
+    "file": "nine_slice_skins/wheel_hub_idle.png",
+    "logical_size": [
+      148,
+      148
+    ],
+    "pixel_size": [
+      296,
+      296
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "wheel_hub_active": {
+    "file": "nine_slice_skins/wheel_hub_active.png",
+    "logical_size": [
+      148,
+      148
+    ],
+    "pixel_size": [
+      296,
+      296
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "satchel_modal_frame": {
+    "file": "nine_slice_skins/satchel_modal_frame.png",
+    "logical_size": [
+      480,
+      360
+    ],
+    "pixel_size": [
+      480,
+      360
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "satchel_inspect_card": {
+    "file": "nine_slice_skins/satchel_inspect_card.png",
+    "logical_size": [
+      320,
+      420
+    ],
+    "pixel_size": [
+      320,
+      420
+    ],
+    "margins": [
+      20,
+      24,
+      20,
+      20
+    ]
+  },
+  "satchel_hover_strip": {
+    "file": "nine_slice_skins/satchel_hover_strip.png",
+    "logical_size": [
+      640,
+      44
+    ],
+    "pixel_size": [
+      640,
+      44
+    ],
+    "margins": [
+      24,
+      10,
+      16,
+      10
+    ]
+  },
+  "satchel_quickbar_tray": {
+    "file": "nine_slice_skins/satchel_quickbar_tray.png",
+    "logical_size": [
+      640,
+      92
+    ],
+    "pixel_size": [
+      640,
+      92
+    ],
+    "margins": [
+      18,
+      14,
+      18,
+      14
+    ]
+  },
+  "slot_idle": {
+    "file": "nine_slice_skins/slot_idle.png",
+    "logical_size": [
+      74,
+      74
+    ],
+    "pixel_size": [
+      74,
+      74
+    ],
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  "slot_hover": {
+    "file": "nine_slice_skins/slot_hover.png",
+    "logical_size": [
+      74,
+      74
+    ],
+    "pixel_size": [
+      74,
+      74
+    ],
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  "slot_inspect_teal": {
+    "file": "nine_slice_skins/slot_inspect_teal.png",
+    "logical_size": [
+      74,
+      74
+    ],
+    "pixel_size": [
+      74,
+      74
+    ],
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  "slot_equipped_gold": {
+    "file": "nine_slice_skins/slot_equipped_gold.png",
+    "logical_size": [
+      74,
+      74
+    ],
+    "pixel_size": [
+      74,
+      74
+    ],
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  "chip_filter_idle": {
+    "file": "nine_slice_skins/chip_filter_idle.png",
+    "logical_size": [
+      110,
+      38
+    ],
+    "pixel_size": [
+      110,
+      38
+    ],
+    "margins": [
+      19,
+      0,
+      19,
+      0
+    ]
+  },
+  "chip_filter_active": {
+    "file": "nine_slice_skins/chip_filter_active.png",
+    "logical_size": [
+      110,
+      38
+    ],
+    "pixel_size": [
+      110,
+      38
+    ],
+    "margins": [
+      19,
+      0,
+      19,
+      0
+    ]
+  },
+  "companion_card_frame": {
+    "file": "nine_slice_skins/companion_card_frame.png",
+    "logical_size": [
+      360,
+      420
+    ],
+    "pixel_size": [
+      360,
+      420
+    ],
+    "margins": [
+      24,
+      28,
+      24,
+      24
+    ]
+  },
+  "cottage_modal_frame": {
+    "file": "nine_slice_skins/cottage_modal_frame.png",
+    "logical_size": [
+      520,
+      380
+    ],
+    "pixel_size": [
+      520,
+      380
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "facility_row_card": {
+    "file": "nine_slice_skins/facility_row_card.png",
+    "logical_size": [
+      380,
+      56
+    ],
+    "pixel_size": [
+      380,
+      56
+    ],
+    "margins": [
+      14,
+      12,
+      14,
+      12
+    ]
+  },
+  "stat_track": {
+    "file": "nine_slice_skins/stat_track.png",
+    "logical_size": [
+      220,
+      16
+    ],
+    "pixel_size": [
+      220,
+      16
+    ],
+    "margins": [
+      8,
+      0,
+      8,
+      0
+    ]
+  },
+  "stat_energy_fill": {
+    "file": "nine_slice_skins/stat_energy_fill.png",
+    "logical_size": [
+      200,
+      14
+    ],
+    "pixel_size": [
+      200,
+      14
+    ],
+    "margins": [
+      7,
+      0,
+      7,
+      0
+    ]
+  },
+  "stat_fullness_fill": {
+    "file": "nine_slice_skins/stat_fullness_fill.png",
+    "logical_size": [
+      200,
+      14
+    ],
+    "pixel_size": [
+      200,
+      14
+    ],
+    "margins": [
+      7,
+      0,
+      7,
+      0
+    ]
+  },
+  "stat_mood_fill": {
+    "file": "nine_slice_skins/stat_mood_fill.png",
+    "logical_size": [
+      200,
+      14
+    ],
+    "pixel_size": [
+      200,
+      14
+    ],
+    "margins": [
+      7,
+      0,
+      7,
+      0
+    ]
+  },
+  "btn_sakura": {
+    "file": "nine_slice_skins/btn_sakura.png",
+    "logical_size": [
+      220,
+      48
+    ],
+    "pixel_size": [
+      220,
+      48
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "btn_teal": {
+    "file": "nine_slice_skins/btn_teal.png",
+    "logical_size": [
+      220,
+      48
+    ],
+    "pixel_size": [
+      220,
+      48
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "btn_sage": {
+    "file": "nine_slice_skins/btn_sage.png",
+    "logical_size": [
+      220,
+      48
+    ],
+    "pixel_size": [
+      220,
+      48
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "btn_soft_cream": {
+    "file": "nine_slice_skins/btn_soft_cream.png",
+    "logical_size": [
+      220,
+      48
+    ],
+    "pixel_size": [
+      220,
+      48
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "close_circle": {
+    "file": "nine_slice_skins/close_circle.png",
+    "logical_size": [
+      44,
+      44
+    ],
+    "pixel_size": [
+      88,
+      88
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

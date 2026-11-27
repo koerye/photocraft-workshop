@@ -111,17 +111,29 @@ pub fn eval_wind_drift_blend(
             }
         });
 
-    // 2. Deterministic periodic double-buffered downwind propagation
-    //    Step size scales cleanly with resolution (`1.5 px` at 512, `2.0 px` at 1024) so 1K stays fast
-    //    (~25-45 ms) while preserving crisp barrier occlusion & exact shift-and-restore invariance!
-    let step_px = if res >= 1024 {
+    // 2. Deterministic periodic double-buffered downwind propagation.
+    //    Scales step_px proportionally when `(dist_uv * res) > 180 * base_step_px` so 2K/4K
+    //    cover the full requested `dist_uv` without truncation, while preserving exact Torus
+    //    shift-and-restore invariance!
+    let base_step_px = if res >= 1024 {
         2.0f32
     } else if res >= 512 {
         1.5f32
     } else {
         1.0f32
     };
-    let steps = ((dist_uv * res as f32) / step_px).round().clamp(0.0, 180.0) as usize;
+    let total_px = dist_uv * res as f32;
+    let max_steps = 180.0f32;
+    let step_px = if total_px > max_steps * base_step_px {
+        total_px / max_steps
+    } else {
+        base_step_px
+    };
+    let steps = if step_px > 1e-6 {
+        (total_px / step_px).round().clamp(0.0, max_steps) as usize
+    } else {
+        0
+    };
     let step_uv = step_px / (res.max(1) as f32);
     let step_decay = decay_rate * step_uv;
     let lat_decay = step_decay * (1.25 + 0.65 * (1.0 - lat_spread));
@@ -158,8 +170,9 @@ pub fn eval_wind_drift_blend(
             return ((s_up - base_decay * 2.5) * leak).max(0.0);
         }
         // Grazing crest over a tile lip incurs extra barrier drag proportional to occlusion_block
+        // and scaled by `step_uv` so physical drag per UV distance is resolution-invariant.
         let clear_t = smoothstep(-0.008, 0.055, clearance);
-        let barrier_drag = occ_block * (1.0 - clear_t) * (base_decay * 3.5 + 0.018);
+        let barrier_drag = occ_block * (1.0 - clear_t) * (base_decay * 3.5 + 6.0 * step_uv);
         let propagated = s_up - base_decay - barrier_drag;
         if clear_t < 0.05 && occ_block > 0.5 {
             0.0

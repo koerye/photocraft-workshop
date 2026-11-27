@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056.00 584.00" width="1056.00" height="584.00">
+  <defs>
+    <linearGradient id="jb-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7F0E3"/>
+      <stop offset="93%" stop-color="#FBF6EC"/>
+      <stop offset="100%" stop-color="#EFE4D2"/>
+    </linearGradient>
+    <linearGradient id="jb-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F1E7D6"/>
+      <stop offset="5%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FCF8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="1048.00" height="574.00" rx="26" fill="#2A2016" opacity="0.16"/>
+  <rect x="4" y="4" width="1048.00" height="572.00" rx="25" fill="#F6EFE2" stroke="#E0CEB2" stroke-width="2"/>
+  <rect x="12" y="12" width="494.88" height="556.00" rx="18" fill="url(#jb-left)"/>
+  <rect x="506.88" y="12" width="537.12" height="556.00" rx="18" fill="url(#jb-right)"/>
+  <line x1="506.88" y1="22" x2="506.88" y2="560.00" stroke="#DECBAE" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.72"/>
+  <path d="M 32,6 L 1024.00,6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+</svg>

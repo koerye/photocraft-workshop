@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use crate::asset_kit::{SpriteStampSpec, composite_stamp_into_layer};
 use crate::baker::{LayerBuffer, blend_over};
 use crate::color::Color;
-use crate::craft_primitives::{ContourPolicy, SandwichDockSkin, SurfaceEdgeSpec};
+use crate::craft_primitives::{ContourPolicy, SandwichDockSkin, SurfaceEdgeSpec, SurfaceRole};
 use crate::layout::Rect;
 use crate::style_dna::StyleDNA;
 use crate::svg_skin;
@@ -45,6 +45,10 @@ pub struct NodeSkin {
     /// and first/last child-slot anchored end ornaments.
     #[serde(default)]
     pub sandwich_dock: Option<SandwichDockSkin>,
+    /// Optional semantic surface role (`StaticContainer`, `RecessedWell`, `FloatingPlaque`,
+    /// `SecondaryButton`, `PrimaryCta`, `FlatBadge`, `InteractiveEntry`) guiding depth defaults and lint checks.
+    #[serde(default)]
+    pub surface_role: Option<SurfaceRole>,
 }
 
 impl NodeSkin {
@@ -232,7 +236,7 @@ fn blit_nine_slice_stamp(
         return false;
     }
 
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
     let s = stamp.scale.clamp(0.1, 4.0);
     // Reserve symmetric 1/3 corner slices from the source image, scaled cleanly into destination pixels.
     let src_cx = (sw as f32 / 3.0).max(1.0);
@@ -323,6 +327,9 @@ pub fn composite_node_svg_skin_scaled(
     else {
         return false;
     };
+    if !svg_skin::validate_svg_safe_subset(&resolved_svg).valid {
+        return false;
+    }
 
     let vb = svg_skin::parse_svg_viewbox(&resolved_svg)
         .unwrap_or([0.0, 0.0, logical_w, logical_h]);
@@ -413,7 +420,7 @@ fn composite_node_skin_caps_inner(
         .as_ref()
         .and_then(|st| st.resolve_image().map(|img| (st, img)));
 
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
 
     // Compute natural aspect-ratio dimensions for left & right endcaps at rect height.
     let mut left_dims = left_resolved.as_ref().map(|(st, img)| {

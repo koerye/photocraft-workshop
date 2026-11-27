@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <clipPath id="tgf-tr">
+      <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5"/>
+    </clipPath>
+    <clipPath id="tgf-kn">
+      <circle cx="18" cy="{{h*0.5}}" r="13.5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tgf-tr)">
+    <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5" fill="#DFD6AE"/>
+    <rect x="6" y="{{h*0.5-12}}" width="{{w-12}}" height="7" fill="#7D623E" opacity="0.24"/>
+  </g>
+  <rect x="6" y="{{h*0.5-10.5}}" width="{{w-12}}" height="21" rx="10.5" fill="none" stroke="#8F7152" stroke-width="1.8"/>
+  <circle cx="18" cy="{{h*0.5+2.8}}" r="13.5" fill="#5C3824" opacity="0.20"/>
+  <g clip-path="url(#tgf-kn)">
+    <circle cx="18" cy="{{h*0.5}}" r="13.5" fill="#CFC598"/>
+    <circle cx="18" cy="{{h*0.5-3.2}}" r="13.5" fill="#FFFDF4"/>
+  </g>
+  <circle cx="18" cy="{{h*0.5}}" r="13.5" fill="none" stroke="#5C3824" stroke-width="2.5"/>
+</svg>

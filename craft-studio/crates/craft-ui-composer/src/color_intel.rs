@@ -671,13 +671,26 @@ pub fn resolve_control_style_v2(
     }
 }
 
-/// Convenience helper for v2 `Button` colors delegating to [`resolve_control_style_v2`].
+/// Convenience helper for v2 `Button` colors delegating to [`resolve_control_style_v2`] at `1.0×` scale.
 pub fn resolve_button_style_v2(
     variant: ButtonVariant,
     state: InteractionState,
     parent_bg: Color,
     style: &StyleDNA,
 ) -> ResolvedControlStyle {
+    resolve_button_style_v2_scaled(variant, state, parent_bg, style, 1.0)
+}
+
+/// HiDPI-aware v2 `Button` style resolver: divides `style.typography.body_size` by `preview_scale`
+/// so logical `font_px >= 18.0` policy branching is strictly invariant between 1× and 2×/3× bakes.
+pub fn resolve_button_style_v2_scaled(
+    variant: ButtonVariant,
+    state: InteractionState,
+    parent_bg: Color,
+    style: &StyleDNA,
+    preview_scale: f32,
+) -> ResolvedControlStyle {
+    let ps = preview_scale.clamp(0.25, 3.0);
     let (kind, raw, prefer_white) = match variant {
         ButtonVariant::Primary => (
             ControlStyleKind::ButtonPrimary,
@@ -699,7 +712,7 @@ pub fn resolve_button_style_v2(
     resolve_control_style_v2(
         kind,
         raw.over(parent_bg),
-        style.typography.body_size,
+        style.typography.body_size / ps,
         prefer_white,
         state,
         style,
@@ -833,22 +846,22 @@ pub fn inspect_glyph_legibility_pixels(
             nominal_stroke_px: outer_stroke_px,
             shadow_dy_px,
             face_pixel_count: 0,
-            solid_wcag_min: 21.0,
-            solid_wcag_p05: 21.0,
-            solid_wcag_p10: 21.0,
-            solid_wcag_median: 21.0,
-            apca_lc_p10: 100.0,
-            apca_lc_median: 100.0,
+            solid_wcag_min: 0.0,
+            solid_wcag_p05: 0.0,
+            solid_wcag_p10: 0.0,
+            solid_wcag_median: 0.0,
+            apca_lc_p10: 0.0,
+            apca_lc_median: 0.0,
             longest_low_contrast_run_px: 0,
             stroke_effective_coverage_pct: 0.0,
             stroke_longest_gap_px: 0,
             stroke_p10_fg_vs_stroke: 0.0,
             stroke_p10_stroke_vs_bg: 0.0,
             diag_darkest_peak_fg_vs_stroke: 0.0,
-            fixed_bbox_open_ratio_pct: 100.0,
+            fixed_bbox_open_ratio_pct: 0.0,
             narrowest_inner_channel_p10_px: 0.0,
-            standard_solid_passed: true,
-            game_glyph_quality_passed: true,
+            standard_solid_passed: false,
+            game_glyph_quality_passed: false,
             recommend_fallback_dark_ink: false,
         };
     }
@@ -930,59 +943,98 @@ pub fn inspect_glyph_legibility_pixels(
                 if !is_boundary {
                     continue;
                 }
-                // Estimate outward normal via gradient of edt_out
+                // Estimate outward normal via gradient of edt_out.
+                // On 1px thin strokes where opposing exterior neighbors cancel central diffs (`glen < 1e-4`),
+                // fall back to probing all exterior 4-neighbor directions instead of dropping the boundary pixel.
                 let gx = edt_out[y * w + (x + 1).min(w - 1)]
                     - edt_out[y * w + x.saturating_sub(1)];
                 let gy = edt_out[(y + 1).min(h - 1) * w + x]
                     - edt_out[y.saturating_sub(1) * w + x];
                 let glen = gx.hypot(gy);
-                if glen < 1e-4 {
-                    continue;
+                let mut probe_dirs = [(0.0_f32, 0.0_f32); 4];
+                let mut dir_count = 0usize;
+                if glen >= 1e-4 {
+                    probe_dirs[0] = (gx / glen, gy / glen);
+                    dir_count = 1;
+                } else {
+                    for (dx, dy) in [(-1i32, 0i32), (1, 0), (0, -1), (0, 1)] {
+                        let nx_i = x as i32 + dx;
+                        let ny_i = y as i32 + dy;
+                        if nx_i >= 0
+                            && ny_i >= 0
+                            && nx_i < w as i32
+                            && ny_i < h as i32
+                            && !face_bin[ny_i as usize * w + nx_i as usize]
+                        {
+                            probe_dirs[dir_count] = (dx as f32, dy as f32);
+                            dir_count += 1;
+                        }
+                    }
+                    if dir_count == 0 {
+                        continue;
+                    }
                 }
-                let nx = gx / glen;
-                let ny = gy / glen;
                 total_boundary += 1;
                 let bg_at_face = rgba_px_color(bg_only, x as u32, y as u32);
                 let local_solid_cr = contrast_ratio(nominal_fg, bg_at_face);
 
-                // Walk along outward normal strictly within [1, max_probe] (actual outer stroke width).
-                let mut best_local_fg_strk = 1.0_f32;
-                let mut best_local_strk_bg = 1.0_f32;
-                let mut found_stroke_px = false;
-                for step in 1..=max_probe {
-                    let sx = (x as f32 + nx * step as f32).round() as i32;
-                    let sy = (y as f32 + ny * step as f32).round() as i32;
-                    if sx < 0 || sy < 0 || sx >= w as i32 || sy >= h as i32 {
-                        continue;
+                // Walk along each outward normal strictly within [1, max_probe] (actual outer stroke width).
+                // When multiple exterior directions exist on a 1px thin stroke, require every exterior side
+                // to be covered (tracking the worst-case exterior side) so one-sided stroke gaps are caught.
+                let mut all_dirs_covered = true;
+                let mut worst_dir_fg_strk = f32::INFINITY;
+                let mut worst_dir_strk_bg = f32::INFINITY;
+                let mut any_stroke_px = false;
+
+                for &(nx, ny) in &probe_dirs[..dir_count] {
+                    let mut best_local_fg_strk = 1.0_f32;
+                    let mut best_local_strk_bg = 1.0_f32;
+                    let mut found_stroke_px = false;
+                    for step in 1..=max_probe {
+                        let sx = (x as f32 + nx * step as f32).round() as i32;
+                        let sy = (y as f32 + ny * step as f32).round() as i32;
+                        if sx < 0 || sy < 0 || sx >= w as i32 || sy >= h as i32 {
+                            continue;
+                        }
+                        let su = sx as usize;
+                        let sv = sy as usize;
+                        if face_bin[sv * w + su] {
+                            continue;
+                        }
+                        let bg_c = rgba_px_color(bg_only, su as u32, sv as u32);
+                        let fin_c = rgba_px_color(final_img, su as u32, sv as u32);
+                        // Must actually differ from bg to count as an effective rendered stroke pixel
+                        if oklab_delta_e(bg_c, fin_c) < 0.04 {
+                            continue;
+                        }
+                        let cr_fs = contrast_ratio(nominal_fg, fin_c);
+                        let cr_sb = contrast_ratio(fin_c, bg_c);
+                        if cr_fs > best_local_fg_strk {
+                            best_local_fg_strk = cr_fs;
+                            best_local_strk_bg = cr_sb;
+                            found_stroke_px = true;
+                        }
                     }
-                    let su = sx as usize;
-                    let sv = sy as usize;
-                    if face_bin[sv * w + su] {
-                        continue;
-                    }
-                    let bg_c = rgba_px_color(bg_only, su as u32, sv as u32);
-                    let fin_c = rgba_px_color(final_img, su as u32, sv as u32);
-                    // Must actually differ from bg to count as an effective rendered stroke pixel
-                    if oklab_delta_e(bg_c, fin_c) < 0.04 {
-                        continue;
-                    }
-                    let cr_fs = contrast_ratio(nominal_fg, fin_c);
-                    let cr_sb = contrast_ratio(fin_c, bg_c);
-                    if cr_fs > best_local_fg_strk {
-                        best_local_fg_strk = cr_fs;
-                        best_local_strk_bg = cr_sb;
-                        found_stroke_px = true;
+                    if found_stroke_px {
+                        any_stroke_px = true;
+                        diag_darkest_peak_fg_vs_stroke =
+                            diag_darkest_peak_fg_vs_stroke.max(best_local_fg_strk);
+                        worst_dir_fg_strk = worst_dir_fg_strk.min(best_local_fg_strk);
+                        worst_dir_strk_bg = worst_dir_strk_bg.min(best_local_strk_bg);
+                        if !(best_local_fg_strk >= 4.0
+                            && (best_local_strk_bg >= 1.20 || local_solid_cr >= 4.5))
+                        {
+                            all_dirs_covered = false;
+                        }
+                    } else if local_solid_cr < 4.5 {
+                        all_dirs_covered = false;
                     }
                 }
-                let is_covered = if found_stroke_px {
-                    diag_darkest_peak_fg_vs_stroke =
-                        diag_darkest_peak_fg_vs_stroke.max(best_local_fg_strk);
-                    fg_vs_stroke_samples.push(best_local_fg_strk);
-                    stroke_vs_bg_samples.push(best_local_strk_bg);
-                    best_local_fg_strk >= 4.0 && (best_local_strk_bg >= 1.20 || local_solid_cr >= 4.5)
-                } else {
-                    local_solid_cr >= 4.5
-                };
+                if any_stroke_px {
+                    fg_vs_stroke_samples.push(worst_dir_fg_strk);
+                    stroke_vs_bg_samples.push(worst_dir_strk_bg);
+                }
+                let is_covered = all_dirs_covered;
                 if is_covered {
                     covered_boundary += 1;
                 } else {
@@ -1316,7 +1368,8 @@ fn summarize_region(
     let ix1 = rx1.saturating_sub(erode_x).max(ix0);
     let iy1 = ry1.saturating_sub(erode_y).max(iy0);
 
-    let step = ((rw * rh) / 4096).isqrt().max(1);
+    let area_u64 = u64::from(rw).saturating_mul(u64::from(rh));
+    let step = ((area_u64 / 4096).isqrt() as u32).max(1);
     let mut raw_samples: Vec<(Oklab, f32, f32)> = Vec::new(); // (lab, grad, rel_y_pos)
 
     let mut y = iy0;
@@ -1329,6 +1382,10 @@ fn summarize_region(
                 continue;
             }
             let c = rgba_px_color(img, x, y);
+            if c.a == 0 {
+                x += step;
+                continue;
+            }
             let lab = srgb_to_oklab(c);
             let cx_r = rgba_px_color(img, (x + 1).min(w - 1), y);
             let cy_d = rgba_px_color(img, x, (y + 1).min(h - 1));
@@ -1395,7 +1452,7 @@ fn summarize_region(
         state: spec.state.clone(),
         source_rect: spec.rect,
         sample_count: active.len(),
-        coverage_pct: ((rw * rh) as f32 / total_img_px.max(1.0)) * 100.0,
+        coverage_pct: (area_u64 as f32 / total_img_px.max(1.0)) * 100.0,
         representative_hex: rep_color.to_hex(),
         gradient_top_hex: band_color(0.0, 0.30).to_hex(),
         gradient_mid_hex: band_color(0.35, 0.65).to_hex(),
@@ -1424,7 +1481,7 @@ pub fn extract_palette_from_image(
 ) -> ReferenceExtractionReport {
     let w = img.width();
     let h = img.height();
-    let total_px = (w * h).max(1) as f32;
+    let total_px = u64::from(w).saturating_mul(u64::from(h)).max(1) as f32;
     let screen_rect = detect_inner_screen_rect(img);
     let mut warnings = Vec::new();
 
@@ -1496,13 +1553,18 @@ pub fn extract_palette_from_image(
 
         // Discover small-area high-chroma focal accents (C > 0.11) inside screen_rect!
         type VividBinPts = Vec<(Oklab, u32, u32)>;
-        let step = ((screen_rect.w * screen_rect.h) / 6400).isqrt().max(1);
+        let sr_area = u64::from(screen_rect.w).saturating_mul(u64::from(screen_rect.h));
+        let step = ((sr_area / 6400).isqrt() as u32).max(1);
         let mut vivid_bins: BTreeMap<usize, VividBinPts> = BTreeMap::new();
         let mut y = screen_rect.y;
         while y < screen_rect.y + screen_rect.h {
             let mut x = screen_rect.x;
             while x < screen_rect.x + screen_rect.w {
                 let c = rgba_px_color(img, x, y);
+                if c.a == 0 {
+                    x += step;
+                    continue;
+                }
                 let lab = srgb_to_oklab(c);
                 let ch = lab.a.hypot(lab.b);
                 if ch > 0.11 && lab.l > 0.35 && lab.l < 0.94 {
@@ -2025,6 +2087,12 @@ pub fn evaluate_color_guardrails(style: &StyleDNA, backdrop_override: Option<Col
                     stage.l
                 ));
             }
+            if stage.c > 0.055 {
+                warnings.push(format!(
+                    "LOW_KEY_STAGE_CHROMA_HIGH: LowKeyLuminous Stage OKLab C={:.3} > 0.055",
+                    stage.c
+                ));
+            }
             stage.l <= 0.42 && stage.c <= 0.055
         }
     };
@@ -2292,6 +2360,126 @@ mod tests {
             let lint2 = crate::linter::evaluate_aesthetics(&spec, &style_v2, &r2.layout, &r2.contrast);
             assert!(lint2.color_guardrails.is_some());
             assert!(r2.contrast.all_passed, "v2 contrast should pass cleanly: {:?}", r2.contrast.warnings);
+        }
+    }
+
+    #[test]
+    fn blank_glyph_fails_legibility_and_1px_stroke_is_audited() {
+        let bg = RgbaImage::from_pixel(40, 24, image::Rgba([255, 255, 255, 255]));
+        let blank_alpha = vec![0u8; 40 * 24];
+        let blank_rep = inspect_glyph_legibility_pixels(
+            "blank",
+            &bg,
+            &blank_alpha,
+            &bg,
+            Color::WHITE,
+            16.0,
+            0.0,
+            0.0,
+        );
+        assert!(!blank_rep.standard_solid_passed, "blank glyph must NOT pass solid legibility");
+        assert!(!blank_rep.game_glyph_quality_passed, "blank glyph must NOT pass game glyph legibility");
+        assert_eq!(blank_rep.solid_wcag_p10, 0.0);
+
+        // 1px-thin horizontal white stroke on white bg: central diff cancels vertically (glen == 0),
+        // so 4-neighbor fallback must still audit every boundary pixel!
+        let mut thin_alpha = vec![0u8; 40 * 24];
+        let mut fin_unstroked = bg.clone();
+        for x in 10u32..30 {
+            thin_alpha[(12 * 40 + x) as usize] = 255;
+            fin_unstroked.put_pixel(x, 12, image::Rgba([255, 255, 255, 255]));
+        }
+        let unstroked_rep = inspect_glyph_legibility_pixels(
+            "thin_unstroked",
+            &bg,
+            &thin_alpha,
+            &fin_unstroked,
+            Color::WHITE,
+            16.0,
+            1.5,
+            0.0,
+        );
+        assert!(!unstroked_rep.game_glyph_quality_passed, "unstroked 1px white stroke on white must fail");
+        assert!(unstroked_rep.stroke_effective_coverage_pct < 5.0);
+
+        // Now ring the 1px horizontal white stroke on ALL 4 sides with crisp dark ink.
+        let mut fin_stroked = fin_unstroked;
+        let dark = image::Rgba([20, 20, 26, 255]);
+        for x in 9u32..=30 {
+            fin_stroked.put_pixel(x, 11, dark);
+            fin_stroked.put_pixel(x, 13, dark);
+        }
+        fin_stroked.put_pixel(9, 12, dark);
+        fin_stroked.put_pixel(30, 12, dark);
+        let stroked_rep = inspect_glyph_legibility_pixels(
+            "thin_stroked",
+            &bg,
+            &thin_alpha,
+            &fin_stroked,
+            Color::WHITE,
+            16.0,
+            1.5,
+            0.0,
+        );
+        assert!(
+            stroked_rep.stroke_effective_coverage_pct >= 99.0,
+            "fully stroked 1px glyph must have ~100% boundary coverage, got {}",
+            stroked_rep.stroke_effective_coverage_pct
+        );
+    }
+
+    #[test]
+    fn low_key_luminous_high_chroma_stage_emits_explicit_warning() {
+        let mut style = crate::presets::dark_fantasy_gold();
+        style.hierarchy.color_policy_version = 2;
+        style.hierarchy.luminance_key = Some(LuminanceKey::LowKeyLuminous);
+        // Deliberately saturated dark magenta stage (chroma >> 0.055)
+        style.palette.bg_primary = Color::rgb(92, 10, 86);
+        let report = evaluate_color_guardrails(&style, None);
+        assert!(!report.chroma_budget_ok, "high-chroma stage should fail chroma guardrail");
+        assert!(!report.all_passed());
+        assert!(
+            !report.warnings.is_empty(),
+            "all_passed() == false must never have empty warnings"
+        );
+        assert!(
+            report.warnings.iter().any(|w| w.contains("LOW_KEY_STAGE_CHROMA_HIGH")),
+            "expected LOW_KEY_STAGE_CHROMA_HIGH warning, got {:?}",
+            report.warnings
+        );
+    }
+
+    #[test]
+    fn extract_palette_skips_fully_transparent_pixels() {
+        let mut img = RgbaImage::new(64, 64);
+        for y in 0..64 {
+            for x in 0..64 {
+                if x < 32 {
+                    // Fully transparent bright red must be completely ignored!
+                    img.put_pixel(x, y, image::Rgba([255, 0, 0, 0]));
+                } else {
+                    // Opaque cobalt blue
+                    img.put_pixel(x, y, image::Rgba([38, 86, 178, 255]));
+                }
+            }
+        }
+        let regions = [SemanticRegionSpec {
+            role: SemanticColorRole::Stage,
+            label: "stage".to_owned(),
+            state: None,
+            rect: PixelRect { x: 0, y: 0, w: 64, h: 64 },
+            confidence: 1.0,
+            exclude_rects: Vec::new(),
+        }];
+        let report = extract_palette_from_image(&img, Some(&regions));
+        assert_eq!(report.roles.len(), 1);
+        let parsed = Color::from_hex(&report.roles[0].representative_hex);
+        assert!(parsed.is_ok());
+        if let Ok(col) = parsed {
+            assert!(
+                col.b > 140 && col.r < 80,
+                "transparent red pixels must be ignored during extraction, got {col:?}"
+            );
         }
     }
 }

@@ -1,0 +1,73 @@
+{
+  "case_id": "008_peach_blossom_island_v5_ui",
+  "title": "桃花岛「手绘母版 × 雕花和纸」Skill v5 全套 UI (Peach Blossom Island V5 Master Kit)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T11:12:00+08:00",
+  "pipeline": "game-ui-design SKILL v5 (Cohesive Painterly Sheets + W3C White-Matte Decontamination + 3-Backdrop QA + Sculpted CraftSVG Safe Subset + craft-studio resvg 0.48.1 + 7-Layer PSD + Live MCP)",
+  "style_dna": {
+    "name": "peach_blossom_island_v5",
+    "file": "peach_blossom_island_v5_style.json",
+    "surface_kind": "parchment",
+    "svg_skins_count": 42,
+    "painterly_assets_count": 20
+  },
+  "screens": [
+    {
+      "id": "01_peach_island_hud",
+      "label": "01 · 桃花岛主 HUD（全手绘头像/浪花/图标）",
+      "spec": "screens/01_peach_island_hud/spec.json",
+      "composite": "screens/01_peach_island_hud/01_peach_island_hud_composite.png",
+      "psd": "01_peach_island_hud_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_peach_island_title",
+      "label": "02 · 主标题界面（手绘桃花木牌 + 雕花原木）",
+      "spec": "screens/02_peach_island_title/spec.json",
+      "composite": "screens/02_peach_island_title/02_peach_island_title_composite.png",
+      "psd": "02_peach_island_title_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "03_peach_island_journal",
+      "label": "03 · 桃花岛手账（双花浪花冠 + 邮票和纸页）",
+      "spec": "screens/03_peach_island_journal/spec.json",
+      "composite": "screens/03_peach_island_journal/03_peach_island_journal_composite.png",
+      "psd": "03_peach_island_journal_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "04_peach_island_backpack",
+      "label": "04 · 随身行囊（蜂蜜原木 + 和纸格子卡）",
+      "spec": "screens/04_peach_island_backpack/spec.json",
+      "composite": "screens/04_peach_island_backpack/04_peach_island_backpack_composite.png",
+      "psd": "04_peach_island_backpack_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "05_peach_island_settings",
+      "label": "05 · 声画设置（清透和纸信笺 + 陶瓷滑杆）",
+      "spec": "screens/05_peach_island_settings/spec.json",
+      "composite": "screens/05_peach_island_settings/05_peach_island_settings_composite.png",
+      "psd": "05_peach_island_settings_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_peach_island_hud": 100,
+      "02_peach_island_title": 100,
+      "03_peach_island_journal": 100,
+      "04_peach_island_backpack": 100,
+      "05_peach_island_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 4.66,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "painterly_assets": 20,
+    "svg_skins": 30,
+    "psd_files": 5,
+    "psd_layers": 7
+  }
+}

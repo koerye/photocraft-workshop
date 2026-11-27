@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168.00 38.00" width="168.00" height="38.00">
+  <defs>
+    <linearGradient id="wh-lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0EA52"/>
+      <stop offset="100%" stop-color="#80CC2A"/>
+    </linearGradient>
+    <clipPath id="wh-env">
+      <rect x="10" y="6" width="152.00" height="28.00" rx="13"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wh-env)">
+    <rect x="10" y="6" width="152.00" height="28.00" rx="13" fill="#4E9810"/>
+    <rect x="10" y="6" width="152.00" height="23.50" rx="12" fill="url(#wh-lime)"/>
+    <rect x="24" y="10" width="124.00" height="4.5" rx="2.2" fill="#DCFA9C" opacity="0.62"/>
+  </g>
+  <rect x="10" y="6" width="152.00" height="28.00" rx="13" fill="none" stroke="#4E2A1A" stroke-width="2.6"/>
+  <g transform="rotate(-24 14 11)">
+    <rect x="2" y="5" width="24" height="11" rx="2" fill="#FCE268" stroke="#C59B28" stroke-width="1.4" opacity="0.92"/>
+  </g>
+  <text x="92.0" y="20.4" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="17.0" font-weight="700" letter-spacing="1.4" fill="#4E2A1A" stroke="#4E2A1A" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke fill">声音调节</text>
+  <text x="92.0" y="19.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, SimHei" font-size="17.0" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" stroke="#4E2A1A" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill">声音调节</text>
+</svg>

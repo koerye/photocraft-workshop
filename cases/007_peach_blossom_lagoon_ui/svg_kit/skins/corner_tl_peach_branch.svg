@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="160" height="160">
+  <defs>
+    <linearGradient id="sak-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE2EE"/>
+      <stop offset="52%" stop-color="#FF94BA"/>
+      <stop offset="100%" stop-color="#E65D8D"/>
+    </linearGradient>
+    <linearGradient id="lf7-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B0F05C"/>
+      <stop offset="100%" stop-color="#4AA626"/>
+    </linearGradient>
+  </defs>
+  <!-- Curved coastal spring palm/peach leaves -->
+  <path d="M 68,58 C 46,24 18,12 10,24 C 6,36 32,62 62,68 Z" fill="url(#lf7-g)" stroke="#3B6816" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 74,48 C 68,16 92,4 114,14 C 120,24 102,48 80,58 Z" fill="url(#lf7-g)" stroke="#3B6816" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 52,72 C 20,66 6,84 12,102 C 22,110 46,96 58,82 Z" fill="url(#lf7-g)" stroke="#3B6816" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Main lush sakura blossom + bud -->
+  <g transform="translate(64,62) rotate(-14) scale(1.45)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+  <g transform="translate(34,96) rotate(22) scale(0.82)">
+    <g fill="url(#sak-petal)" stroke="#7D3648" stroke-width="2.4" stroke-linejoin="round">
+      <ellipse cx="0" cy="-14" rx="9.5" ry="11.5"/>
+      <ellipse cx="13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(72 13.3 -4.3)"/>
+      <ellipse cx="8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(144 8.2 11.3)"/>
+      <ellipse cx="-8.2" cy="11.3" rx="9.5" ry="11.5" transform="rotate(-144 -8.2 11.3)"/>
+      <ellipse cx="-13.3" cy="-4.3" rx="9.5" ry="11.5" transform="rotate(-72 -13.3 -4.3)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.2" fill="#FFE866" stroke="#8C4F16" stroke-width="1.6"/>
+    <circle cx="-1.8" cy="-1.8" r="2.0" fill="#FFFDF0"/>
+  </g>
+  <circle cx="94" cy="34" r="4" fill="#FFF7B0"/>
+</svg>

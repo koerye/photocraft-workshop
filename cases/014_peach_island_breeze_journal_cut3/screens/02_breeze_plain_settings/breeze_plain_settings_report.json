@@ -1,0 +1,210 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "st_t",
+        "text": "海岛设置",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "st_sub",
+        "text": "声画、视角与界面缩放",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_n0l",
+        "text": "声画与视角",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_n1l",
+        "text": "界面与画风",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_n2l",
+        "text": "存档与创意",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rl0",
+        "text": "主音量",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rp0",
+        "text": "90%",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rl1",
+        "text": "背景音乐",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rp1",
+        "text": "72%",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rl2",
+        "text": "自然海浪与风声",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rp2",
+        "text": "80%",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rl3",
+        "text": "交互与料理音效",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_rp3",
+        "text": "88%",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_vl",
+        "text": "当前漫游视角",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_val",
+        "text": "第三人称漫步",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_sl",
+        "text": "界面全局缩放（当前 100%）",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_sh",
+        "text": "720p 自动锁定 ≥100% 保障 ≥12px；1080p+ 解锁 85%~125%",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_brl",
+        "text": "恢复默认",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_bbl",
+        "text": "返回",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_bal",
+        "text": "应用设置",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8183637,
+    "all_passed": true,
+    "warnings": []
+  }
+}

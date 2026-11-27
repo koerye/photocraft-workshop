@@ -145,6 +145,24 @@ pub const SHELL_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
         None,
     ),
     (
+        "workshop.ui.wuxia_ink",
+        "Generate: Wuxia Ink UI (wuxia_ink)",
+        &["AI Workshop", "Game UI Generator (StyleDNA)"],
+        None,
+    ),
+    (
+        "workshop.ui.vintage_emerald_rpg",
+        "Generate: Vintage Emerald RPG UI (vintage_emerald_rpg)",
+        &["AI Workshop", "Game UI Generator (StyleDNA)"],
+        None,
+    ),
+    (
+        "workshop.ui.chibi_cartoon_pop",
+        "Generate: Chibi Cartoon Pop UI (chibi_cartoon_pop)",
+        &["AI Workshop", "Game UI Generator (StyleDNA)"],
+        None,
+    ),
+    (
         "workshop.ui.dark_fantasy_gold",
         "Generate: Dark Fantasy Gold UI (dark_fantasy_gold)",
         &["AI Workshop", "Game UI Generator (StyleDNA)"],

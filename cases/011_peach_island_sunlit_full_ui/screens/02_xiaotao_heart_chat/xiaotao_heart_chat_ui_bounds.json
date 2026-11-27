@@ -1,0 +1,609 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.0234375,
+      0.041666668,
+      0.0234375,
+      0.047222223
+    ]
+  },
+  "components": [
+    {
+      "id": "xiaotao_heart_chat_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_wood_board",
+      "kind": "panel",
+      "x": 66.0,
+      "y": 64.0,
+      "width": 1148.0,
+      "height": 616.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_thatch_eave",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 24.0,
+      "width": 246.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_crest_l",
+      "kind": "panel",
+      "x": 369.0,
+      "y": 6.0,
+      "width": 83.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_crest_r",
+      "kind": "panel",
+      "x": 829.0,
+      "y": 6.0,
+      "width": 83.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_title_plaque",
+      "kind": "panel",
+      "x": 402.0,
+      "y": 16.0,
+      "width": 476.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_btn_close",
+      "kind": "panel",
+      "x": 1168.0,
+      "y": 40.0,
+      "width": 64.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_lantern",
+      "kind": "panel",
+      "x": 28.0,
+      "y": 84.0,
+      "width": 56.0,
+      "height": 100.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_barrel",
+      "kind": "panel",
+      "x": 2.0,
+      "y": 582.0,
+      "width": 104.0,
+      "height": 121.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_surfboard",
+      "kind": "panel",
+      "x": 1147.0,
+      "y": 480.0,
+      "width": 130.0,
+      "height": 207.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_pcard",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 108.0,
+      "width": 338.0,
+      "height": 234.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_portrait",
+      "kind": "panel",
+      "x": 223.0,
+      "y": 130.0,
+      "width": 107.0,
+      "height": 120.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_pname",
+      "kind": "label",
+      "x": 144.0,
+      "y": 256.0,
+      "width": 266.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_aff",
+      "kind": "panel",
+      "x": 195.0,
+      "y": 282.0,
+      "width": 164.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_h0",
+      "kind": "panel",
+      "x": 203.0,
+      "y": 314.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_h1",
+      "kind": "panel",
+      "x": 234.0,
+      "y": 314.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_h2",
+      "kind": "panel",
+      "x": 265.0,
+      "y": 314.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_h3",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 314.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_h4",
+      "kind": "panel",
+      "x": 327.0,
+      "y": 314.0,
+      "width": 24.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_rib",
+      "kind": "panel",
+      "x": 114.0,
+      "y": 354.0,
+      "width": 174.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_star",
+      "kind": "panel",
+      "x": 110.0,
+      "y": 355.0,
+      "width": 32.0,
+      "height": 31.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_t0",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 396.0,
+      "width": 338.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tic0",
+      "kind": "panel",
+      "x": 122.0,
+      "y": 405.0,
+      "width": 32.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tt0",
+      "kind": "label",
+      "x": 164.0,
+      "y": 404.0,
+      "width": 252.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ts0",
+      "kind": "label",
+      "x": 164.0,
+      "y": 427.0,
+      "width": 252.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_t1",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 458.0,
+      "width": 338.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tic1",
+      "kind": "panel",
+      "x": 120.0,
+      "y": 470.0,
+      "width": 36.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tt1",
+      "kind": "label",
+      "x": 164.0,
+      "y": 466.0,
+      "width": 252.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ts1",
+      "kind": "label",
+      "x": 164.0,
+      "y": 489.0,
+      "width": 252.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_t2",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 520.0,
+      "width": 338.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tic2",
+      "kind": "panel",
+      "x": 120.0,
+      "y": 531.0,
+      "width": 36.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tt2",
+      "kind": "label",
+      "x": 164.0,
+      "y": 528.0,
+      "width": 252.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ts2",
+      "kind": "label",
+      "x": 164.0,
+      "y": 551.0,
+      "width": 252.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_t3",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 582.0,
+      "width": 338.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tic3",
+      "kind": "panel",
+      "x": 120.0,
+      "y": 593.0,
+      "width": 36.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tt3",
+      "kind": "label",
+      "x": 164.0,
+      "y": 590.0,
+      "width": 252.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ts3",
+      "kind": "label",
+      "x": 164.0,
+      "y": 613.0,
+      "width": 252.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_page",
+      "kind": "panel",
+      "x": 468.0,
+      "y": 102.0,
+      "width": 714.0,
+      "height": 540.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_hdr_ic",
+      "kind": "panel",
+      "x": 496.0,
+      "y": 119.0,
+      "width": 37.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_hdr_t",
+      "kind": "label",
+      "x": 544.0,
+      "y": 126.0,
+      "width": 300.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_loc",
+      "kind": "panel",
+      "x": 982.0,
+      "y": 128.0,
+      "width": 172.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_div",
+      "kind": "panel",
+      "x": 494.0,
+      "y": 166.0,
+      "width": 660.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_sub",
+      "kind": "label",
+      "x": 522.0,
+      "y": 168.0,
+      "width": 420.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1",
+      "kind": "panel",
+      "x": 500.0,
+      "y": 206.0,
+      "width": 512.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1n",
+      "kind": "label",
+      "x": 528.0,
+      "y": 214.0,
+      "width": 240.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1t",
+      "kind": "label",
+      "x": 528.0,
+      "y": 234.0,
+      "width": 466.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2",
+      "kind": "panel",
+      "x": 624.0,
+      "y": 308.0,
+      "width": 526.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2n",
+      "kind": "label",
+      "x": 646.0,
+      "y": 316.0,
+      "width": 200.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2t",
+      "kind": "label",
+      "x": 646.0,
+      "y": 336.0,
+      "width": 476.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3",
+      "kind": "panel",
+      "x": 500.0,
+      "y": 404.0,
+      "width": 524.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3n",
+      "kind": "label",
+      "x": 528.0,
+      "y": 412.0,
+      "width": 240.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_affg",
+      "kind": "panel",
+      "x": 906.0,
+      "y": 411.0,
+      "width": 104.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3t",
+      "kind": "label",
+      "x": 528.0,
+      "y": 434.0,
+      "width": 476.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_inp",
+      "kind": "panel",
+      "x": 498.0,
+      "y": 514.0,
+      "width": 656.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_inph",
+      "kind": "label",
+      "x": 552.0,
+      "y": 526.0,
+      "width": 520.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tog",
+      "kind": "panel",
+      "x": 498.0,
+      "y": 574.0,
+      "width": 122.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_gbtn",
+      "kind": "panel",
+      "x": 632.0,
+      "y": 574.0,
+      "width": 112.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_gic",
+      "kind": "panel",
+      "x": 647.0,
+      "y": 581.0,
+      "width": 27.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_gear",
+      "kind": "panel",
+      "x": 756.0,
+      "y": 574.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_rest",
+      "kind": "panel",
+      "x": 814.0,
+      "y": 573.0,
+      "width": 156.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_send",
+      "kind": "panel",
+      "x": 980.0,
+      "y": 573.0,
+      "width": 174.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_sic",
+      "kind": "panel",
+      "x": 1001.0,
+      "y": 584.0,
+      "width": 26.0,
+      "height": 23.0,
+      "interactive": false
+    }
+  ]
+}

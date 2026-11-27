@@ -347,6 +347,9 @@ pub type AutomationLocateFn = Box<dyn Fn(&str) -> Option<String>>;
 pub type AutomationCommandFn = Box<dyn Fn(&str, &Value) -> Result<(), String>>;
 /// Same policy as [`AutomationCommandFn`] for each step a command runs (`actions.play`).
 pub type AutomationAuthorizeFn = fn(&str, &Value) -> photocraft_engine::Result<()>;
+/// Verify that an automation studio path falls inside authorized read roots (`write == false`)
+/// or write roots (`write == true`), returning the verified path or an access error.
+pub type AutomationCheckPathFn = std::sync::Arc<dyn Fn(&std::path::Path, bool) -> Result<std::path::PathBuf, String> + Send + Sync>;
 
 /// The automation half of [`Services`]: what control and MCP requests may read, write and run.
 /// Replaced as a whole when the agent link starts, stops or its folders change
@@ -360,6 +363,7 @@ pub struct AutomationServices {
     pub save: Option<SaveFileFn>,
     pub command: Option<AutomationCommandFn>,
     pub authorize: Option<AutomationAuthorizeFn>,
+    pub check_path: Option<AutomationCheckPathFn>,
 }
 
 /// What agent requests may read, write and run with the agent settings' folders, and why a folder
@@ -565,6 +569,9 @@ pub struct Services {
     /// each step of `actions.play`. Installed on the session only while a control request or
     /// an automation-driven [`PhotocraftApp::run`] runs, so a local play of a recorded `file.*` step still works.
     pub automation_authorize: Option<AutomationAuthorizeFn>,
+    /// Canonical read/write root containment check enforced on all `studio.*` control methods
+    /// when an automation workspace is active (`None` in local in-process unit tests).
+    pub automation_check_path: Option<AutomationCheckPathFn>,
     /// The control server agents reach the open window through while the person lets them in
     /// (Preferences › Integrations, or `--control` for the whole run). `None` on the web and in
     /// tests that don't set it.
@@ -677,5 +684,6 @@ impl Services {
         self.automation_save = a.save;
         self.automation_command = a.command;
         self.automation_authorize = a.authorize;
+        self.automation_check_path = a.check_path;
     }
 }

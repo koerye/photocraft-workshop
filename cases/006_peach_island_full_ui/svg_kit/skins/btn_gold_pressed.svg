@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="btn-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2B82C"/>
+      <stop offset="52%" stop-color="#E09A16"/>
+      <stop offset="100%" stop-color="#C8820E"/>
+    </linearGradient>
+    <linearGradient id="btn-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="4.1" width="{{w-5}}" height="{{h-6.6}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="#995708" stroke="#5A3318" stroke-width="3.0"/>
+  <rect x="2.5" y="2.0" width="{{w-5}}" height="{{h-7.1}}" rx="{{h*0.44}}" ry="{{h*0.44}}" fill="url(#btn-fill)" stroke="#5A3318" stroke-width="3.0"/>
+  <rect x="6.5" y="4.8" width="{{w-13}}" height="{{h*0.32}}" rx="{{h*0.24}}" ry="{{h*0.24}}" fill="url(#btn-gloss)"/>
+</svg>

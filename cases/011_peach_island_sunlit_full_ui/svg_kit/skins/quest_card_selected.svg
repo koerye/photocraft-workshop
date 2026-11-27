@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="qsel-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCE6"/>
+      <stop offset="52%" stop-color="#FFF3BC"/>
+      <stop offset="100%" stop-color="#FFE696"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2" width="{{w-2}}" height="{{h-2}}" rx="18" fill="#F8BD3C" opacity="0.34"/>
+  <rect x="3" y="7" width="{{w-6}}" height="{{h-9}}" rx="16" fill="#D2861E" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-10}}" rx="16" fill="url(#qsel-fill)" stroke="#5C341A" stroke-width="2.8"/>
+  <rect x="7" y="7" width="{{w-14}}" height="{{h-18}}" rx="12" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.90"/>
+</svg>

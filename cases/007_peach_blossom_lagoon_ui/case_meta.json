@@ -1,0 +1,311 @@
+{
+  "case_id": "007_peach_blossom_lagoon_ui",
+  "title": "桃花岛「桃源碧海 · 绘本手账风」全套原创 UI 重设计 (V7.1)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T10:35:00+08:00",
+  "pipeline": "Island-Palette Native Redesign (Sakura Pink + Jelly Lagoon Sky + Honey Driftwood + Milk-Ivory Notebook) + CraftSVG Safe Subset + Single-Truth resvg 0.48.1 + 7-Layer PSD + Live Godot 4.6.1",
+  "reference": "reference/user_ref_storybook_ui.jpg",
+  "style_dna": {
+    "name": "peach_blossom_lagoon",
+    "file": "peach_blossom_lagoon_style.json",
+    "nine_slice": {
+      "source_size": [
+        180,
+        140
+      ],
+      "border": {
+        "left": 35,
+        "right": 35,
+        "top": 35,
+        "bottom": 39
+      },
+      "unity_border": [
+        35,
+        39,
+        35,
+        35
+      ],
+      "godot_patch_margin": {
+        "left": 35,
+        "top": 35,
+        "right": 35,
+        "bottom": 39
+      },
+      "unreal_slate_margin": [
+        35,
+        35,
+        35,
+        39
+      ],
+      "unreal_slate_margin_uv": [
+        0.19444445,
+        0.25,
+        0.19444445,
+        0.27857143
+      ]
+    },
+    "stress_sheet": "peach_blossom_lagoon_stress_sheet.png"
+  },
+  "screens": [
+    {
+      "id": "01_peach_lagoon_journal",
+      "title_zh": "桃花岛手账 · 桃源碧海绘本风",
+      "canvas": [
+        1160,
+        720
+      ],
+      "spec": "screens/01_peach_lagoon_journal/spec.json",
+      "composite": "screens/01_peach_lagoon_journal/01_peach_lagoon_journal_composite.png",
+      "lint_json": "screens/01_peach_lagoon_journal/lint.json",
+      "nine_slice_json": "screens/01_peach_lagoon_journal/01_peach_lagoon_journal_nine_slice.json",
+      "ui_bounds_json": "screens/01_peach_lagoon_journal/01_peach_lagoon_journal_ui_bounds.json",
+      "report_json": "screens/01_peach_lagoon_journal/01_peach_lagoon_journal_report.json",
+      "layers_dir": "screens/01_peach_lagoon_journal/layers",
+      "psd": "01_peach_lagoon_journal_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 72,
+        "wcag_all_passed": false,
+        "wcag_min_ratio": 4.439063,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.6679435,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.09090909,
+        "visual_weight_spread": 35.30489,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "error",
+            "code": "WCAG_FAIL",
+            "message": "存在文本对比度不足（最低 4.44:1 < 4.5:1），请调整文字或底板色值。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（10 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+          },
+          {
+            "severity": "warn",
+            "code": "SPARSE",
+            "message": "画面偏空（留白 67% > 66%），可适当充实内容或收紧画布尺寸。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02_peach_lagoon_hud",
+      "title_zh": "桃花岛主 HUD · 奶白晴海风",
+      "canvas": [
+        1280,
+        720
+      ],
+      "spec": "screens/02_peach_lagoon_hud/spec.json",
+      "composite": "screens/02_peach_lagoon_hud/02_peach_lagoon_hud_composite.png",
+      "lint_json": "screens/02_peach_lagoon_hud/lint.json",
+      "nine_slice_json": "screens/02_peach_lagoon_hud/02_peach_lagoon_hud_nine_slice.json",
+      "ui_bounds_json": "screens/02_peach_lagoon_hud/02_peach_lagoon_hud_ui_bounds.json",
+      "report_json": "screens/02_peach_lagoon_hud/02_peach_lagoon_hud_report.json",
+      "layers_dir": "screens/02_peach_lagoon_hud/layers",
+      "psd": "02_peach_lagoon_hud_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 8.133969,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 0,
+        "whitespace_ratio": 0.96663195,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.0,
+        "visual_weight_spread": 100.0,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 8.13:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 0 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（41 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "HUD 锚点布局（AnchorOverlay）保留清晰主视野。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（97%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03_peach_lagoon_backpack",
+      "title_zh": "随身行囊 · 原木碧海晴空",
+      "canvas": [
+        1120,
+        720
+      ],
+      "spec": "screens/03_peach_lagoon_backpack/spec.json",
+      "composite": "screens/03_peach_lagoon_backpack/03_peach_lagoon_backpack_composite.png",
+      "lint_json": "screens/03_peach_lagoon_backpack/lint.json",
+      "nine_slice_json": "screens/03_peach_lagoon_backpack/03_peach_lagoon_backpack_nine_slice.json",
+      "ui_bounds_json": "screens/03_peach_lagoon_backpack/03_peach_lagoon_backpack_ui_bounds.json",
+      "report_json": "screens/03_peach_lagoon_backpack/03_peach_lagoon_backpack_report.json",
+      "layers_dir": "screens/03_peach_lagoon_backpack/layers",
+      "psd": "03_peach_lagoon_backpack_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 4.9579153,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.49546605,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.25,
+        "visual_weight_spread": 11.8965225,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 4.96:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "具备独立主视觉展示台（HeroStage），画面焦点突出。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（50%）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04_peach_lagoon_settings",
+      "title_zh": "海岛设置 · 声画偏好",
+      "canvas": [
+        860,
+        640
+      ],
+      "spec": "screens/04_peach_lagoon_settings/spec.json",
+      "composite": "screens/04_peach_lagoon_settings/04_peach_lagoon_settings_composite.png",
+      "lint_json": "screens/04_peach_lagoon_settings/lint.json",
+      "nine_slice_json": "screens/04_peach_lagoon_settings/04_peach_lagoon_settings_nine_slice.json",
+      "ui_bounds_json": "screens/04_peach_lagoon_settings/04_peach_lagoon_settings_ui_bounds.json",
+      "report_json": "screens/04_peach_lagoon_settings/04_peach_lagoon_settings_report.json",
+      "layers_dir": "screens/04_peach_lagoon_settings/layers",
+      "psd": "04_peach_lagoon_settings_7layers.psd",
+      "lint_metrics": {
+        "overall_score": 100,
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 4.9579153,
+        "sibling_overlaps": 0,
+        "primary_cta_count": 1,
+        "whitespace_ratio": 0.6095889,
+        "subpanel_weight_attenuated": true,
+        "has_focal_point": true,
+        "font_scale_spread": 1.925926,
+        "border_density_ratio": 0.5,
+        "visual_weight_spread": 7.101587,
+        "die_cut_total": 0,
+        "die_cut_fallbacks": 0,
+        "die_cut_telemetry": [],
+        "issues": [
+          {
+            "severity": "pass",
+            "code": "OVERLAP_OK",
+            "message": "零控件重叠，Auto-Layout 对齐通过。"
+          },
+          {
+            "severity": "pass",
+            "code": "WCAG_OK",
+            "message": "WCAG 2.1 可读性全部达标（最低 4.96:1）。"
+          },
+          {
+            "severity": "pass",
+            "code": "CTA_FOCUS",
+            "message": "主操作焦点清晰（主按钮 1 个）。"
+          },
+          {
+            "severity": "pass",
+            "code": "HIERARCHY_OK",
+            "message": "视觉权重层级清晰（1 个轻量内容卡，外框与内卡主次分明）。"
+          },
+          {
+            "severity": "pass",
+            "code": "FOCAL_OK",
+            "message": "标题冠饰与字号梯度确立了清晰的视觉重心。"
+          },
+          {
+            "severity": "pass",
+            "code": "WHITESPACE_OK",
+            "message": "呼吸留白比例舒适（61%）。"
+          }
+        ]
+      }
+    }
+  ],
+  "deliverables": {
+    "showcase_board": "peach_blossom_lagoon_showcase.png",
+    "godot_pack_dir": "godot_pack"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "012_peach_island_breeze_journal_cut1",
+  "title": "桃花岛 · 晴风手账 切口 1 商业 UI 套件 (Breeze Journal V1.2 Cut-1)",
+  "category": "game_ui",
+  "created_at": "2026-11-27T10:36:00+08:00",
+  "pipeline": "PhotoCraft target/debug MCP + CraftSVG Safe Subset + 2x Retina + Dual-Font (MaoKenZhuYuanTi + ui_round)",
+  "style_dna": "peach_island_breeze_style.json",
+  "screens": [
+    {
+      "id": "01_breeze_hud_dual_mode",
+      "title": "01 晴风主 HUD 双态（建造+边缘避让）",
+      "spec": "screens/01_breeze_hud_dual_mode/spec.json",
+      "composite": "screens/01_breeze_hud_dual_mode/breeze_hud_dual_mode_composite.png"
+    },
+    {
+      "id": "02_woven_satchel_backpack",
+      "title": "02 编织行囊（青框检视 vs 金标手持）",
+      "spec": "screens/02_woven_satchel_backpack/spec.json",
+      "composite": "screens/02_woven_satchel_backpack/woven_satchel_backpack_composite.png"
+    },
+    {
+      "id": "03_decoupled_companion_cottage",
+      "title": "03 [T]小桃伴行与[H]木屋蓝图解耦",
+      "spec": "screens/03_decoupled_companion_cottage/spec.json",
+      "composite": "screens/03_decoupled_companion_cottage/decoupled_companion_cottage_composite.png"
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_breeze_hud_dual_mode": 100,
+      "02_woven_satchel_backpack": 100,
+      "03_decoupled_companion_cottage": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 5.55,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 35,
+    "godot_skins": 35,
+    "psd_files": 3,
+    "psd_layers": 7
+  }
+}

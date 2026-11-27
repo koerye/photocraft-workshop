@@ -132,14 +132,14 @@ fn canvas_section(ui: &mut egui::Ui, run: &mut Vec<(String, Value)>, f: &Facts, 
     Field::new(tl!("Resolution")).value(resolution.clone()).show(ui, |ui, _| {
         Text::new(resolution.clone()).show(ui);
     });
-    let modes: Vec<Entry<ColorMode>> = MODES.iter().map(|(m, label, _)| Entry::new(*m, crate::i18n::t(*label))).collect();
+    let modes: Vec<Entry<ColorMode>> = MODES.iter().map(|(m, label, _)| Entry::new(*m, crate::i18n::t(label))).collect();
     let picked = Select::new(tl!("Color Mode"), Bind::given(f.mode), &modes).show(ui);
     if let Some(m) = picked.events.committed().cloned()
         && let Some((_, _, id)) = MODES.iter().find(|(x, _, _)| *x == m)
     {
         run.push(((*id).to_string(), Value::Null));
     }
-    let depths: Vec<Entry<SampleType>> = DEPTHS.iter().map(|(d, label, _)| Entry::new(*d, crate::i18n::t(*label))).collect();
+    let depths: Vec<Entry<SampleType>> = DEPTHS.iter().map(|(d, label, _)| Entry::new(*d, crate::i18n::t(label))).collect();
     let picked = Select::new(tl!("Depth"), Bind::given(f.depth), &depths).show(ui);
     if let Some(d) = picked.events.committed().cloned()
         && let Some((_, _, id)) = DEPTHS.iter().find(|(x, _, _)| *x == d)

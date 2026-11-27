@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sl-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFB"/>
+      <stop offset="78%" stop-color="#FFF1C4"/>
+      <stop offset="100%" stop-color="#FFF1C4"/>
+    </linearGradient>
+    <linearGradient id="sl-top-hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="3.5" width="{{w-5}}" height="{{h-5.5}}" rx="15" ry="15" fill="#D98A00" opacity="0.55"/>
+  <rect x="2.5" y="2.0" width="{{w-5}}" height="{{h-5}}" rx="15" ry="15" fill="url(#sl-bg)" stroke="#8F4D00" stroke-width="3.0"/>
+  <rect x="2.5" y="2.5" width="{{w-5}}" height="{{h-5}}" rx="16" ry="16" fill="none" stroke="#FFCA28" stroke-width="5.2"/>
+  <rect x="4.5" y="4.5" width="{{w-9}}" height="{{h-9}}" rx="14" ry="14" fill="none" stroke="#FFF49C" stroke-width="2.2"/>
+  <rect x="6.5" y="5.0" width="{{w-13}}" height="{{h*0.26}}" rx="9" ry="9" fill="url(#sl-top-hi)"/>
+</svg>

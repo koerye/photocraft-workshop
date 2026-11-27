@@ -1,0 +1,114 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 38
+    },
+    "unity_border": [
+      34,
+      38,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.0265625,
+      0.047222223,
+      0.0265625,
+      0.05277778
+    ]
+  },
+  "components": [
+    {
+      "id": "title_stage",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "title_main_card",
+      "kind": "panel",
+      "x": 76.0,
+      "y": 64.0,
+      "width": 484.0,
+      "height": 592.0,
+      "interactive": false
+    },
+    {
+      "id": "title_sub",
+      "kind": "label",
+      "x": 121.0,
+      "y": 161.0,
+      "width": 395.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_continue",
+      "kind": "button",
+      "x": 121.0,
+      "y": 199.0,
+      "width": 395.0,
+      "height": 58.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_new",
+      "kind": "button",
+      "x": 121.0,
+      "y": 271.0,
+      "width": 395.0,
+      "height": 54.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_settings",
+      "kind": "button",
+      "x": 121.0,
+      "y": 339.0,
+      "width": 395.0,
+      "height": 54.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_quit",
+      "kind": "button",
+      "x": 121.0,
+      "y": 407.0,
+      "width": 395.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "title_ver",
+      "kind": "label",
+      "x": 121.0,
+      "y": 469.0,
+      "width": 395.0,
+      "height": 22.0,
+      "interactive": false
+    }
+  ]
+}

@@ -31,7 +31,7 @@ use crate::color::Color;
 use crate::layout::Rect;
 use crate::spec::InteractionState;
 use crate::style_dna::StyleDNA;
-use crate::svg_skin::{self, fnv1a_64};
+use crate::svg_skin;
 
 /// Default maximum cached entries in the process-wide [`DieCutCache`].
 pub const DEFAULT_DIECUT_CACHE_MAX_ENTRIES: usize = 512;
@@ -228,6 +228,8 @@ struct CachedDieCutEntry {
     local_points: Vec<[f32; 2]>,
     used_rounded_fallback: bool,
     base_radius_px: f32,
+    mask_w: u32,
+    mask_h: u32,
     slot_w: f32,
     slot_h: f32,
     telemetry_template: DieCutTelemetry,
@@ -256,10 +258,22 @@ impl DieCutCache {
         }
     }
 
-    fn get(&mut self, key: u64) -> Option<CachedDieCutEntry> {
+    fn get(
+        &mut self,
+        key: u64,
+        mask_w: u32,
+        mask_h: u32,
+        slot_w: f32,
+        slot_h: f32,
+    ) -> Option<CachedDieCutEntry> {
         self.tick = self.tick.wrapping_add(1);
         let tick = self.tick;
-        if let Some(entry) = self.entries.get_mut(&key) {
+        if let Some(entry) = self.entries.get_mut(&key)
+            && entry.mask_w == mask_w
+            && entry.mask_h == mask_h
+            && (entry.slot_w - slot_w).abs() < 0.01
+            && (entry.slot_h - slot_h).abs() < 0.01
+        {
             entry.last_used = tick;
             self.hits = self.hits.wrapping_add(1);
             Some(entry.clone())
@@ -359,6 +373,125 @@ const fn default_surface_stroke_px() -> f32 {
     2.5
 }
 
+/// How a 2.5D surface expresses extrusion thickness or depth relative to its outer contour.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ExtrusionRenderMode {
+    /// Single unified outer envelope wrapping both top face and bottom dark shade band inside
+    /// `<clipPath>`, with ZERO interior dark stroke cutting through the surface (v2/v3 default).
+    #[default]
+    UnifiedSingleContourBevel,
+    /// Explicit comic-ink / pop-art solid dark drop silhouette shifted along `extrusion_offset`.
+    HardDropSilhouette,
+    /// Debossed / recessed well for slots, tracks, and troughs: muted thin single border + clipped
+    /// top-edge inner shadow, zero outer extrusion or drop shadow.
+    RecessedWell,
+    /// Legacy translated dual-stroke path behavior retained strictly for backward-compatible
+    /// deserialization of archived `color_policy_version < 2` themes.
+    LegacyDualStroke,
+}
+
+/// Optional fold treatment along the transition between top face and bottom shade band in
+/// [`ExtrusionRenderMode::UnifiedSingleContourBevel`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum InnerCreaseMode {
+    /// Pure cel-shaded value step with zero dividing line (Case 015 Scheme 1 default).
+    #[default]
+    None,
+    /// Subtle bright rim catchlight (`~1.3px`) reserved for glaze/candy/enamel skins.
+    BrightRimHighlight,
+    /// Fine tinted structural crease (`0.35x` outer stroke width) reserved for book spines / chiseled stone.
+    ThinTintedCrease,
+}
+
+/// Semantic UI surface role decoupling depth/thickness from ad-hoc per-widget decoration.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum SurfaceRole {
+    /// Static carrying panel, parchment board, chat box (`D0`: zero thickness, soft tinted cast shadow).
+    #[default]
+    StaticContainer,
+    /// Recessed item slot, slider groove, toggle track (`D1`: inner top shadow, muted thin border, no drop shadow).
+    RecessedWell,
+    /// Floating decorative plaque or header badge (`D2`: 4–5px single-contour internal material shade band).
+    FloatingPlaque,
+    /// Secondary pressable button (`D3a`: 4–6px single-contour bevel).
+    SecondaryButton,
+    /// Primary focal CTA (`D3b`: 8–10px single-contour bevel — strongest tactile mass on screen).
+    PrimaryCta,
+    /// Compact read-only status pill or `< 32px` tag (`D0`: flat color fill + state feedback, zero thickness).
+    FlatBadge,
+    /// Direct interactive HUD entry / dock item owning its own hitbox without nested double framing.
+    InteractiveEntry,
+}
+
+/// Per-role default logical thickness & minimum bevel height policy stored on `StyleDNA.hierarchy`.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct DepthRolePolicy {
+    #[serde(default = "default_primary_cta_depth_px")]
+    pub primary_cta_px: f32,
+    #[serde(default = "default_secondary_button_depth_px")]
+    pub secondary_button_px: f32,
+    #[serde(default = "default_floating_plaque_depth_px")]
+    pub floating_plaque_px: f32,
+    #[serde(default)]
+    pub static_container_px: f32,
+    #[serde(default)]
+    pub recessed_well_px: f32,
+    #[serde(default)]
+    pub flat_badge_px: f32,
+    /// Minimum logical widget height (`32.0px`) required before rendering a bottom bevel band.
+    #[serde(default = "default_min_bevel_height_px")]
+    pub min_bevel_height_px: f32,
+}
+
+const fn default_primary_cta_depth_px() -> f32 {
+    9.0
+}
+
+const fn default_secondary_button_depth_px() -> f32 {
+    5.0
+}
+
+const fn default_floating_plaque_depth_px() -> f32 {
+    5.0
+}
+
+const fn default_min_bevel_height_px() -> f32 {
+    32.0
+}
+
+impl Default for DepthRolePolicy {
+    fn default() -> Self {
+        Self {
+            primary_cta_px: default_primary_cta_depth_px(),
+            secondary_button_px: default_secondary_button_depth_px(),
+            floating_plaque_px: default_floating_plaque_depth_px(),
+            static_container_px: 0.0,
+            recessed_well_px: 0.0,
+            flat_badge_px: 0.0,
+            min_bevel_height_px: default_min_bevel_height_px(),
+        }
+    }
+}
+
+impl DepthRolePolicy {
+    /// Return default 1× logical thickness band height for a semantic [`SurfaceRole`].
+    #[inline]
+    pub fn depth_for_role(&self, role: SurfaceRole) -> f32 {
+        match role {
+            SurfaceRole::PrimaryCta => self.primary_cta_px,
+            SurfaceRole::SecondaryButton => self.secondary_button_px,
+            SurfaceRole::FloatingPlaque => self.floating_plaque_px,
+            SurfaceRole::StaticContainer
+            | SurfaceRole::RecessedWell
+            | SurfaceRole::FlatBadge
+            | SurfaceRole::InteractiveEntry => 0.0,
+        }
+    }
+}
+
 /// Directional 2.5D surface & edge craft specification shared across genres.
 ///
 /// `light_dir_deg` is the incoming screen-space light direction (`0° = +X right`, `90° = +Y down`,
@@ -371,10 +504,10 @@ pub struct SurfaceEdgeSpec {
     /// Incoming light direction angle in degrees (default `260.0` -> extrusion down-right).
     #[serde(default = "default_light_dir_deg")]
     pub light_dir_deg: f32,
-    /// Fill color for the 2.5D thick extrusion lip (falls back to darkened surface/frame color if `None`).
+    /// Fill color for the 2.5D thick extrusion lip (falls back to OKLCH/darkened shade if `None`).
     #[serde(default)]
     pub extrusion_color: Option<Color>,
-    /// Optional stroke color for the thick extrusion lip (defaults to outer ink stroke color).
+    /// Optional stroke color for legacy dual-stroke mode (ignored by `UnifiedSingleContourBevel`).
     #[serde(default)]
     pub extrusion_stroke_color: Option<Color>,
     /// Optional top-left inner rim catch-light color (e.g. `#FFFFFF` or warm ivory).
@@ -401,12 +534,22 @@ pub struct SurfaceEdgeSpec {
     /// Optional outer contour ink stroke color (defaults to `StyleDNA` ink outline color).
     #[serde(default)]
     pub stroke_color: Option<Color>,
-    /// Outer contour ink stroke width in logical pixels (default `2.5`).
+    /// Outer contour ink stroke width in logical pixels (default `2.5`; `0.0` for zero-outline styles).
     #[serde(default = "default_surface_stroke_px")]
     pub stroke_px: f32,
     /// Optional top-to-bottom fill gradient `[top, bottom]` overriding the `StyleDNA` card surface.
     #[serde(default)]
     pub fill_gradient: Option<[Color; 2]>,
+    /// Optional explicit extrusion rendering mode (`None` resolves from `StyleDNA` version/policy).
+    #[serde(default)]
+    pub render_mode: Option<ExtrusionRenderMode>,
+    /// Optional fold crease treatment inside `UnifiedSingleContourBevel` (default `None`).
+    #[serde(default)]
+    pub inner_crease: Option<InnerCreaseMode>,
+    /// Optional explicit SVG `d` path for the unstroked top face on irregular/notched shapes
+    /// (prevents unintended shadow patches inside concave notches).
+    #[serde(default)]
+    pub top_face_path: Option<String>,
 }
 
 impl Default for SurfaceEdgeSpec {
@@ -426,6 +569,9 @@ impl Default for SurfaceEdgeSpec {
             stroke_color: None,
             stroke_px: default_surface_stroke_px(),
             fill_gradient: None,
+            render_mode: None,
+            inner_crease: None,
+            top_face_path: None,
         }
     }
 }
@@ -439,6 +585,7 @@ impl SurfaceEdgeSpec {
             || self.paper_grain_opacity > 0.01
             || self.fill_gradient.is_some()
             || self.stroke_color.is_some()
+            || self.render_mode.is_some()
     }
 
     /// Unit vector pointing opposite the incoming light direction (extrusion / shadow cast axis).
@@ -1488,6 +1635,56 @@ fn circle_local_points(w: f32, h: f32) -> Vec<[f32; 2]> {
         .collect()
 }
 
+/// Validate that an SVG `<path d="...">` string contains ONLY safe path command & numeric tokens
+/// (`[MmLlHhVvCcSsQqTtAaZz0-9.,\s+-]`) so user-supplied paths can never inject XML attributes or tags.
+#[inline]
+fn is_safe_svg_path_data(d: &str) -> bool {
+    !d.is_empty()
+        && d.bytes().all(|b| {
+            matches!(
+                b,
+                b'M' | b'm'
+                    | b'L'
+                    | b'l'
+                    | b'H'
+                    | b'h'
+                    | b'V'
+                    | b'v'
+                    | b'C'
+                    | b'c'
+                    | b'S'
+                    | b's'
+                    | b'Q'
+                    | b'q'
+                    | b'T'
+                    | b't'
+                    | b'A'
+                    | b'a'
+                    | b'Z'
+                    | b'z'
+                    | b'0'..=b'9'
+                    | b'.'
+                    | b','
+                    | b'+'
+                    | b'-'
+                    | b' '
+                    | b'\t'
+                    | b'\r'
+                    | b'\n'
+            )
+        })
+}
+
+#[inline]
+fn fnv1a_64_update(hash: &mut u64, bytes: &[u8]) {
+    const PRIME: u64 = 0x0000_0100_0000_01b3;
+    for &b in bytes {
+        *hash ^= u64::from(b);
+        *hash = hash.wrapping_mul(PRIME);
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
 fn hash_diecut_key(
     constraints: &DieCutConstraints,
     alpha_mask: &[u8],
@@ -1496,16 +1693,19 @@ fn hash_diecut_key(
     slot_w: f32,
     slot_h: f32,
     rel_icon_rect: Rect,
+    preview_scale: f32,
 ) -> u64 {
-    let mut buf = Vec::with_capacity(alpha_mask.len() + 96);
-    buf.extend_from_slice(&mask_w.to_le_bytes());
-    buf.extend_from_slice(&mask_h.to_le_bytes());
-    buf.extend_from_slice(&((slot_w * 4.0).round() as i32).to_le_bytes());
-    buf.extend_from_slice(&((slot_h * 4.0).round() as i32).to_le_bytes());
-    buf.extend_from_slice(&((rel_icon_rect.x * 4.0).round() as i32).to_le_bytes());
-    buf.extend_from_slice(&((rel_icon_rect.y * 4.0).round() as i32).to_le_bytes());
-    buf.extend_from_slice(&((rel_icon_rect.width * 4.0).round() as i32).to_le_bytes());
-    buf.extend_from_slice(&((rel_icon_rect.height * 4.0).round() as i32).to_le_bytes());
+    const OFFSET_BASIS: u64 = 0xcbf2_9ce4_8422_2325;
+    let mut hash = OFFSET_BASIS;
+    fnv1a_64_update(&mut hash, &mask_w.to_le_bytes());
+    fnv1a_64_update(&mut hash, &mask_h.to_le_bytes());
+    fnv1a_64_update(&mut hash, &((slot_w * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((slot_h * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((rel_icon_rect.x * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((rel_icon_rect.y * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((rel_icon_rect.width * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((rel_icon_rect.height * 4.0).round() as i32).to_le_bytes());
+    fnv1a_64_update(&mut hash, &((preview_scale * 100.0).round() as i32).to_le_bytes());
     for f in [
         constraints.pad_px,
         constraints.min_waist_ratio,
@@ -1519,12 +1719,14 @@ fn hash_diecut_key(
         constraints.max_overflow_px[1],
         constraints.fillet_radius_px,
     ] {
-        buf.extend_from_slice(&f.to_bits().to_le_bytes());
+        fnv1a_64_update(&mut hash, &f.to_bits().to_le_bytes());
     }
-    buf.push(constraints.smooth_iters);
-    buf.push(u8::from(constraints.fallback_to_rounded));
-    buf.extend_from_slice(alpha_mask);
-    fnv1a_64(&buf)
+    fnv1a_64_update(
+        &mut hash,
+        &[constraints.smooth_iters, u8::from(constraints.fallback_to_rounded)],
+    );
+    fnv1a_64_update(&mut hash, alpha_mask);
+    hash
 }
 
 /// Bilinearly sample an 8-bit alpha buffer `(w, h)` at floating-point pixel coordinates `(sx, sy)`.
@@ -1548,7 +1750,7 @@ fn sample_alpha_bilinear(alpha: &[u8], w: u32, h: u32, sx: f32, sy: f32) -> f32 
     top * (1.0 - fy) + bot * fy
 }
 
-/// Solve any [`ContourPolicy`] using the process-wide thread-safe `fnv1a_64` [`DieCutCache`].
+/// Solve any [`ContourPolicy`] using the process-wide thread-safe `fnv1a_64` [`DieCutCache`] at `1.0×` scale.
 ///
 /// Returned `svg_path` is positioned at `(slot_rect.x, slot_rect.y)`.
 pub fn solve_contour_policy(
@@ -1558,29 +1760,133 @@ pub fn solve_contour_policy(
     icon_rect: Rect,
     node_id: &str,
 ) -> ResolvedContour {
+    solve_contour_policy_scaled(policy, alpha_mask, slot_rect, icon_rect, node_id, 1.0)
+}
+
+/// HiDPI-aware [`solve_contour_policy`]: scales `FixedRounded` radii and `ConstrainedDieCut`
+/// pixel paddings/safe-zone bounds by `preview_scale` (clamped `[0.25, 3.0]`), avoids 4× double-supersampling
+/// inside the 2D EDT grid, and releases the global cache mutex before running expensive EDT solves.
+pub fn solve_contour_policy_scaled(
+    policy: &ContourPolicy,
+    alpha_mask: Option<(&[u8], u32, u32)>,
+    slot_rect: Rect,
+    icon_rect: Rect,
+    node_id: &str,
+    preview_scale: f32,
+) -> ResolvedContour {
+    let ps = preview_scale.clamp(0.25, 3.0);
     match policy {
         ContourPolicy::ConstrainedDieCut(constraints) => {
-            if let Ok(mut guard) = global_diecut_cache().lock() {
-                solve_constrained_die_cut_with_cache(
-                    constraints,
-                    alpha_mask,
-                    slot_rect,
-                    icon_rect,
-                    node_id,
-                    Some(&mut guard),
-                )
-            } else {
-                solve_constrained_die_cut_with_cache(
-                    constraints,
-                    alpha_mask,
-                    slot_rect,
-                    icon_rect,
-                    node_id,
-                    None,
-                )
+            // Fast path: check global cache with a short-lived lock, then release the Mutex BEFORE
+            // running the expensive 2D EDT + contour solve so concurrent renders never serialize.
+            let slot_w = slot_rect.width.max(8.0);
+            let slot_h = slot_rect.height.max(8.0);
+            let rel_icon = Rect::new(
+                icon_rect.x - slot_rect.x,
+                icon_rect.y - slot_rect.y,
+                icon_rect.width.max(2.0),
+                icon_rect.height.max(2.0),
+            );
+            let cache_lookup_meta = alpha_mask.and_then(|(alpha, mask_w, mask_h)| {
+                let expected_len = (mask_w as usize).saturating_mul(mask_h as usize);
+                if mask_w < 2 || mask_h < 2 || alpha.len() < expected_len {
+                    None
+                } else {
+                    let key = hash_diecut_key(
+                        constraints,
+                        &alpha[..expected_len],
+                        mask_w,
+                        mask_h,
+                        slot_w,
+                        slot_h,
+                        rel_icon,
+                        ps,
+                    );
+                    Some((key, mask_w, mask_h))
+                }
+            });
+
+            if let Some((key, mask_w, mask_h)) = cache_lookup_meta {
+                let t0 = Instant::now();
+                let hit_opt = if let Ok(mut guard) = global_diecut_cache().lock() {
+                    guard.get(key, mask_w, mask_h, slot_w, slot_h)
+                } else {
+                    None
+                };
+                if let Some(hit) = hit_opt {
+                    let svg_path = if hit.used_rounded_fallback {
+                        rounded_rect_svg_path(
+                            slot_rect.x,
+                            slot_rect.y,
+                            hit.slot_w,
+                            hit.slot_h,
+                            hit.base_radius_px,
+                        )
+                    } else {
+                        local_points_to_svg_path(&hit.local_points, slot_rect.x, slot_rect.y)
+                    };
+                    let mut tele = hit.telemetry_template;
+                    tele.node_id = node_id.to_owned();
+                    tele.cache_hit = true;
+                    tele.compute_ms = t0.elapsed().as_secs_f32() * 1000.0;
+                    return ResolvedContour {
+                        svg_path,
+                        local_points: hit.local_points,
+                        telemetry: tele,
+                    };
+                }
             }
+
+            // Cache miss (or invalid mask): compute completely outside the global mutex!
+            let solved = solve_constrained_die_cut_with_cache_scaled(
+                constraints,
+                alpha_mask,
+                slot_rect,
+                icon_rect,
+                node_id,
+                None,
+                ps,
+            );
+
+            // Re-acquire lock solely to insert the freshly solved silhouette entry.
+            if let Some((key, mask_w, mask_h)) = cache_lookup_meta
+                && let Some((alpha, _, _)) = alpha_mask
+                && alpha
+                    .iter()
+                    .take((mask_w as usize).saturating_mul(mask_h as usize))
+                    .any(|&a| a > 110)
+            {
+                let rb = (constraints.base_radius_px * ps)
+                    .min(slot_w * 0.42)
+                    .min(slot_h * 0.35)
+                    .max(2.0 * ps);
+                let entry = CachedDieCutEntry {
+                    local_points: solved.local_points.clone(),
+                    used_rounded_fallback: solved.telemetry.fallback_triggered,
+                    base_radius_px: rb,
+                    mask_w,
+                    mask_h,
+                    slot_w,
+                    slot_h,
+                    telemetry_template: solved.telemetry.clone(),
+                    last_used: 0,
+                };
+                if let Ok(mut guard) = global_diecut_cache().lock() {
+                    guard.insert(key, entry);
+                }
+            }
+
+            solved
         }
-        _ => solve_contour_policy_with_cache(policy, alpha_mask, slot_rect, icon_rect, node_id, None),
+        _ => solve_contour_policy_with_cache_scaled(
+            policy,
+            alpha_mask,
+            slot_rect,
+            icon_rect,
+            node_id,
+            None,
+            ps,
+        ),
     }
 }
 
@@ -1593,9 +1899,31 @@ pub fn solve_contour_policy_with_cache(
     node_id: &str,
     cache: Option<&mut DieCutCache>,
 ) -> ResolvedContour {
+    solve_contour_policy_with_cache_scaled(
+        policy,
+        alpha_mask,
+        slot_rect,
+        icon_rect,
+        node_id,
+        cache,
+        1.0,
+    )
+}
+
+/// HiDPI-aware [`solve_contour_policy_with_cache`].
+pub fn solve_contour_policy_with_cache_scaled(
+    policy: &ContourPolicy,
+    alpha_mask: Option<(&[u8], u32, u32)>,
+    slot_rect: Rect,
+    icon_rect: Rect,
+    node_id: &str,
+    cache: Option<&mut DieCutCache>,
+    preview_scale: f32,
+) -> ResolvedContour {
+    let ps = preview_scale.clamp(0.25, 3.0);
     match policy {
         ContourPolicy::FixedRounded { radius_px } => {
-            let r = radius_px.clamp(0.0, (slot_rect.width * 0.5).min(slot_rect.height * 0.5));
+            let r = (radius_px * ps).clamp(0.0, (slot_rect.width * 0.5).min(slot_rect.height * 0.5));
             let local_points = rounded_rect_local_points(slot_rect.width, slot_rect.height, r);
             let vcount = local_points.len();
             ResolvedContour {
@@ -1650,6 +1978,7 @@ pub fn solve_contour_policy_with_cache(
         }
         ContourPolicy::CustomPath(svg_d) => {
             let trimmed = svg_d.trim();
+            let fb_r = default_base_radius_px() * ps;
             let (path, fallback, reasons) = if trimmed.is_empty() {
                 (
                     rounded_rect_svg_path(
@@ -1657,21 +1986,29 @@ pub fn solve_contour_policy_with_cache(
                         slot_rect.y,
                         slot_rect.width,
                         slot_rect.height,
-                        default_base_radius_px(),
+                        fb_r,
                     ),
                     true,
                     vec!["empty_custom_path".to_owned()],
+                )
+            } else if !is_safe_svg_path_data(trimmed) {
+                (
+                    rounded_rect_svg_path(
+                        slot_rect.x,
+                        slot_rect.y,
+                        slot_rect.width,
+                        slot_rect.height,
+                        fb_r,
+                    ),
+                    true,
+                    vec!["invalid_custom_path_chars".to_owned()],
                 )
             } else {
                 (trimmed.to_owned(), false, Vec::new())
             };
             ResolvedContour {
                 svg_path: path,
-                local_points: rounded_rect_local_points(
-                    slot_rect.width,
-                    slot_rect.height,
-                    default_base_radius_px(),
-                ),
+                local_points: rounded_rect_local_points(slot_rect.width, slot_rect.height, fb_r),
                 telemetry: DieCutTelemetry {
                     node_id: node_id.to_owned(),
                     policy_kind: "custom_path".to_owned(),
@@ -1689,13 +2026,14 @@ pub fn solve_contour_policy_with_cache(
                 },
             }
         }
-        ContourPolicy::ConstrainedDieCut(constraints) => solve_constrained_die_cut_with_cache(
+        ContourPolicy::ConstrainedDieCut(constraints) => solve_constrained_die_cut_with_cache_scaled(
             constraints,
             alpha_mask,
             slot_rect,
             icon_rect,
             node_id,
             cache,
+            ps,
         ),
     }
 }
@@ -1709,16 +2047,37 @@ pub fn solve_constrained_die_cut_with_cache(
     slot_rect: Rect,
     icon_rect: Rect,
     node_id: &str,
+    cache: Option<&mut DieCutCache>,
+) -> ResolvedContour {
+    solve_constrained_die_cut_with_cache_scaled(
+        constraints,
+        alpha_mask,
+        slot_rect,
+        icon_rect,
+        node_id,
+        cache,
+        1.0,
+    )
+}
+
+/// HiDPI-aware [`solve_constrained_die_cut_with_cache`].
+pub fn solve_constrained_die_cut_with_cache_scaled(
+    constraints: &DieCutConstraints,
+    alpha_mask: Option<(&[u8], u32, u32)>,
+    slot_rect: Rect,
+    icon_rect: Rect,
+    node_id: &str,
     mut cache: Option<&mut DieCutCache>,
+    preview_scale: f32,
 ) -> ResolvedContour {
     let t0 = Instant::now();
+    let ps = preview_scale.clamp(0.25, 3.0);
     let slot_w = slot_rect.width.max(8.0);
     let slot_h = slot_rect.height.max(8.0);
-    let rb = constraints
-        .base_radius_px
+    let rb = (constraints.base_radius_px * ps)
         .min(slot_w * 0.42)
         .min(slot_h * 0.35)
-        .max(2.0);
+        .max(2.0 * ps);
 
     let make_fallback = |reasons: Vec<String>,
                          components: usize,
@@ -1806,10 +2165,11 @@ pub fn solve_constrained_die_cut_with_cache(
         slot_w,
         slot_h,
         rel_icon,
+        ps,
     );
 
     if let Some(c) = cache.as_deref_mut()
-        && let Some(hit) = c.get(cache_key)
+        && let Some(hit) = c.get(cache_key, mask_w, mask_h, slot_w, slot_h)
     {
         let svg_path = if hit.used_rounded_fallback {
             rounded_rect_svg_path(slot_rect.x, slot_rect.y, hit.slot_w, hit.slot_h, hit.base_radius_px)
@@ -1827,17 +2187,18 @@ pub fn solve_constrained_die_cut_with_cache(
         };
     }
 
-    // 2x subpixel supersampling gives 0.5px EDT resolution (3x finer than 1.45px RDP eps)
-    // while keeping solve time under ~1-2ms/card in release builds.
-    let s = 2.0_f32;
-    let pad_l = 16.0_f32;
+    // Avoid 4x double-supersampling when `slot_rect` is already scaled for HiDPI/Retina (`ps >= 2.0`):
+    // `s = (2.0 / ps).clamp(1.0, 2.0)` keeps exact 0.5-logical-px EDT precision at both 1x and 2x!
+    let s = (2.0 / ps).clamp(1.0, 2.0);
+    let eff_s = ps * s;
+    let pad_l = 16.0_f32 * ps;
     let gw = ((slot_w + 2.0 * pad_l) * s).round().clamp(16.0, 1024.0) as usize;
     let gh = ((slot_h + 2.0 * pad_l) * s).round().clamp(16.0, 1024.0) as usize;
     let grid_len = gw * gh;
 
     let y_split = slot_h * constraints.lower_base_ratio.clamp(0.30, 0.80);
-    let max_ox = constraints.max_overflow_px[0].max(0.0);
-    let max_ot = constraints.max_overflow_px[1].max(0.0);
+    let max_ox = constraints.max_overflow_px[0].max(0.0) * ps;
+    let max_ot = constraints.max_overflow_px[1].max(0.0) * ps;
 
     let mut lower_base = vec![false; grid_len];
     let mut spatial_clamp = vec![false; grid_len];
@@ -1846,9 +2207,9 @@ pub fn solve_constrained_die_cut_with_cache(
     // Precompute Zone C (cosine-tapered waist bridge + upper_min_width_ratio pear-taper guard).
     let cx_l = slot_w * 0.5;
     let y_top_b = (rel_icon.y + rel_icon.height * 0.28)
-        .max(12.0)
+        .max(12.0 * ps)
         .min(y_split);
-    let y_bot_b = (y_split + 8.0).min(slot_h);
+    let y_bot_b = (y_split + 8.0 * ps).min(slot_h);
     let icon_w_ratio = (rel_icon.width / slot_w).clamp(0.0, 1.0);
     let eff_upper_min = constraints.upper_min_width_ratio.clamp(0.35, 0.98);
     // Wide-card narrow-icon pear-taper protection: when icon_w / slot_w < 0.58,
@@ -1856,11 +2217,11 @@ pub fn solve_constrained_die_cut_with_cache(
     let narrow_excess = ((0.58 - icon_w_ratio) / 0.28).clamp(0.0, 1.0);
     let guarded_upper_ratio =
         (eff_upper_min + (0.86 - eff_upper_min).max(0.0) * narrow_excess * 0.45).clamp(0.35, 0.96);
-    let top_hw = (rel_icon.width * 0.5 + 8.5)
+    let top_hw = (rel_icon.width * 0.5 + 8.5 * ps)
         .max(slot_w * 0.5 * guarded_upper_ratio)
         .min(slot_w * 0.48);
-    let min_dome_cy = y_top_b + 10.0;
-    let min_dome_ry = ((min_dome_cy - rel_icon.y.max(5.0)) * 0.92).max(16.0);
+    let min_dome_cy = y_top_b + 10.0 * ps;
+    let min_dome_ry = ((min_dome_cy - rel_icon.y.max(5.0 * ps)) * 0.92).max(16.0 * ps);
     let rb2 = rb * rb;
 
     for gy in 0..gh {
@@ -1873,7 +2234,7 @@ pub fn solve_constrained_die_cut_with_cache(
         let st = t_y * t_y * (3.0 - 2.0 * t_y);
         let cur_hw = top_hw * (1.0 - st) + (slot_w * 0.5) * st;
         let in_waist_y = ly >= y_top_b && ly <= y_bot_b;
-        let in_dome_y = ly <= min_dome_cy + 2.0;
+        let in_dome_y = ly <= min_dome_cy + 2.0 * ps;
         let dome_dy_n = (ly - min_dome_cy).min(0.0) / min_dome_ry;
         let dome_y2 = dome_dy_n * dome_dy_n;
 
@@ -1945,7 +2306,7 @@ pub fn solve_constrained_die_cut_with_cache(
     let mut inv_buf = vec![false; grid_len];
 
     // Closing: bridge spikes/crown teeth.
-    let rc = constraints.close_radius_px.max(0.0) * s;
+    let rc = constraints.close_radius_px.max(0.0) * eff_s;
     morph_dilate_edt(&icon_grid, &mut tmp_a, gw, gh, rc, &mut scratch);
     morph_erode_edt(&tmp_a, &mut inv_buf, &mut tmp_b, gw, gh, rc, &mut scratch);
     for (u, &ig) in tmp_b.iter_mut().zip(icon_grid.iter()) {
@@ -1955,7 +2316,7 @@ pub fn solve_constrained_die_cut_with_cache(
 
     // Light opening: gently shave single thin needle spikes.
     if constraints.open_radius_px > 0.2 {
-        let ro = constraints.open_radius_px * s;
+        let ro = constraints.open_radius_px * eff_s;
         morph_erode_edt(&tmp_b, &mut inv_buf, &mut tmp_a, gw, gh, ro, &mut scratch);
         if tmp_a.iter().any(|&v| v) {
             morph_dilate_edt(&tmp_a, &mut tmp_b, gw, gh, ro, &mut scratch);
@@ -1964,9 +2325,9 @@ pub fn solve_constrained_die_cut_with_cache(
     }
 
     // Sticker pad expansion + Gaussian smoothing + spatial clamp.
-    let r_exp = constraints.pad_px.max(0.0) * s;
+    let r_exp = constraints.pad_px.max(0.0) * eff_s;
     morph_dilate_edt(&tmp_b, &mut tmp_a, gw, gh, r_exp, &mut scratch);
-    gaussian_smooth_mask(&tmp_a, &mut tmp_b, gw, gh, 2.7 * s, 0.48, &mut scratch);
+    gaussian_smooth_mask(&tmp_a, &mut tmp_b, gw, gh, 2.7 * eff_s, 0.48, &mut scratch);
 
     // Fuse Zone A (lower base) + Zone B (clamped upper envelope) + Zone C (waist bridge & dome).
     for i in 0..grid_len {
@@ -1975,10 +2336,10 @@ pub fn solve_constrained_die_cut_with_cache(
     }
 
     // Final morphological closing fillet + Gaussian smooth + hole fill + bottom corner lock.
-    let rf = constraints.fillet_radius_px.max(0.0) * s;
+    let rf = constraints.fillet_radius_px.max(0.0) * eff_s;
     morph_dilate_edt(&tmp_a, &mut tmp_b, gw, gh, rf, &mut scratch);
     morph_erode_edt(&tmp_b, &mut inv_buf, &mut tmp_a, gw, gh, rf, &mut scratch);
-    gaussian_smooth_mask(&tmp_a, &mut tmp_b, gw, gh, 1.6 * s, 0.50, &mut scratch);
+    gaussian_smooth_mask(&tmp_a, &mut tmp_b, gw, gh, 1.6 * eff_s, 0.50, &mut scratch);
     for i in 0..grid_len {
         tmp_b[i] &= spatial_clamp[i];
     }
@@ -2027,11 +2388,11 @@ pub fn solve_constrained_die_cut_with_cache(
     let min_waist = measure_band_min_ratio(0.42, 0.80, 15);
     let upper_width_ratio = measure_band_min_ratio(0.30, 0.44, 7);
 
-    // Label safe zone coverage near bottom of card.
-    let sz_x0 = 10.0_f32.min(slot_w * 0.2);
-    let sz_x1 = (slot_w - 10.0).max(slot_w * 0.8);
-    let sz_y0 = (slot_h - 26.0).max(y_split);
-    let sz_y1 = (slot_h - 6.0).max(sz_y0 + 1.0);
+    // Label safe zone coverage near bottom of card (scaled proportionally with `ps`).
+    let sz_x0 = (10.0_f32 * ps).min(slot_w * 0.2);
+    let sz_x1 = (slot_w - 10.0 * ps).max(slot_w * 0.8);
+    let sz_y0 = (slot_h - 26.0 * ps).max(y_split);
+    let sz_y1 = (slot_h - 6.0 * ps).max(sz_y0 + 1.0);
     let mut safe_total = 0usize;
     let mut safe_hit = 0usize;
     let mut min_fx = gw;
@@ -2086,7 +2447,7 @@ pub fn solve_constrained_die_cut_with_cache(
 
     // Moore boundary tracing -> RDP -> Chaikin smoothing.
     let raw_pts = trace_outer_contour(&tmp_b, gw, gh);
-    let simp_pts = rdp_closed(&raw_pts, 1.45 * s);
+    let simp_pts = rdp_closed(&raw_pts, 1.45 * eff_s);
     let smooth_grid_pts = chaikin_closed(&simp_pts, constraints.smooth_iters);
     let local_pts: Vec<[f32; 2]> = smooth_grid_pts
         .iter()
@@ -2116,7 +2477,7 @@ pub fn solve_constrained_die_cut_with_cache(
     if safe_cov < 0.999 {
         fails.push(format!("label_safe_cov={safe_cov:.3}"));
     }
-    if over_l.max(over_r) > max_ox + 0.75 || over_t > max_ot + 0.75 {
+    if over_l.max(over_r) > max_ox + 0.75 * ps || over_t > max_ot + 0.75 * ps {
         fails.push(format!("overflow_lr={:.1},t={over_t:.1}", over_l.max(over_r)));
     }
     if perim_ratio > constraints.max_perimeter_ratio || n_pts < 8 || !all_finite {
@@ -2144,9 +2505,9 @@ pub fn solve_constrained_die_cut_with_cache(
         upper_width_ratio: (upper_width_ratio * 1000.0).round() / 1000.0,
         label_safe_coverage: (safe_cov * 10000.0).round() / 10000.0,
         overflow_px: [
-            (over_l * 100.0).round() / 100.0,
-            (over_r * 100.0).round() / 100.0,
-            (over_t * 100.0).round() / 100.0,
+            (over_l / ps * 100.0).round() / 100.0,
+            (over_r / ps * 100.0).round() / 100.0,
+            (over_t / ps * 100.0).round() / 100.0,
         ],
         perimeter_ratio: (perim_ratio * 1000.0).round() / 1000.0,
         vertex_count: final_local_pts.len(),
@@ -2163,6 +2524,8 @@ pub fn solve_constrained_die_cut_with_cache(
                 local_points: final_local_pts.clone(),
                 used_rounded_fallback: triggered_fallback,
                 base_radius_px: rb,
+                mask_w,
+                mask_h,
                 slot_w,
                 slot_h,
                 telemetry_template: telemetry.clone(),
@@ -2213,6 +2576,33 @@ pub fn rgba_to_alpha_mask(img: &RgbaImage) -> (Vec<u8>, u32, u32) {
 #[inline]
 fn color_hex_rgb(c: Color) -> String {
     format!("#{:02X}{:02X}{:02X}", c.r, c.g, c.b)
+}
+
+#[inline]
+fn stop_opacity_attr(c: Color) -> String {
+    if c.a < 255 {
+        format!(" stop-opacity=\"{:.4}\"", f32::from(c.a) / 255.0)
+    } else {
+        String::new()
+    }
+}
+
+#[inline]
+fn fill_opacity_attr(c: Color) -> String {
+    if c.a < 255 {
+        format!(" fill-opacity=\"{:.4}\"", f32::from(c.a) / 255.0)
+    } else {
+        String::new()
+    }
+}
+
+#[inline]
+fn stroke_opacity_attr(c: Color) -> String {
+    if c.a < 255 {
+        format!(" stroke-opacity=\"{:.4}\"", f32::from(c.a) / 255.0)
+    } else {
+        String::new()
+    }
 }
 
 #[inline]
@@ -2366,7 +2756,7 @@ fn render_end_anchor(
     if !spec.is_configured() {
         return false;
     }
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
     let h = spec
         .height_px
         .map(|v| v * ps)
@@ -2400,7 +2790,7 @@ pub fn render_sandwich_dock_back(
     back_layer: &mut LayerBuffer,
 ) -> bool {
     let mut drew = false;
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
 
     if let Some(ref sb) = dock.start_back {
         drew |= render_end_anchor(sb, first_slot, true, ps, back_layer);
@@ -2549,7 +2939,7 @@ pub fn render_sandwich_dock_front(
     front_layer: &mut LayerBuffer,
 ) -> bool {
     let mut drew = false;
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
     if let Some(ref sf) = dock.start_front {
         drew |= render_end_anchor(sf, first_slot, true, ps, front_layer);
     }
@@ -2601,53 +2991,112 @@ pub fn render_craft_contour_surface(
     shadow_layer: &mut LayerBuffer,
     surface_layer: &mut LayerBuffer,
 ) -> bool {
-    if body_rect.width < 2.0 || body_rect.height < 2.0 || resolved.svg_path.is_empty() {
+    render_craft_contour_surface_scaled(
+        body_rect,
+        resolved,
+        surface_edge,
+        state,
+        default_fill,
+        style,
+        1.0,
+        shadow_layer,
+        surface_layer,
+    )
+}
+
+/// HiDPI-aware [`render_craft_contour_surface`]: scales `SurfaceEdgeSpec` widths/offsets and
+/// `InteractionModifiers` ring widths proportionally by `preview_scale` (clamped `[0.25, 3.0]`),
+/// preserves full RGBA alpha opacity on gradient stops/fills/strokes, and skips emitting a
+/// gradient fill path when both stops are fully transparent (`a == 0`).
+#[allow(clippy::too_many_arguments)]
+pub fn render_craft_contour_surface_scaled(
+    body_rect: Rect,
+    resolved: &ResolvedContour,
+    surface_edge: Option<&SurfaceEdgeSpec>,
+    state: WidgetInteractionState,
+    default_fill: [Color; 2],
+    style: &StyleDNA,
+    preview_scale: f32,
+    shadow_layer: &mut LayerBuffer,
+    surface_layer: &mut LayerBuffer,
+) -> bool {
+    if body_rect.width < 2.0
+        || body_rect.height < 2.0
+        || !is_safe_svg_path_data(&resolved.svg_path)
+    {
         return false;
     }
 
+    let ps = preview_scale.clamp(0.25, 3.0);
     let mods = state.modifiers();
     let default_edge = SurfaceEdgeSpec::default();
     let edge = surface_edge.unwrap_or(&default_edge);
+    let render_mode = edge
+        .render_mode
+        .unwrap_or_else(|| style.effective_extrusion_mode());
+    let crease_mode = edge
+        .inner_crease
+        .unwrap_or_else(|| style.effective_inner_crease());
 
-    let [raw_tdx, raw_tdy] = edge.extrusion_offset();
-    let tdx = raw_tdx * mods.thick_scale;
-    let tdy = raw_tdy * mods.thick_scale;
+    // Controls shorter than `min_bevel_height_px` (32px default) use flat color face + state
+    // feedback in `UnifiedSingleContourBevel` so a dark band never crowds compact pills/badges.
+    let logical_h = body_rect.height / ps;
+    let min_bevel_h = style.hierarchy.depth_roles.min_bevel_height_px.max(0.0);
+    let effective_thick_px = match render_mode {
+        ExtrusionRenderMode::UnifiedSingleContourBevel if logical_h < min_bevel_h => 0.0,
+        ExtrusionRenderMode::RecessedWell => 0.0,
+        _ => edge.thick_edge_px.max(0.0),
+    };
+
+    let [raw_tdx, raw_tdy] = {
+        let [dx, dy] = edge.shadow_dir();
+        [dx * effective_thick_px, dy * effective_thick_px]
+    };
+    let tdx = raw_tdx * mods.thick_scale * ps;
+    let tdy = raw_tdy * mods.thick_scale * ps;
 
     let [raw_adx, raw_ady] = edge.ao_offset();
-    let adx = raw_adx * mods.ao_scale;
-    let ady = raw_ady * mods.ao_scale;
-    let ao_blur = (edge.contact_ao_px * 0.36).clamp(0.6, 8.0);
+    let adx = raw_adx * mods.ao_scale * ps;
+    let ady = raw_ady * mods.ao_scale * ps;
+    let ao_blur = (edge.contact_ao_px * 0.36 * ps).clamp(0.6 * ps, 8.0 * ps);
     let ao_op = (edge.contact_ao_opacity * mods.ao_opacity_mul).clamp(0.0, 1.0);
 
-    let bleed = (edge.thick_edge_px.abs()
+    let bleed = ((effective_thick_px.abs()
         + edge.contact_ao_px.abs()
         + mods.ring_width
         + edge.stroke_px
         + 14.0)
-        .clamp(12.0, 48.0);
+        * ps)
+        .clamp(12.0 * ps, 48.0 * ps);
     let vx0 = -bleed;
     let vy0 = -bleed;
     let vw = body_rect.width + bleed * 2.0;
     let vh = body_rect.height + bleed * 2.0;
-    let rw = (vw.round() as u32).clamp(4, 2048);
-    let rh = (vh.round() as u32).clamp(4, 2048);
+    let rw = (vw.round() as u32).clamp(4, 4096);
+    let rh = (vh.round() as u32).clamp(4, 4096);
     let dst_rect = Rect::new(body_rect.x - bleed, body_rect.y - bleed, vw, vh);
 
-    // 1. Contact AO onto `shadow_layer` when configured.
-    if edge.contact_ao_px > 0.05 && ao_op > 0.005 {
+    // 1. Contact AO onto `shadow_layer` (suppressed on RecessedWell slots/tracks).
+    if !matches!(render_mode, ExtrusionRenderMode::RecessedWell)
+        && edge.contact_ao_px > 0.05
+        && ao_op > 0.005
+    {
         let ao_col = edge.contact_ao_color.unwrap_or(style.palette.shadow_color);
-        let ao_svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx0:.2} {vy0:.2} {vw:.2} {vh:.2}" width="{rw}" height="{rh}"><defs><filter id="cao" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="{ao_blur:.2}"/></filter></defs><path d="{d}" transform="translate({adx:.2} {ady:.2})" fill="{fill}" opacity="{op:.3}" filter="url(#cao)"/></svg>"#,
-            d = resolved.svg_path,
-            fill = color_hex_rgb(ao_col),
-            op = ao_op * (f32::from(ao_col.a) / 255.0),
-        );
-        if let Ok(ao_img) = svg_skin::render_svg_to_rgba(&ao_svg, rw, rh) {
-            blit_rgba_rotated(shadow_layer, &ao_img, dst_rect, 0.0, 1.0);
+        if ao_col.a > 0 {
+            let ao_svg = format!(
+                r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx0:.2} {vy0:.2} {vw:.2} {vh:.2}" width="{rw}" height="{rh}"><defs><filter id="cao" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="{ao_blur:.2}"/></filter></defs><path d="{d}" transform="translate({adx:.2} {ady:.2})" fill="{fill}" opacity="{op:.4}" filter="url(#cao)"/></svg>"#,
+                d = resolved.svg_path,
+                fill = color_hex_rgb(ao_col),
+                op = ao_op * (f32::from(ao_col.a) / 255.0),
+            );
+            if let Ok(ao_img) = svg_skin::render_svg_to_rgba(&ao_svg, rw, rh) {
+                blit_rgba_rotated(shadow_layer, &ao_img, dst_rect, 0.0, 1.0);
+            }
         }
     }
 
-    // 2. Main contour body: state ring + directional 2.5D thick lip + gradient fill + clipped inner rim + outer ink stroke.
+    // 2. Main contour body: mode-dispatched unified single-contour bevel / recessed well /
+    // hard drop silhouette / legacy dual stroke.
     let [top_raw, bot_raw] = edge.fill_gradient.unwrap_or(default_fill);
     let top_col = apply_surface_color_modifiers(top_raw, &mods);
     let bot_col = apply_surface_color_modifiers(bot_raw, &mods);
@@ -2656,76 +3105,280 @@ pub fn render_craft_contour_surface(
             .unwrap_or_else(|| style.effective_ink_outline_color()),
         &mods,
     );
-    let stroke_w = edge.stroke_px.max(0.0);
+    let stroke_w = (edge.stroke_px * ps).max(0.0);
 
-    let ring_xml = if let Some(rc) = mods.ring_color {
+    let ring_xml = if let Some(rc) = mods.ring_color
+        && rc.a > 0
+    {
         let dash = if mods.ring_dashed {
-            r#" stroke-dasharray="7 4""#
+            format!(
+                r#" stroke-dasharray="{:.2} {:.2}""#,
+                7.0 * ps,
+                4.0 * ps
+            )
         } else {
-            ""
+            String::new()
         };
         format!(
-            r#"<path d="{d}" fill="none" stroke="{col}" stroke-width="{w:.2}" stroke-linejoin="round"{dash} opacity="{op:.3}"/>"#,
+            r#"<path d="{d}" fill="none" stroke="{col}" stroke-width="{w:.2}" stroke-linejoin="round"{dash} opacity="{op:.4}"/>"#,
             d = resolved.svg_path,
             col = color_hex_rgb(rc),
-            w = mods.ring_width,
+            w = mods.ring_width * ps,
             op = f32::from(rc.a) / 255.0,
         )
     } else {
         String::new()
     };
 
-    let thick_xml = if edge.thick_edge_px > 0.05 && mods.thick_scale > 0.01 {
-        let ext_fill = apply_surface_color_modifiers(
-            edge.extrusion_color.unwrap_or_else(|| bot_raw.darken(0.28)),
-            &mods,
-        );
-        let ext_stroke = apply_surface_color_modifiers(
-            edge.extrusion_stroke_color.unwrap_or(stroke_col),
-            &mods,
-        );
+    let has_gradient_fill = top_col.a > 0 || bot_col.a > 0;
+    let grad_def_xml = if has_gradient_fill {
         format!(
-            r#"<path d="{d}" transform="translate({tdx:.2} {tdy:.2})" fill="{f}" stroke="{s}" stroke-width="{sw:.2}" stroke-linejoin="round"/>"#,
-            d = resolved.svg_path,
-            f = color_hex_rgb(ext_fill),
-            s = color_hex_rgb(ext_stroke),
-            sw = stroke_w,
+            r#"<linearGradient id="cg" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0%" stop-color="{top}"{top_op}/><stop offset="100%" stop-color="{bot}"{bot_op}/></linearGradient>"#,
+            top = color_hex_rgb(top_col),
+            top_op = stop_opacity_attr(top_col),
+            bot = color_hex_rgb(bot_col),
+            bot_op = stop_opacity_attr(bot_col),
         )
     } else {
         String::new()
+    };
+
+    let default_ext_fill = || -> Color {
+        if let Some(c) = edge.extrusion_color {
+            c
+        } else if style.uses_color_policy_v2() {
+            let mat = style
+                .hierarchy
+                .shadow_material
+                .unwrap_or(crate::color_intel::MaterialShadowProfile::CandyEnamel);
+            crate::color_intel::shade_oklch(bot_raw, -0.17, mat, 0.35).0
+        } else {
+            bot_raw.darken(0.28)
+        }
     };
 
     let inner_rim_xml = if let Some(rim_c) = edge.inner_rim_color
         && edge.inner_rim_px > 0.05
+        && rim_c.a > 0
     {
         let [sdx, sdy] = edge.shadow_dir();
-        let rim_dx = sdx * (edge.inner_rim_px * 0.9 + 0.6);
-        let rim_dy = sdy * (edge.inner_rim_px * 0.9 + 0.6);
+        let rim_w = edge.inner_rim_px * ps;
+        let rim_dx = sdx * (rim_w * 0.9 + 0.6 * ps);
+        let rim_dy = sdy * (rim_w * 0.9 + 0.6 * ps);
         let rim_op = (edge.inner_rim_opacity * (f32::from(rim_c.a) / 255.0)).clamp(0.0, 1.0);
         format!(
-            r#"<g clip-path="url(#cclip)"><path d="{d}" transform="translate({rim_dx:.2} {rim_dy:.2})" fill="none" stroke="{c}" stroke-width="{w:.2}" opacity="{rim_op:.3}"/></g>"#,
+            r#"<g clip-path="url(#cclip)"><path d="{d}" transform="translate({rim_dx:.2} {rim_dy:.2})" fill="none" stroke="{c}" stroke-width="{rim_w:.2}" opacity="{rim_op:.4}"/></g>"#,
             d = resolved.svg_path,
             c = color_hex_rgb(rim_c),
-            w = edge.inner_rim_px,
         )
     } else {
         String::new()
     };
 
-    let stroke_xml = if stroke_w > 0.05 {
+    let stroke_xml = if stroke_w > 0.05 && stroke_col.a > 0 {
         format!(
-            r#"<path d="{d}" fill="none" stroke="{s}" stroke-width="{stroke_w:.2}" stroke-linejoin="round"/>"#,
+            r#"<path d="{d}" fill="none" stroke="{s}" stroke-width="{stroke_w:.2}" stroke-linejoin="round"{so}/>"#,
             d = resolved.svg_path,
             s = color_hex_rgb(stroke_col),
+            so = stroke_opacity_attr(stroke_col),
         )
     } else {
         String::new()
     };
 
+    let (extra_defs_xml, interior_xml) = match render_mode {
+        ExtrusionRenderMode::UnifiedSingleContourBevel => {
+            if !has_gradient_fill {
+                (String::new(), String::new())
+            } else if effective_thick_px > 0.05 && mods.thick_scale > 0.01 {
+                let ext_fill = apply_surface_color_modifiers(default_ext_fill(), &mods);
+                // Band thickness inside the single outer envelope, capped safely to preserve face height.
+                let band_h = (effective_thick_px * mods.thick_scale * ps)
+                    .min(body_rect.height * 0.34)
+                    .max(0.0);
+                // When Pressed, the bottom stays planted while the top edge sinks down by
+                // `(full_band_h - band_h)` inside the fixed hitbox/layout envelope!
+                let full_band_h = (effective_thick_px * ps).min(body_rect.height * 0.34);
+                let press_sink_y = if matches!(state, WidgetInteractionState::Pressed) {
+                    (full_band_h - band_h).max(0.0)
+                } else {
+                    0.0
+                };
+
+                let env_h = (body_rect.height - press_sink_y).max(4.0);
+                let env_r = (style.geometry.corner_radius * ps)
+                    .min(body_rect.width * 0.45)
+                    .min(env_h * 0.48);
+                let env_d = if press_sink_y > 0.05 && edge.top_face_path.is_none() {
+                    rounded_rect_svg_path(0.0, press_sink_y, body_rect.width, env_h, env_r)
+                } else {
+                    resolved.svg_path.clone()
+                };
+
+                let top_face_d = if let Some(ref custom_top) = edge.top_face_path
+                    && is_safe_svg_path_data(custom_top)
+                {
+                    custom_top.clone()
+                } else {
+                    let top_h = (env_h - band_h).max(2.0);
+                    let r_top = (style.geometry.corner_radius * ps)
+                        .min(body_rect.width * 0.45)
+                        .min(top_h * 0.48);
+                    rounded_rect_svg_path(0.0, press_sink_y, body_rect.width, top_h, r_top)
+                };
+
+                let crease_xml = match crease_mode {
+                    InnerCreaseMode::None => String::new(),
+                    InnerCreaseMode::BrightRimHighlight => {
+                        let cw = (1.3 * ps).max(1.0);
+                        let crease_col = top_col.brighten(0.32);
+                        format!(
+                            r#"<path d="{top_face_d}" fill="none" stroke="{c}" stroke-width="{cw:.2}" opacity="0.55"/>"#,
+                            c = color_hex_rgb(crease_col),
+                        )
+                    }
+                    InnerCreaseMode::ThinTintedCrease => {
+                        let cw = (stroke_w * 0.35).clamp(0.8 * ps, 1.5 * ps);
+                        let crease_col = ext_fill.darken(0.22);
+                        format!(
+                            r#"<path d="{top_face_d}" fill="none" stroke="{c}" stroke-width="{cw:.2}" opacity="0.72"/>"#,
+                            c = color_hex_rgb(crease_col),
+                        )
+                    }
+                };
+
+                let env_stroke_xml = if stroke_w > 0.05 && stroke_col.a > 0 {
+                    format!(
+                        r#"<path d="{env_d}" fill="none" stroke="{s}" stroke-width="{stroke_w:.2}" stroke-linejoin="round"{so}/>"#,
+                        s = color_hex_rgb(stroke_col),
+                        so = stroke_opacity_attr(stroke_col),
+                    )
+                } else {
+                    String::new()
+                };
+
+                // Envelope filled with bottom dark shade first; unstroked top face overlaid inside
+                // `envclip` so outer corners taper seamlessly with ZERO interior black stroke!
+                let clip_def = format!(r#"<clipPath id="envclip"><path d="{env_d}"/></clipPath>"#);
+                let xml = format!(
+                    r#"<g clip-path="url(#envclip)"><path d="{env_d}" fill="{ext}"{ext_op}/><path d="{top_face_d}" fill="url(#cg)"/>{crease_xml}</g>{env_stroke_xml}"#,
+                    ext = color_hex_rgb(ext_fill),
+                    ext_op = fill_opacity_attr(ext_fill),
+                );
+                (clip_def, xml)
+            } else {
+                let xml = format!(r#"<path d="{d}" fill="url(#cg)"/>"#, d = resolved.svg_path);
+                (String::new(), xml)
+            }
+        }
+        ExtrusionRenderMode::RecessedWell => {
+            if !has_gradient_fill {
+                (String::new(), String::new())
+            } else {
+                let inset_col = apply_surface_color_modifiers(
+                    edge.extrusion_color
+                        .unwrap_or_else(|| bot_raw.darken(0.18)),
+                    &mods,
+                );
+                let sh_dy = (3.2 * ps).max(2.0);
+                let sh_w = (4.0 * ps).max(2.5);
+                let xml = format!(
+                    r#"<g clip-path="url(#cclip)"><path d="{d}" fill="url(#cg)"/><path d="{d}" transform="translate(0 {sh_dy:.2})" fill="none" stroke="{sc}" stroke-width="{sh_w:.2}" opacity="0.28"/></g>"#,
+                    d = resolved.svg_path,
+                    sc = color_hex_rgb(inset_col),
+                );
+                (String::new(), xml)
+            }
+        }
+        ExtrusionRenderMode::HardDropSilhouette => {
+            let ext_xml = if effective_thick_px > 0.05 && mods.thick_scale > 0.01 {
+                let ext_fill = apply_surface_color_modifiers(
+                    edge.extrusion_color.unwrap_or(stroke_col),
+                    &mods,
+                );
+                if ext_fill.a > 0 {
+                    format!(
+                        r#"<path d="{d}" transform="translate({tdx:.2} {tdy:.2})" fill="{f}"{fo}/>"#,
+                        d = resolved.svg_path,
+                        f = color_hex_rgb(ext_fill),
+                        fo = fill_opacity_attr(ext_fill),
+                    )
+                } else {
+                    String::new()
+                }
+            } else {
+                String::new()
+            };
+            let fill_xml = if has_gradient_fill {
+                format!(r#"<path d="{d}" fill="url(#cg)"/>"#, d = resolved.svg_path)
+            } else {
+                String::new()
+            };
+            (String::new(), format!("{ext_xml}{fill_xml}"))
+        }
+        ExtrusionRenderMode::LegacyDualStroke => {
+            let thick_xml = if effective_thick_px > 0.05 && mods.thick_scale > 0.01 {
+                let ext_fill = apply_surface_color_modifiers(default_ext_fill(), &mods);
+                let ext_stroke = apply_surface_color_modifiers(
+                    edge.extrusion_stroke_color.unwrap_or(stroke_col),
+                    &mods,
+                );
+                let has_fill = ext_fill.a > 0;
+                let has_stroke = stroke_w > 0.05 && ext_stroke.a > 0;
+                if has_fill || has_stroke {
+                    let fill_attr = if has_fill {
+                        format!(
+                            r#"fill="{}"{}"#,
+                            color_hex_rgb(ext_fill),
+                            fill_opacity_attr(ext_fill)
+                        )
+                    } else {
+                        r#"fill="none""#.to_owned()
+                    };
+                    let stroke_attr = if has_stroke {
+                        format!(
+                            r#" stroke="{}" stroke-width="{stroke_w:.2}" stroke-linejoin="round"{}"#,
+                            color_hex_rgb(ext_stroke),
+                            stroke_opacity_attr(ext_stroke)
+                        )
+                    } else {
+                        String::new()
+                    };
+                    format!(
+                        r#"<path d="{d}" transform="translate({tdx:.2} {tdy:.2})" {fill_attr}{stroke_attr}/>"#,
+                        d = resolved.svg_path,
+                    )
+                } else {
+                    String::new()
+                }
+            } else {
+                String::new()
+            };
+            let fill_xml = if has_gradient_fill {
+                format!(r#"<path d="{d}" fill="url(#cg)"/>"#, d = resolved.svg_path)
+            } else {
+                String::new()
+            };
+            (String::new(), format!("{thick_xml}{fill_xml}"))
+        }
+    };
+
+    let outer_stroke_xml = if !extra_defs_xml.is_empty() {
+        String::new()
+    } else {
+        stroke_xml
+    };
+
+    if ring_xml.is_empty()
+        && interior_xml.is_empty()
+        && inner_rim_xml.is_empty()
+        && outer_stroke_xml.is_empty()
+    {
+        return false;
+    }
+
     let body_svg = format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx0:.2} {vy0:.2} {vw:.2} {vh:.2}" width="{rw}" height="{rh}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0%" stop-color="{top}"/><stop offset="100%" stop-color="{bot}"/></linearGradient><clipPath id="cclip"><path d="{d}"/></clipPath></defs>{ring_xml}{thick_xml}<path d="{d}" fill="url(#cg)"/>{inner_rim_xml}{stroke_xml}</svg>"#,
-        top = color_hex_rgb(top_col),
-        bot = color_hex_rgb(bot_col),
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx0:.2} {vy0:.2} {vw:.2} {vh:.2}" width="{rw}" height="{rh}"><defs>{grad_def_xml}{extra_defs_xml}<clipPath id="cclip"><path d="{d}"/></clipPath></defs>{ring_xml}{interior_xml}{inner_rim_xml}{outer_stroke_xml}</svg>"#,
         d = resolved.svg_path,
     );
 
@@ -2763,20 +3416,35 @@ pub fn render_interaction_state_veil(
     state: WidgetInteractionState,
     target_layer: &mut LayerBuffer,
 ) -> bool {
+    render_interaction_state_veil_scaled(body_rect, resolved, state, 1.0, target_layer)
+}
+
+/// HiDPI-aware [`render_interaction_state_veil`].
+pub fn render_interaction_state_veil_scaled(
+    body_rect: Rect,
+    resolved: &ResolvedContour,
+    state: WidgetInteractionState,
+    preview_scale: f32,
+    target_layer: &mut LayerBuffer,
+) -> bool {
     let mods = state.modifiers();
     if mods.veil_alpha <= 0.005 && mods.cooldown_ratio <= 0.005 {
         return false;
     }
-    if body_rect.width < 2.0 || body_rect.height < 2.0 || resolved.svg_path.is_empty() {
+    if body_rect.width < 2.0
+        || body_rect.height < 2.0
+        || !is_safe_svg_path_data(&resolved.svg_path)
+    {
         return false;
     }
-    let bleed = 8.0_f32;
+    let ps = preview_scale.clamp(0.25, 3.0);
+    let bleed = 8.0_f32 * ps;
     let vx0 = -bleed;
     let vy0 = -bleed;
     let vw = body_rect.width + bleed * 2.0;
     let vh = body_rect.height + bleed * 2.0;
-    let rw = (vw.round() as u32).clamp(4, 2048);
-    let rh = (vh.round() as u32).clamp(4, 2048);
+    let rw = (vw.round() as u32).clamp(4, 4096);
+    let rh = (vh.round() as u32).clamp(4, 4096);
     let dst_rect = Rect::new(body_rect.x - bleed, body_rect.y - bleed, vw, vh);
 
     let sweep_xml = if mods.cooldown_ratio > 0.01 {
@@ -3694,6 +4362,390 @@ mod tests {
         };
         let btn_out = compile_ui(&btn_spec, &style)?;
         assert!(btn_out.layout.warnings.is_empty());
+        Ok(())
+    }
+
+    #[test]
+    fn hover_and_focus_button_without_contour_preserves_non_black_face_pixels() -> Result<()> {
+        let style = chibi_cartoon_pop();
+        let make_btn = |id: &str, ws: WidgetInteractionState| UINode::Button {
+            id: id.to_owned(),
+            label: "Play".to_owned(),
+            variant: ButtonVariant::Primary,
+            state: InteractionState::Normal,
+            widget_state: Some(ws),
+            contour: None,
+            surface_edge: None,
+            text_align: None,
+            layout: LayoutProps {
+                width: SizeSpec::Fixed(160.0),
+                height: SizeSpec::Fixed(52.0),
+                ..LayoutProps::default()
+            },
+        };
+        let spec = UISpec {
+            canvas_width: 560,
+            canvas_height: 120,
+            backdrop_color: Some(Color::rgb(245, 240, 232)),
+            backdrop_vignette: false,
+            root: UINode::Row {
+                id: "row".to_owned(),
+                skin: None,
+                layout: LayoutProps {
+                    width: SizeSpec::Fill,
+                    height: SizeSpec::Fill,
+                    padding: Edges::all(20.0),
+                    gap: 16.0,
+                    align: Align::Center,
+                    justify: Justify::Center,
+                    ..LayoutProps::default()
+                },
+                children: vec![
+                    make_btn("btn_default", WidgetInteractionState::Default),
+                    make_btn("btn_hover", WidgetInteractionState::Hover),
+                    make_btn("btn_focus", WidgetInteractionState::Focus),
+                ],
+            },
+        };
+
+        let out = compile_ui(&spec, &style)?;
+        let sample_face_rgb_sum = |node_id: &str| -> f32 {
+            let Some(n) = out.layout.find_by_id(node_id) else {
+                return 0.0;
+            };
+            // Sample interior upper-left of button face (clear of center text and border)
+            let x0 = (n.rect.x + 14.0).round() as u32;
+            let x1 = (n.rect.x + 34.0).round() as u32;
+            let y0 = (n.rect.y + 14.0).round() as u32;
+            let y1 = (n.rect.y + 34.0).round() as u32;
+            let mut sum = 0.0_f32;
+            let mut count = 0u32;
+            for y in y0..y1 {
+                for x in x0..x1 {
+                    let px = out.composite.get_pixel(x, y).0;
+                    sum += f32::from(px[0]) + f32::from(px[1]) + f32::from(px[2]);
+                    count += 1;
+                }
+            }
+            if count == 0 { 0.0 } else { sum / count as f32 }
+        };
+
+        let def_sum = sample_face_rgb_sum("btn_default");
+        let hov_sum = sample_face_rgb_sum("btn_hover");
+        let foc_sum = sample_face_rgb_sum("btn_focus");
+        assert!(
+            def_sum > 180.0,
+            "baseline primary button face should be bright non-black, got RGB sum {def_sum:.1}"
+        );
+        assert!(
+            hov_sum > def_sum * 0.75 && hov_sum > 180.0,
+            "Hover button without contour/surface_edge must NOT be overwritten with opaque black (default={def_sum:.1}, hover={hov_sum:.1})"
+        );
+        assert!(
+            foc_sum > def_sum * 0.75 && foc_sum > 180.0,
+            "Focus button without contour/surface_edge must NOT be overwritten with opaque black (default={def_sum:.1}, focus={foc_sum:.1})"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn custom_path_rejects_xml_injection_and_falls_back_cleanly() {
+        let slot = Rect::new(0.0, 0.0, 120.0, 48.0);
+        let malicious = ContourPolicy::CustomPath(
+            r#"M 0 0"/><script>alert(1)</script><path d="M 10 10 Z"#.to_owned(),
+        );
+        let resolved = solve_contour_policy(&malicious, None, slot, slot, "evil_btn");
+        assert!(resolved.telemetry.fallback_triggered);
+        assert!(
+            resolved
+                .telemetry
+                .fallback_reasons
+                .iter()
+                .any(|r| r == "invalid_custom_path_chars"),
+            "expected invalid_custom_path_chars, got {:?}",
+            resolved.telemetry.fallback_reasons
+        );
+        assert!(!resolved.svg_path.contains('<'));
+        assert!(!resolved.svg_path.contains('>'));
+        assert!(!resolved.svg_path.contains('"'));
+        assert!(is_safe_svg_path_data(&resolved.svg_path));
+    }
+
+    #[test]
+    fn diecut_cache_concurrent_solves_and_dimension_collision_guard() {
+        clear_global_diecut_cache();
+        let mask = Arc::new(make_compound_orb_alpha(96));
+        let constraints = DieCutConstraints::default();
+        let slot = Rect::new(0.0, 0.0, 96.0, 120.0);
+        let icon = Rect::new(8.0, 6.0, 80.0, 74.0);
+
+        let handles: Vec<_> = (0..4)
+            .map(|tid| {
+                let m = Arc::clone(&mask);
+                let c = constraints.clone();
+                std::thread::spawn(move || {
+                    let pol = ContourPolicy::ConstrainedDieCut(c);
+                    let res = solve_contour_policy(
+                        &pol,
+                        Some((m.as_slice(), 96, 96)),
+                        slot,
+                        icon,
+                        &format!("thread_{tid}"),
+                    );
+                    assert!(!res.telemetry.fallback_triggered);
+                    res.svg_path
+                })
+            })
+            .collect();
+
+        let mut paths = Vec::new();
+        for h in handles {
+            let joined = h.join();
+            assert!(joined.is_ok(), "worker thread panicked");
+            if let Ok(p) = joined {
+                paths.push(p);
+            }
+        }
+        assert_eq!(paths.len(), 4);
+        for p in &paths[1..] {
+            assert_eq!(p, &paths[0], "concurrent solves must produce identical contour");
+        }
+
+        // Verify 2x scaled contour solve avoids 4x grid blowup and succeeds cleanly.
+        let slot_2x = Rect::new(0.0, 0.0, 192.0, 240.0);
+        let icon_2x = Rect::new(16.0, 12.0, 160.0, 148.0);
+        let res_2x = solve_contour_policy_scaled(
+            &ContourPolicy::ConstrainedDieCut(constraints),
+            Some((mask.as_slice(), 96, 96)),
+            slot_2x,
+            icon_2x,
+            "slot_2x",
+            2.0,
+        );
+        assert!(
+            !res_2x.telemetry.fallback_triggered,
+            "2x die-cut solve should succeed cleanly: {:?}",
+            res_2x.telemetry.fallback_reasons
+        );
+
+        // Verify DieCutCache dimension guard rejects hash collision with mismatched dimensions.
+        let mut cache = DieCutCache::new(4);
+        let entry = CachedDieCutEntry {
+            local_points: vec![[0.0, 0.0], [10.0, 0.0], [10.0, 10.0]],
+            used_rounded_fallback: false,
+            base_radius_px: 12.0,
+            mask_w: 96,
+            mask_h: 96,
+            slot_w: 96.0,
+            slot_h: 120.0,
+            telemetry_template: DieCutTelemetry::default(),
+            last_used: 0,
+        };
+        cache.insert(42, entry);
+        assert!(cache.get(42, 96, 96, 96.0, 120.0).is_some());
+        assert!(cache.get(42, 64, 64, 96.0, 120.0).is_none());
+        assert!(cache.get(42, 96, 96, 192.0, 240.0).is_none());
+    }
+
+    #[test]
+    fn unified_single_contour_bevel_and_role_linter_gates_work() -> Result<()> {
+        let mut style_v2 = crate::presets::chibi_cartoon_pop();
+        style_v2.hierarchy.color_policy_version = 2;
+        assert_eq!(
+            style_v2.effective_extrusion_mode(),
+            ExtrusionRenderMode::UnifiedSingleContourBevel
+        );
+
+        let style_v0 = crate::presets::xianxia_chibi();
+        assert_eq!(
+            style_v0.effective_extrusion_mode(),
+            ExtrusionRenderMode::LegacyDualStroke
+        );
+
+        // Render UnifiedSingleContourBevel Default vs Pressed on a fixed 180x56 envelope:
+        // verify zero interior black stroke slicing across the middle and valid pixel changes on Pressed.
+        let rect = Rect::new(20.0, 20.0, 180.0, 56.0);
+        let local = Rect::new(0.0, 0.0, rect.width, rect.height);
+        let resolved = solve_contour_policy_scaled(
+            &ContourPolicy::FixedRounded { radius_px: 18.0 },
+            None,
+            local,
+            local,
+            "cta_test",
+            1.0,
+        );
+        let edge = SurfaceEdgeSpec {
+            thick_edge_px: 9.0,
+            extrusion_color: Some(Color::rgb(0x47, 0x96, 0x00)),
+            fill_gradient: Some([Color::rgb(0xB4, 0xED, 0x50), Color::rgb(0x8B, 0xCE, 0x2C)]),
+            stroke_color: Some(Color::rgb(0x4E, 0x2A, 0x1A)),
+            stroke_px: 3.0,
+            contact_ao_px: 4.0,
+            contact_ao_opacity: 0.25,
+            render_mode: Some(ExtrusionRenderMode::UnifiedSingleContourBevel),
+            ..SurfaceEdgeSpec::default()
+        };
+
+        let mut sh_def = LayerBuffer::new(220, 100)?;
+        let mut sf_def = LayerBuffer::new(220, 100)?;
+        assert!(render_craft_contour_surface_scaled(
+            rect,
+            &resolved,
+            Some(&edge),
+            WidgetInteractionState::Default,
+            [Color::rgb(0xB4, 0xED, 0x50), Color::rgb(0x8B, 0xCE, 0x2C)],
+            &style_v2,
+            1.0,
+            &mut sh_def,
+            &mut sf_def,
+        ));
+        // Scan vertical centerline inside the button (y=26..70): there must be ZERO dark brown
+        // stroke pixels slicing across the interior transition between top face and bottom band!
+        for y in 26usize..70usize {
+            let px = sf_def.pixels[y * 220 + 110];
+            assert!(
+                px[1] > px[0] || px[1] > 0.43,
+                "unexpected dark interior stroke pixel at y={y}: {px:?}"
+            );
+        }
+
+        let mut sh_prs = LayerBuffer::new(220, 100)?;
+        let mut sf_prs = LayerBuffer::new(220, 100)?;
+        assert!(render_craft_contour_surface_scaled(
+            rect,
+            &resolved,
+            Some(&edge),
+            WidgetInteractionState::Pressed,
+            [Color::rgb(0xB4, 0xED, 0x50), Color::rgb(0x8B, 0xCE, 0x2C)],
+            &style_v2,
+            1.0,
+            &mut sh_prs,
+            &mut sf_prs,
+        ));
+        // At y=69 (7px above bottom), Default is dark-lime shade band while Pressed shrinks band to 0.4x!
+        let def_p = sf_def.pixels[69 * 220 + 110];
+        let prs_p = sf_prs.pixels[69 * 220 + 110];
+        assert_ne!(def_p, prs_p, "Pressed state must visually compress bottom bevel band");
+
+        // RecessedWell suppresses outer shadow completely
+        let mut sh_well = LayerBuffer::new(220, 100)?;
+        let mut sf_well = LayerBuffer::new(220, 100)?;
+        let well_edge = SurfaceEdgeSpec {
+            render_mode: Some(ExtrusionRenderMode::RecessedWell),
+            contact_ao_px: 5.0,
+            contact_ao_opacity: 0.4,
+            ..edge.clone()
+        };
+        assert!(render_craft_contour_surface_scaled(
+            rect,
+            &resolved,
+            Some(&well_edge),
+            WidgetInteractionState::Default,
+            [Color::rgb(0xF6, 0xEE, 0xC4), Color::rgb(0xEE, 0xE3, 0xB0)],
+            &style_v2,
+            1.0,
+            &mut sh_well,
+            &mut sf_well,
+        ));
+        assert!(
+            sh_well.pixels.iter().all(|p| p[3] <= 1e-4),
+            "RecessedWell must not emit outer drop shadow"
+        );
+
+        // Verify role depth misuse & border density diagnostics in linter.rs
+        let bad_spec = UISpec {
+            canvas_width: 400,
+            canvas_height: 240,
+            backdrop_color: Some(Color::rgb(0xFB, 0xF9, 0xCE)),
+            backdrop_vignette: false,
+            root: UINode::AnchorOverlay {
+                id: "root".to_owned(),
+                layout: LayoutProps::default(),
+                items: vec![
+                    crate::spec::AnchorItem {
+                        anchor: crate::spec::AnchorPoint::TopLeft,
+                        offset_x: 10.0,
+                        offset_y: 10.0,
+                        width: SizeSpec::Fixed(300.0),
+                        height: SizeSpec::Fixed(180.0),
+                        node: Box::new(UINode::Panel {
+                            id: "outer_static".to_owned(),
+                            title: None,
+                            panel_style: crate::spec::PanelStyle::Elevated,
+                            nine_slice: false,
+                            close_button: Some(false),
+                            skin: Some(NodeSkin {
+                                surface_role: Some(SurfaceRole::StaticContainer),
+                                surface_edge: Some(SurfaceEdgeSpec {
+                                    thick_edge_px: 6.0,
+                                    ..SurfaceEdgeSpec::default()
+                                }),
+                                ..NodeSkin::default()
+                            }),
+                            bubble_tail: crate::spec::BubbleTail::None,
+                            layout: LayoutProps::default(),
+                            children: vec![],
+                        }),
+                    },
+                    crate::spec::AnchorItem {
+                        anchor: crate::spec::AnchorPoint::TopLeft,
+                        offset_x: 16.0,
+                        offset_y: 16.0,
+                        width: SizeSpec::Fixed(288.0),
+                        height: SizeSpec::Fixed(168.0),
+                        node: Box::new(UINode::Panel {
+                            id: "mid_box".to_owned(),
+                            title: None,
+                            panel_style: crate::spec::PanelStyle::Elevated,
+                            nine_slice: false,
+                            close_button: Some(false),
+                            skin: Some(NodeSkin {
+                                surface_role: Some(SurfaceRole::StaticContainer),
+                                ..NodeSkin::default()
+                            }),
+                            bubble_tail: crate::spec::BubbleTail::None,
+                            layout: LayoutProps::default(),
+                            children: vec![],
+                        }),
+                    },
+                    crate::spec::AnchorItem {
+                        anchor: crate::spec::AnchorPoint::TopLeft,
+                        offset_x: 22.0,
+                        offset_y: 22.0,
+                        width: SizeSpec::Fixed(276.0),
+                        height: SizeSpec::Fixed(156.0),
+                        node: Box::new(UINode::Panel {
+                            id: "inner_box".to_owned(),
+                            title: None,
+                            panel_style: crate::spec::PanelStyle::Elevated,
+                            nine_slice: false,
+                            close_button: Some(false),
+                            skin: Some(NodeSkin {
+                                surface_role: Some(SurfaceRole::StaticContainer),
+                                ..NodeSkin::default()
+                            }),
+                            bubble_tail: crate::spec::BubbleTail::None,
+                            layout: LayoutProps::default(),
+                            children: vec![],
+                        }),
+                    },
+                ],
+            },
+        };
+        let fonts = crate::text::FontEngine::from_typography(&style_v2.typography, &style_v2.name);
+        let layout = crate::layout::solve_layout(&bad_spec, &style_v2, &fonts);
+        let contrast = crate::layout::evaluate_contrast(&bad_spec, &style_v2);
+        let lint = crate::linter::evaluate_aesthetics(&bad_spec, &style_v2, &layout, &contrast);
+        assert!(
+            lint.issues.iter().any(|i| i.code == "ROLE_DEPTH_MISUSE"),
+            "expected ROLE_DEPTH_MISUSE on StaticContainer with thick_edge_px, got: {:?}",
+            lint.issues
+        );
+        assert!(
+            lint.issues.iter().any(|i| i.code == "BORDER_DENSITY_WARN"),
+            "expected BORDER_DENSITY_WARN for 3 borders within 16px, got: {:?}",
+            lint.issues
+        );
         Ok(())
     }
 }

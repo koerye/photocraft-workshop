@@ -1,0 +1,370 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 2.0,
+  "pixel_width": 2560,
+  "pixel_height": 1440,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 34,
+      "right": 34,
+      "top": 34,
+      "bottom": 38
+    },
+    "unity_border": [
+      34,
+      38,
+      34,
+      34
+    ],
+    "godot_patch_margin": {
+      "left": 34,
+      "top": 34,
+      "right": 34,
+      "bottom": 38
+    },
+    "unreal_slate_margin": [
+      34,
+      34,
+      34,
+      38
+    ],
+    "unreal_slate_margin_uv": [
+      0.0265625,
+      0.047222223,
+      0.0265625,
+      0.05277778
+    ],
+    "scale": 2.0,
+    "scaled_unity_border": [
+      68,
+      76,
+      68,
+      68
+    ],
+    "scaled_godot_patch_margin": {
+      "left": 68,
+      "top": 68,
+      "right": 68,
+      "bottom": 76
+    },
+    "scaled_unreal_slate_margin": [
+      68,
+      68,
+      68,
+      76
+    ]
+  },
+  "components": [
+    {
+      "id": "breeze_plain_settings",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "st_bg",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "st_board",
+      "kind": "panel",
+      "x": 180.0,
+      "y": 76.0,
+      "width": 920.0,
+      "height": 568.0,
+      "interactive": false
+    },
+    {
+      "id": "st_t",
+      "kind": "label",
+      "x": 208.0,
+      "y": 100.0,
+      "width": 170.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "st_sub",
+      "kind": "label",
+      "x": 426.0,
+      "y": 104.0,
+      "width": 280.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "st_cls",
+      "kind": "panel",
+      "x": 1040.0,
+      "y": 98.0,
+      "width": 36.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "st_n0",
+      "kind": "panel",
+      "x": 198.0,
+      "y": 158.0,
+      "width": 182.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "st_n0l",
+      "kind": "label",
+      "x": 218.0,
+      "y": 168.0,
+      "width": 146.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_n1l",
+      "kind": "label",
+      "x": 218.0,
+      "y": 218.0,
+      "width": 146.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_n2l",
+      "kind": "label",
+      "x": 218.0,
+      "y": 266.0,
+      "width": 146.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_r0",
+      "kind": "panel",
+      "x": 426.0,
+      "y": 156.0,
+      "width": 644.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rl0",
+      "kind": "label",
+      "x": 446.0,
+      "y": 167.0,
+      "width": 160.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rp0",
+      "kind": "label",
+      "x": 988.0,
+      "y": 167.0,
+      "width": 62.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_r1",
+      "kind": "panel",
+      "x": 426.0,
+      "y": 210.0,
+      "width": 644.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rl1",
+      "kind": "label",
+      "x": 446.0,
+      "y": 221.0,
+      "width": 160.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rp1",
+      "kind": "label",
+      "x": 988.0,
+      "y": 221.0,
+      "width": 62.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_r2",
+      "kind": "panel",
+      "x": 426.0,
+      "y": 264.0,
+      "width": 644.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rl2",
+      "kind": "label",
+      "x": 446.0,
+      "y": 275.0,
+      "width": 160.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rp2",
+      "kind": "label",
+      "x": 988.0,
+      "y": 275.0,
+      "width": 62.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_r3",
+      "kind": "panel",
+      "x": 426.0,
+      "y": 318.0,
+      "width": 644.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rl3",
+      "kind": "label",
+      "x": 446.0,
+      "y": 329.0,
+      "width": 160.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_rp3",
+      "kind": "label",
+      "x": 988.0,
+      "y": 329.0,
+      "width": 62.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_vl",
+      "kind": "label",
+      "x": 428.0,
+      "y": 390.0,
+      "width": 160.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "st_vt",
+      "kind": "panel",
+      "x": 826.0,
+      "y": 382.0,
+      "width": 244.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "st_va",
+      "kind": "panel",
+      "x": 830.0,
+      "y": 385.0,
+      "width": 118.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "st_val",
+      "kind": "label",
+      "x": 834.0,
+      "y": 390.0,
+      "width": 110.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_sl",
+      "kind": "label",
+      "x": 428.0,
+      "y": 450.0,
+      "width": 240.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "st_sh",
+      "kind": "label",
+      "x": 428.0,
+      "y": 478.0,
+      "width": 420.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "st_br",
+      "kind": "panel",
+      "x": 426.0,
+      "y": 574.0,
+      "width": 118.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "st_brl",
+      "kind": "label",
+      "x": 432.0,
+      "y": 584.0,
+      "width": 106.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_bb",
+      "kind": "panel",
+      "x": 796.0,
+      "y": 574.0,
+      "width": 118.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "st_bbl",
+      "kind": "label",
+      "x": 802.0,
+      "y": 584.0,
+      "width": 106.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "st_ba",
+      "kind": "panel",
+      "x": 934.0,
+      "y": 574.0,
+      "width": 136.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "st_bal",
+      "kind": "label",
+      "x": 942.0,
+      "y": 584.0,
+      "width": 120.0,
+      "height": 22.0,
+      "interactive": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="hp-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0EC50"/>
+      <stop offset="100%" stop-color="#76BF22"/>
+    </linearGradient>
+    <clipPath id="hp-tr">
+      <rect x="112" y="54" width="{{w-130}}" height="18" rx="9"/>
+    </clipPath>
+    <clipPath id="hp-med">
+      <circle cx="46" cy="{{h*0.5-1}}" r="40"/>
+    </clipPath>
+  </defs>
+  <!-- Single-contour static profile capsule with soft green shadow -->
+  <rect x="30" y="13" width="{{w-34}}" height="{{h-20}}" rx="22" fill="#4E8322" opacity="0.22"/>
+  <rect x="26" y="7" width="{{w-30}}" height="{{h-20}}" rx="22" fill="#FFFEEB" stroke="#5C3824" stroke-width="3.0"/>
+  <!-- Recessed stamina bar groove -->
+  <g clip-path="url(#hp-tr)">
+    <rect x="112" y="54" width="{{w-130}}" height="18" rx="9" fill="#E6DDB0"/>
+    <rect x="112" y="52" width="{{w-130}}" height="6" fill="#8C7148" opacity="0.20"/>
+    <rect x="112" y="54" width="{{w*0.50}}" height="18" rx="9" fill="url(#hp-bar)"/>
+  </g>
+  <rect x="112" y="54" width="{{w-130}}" height="18" rx="9" fill="none" stroke="#8C6B4B" stroke-width="2.0"/>
+  <!-- Single-contour gold medallion ring on left -->
+  <circle cx="46" cy="{{h*0.5+3}}" r="40" fill="#4E2A1A" opacity="0.20"/>
+  <g clip-path="url(#hp-med)">
+    <circle cx="46" cy="{{h*0.5-1}}" r="40" fill="#C4860A"/>
+    <circle cx="46" cy="{{h*0.5-4.5}}" r="40" fill="#F6C84C"/>
+  </g>
+  <circle cx="46" cy="{{h*0.5-1}}" r="40" fill="none" stroke="#4E2A1A" stroke-width="3.2"/>
+  <circle cx="46" cy="{{h*0.5-1}}" r="33" fill="#FFFEEB" stroke="#B68B4C" stroke-width="1.8"/>
+</svg>

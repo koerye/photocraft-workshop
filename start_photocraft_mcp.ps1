@@ -7,10 +7,12 @@ param(
 )
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Exe = Join-Path $Root "photocraft\target\release\photocraft.exe"
-if (-not (Test-Path $Exe)) { $Exe = Join-Path $Root "photocraft\target\debug\photocraft.exe" }
+$ReleaseExe = Join-Path $Root "photocraft\target\release\photocraft.exe"
+$DebugExe = Join-Path $Root "photocraft\target\debug\photocraft.exe"
+$Exe = if (Test-Path $ReleaseExe) { $ReleaseExe } else { $DebugExe }
 $TokenFile = Join-Path $Root ".photocraft_mcp.token"
 $CasesDir = Join-Path $Root "cases"
+$I18nDir = Join-Path $Root "craft-i18n"
 
 if (-not (Test-Path $Exe)) {
     Write-Error "PhotoCraft executable not found: $Exe"
@@ -33,8 +35,10 @@ if (-not (Test-Path $TokenFile)) {
 }
 
 $env:PHOTOCRAFT_CASES_DIR = $CasesDir
+$env:CRAFT_I18N_DIR = $I18nDir
 Write-Host "Starting PhotoCraft with live MCP control on 127.0.0.1:$Port ..." -ForegroundColor Cyan
 Write-Host "  Cases dir : $CasesDir" -ForegroundColor Gray
+Write-Host "  I18n dir  : $I18nDir" -ForegroundColor Gray
 Write-Host "  Token file: $TokenFile" -ForegroundColor Gray
 Write-Host "  MCP config: $env:USERPROFILE\.gemini\config\mcp_config.json" -ForegroundColor Gray
 

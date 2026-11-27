@@ -1,0 +1,200 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ph_q1_title",
+        "text": "修缮桃树下的海风木屋",
+        "role": "label_body",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q1_sub",
+        "text": "桃林广场东侧 · 安居主线",
+        "role": "label_caption",
+        "fg": "#75452D",
+        "bg": "#FAF0DF",
+        "ratio": 7.028622,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q2_title",
+        "text": "南湾栈桥垂钓金黄海鲷",
+        "role": "label_body",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q2_sub",
+        "text": "晴日南湾 · 渔获图鉴委托",
+        "role": "label_caption",
+        "fg": "#75452D",
+        "bg": "#FAF0DF",
+        "ratio": 7.028622,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q3_title",
+        "text": "陪小桃在花海拍张合照",
+        "role": "label_body",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q3_sub",
+        "text": "小桃心愿 · 亲密好感 +15",
+        "role": "label_caption",
+        "fg": "#75452D",
+        "bg": "#FAF0DF",
+        "ratio": 7.028622,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q4_title",
+        "text": "为牧场萌宠备午后茶点",
+        "role": "label_body",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_q4_sub",
+        "text": "向阳牧场 · 已圆满完成",
+        "role": "label_caption",
+        "fg": "#246B1E",
+        "bg": "#FAF0DF",
+        "ratio": 5.8164883,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_det_title",
+        "text": "修缮桃树下的海风木屋",
+        "role": "label_title",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ph_det_meta",
+        "text": "晴日微风 14:35   ·   桃林广场东侧   ·   安居手记第 4 章",
+        "role": "label_caption",
+        "fg": "#75452D",
+        "bg": "#FAF0DF",
+        "ratio": 7.028622,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_xt_quote",
+        "text": "小桃：“松木原木已经备齐啦，快把原木桌椅摆进小院喝桃花茶吧！”",
+        "role": "label_caption",
+        "fg": "#7D2644",
+        "bg": "#FAF0DF",
+        "ratio": 8.328162,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_chk1_lbl",
+        "text": "用海蓝洒水壶照料庭院菜园花苗 (6/6)",
+        "role": "label_caption",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_chk2_lbl",
+        "text": "前往木工台打造海风原木桌椅 (0/1)",
+        "role": "label_caption",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw1_nm",
+        "text": "落英桃花酥",
+        "role": "label_caption",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw1_qt",
+        "text": "×3 料理",
+        "role": "label_caption",
+        "fg": "#A33D14",
+        "bg": "#FAF0DF",
+        "ratio": 5.748045,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw2_nm",
+        "text": "虹彩海贝珠",
+        "role": "label_caption",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw2_qt",
+        "text": "×2 珍品",
+        "role": "label_caption",
+        "fg": "#A33D14",
+        "bg": "#FAF0DF",
+        "ratio": 5.748045,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw3_nm",
+        "text": "当季良种袋",
+        "role": "label_caption",
+        "fg": "#4E2614",
+        "bg": "#FAF0DF",
+        "ratio": 11.540079,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ph_rw3_qt",
+        "text": "×5 良种",
+        "role": "label_caption",
+        "fg": "#A33D14",
+        "bg": "#FAF0DF",
+        "ratio": 5.748045,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.748045,
+    "all_passed": true,
+    "warnings": []
+  }
+}

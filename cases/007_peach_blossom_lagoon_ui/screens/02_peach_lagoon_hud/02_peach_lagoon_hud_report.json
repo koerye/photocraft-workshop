@@ -1,0 +1,110 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "h_tm",
+        "text": "14:35",
+        "role": "label_subtitle",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "h_rg",
+        "text": "桃花广场",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hq1l",
+        "text": "木工台手作或庭院布置家具 (0/1)",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hq2l",
+        "text": "小桃想要一起看海拍照 (0/1)",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_journal_lb",
+        "text": "手账",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_bag_lb",
+        "text": "行囊",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_home_lb",
+        "text": "家园",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_xiaotao_lb",
+        "text": "小桃",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_style_lb",
+        "text": "画风",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dock_settings_lb",
+        "text": "设置",
+        "role": "label_body",
+        "fg": "#4A2710",
+        "bg": "#88D6F0",
+        "ratio": 8.133969,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.133969,
+    "all_passed": true,
+    "warnings": []
+  }
+}

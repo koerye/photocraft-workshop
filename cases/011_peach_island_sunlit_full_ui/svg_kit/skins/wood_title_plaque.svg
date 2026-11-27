@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="plaque-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC47E"/>
+      <stop offset="28%" stop-color="#EAA25A"/>
+      <stop offset="82%" stop-color="#CE803C"/>
+      <stop offset="100%" stop-color="#B45B20"/>
+    </linearGradient>
+    <linearGradient id="plaque-inlay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBA35B"/>
+      <stop offset="100%" stop-color="#CE7E3A"/>
+    </linearGradient>
+    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8EE85C"/>
+      <stop offset="100%" stop-color="#48AE34"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M 18,30 Q 2,14 22,6 Q 44,12 46,30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.8"/>
+  <path d="M {{w-18}},30 Q {{w-2}},14 {{w-22}},6 Q {{w-44}},12 {{w-46}},30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.8"/>
+
+  <path d="M 28,22 Q {{w*0.5}},12 {{w-28}},22 Q {{w-12}},{{h*0.56}} {{w-28}},{{h-2}} Q {{w*0.5}},{{h-10}} 28,{{h-2}} Q 12,{{h*0.56}} 28,22 Z"
+        fill="#2C1406" opacity="0.28"/>
+
+  <path d="M 24,18 Q {{w*0.5}},8 {{w-24}},18 Q {{w-8}},{{h*0.55}} {{w-24}},{{h-5}} Q {{w*0.5}},{{h-13}} 24,{{h-5}} Q 8,{{h*0.55}} 24,18 Z"
+        fill="#9C4918" stroke="#5C341A" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <path d="M 24,13 Q {{w*0.5}},3 {{w-24}},13 Q {{w-8}},{{h*0.50}} {{w-24}},{{h-11}} Q {{w*0.5}},{{h-19}} 24,{{h-11}} Q 8,{{h*0.50}} 24,13 Z"
+        fill="url(#plaque-wood)" stroke="#5C341A" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <path d="M 38,20 Q {{w*0.5}},12 {{w-38}},20 Q {{w-24}},{{h*0.50}} {{w-38}},{{h-18}} Q {{w*0.5}},{{h-25}} 38,{{h-18}} Q 24,{{h*0.50}} 38,20 Z"
+        fill="url(#plaque-inlay)" stroke="#7A4018" stroke-width="2.0" opacity="0.88"/>
+
+  <path d="M 36,15 Q {{w*0.5}},6 {{w-36}},15" fill="none" stroke="#FFE0AA" stroke-width="3.4" stroke-linecap="round" opacity="0.88"/>
+
+  <circle cx="34" cy="{{h*0.48}}" r="4.8" fill="#F8CA86" stroke="#5C341A" stroke-width="2.2"/>
+  <circle cx="{{w-34}}" cy="{{h*0.48}}" r="4.8" fill="#F8CA86" stroke="#5C341A" stroke-width="2.2"/>
+
+  <path d="M {{w*0.5-30}},{{h-12}} Q {{w*0.5-10}},{{h-26}} {{w*0.5+6}},{{h-13}} Q {{w*0.5+18}},{{h-20}} {{w*0.5+30}},{{h-11}} Q {{w*0.5}},{{h-3}} {{w*0.5-30}},{{h-12}} Z"
+        fill="#5EE0F4" stroke="#5C341A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M {{w*0.5-18}},{{h-14}} Q {{w*0.5-4}},{{h-20}} {{w*0.5+10}},{{h-13}}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

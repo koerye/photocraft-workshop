@@ -1,5 +1,5 @@
 //! Static Chinese metadata, port definitions, category colors, and factory helpers
-//! for all 32 `craft_matgraph::NodeOp` variants and the 6 PBR output sink channels.
+//! for all 36 catalog / 37 total `craft_matgraph::NodeOp` variants and the 6 PBR output sink channels.
 
 use craft_matgraph::{
     BevelCornerMode, BlendMode, GradientKind, InputRef, MultiWarpMode, NodeOp, NormalFormat,
@@ -292,7 +292,7 @@ pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
     }
 }
 
-/// Output ports produced by a given `NodeOp`.
+/// Output ports produced by a given `NodeOp` (exhaustive over all 37 `NodeOp` variants).
 pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
     match op {
         NodeOp::VoronoiCells { .. } => PORTS_VORONOI,
@@ -308,7 +308,30 @@ pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
         | NodeOp::LiveImage { .. }
         | NodeOp::GradientMap { .. } => PORTS_SINGLE_COLOR,
         NodeOp::HeightToNormal { .. } => PORTS_NORMAL,
-        _ => PORTS_SINGLE_GRAY,
+        NodeOp::PerlinNoise { .. }
+        | NodeOp::WhiteNoise { .. }
+        | NodeOp::Shape { .. }
+        | NodeOp::Gradient { .. }
+        | NodeOp::ConstantGray { .. }
+        | NodeOp::TileSampler { .. }
+        | NodeOp::SplatterCircular { .. }
+        | NodeOp::DirectionalWarp { .. }
+        | NodeOp::MultiDirectionalWarp { .. }
+        | NodeOp::SlopeBlur { .. }
+        | NodeOp::Blur { .. }
+        | NodeOp::Bevel { .. }
+        | NodeOp::EdgeDetect { .. }
+        | NodeOp::Transform2D { .. }
+        | NodeOp::Levels { .. }
+        | NodeOp::HistogramScan { .. }
+        | NodeOp::HistogramRange { .. }
+        | NodeOp::Invert
+        | NodeOp::Blend { .. }
+        | NodeOp::HslAdjust { .. }
+        | NodeOp::Sharpen { .. }
+        | NodeOp::HeightToAo { .. }
+        | NodeOp::HeightToCurvature { .. }
+        | NodeOp::RoughnessFromHeight { .. } => PORTS_SINGLE_GRAY,
     }
 }
 
@@ -417,7 +440,7 @@ pub fn node_display_title(op: &NodeOp) -> &str {
     op_title(op)
 }
 
-/// Catalog enum of all 32 node types for the "+ 添加节点 ▾" menu.
+/// Catalog enum of all 36 user-creatable node types (37 total with `LiveImage`) for the "+ 添加节点 ▾" menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OpKind {
     // Generator (8)

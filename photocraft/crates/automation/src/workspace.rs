@@ -28,13 +28,14 @@ struct RootCapability {
 /// Root paths are trusted launch-time configuration. Request paths are always
 /// untrusted, forward-slash relative paths resolved by `cap-std` beneath the
 /// held directory handle, or absolute paths beneath the canonical or configured root spelling
-/// (translated to relative ones, see [`request_path`]). Parent traversal,
+/// (translated to relative ones, see [`scoped_path`]). Parent traversal,
 /// alternate separators, Windows prefixes and empty components are rejected
 /// before I/O.
 #[derive(Clone, Default)]
 pub struct AuthorizedWorkspace {
     read: Vec<RootCapability>,
     write: Option<RootCapability>,
+    extra_write: Vec<RootCapability>,
 }
 
 impl AuthorizedWorkspace {
@@ -53,21 +54,45 @@ impl AuthorizedWorkspace {
             read.push(root);
         }
         let write = write_root.map(|path| open_root(path, "write", &read)).transpose()?;
-        Ok(Self { read, write })
+        Ok(Self { read, write, extra_write: Vec::new() })
     }
 
     /// This workspace with `path` as its only read root (the write authority stays). A path
     /// spelled like the write root shares its capability, as [`Self::with_read_roots`] does, so
     /// an implicit save can still write where a file was read.
     pub fn with_read_root(&self, path: &Path) -> Result<Self, AutomationError> {
-        let opened: Vec<RootCapability> = self.write.iter().cloned().collect();
-        Ok(Self { read: vec![open_root(path, "read", &opened)?], write: self.write.clone() })
+        let opened: Vec<RootCapability> = self.all_write_roots().cloned().collect();
+        Ok(Self { read: vec![open_root(path, "read", &opened)?], write: self.write.clone(), extra_write: self.extra_write.clone() })
     }
 
     /// This workspace with `path` as its write root (the read authority stays), sharing the
     /// capability of a read root spelled the same.
     pub fn with_write_root(&self, path: &Path) -> Result<Self, AutomationError> {
-        Ok(Self { read: self.read.clone(), write: Some(open_root(path, "write", &self.read)?) })
+        Ok(Self { read: self.read.clone(), write: Some(open_root(path, "write", &self.read)?), extra_write: Vec::new() })
+    }
+
+    /// Append one additional read root, reusing any already-held handle with the same path.
+    pub fn add_read_root(&self, path: &Path) -> Result<Self, AutomationError> {
+        let opened: Vec<RootCapability> = self.read.iter().chain(self.all_write_roots()).cloned().collect();
+        let root = open_root(path, "read", &opened)?;
+        let mut read = self.read.clone();
+        if !read.iter().any(|existing| existing.path == root.path) {
+            read.push(root);
+        }
+        Ok(Self { read, write: self.write.clone(), extra_write: self.extra_write.clone() })
+    }
+
+    /// Append one additional write root (becomes the primary write root if none is configured yet).
+    pub fn add_write_root(&self, path: &Path) -> Result<Self, AutomationError> {
+        let opened: Vec<RootCapability> = self.read.iter().chain(self.all_write_roots()).cloned().collect();
+        let root = open_root(path, "write", &opened)?;
+        let mut next = self.clone();
+        if next.write.is_none() {
+            next.write = Some(root);
+        } else if !next.all_write_roots().any(|existing| existing.path == root.path) {
+            next.extra_write.push(root);
+        }
+        Ok(next)
     }
 
     /// The read roots as configured at launch, in the order files are looked up.
@@ -78,6 +103,42 @@ impl AuthorizedWorkspace {
     /// The write root as configured at launch, if any.
     pub fn write_folder(&self) -> Option<PathBuf> {
         self.write.as_ref().map(|root| root.configured_path.clone())
+    }
+
+    /// All configured write roots in priority order (primary first, then any additional roots).
+    pub fn write_folders(&self) -> Vec<PathBuf> {
+        self.all_write_roots().map(|root| root.configured_path.clone()).collect()
+    }
+
+    fn all_write_roots(&self) -> impl Iterator<Item = &RootCapability> {
+        self.write.iter().chain(self.extra_write.iter())
+    }
+
+    /// Verify that `raw` falls strictly inside an authorized read root (`write == false`) or
+    /// write root (`write == true`) after canonicalizing existing prefixes and rejecting parent
+    /// traversal or symlink escapes. Returns the verified path under the authorized root.
+    pub fn authorize_path(&self, raw: &Path, write: bool) -> Result<PathBuf, AutomationError> {
+        if raw.as_os_str().is_empty() {
+            return Err(path_error("", "path is empty"));
+        }
+        let roots: Vec<&RootCapability> = if write { self.all_write_roots().collect() } else { self.read.iter().collect() };
+        if roots.is_empty() {
+            let dir = if write { "write" } else { "read" };
+            return Err(AutomationError::BadRequest(format!("{DENIED}: {dir} authority is absent")));
+        }
+        if !raw.is_absolute() {
+            return authorize_relative_path(raw, &roots);
+        }
+        let canon = resolve_canonical_target(raw)?;
+        if roots.iter().any(|root| path_beneath_root(&canon, &root.path).is_some()) {
+            return Ok(strip_verbatim_prefix(&canon));
+        }
+        let reason = if write {
+            "path is outside the authorized automation write root"
+        } else {
+            "path is outside the authorized automation read roots"
+        };
+        Err(path_error(&raw.to_string_lossy(), reason))
     }
 
     /// Read the first matching regular file, trying roots in their configured order.
@@ -99,7 +160,7 @@ impl AuthorizedWorkspace {
         }
         // Retain main's bounded, growth-checked reads while keeping save provenance.
         let bytes = read_to_observed_length(&mut file, metadata.len())?;
-        let save_path = self.write.as_ref().filter(|write| Arc::ptr_eq(&root.dir, &write.dir)).map(|_| path.to_owned());
+        let save_path = self.all_write_roots().any(|write| Arc::ptr_eq(&root.dir, &write.dir)).then(|| path.to_owned());
         Ok((bytes, save_path))
     }
 
@@ -192,8 +253,7 @@ impl AuthorizedWorkspace {
     /// file (it may seek back to patch lengths), so a large PSD/PSB is never held in memory
     /// whole (#5333). The same refusals, the same atomic replace.
     pub fn write_stream(&self, path: &str, write: &mut photocraft_format::atomic::StreamWriter<'_>) -> Result<(), AutomationError> {
-        let relative = request_path(path, self.write.as_ref())?;
-        let root = self.write.as_ref().ok_or_else(|| AutomationError::BadRequest(format!("{DENIED}: write authority is absent")))?;
+        let (root, relative) = self.select_write_root(path)?;
         let leaf = relative.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         // The bytes are an image or document whatever the name says (`format` picks them), so
         // only a file of a kind PhotoCraft writes is replaced: never source, settings or notes
@@ -521,14 +581,6 @@ fn open_plain_dir(parent: &Dir, name: &Path, ancestor: &Path) -> std::io::Result
     }
 }
 
-/// Both root spellings refer to the capability opened at startup. Do not resolve an untrusted
-/// absolute request using ambient filesystem access: strip a known root first and let cap-std
-/// resolve the remaining name. New targets and nested export directories need not exist yet.
-fn request_path(raw: &str, root: Option<&RootCapability>) -> Result<PathBuf, AutomationError> {
-    let Some(root) = root else { return relative_path(raw) };
-    scoped_path(raw, root)?.ok_or_else(|| path_error(raw, "absolute paths must be inside the automation root"))
-}
-
 /// An absolute prefix mismatch is a noncandidate, whereas a malformed path
 /// beneath a matching root is an error. Never turn either into a relative lookup.
 fn scoped_path(raw: &str, root: &RootCapability) -> Result<Option<PathBuf>, AutomationError> {
@@ -832,16 +884,105 @@ pub(crate) struct ExportSequence {
 }
 
 impl AuthorizedWorkspace {
+    fn select_write_root(&self, path: &str) -> Result<(&RootCapability, PathBuf), AutomationError> {
+        let Some(primary) = self.write.as_ref() else {
+            let _ = relative_path(path)?;
+            return Err(AutomationError::BadRequest(format!("{DENIED}: write authority is absent")));
+        };
+        if let Some(relative) = scoped_path(path, primary)? {
+            return Ok((primary, relative));
+        }
+        for extra in &self.extra_write {
+            if let Some(relative) = scoped_path(path, extra)? {
+                return Ok((extra, relative));
+            }
+        }
+        Err(path_error(path, "absolute paths must be inside the automation root"))
+    }
+
     /// Open the export directory `path` below the write root as its own capability, creating it
     /// (and missing ancestors) first; see [`ensure_export_dir`]. Every file the sequence then
     /// writes or removes goes through that held directory handle.
     pub(crate) fn export_sequence(&self, path: &str) -> Result<ExportSequence, AutomationError> {
-        let relative = request_path(path, self.write.as_ref())?;
-        let root = self.write.as_ref().ok_or_else(|| AutomationError::BadRequest(format!("{DENIED}: write authority is absent")))?;
+        let (root, relative) = self.select_write_root(path)?;
         ensure_export_dir(root, &relative).map_err(|e| file_error("mkdir", path, e))?;
         let dir = root.dir.open_dir(&relative).map_err(|e| file_error("open export directory", path, e))?;
         Ok(ExportSequence { dir, created: Vec::new() })
     }
+}
+
+fn authorize_relative_path(raw: &Path, roots: &[&RootCapability]) -> Result<PathBuf, AutomationError> {
+    let raw_str = raw.to_string_lossy();
+    let mut clean_rel = PathBuf::new();
+    for comp in raw.components() {
+        match comp {
+            Component::Normal(seg) => clean_rel.push(seg),
+            Component::CurDir => {}
+            Component::ParentDir => return Err(path_error(&raw_str, "parent traversal is not allowed")),
+            Component::RootDir | Component::Prefix(_) => return Err(path_error(&raw_str, "invalid relative path")),
+        }
+    }
+    for root in roots {
+        let candidate = root.path.join(&clean_rel);
+        if std::fs::symlink_metadata(&candidate).is_ok() {
+            let canon = std::fs::canonicalize(&candidate).map_err(|_| path_error(&raw_str, "path cannot be resolved safely"))?;
+            if path_beneath_root(&canon, &root.path).is_some() {
+                return Ok(strip_verbatim_prefix(&canon));
+            }
+            return Err(path_error(&raw_str, "path resolves outside authorized root"));
+        }
+    }
+    let Some(first) = roots.first() else {
+        return Err(AutomationError::BadRequest(format!("{DENIED}: root authority is absent")));
+    };
+    let target = first.path.join(&clean_rel);
+    let canon = resolve_canonical_target(&target)?;
+    if path_beneath_root(&canon, &first.path).is_some() {
+        return Ok(strip_verbatim_prefix(&canon));
+    }
+    Err(path_error(&raw_str, "path resolves outside authorized root"))
+}
+
+fn resolve_canonical_target(raw: &Path) -> Result<PathBuf, AutomationError> {
+    let raw_str = raw.to_string_lossy();
+    if std::fs::symlink_metadata(raw).is_ok() {
+        return std::fs::canonicalize(raw).map_err(|_| path_error(&raw_str, "path cannot be resolved safely"));
+    }
+    for ancestor in raw.ancestors().skip(1) {
+        if std::fs::symlink_metadata(ancestor).is_err() {
+            continue;
+        }
+        let suffix = raw.strip_prefix(ancestor).map_err(|_| path_error(&raw_str, "path cannot be normalized"))?;
+        let mut clean_suffix = PathBuf::new();
+        for comp in suffix.components() {
+            match comp {
+                Component::Normal(seg) => clean_suffix.push(seg),
+                Component::CurDir => {}
+                Component::ParentDir => return Err(path_error(&raw_str, "parent traversal is not allowed")),
+                Component::RootDir | Component::Prefix(_) => return Err(path_error(&raw_str, "invalid path component")),
+            }
+        }
+        let canon_anc = std::fs::canonicalize(ancestor).map_err(|_| path_error(&raw_str, "path ancestor cannot be resolved safely"))?;
+        return Ok(canon_anc.join(clean_suffix));
+    }
+    Err(path_error(&raw_str, "path has no existing ancestor"))
+}
+
+fn strip_verbatim_prefix(path: &Path) -> PathBuf {
+    #[cfg(windows)]
+    {
+        let raw = path.to_string_lossy();
+        if let Some(unc) = raw.strip_prefix(r"\\?\UNC\") {
+            return PathBuf::from(format!(r"\\{unc}"));
+        }
+        if let Some(rest) = raw.strip_prefix(r"\\?\") {
+            let bytes = rest.as_bytes();
+            if bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && bytes[2] == b'\\' {
+                return PathBuf::from(rest);
+            }
+        }
+    }
+    path.to_path_buf()
 }
 
 impl ExportSequence {

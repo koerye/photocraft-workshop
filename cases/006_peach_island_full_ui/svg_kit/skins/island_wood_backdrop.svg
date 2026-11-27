@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <!-- Sunlit coastal driftwood-teak horizontal deck plank gradients (4 tones tiled across 8 planks) -->
+    <linearGradient id="plank-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBAE7A"/>
+      <stop offset="50%" stop-color="#D0A16A"/>
+      <stop offset="100%" stop-color="#C3915B"/>
+    </linearGradient>
+    <linearGradient id="plank-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D0A06A"/>
+      <stop offset="50%" stop-color="#C5935D"/>
+      <stop offset="100%" stop-color="#B7844F"/>
+    </linearGradient>
+    <linearGradient id="plank-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2BA87"/>
+      <stop offset="50%" stop-color="#D7AA75"/>
+      <stop offset="100%" stop-color="#C99862"/>
+    </linearGradient>
+    <linearGradient id="plank-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CB9963"/>
+      <stop offset="50%" stop-color="#C08D57"/>
+      <stop offset="100%" stop-color="#B17F4A"/>
+    </linearGradient>
+    <linearGradient id="plank-ao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5E3618" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#5E3618" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="island-sun-wash" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.28"/>
+      <stop offset="56%" stop-color="#FFE8BD" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#573115" stop-opacity="0.26"/>
+    </radialGradient>
+
+    <!-- Seamless 640x360 hand-painted flowing grain planks (knots placed separately non-repeating!) -->
+    <pattern id="island-deck-planks" width="640" height="360" patternUnits="userSpaceOnUse">
+      <!-- Plank 1 (y: 0..90) -->
+      <rect x="0" y="0" width="640" height="90" fill="url(#plank-a)"/>
+      <rect x="0" y="0" width="640" height="9" fill="url(#plank-ao)"/>
+      <line x1="0" y1="3" x2="640" y2="3" stroke="#FAE4BF" stroke-width="1.5" opacity="0.34"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,18 C 95,13 180,25 275,18 C 365,12 460,23 555,17 C 595,15 620,17 640,18" stroke="#8C582C" stroke-width="1.9" opacity="0.23"/>
+        <path d="M 0,36 C 85,41 160,29 245,34 C 335,39 425,28 525,35 C 575,38 612,37 640,36" stroke="#9B6435" stroke-width="2.4" opacity="0.20"/>
+        <path d="M 0,55 C 115,49 215,61 325,55 C 435,49 535,59 640,55" stroke="#7E4C24" stroke-width="1.7" opacity="0.24"/>
+        <path d="M 0,73 C 105,78 225,67 345,74 C 460,80 555,69 640,73" stroke="#945F32" stroke-width="2.0" opacity="0.19"/>
+        <path d="M 0,27 C 150,22 300,32 450,25 C 540,21 600,27 640,27" stroke="#FCE7C4" stroke-width="1.8" opacity="0.22"/>
+        <path d="M 0,64 C 165,69 320,60 485,65 C 560,67 608,64 640,64" stroke="#FAE3BC" stroke-width="1.5" opacity="0.19"/>
+      </g>
+      <line x1="0" y1="89" x2="640" y2="89" stroke="#623819" stroke-width="2.2" opacity="0.50"/>
+
+      <!-- Plank 2 (y: 90..180) -->
+      <rect x="0" y="90" width="640" height="90" fill="url(#plank-b)"/>
+      <rect x="0" y="90" width="640" height="9" fill="url(#plank-ao)"/>
+      <line x1="0" y1="93" x2="640" y2="93" stroke="#F6DCB4" stroke-width="1.5" opacity="0.30"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,108 C 120,113 225,102 340,109 C 460,115 550,104 640,108" stroke="#7D4A22" stroke-width="1.8" opacity="0.23"/>
+        <path d="M 0,127 C 75,122 155,134 250,128 C 350,122 445,133 545,126 C 590,123 618,126 640,127" stroke="#8E582C" stroke-width="2.3" opacity="0.21"/>
+        <path d="M 0,146 C 95,152 190,141 295,147 C 410,154 525,140 640,146" stroke="#76451E" stroke-width="1.7" opacity="0.24"/>
+        <path d="M 0,165 C 135,160 270,170 405,163 C 515,158 590,166 640,165" stroke="#8C572B" stroke-width="1.9" opacity="0.20"/>
+        <path d="M 0,117 C 165,113 325,123 490,116 C 565,113 610,117 640,117" stroke="#F8DFB4" stroke-width="1.7" opacity="0.20"/>
+        <path d="M 0,155 C 195,160 365,150 535,156 C 590,158 618,155 640,155" stroke="#F8DFB4" stroke-width="1.4" opacity="0.18"/>
+      </g>
+      <line x1="0" y1="179" x2="640" y2="179" stroke="#623819" stroke-width="2.2" opacity="0.50"/>
+
+      <!-- Plank 3 (y: 180..270) -->
+      <rect x="0" y="180" width="640" height="90" fill="url(#plank-c)"/>
+      <rect x="0" y="180" width="640" height="9" fill="url(#plank-ao)"/>
+      <line x1="0" y1="183" x2="640" y2="183" stroke="#FFF1D5" stroke-width="1.6" opacity="0.36"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,198 C 110,193 230,204 355,197 C 465,191 565,202 640,198" stroke="#9B6637" stroke-width="1.9" opacity="0.22"/>
+        <path d="M 0,218 C 130,224 255,212 385,219 C 475,224 555,214 640,218" stroke="#8C582B" stroke-width="2.3" opacity="0.20"/>
+        <path d="M 0,237 C 100,231 210,243 335,236 C 445,230 540,242 640,237" stroke="#855126" stroke-width="1.7" opacity="0.23"/>
+        <path d="M 0,255 C 145,260 295,250 445,256 C 540,260 598,255 640,255" stroke="#996436" stroke-width="1.9" opacity="0.19"/>
+        <path d="M 0,208 C 180,204 360,214 540,207 C 590,205 620,208 640,208" stroke="#FFF2D8" stroke-width="1.8" opacity="0.24"/>
+        <path d="M 0,246 C 165,251 325,242 495,247 C 568,249 612,246 640,246" stroke="#FCE9C7" stroke-width="1.5" opacity="0.21"/>
+      </g>
+      <line x1="0" y1="269" x2="640" y2="269" stroke="#623819" stroke-width="2.2" opacity="0.50"/>
+
+      <!-- Plank 4 (y: 270..360) -->
+      <rect x="0" y="270" width="640" height="90" fill="url(#plank-d)"/>
+      <rect x="0" y="270" width="640" height="9" fill="url(#plank-ao)"/>
+      <line x1="0" y1="273" x2="640" y2="273" stroke="#F2D4A6" stroke-width="1.5" opacity="0.28"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 0,288 C 125,293 245,282 375,289 C 490,295 575,285 640,288" stroke="#7A4820" stroke-width="1.9" opacity="0.24"/>
+        <path d="M 0,308 C 100,302 195,314 295,308 C 395,302 495,313 595,307 C 618,306 630,308 640,308" stroke="#8A5529" stroke-width="2.3" opacity="0.21"/>
+        <path d="M 0,327 C 145,332 275,321 410,328 C 520,333 590,324 640,327" stroke="#72411B" stroke-width="1.7" opacity="0.24"/>
+        <path d="M 0,345 C 110,341 240,350 380,344 C 500,339 585,346 640,345" stroke="#8A5429" stroke-width="1.9" opacity="0.20"/>
+        <path d="M 0,298 C 175,294 345,303 515,297 C 580,295 615,298 640,298" stroke="#F6D9AC" stroke-width="1.6" opacity="0.19"/>
+      </g>
+      <line x1="0" y1="359" x2="640" y2="359" stroke="#623819" stroke-width="2.2" opacity="0.50"/>
+    </pattern>
+  </defs>
+
+  <!-- Full-canvas tiled coastal boardwalk woodgrain -->
+  <rect x="0" y="0" width="{{w}}" height="{{h}}" fill="url(#island-deck-planks)"/>
+
+  <!-- Non-repeating organic hand-painted driftwood knots (unique placement & tapered grain halos) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Knot 1 (upper-middle plank 2) -->
+    <g transform="translate(528,136) rotate(-2)">
+      <path d="M -52,0 C -26,-16 26,-16 52,0 C 26,15 -26,15 -52,0 Z" stroke="#895327" stroke-width="1.5" opacity="0.22"/>
+      <path d="M -28,0 C -14,-8 14,-8 28,0 C 14,7.5 -14,7.5 -28,0 Z" stroke="#78451D" stroke-width="1.6" opacity="0.26"/>
+      <path d="M -11,0 C -5,-3.2 5,-3.2 11,0 C 5,3.2 -5,3.2 -11,0 Z" fill="#824D22" opacity="0.24"/>
+    </g>
+    <!-- Knot 2 (left-mid plank 4) -->
+    <g transform="translate(185,314) rotate(1.5)">
+      <path d="M -46,0 C -22,-13 22,-13 46,0 C 22,12 -22,12 -46,0 Z" stroke="#7A4720" stroke-width="1.5" opacity="0.24"/>
+      <path d="M -22,0 C -10,-6.2 10,-6.2 22,0 C 10,6.2 -10,6.2 -22,0 Z" stroke="#6C3C18" stroke-width="1.6" opacity="0.28"/>
+      <path d="M -8,0 C -4,-2.5 4,-2.5 8,0 C 4,2.5 -4,2.5 -8,0 Z" fill="#77441D" opacity="0.26"/>
+    </g>
+    <!-- Knot 3 (right-mid plank 3) -->
+    <g transform="translate(1152,226) rotate(-1.5)">
+      <path d="M -44,0 C -20,-12 20,-12 44,0 C 20,12 -20,12 -44,0 Z" stroke="#8C5629" stroke-width="1.5" opacity="0.22"/>
+      <path d="M -21,0 C -9,-5.8 9,-5.8 21,0 C 9,5.8 -9,5.8 -21,0 Z" stroke="#7B481F" stroke-width="1.5" opacity="0.26"/>
+    </g>
+    <!-- Knot 4 (center-right plank 6) -->
+    <g transform="translate(918,494) rotate(2)">
+      <path d="M -54,0 C -26,-15 26,-15 54,0 C 26,14 -26,14 -54,0 Z" stroke="#7E4B22" stroke-width="1.5" opacity="0.23"/>
+      <path d="M -26,0 C -12,-7.2 12,-7.2 26,0 C 12,7 -12,7 -26,0 Z" stroke="#6E3E19" stroke-width="1.6" opacity="0.27"/>
+      <path d="M -10,0 C -4.5,-2.8 4.5,-2.8 10,0 C 4.5,2.8 -4.5,2.8 -10,0 Z" fill="#78461E" opacity="0.24"/>
+    </g>
+    <!-- Knot 5 (lower-left plank 7) -->
+    <g transform="translate(132,584) rotate(-2)">
+      <path d="M -42,0 C -20,-11 20,-11 42,0 C 20,11 -20,11 -42,0 Z" stroke="#8E582B" stroke-width="1.5" opacity="0.22"/>
+      <path d="M -19,0 C -9,-5.2 9,-5.2 19,0 C 9,5.2 -9,5.2 -19,0 Z" stroke="#7D4A21" stroke-width="1.5" opacity="0.26"/>
+    </g>
+  </g>
+
+  <!-- Staggered vertical boardwalk butt-joints & weathered wooden pegs -->
+  <g opacity="0.54">
+    <line x1="560" y1="0" x2="560" y2="90" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="562.2" y1="2" x2="562.2" y2="88" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="250" y1="90" x2="250" y2="180" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="252.2" y1="92" x2="252.2" y2="178" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+    <line x1="940" y1="90" x2="940" y2="180" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="942.2" y1="92" x2="942.2" y2="178" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="410" y1="180" x2="410" y2="270" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="412.2" y1="182" x2="412.2" y2="268" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+    <line x1="1080" y1="180" x2="1080" y2="270" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="1082.2" y1="182" x2="1082.2" y2="268" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="720" y1="270" x2="720" y2="360" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="722.2" y1="272" x2="722.2" y2="358" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="310" y1="360" x2="310" y2="450" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="312.2" y1="362" x2="312.2" y2="448" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+    <line x1="985" y1="360" x2="985" y2="450" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="987.2" y1="362" x2="987.2" y2="448" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="610" y1="450" x2="610" y2="540" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="612.2" y1="452" x2="612.2" y2="538" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="210" y1="540" x2="210" y2="630" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="212.2" y1="542" x2="212.2" y2="628" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+    <line x1="860" y1="540" x2="860" y2="630" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="862.2" y1="542" x2="862.2" y2="628" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <line x1="510" y1="630" x2="510" y2="720" stroke="#5E3618" stroke-width="2.0"/>
+    <line x1="512.2" y1="632" x2="512.2" y2="718" stroke="#F8E2BC" stroke-width="1.2" opacity="0.45"/>
+
+    <!-- Recessed wooden pegs with subtle warm highlights -->
+    <g fill="#8A562B" stroke="#5B3416" stroke-width="1.1">
+      <circle cx="546" cy="24" r="2.8"/><circle cx="546" cy="66" r="2.8"/>
+      <circle cx="574" cy="24" r="2.8"/><circle cx="574" cy="66" r="2.8"/>
+      <circle cx="396" cy="204" r="2.8"/><circle cx="396" cy="246" r="2.8"/>
+      <circle cx="424" cy="204" r="2.8"/><circle cx="424" cy="246" r="2.8"/>
+      <circle cx="706" cy="294" r="2.8"/><circle cx="706" cy="336" r="2.8"/>
+      <circle cx="734" cy="294" r="2.8"/><circle cx="734" cy="336" r="2.8"/>
+      <circle cx="971" cy="384" r="2.8"/><circle cx="971" cy="426" r="2.8"/>
+      <circle cx="999" cy="384" r="2.8"/><circle cx="999" cy="426" r="2.8"/>
+      <circle cx="596" cy="474" r="2.8"/><circle cx="596" cy="516" r="2.8"/>
+      <circle cx="624" cy="474" r="2.8"/><circle cx="624" cy="516" r="2.8"/>
+      <circle cx="846" cy="564" r="2.8"/><circle cx="846" cy="606" r="2.8"/>
+      <circle cx="874" cy="564" r="2.8"/><circle cx="874" cy="606" r="2.8"/>
+    </g>
+  </g>
+
+  <!-- Warm coastal sunlit atmosphere & gentle perimeter framing vignette -->
+  <rect x="0" y="0" width="{{w}}" height="{{h}}" fill="url(#island-sun-wash)"/>
+</svg>

@@ -221,6 +221,19 @@ impl Component for SeamOverlay<'_> {
     }
 }
 
+/// Removes cached seam-analysis reports from egui temp data for any closed documents.
+pub(crate) fn prune_closed(ctx: &egui::Context, closed: &[photocraft_doc::DocId]) {
+    if closed.is_empty() {
+        return;
+    }
+    ctx.data_mut(|d| {
+        for id in closed {
+            let mem = egui::Id::unique(("pc-seam-overlay", id.0));
+            d.remove::<Cached>(mem);
+        }
+    });
+}
+
 /// Shows the revision-cached live seam heatmap overlay over document `idx`.
 pub(crate) fn show(ui: &mut egui::Ui, app: &PhotocraftApp, idx: usize) {
     let Some(st) = app.session.documents().get(idx) else { return };
@@ -236,8 +249,8 @@ pub(crate) fn show(ui: &mut egui::Ui, app: &PhotocraftApp, idx: usize) {
         Some(c) => c.report,
         None => {
             let flat = photocraft_compose::flatten(&st.doc);
-            let w = flat.rect.width().max(0) as u32;
-            let h = flat.rect.height().max(0) as u32;
+            let w = flat.rect.width();
+            let h = flat.rect.height();
             let Ok(img) = ImageF32::from_pixels(w, h, flat.px.clone()) else { return };
             let rep = Arc::new(analyze_seams(&img, TileAxis::Both, true));
             ctx.data_mut(|d| d.insert_temp(mem, Cached { revision, report: rep.clone() }));
@@ -246,4 +259,36 @@ pub(crate) fn show(ui: &mut egui::Ui, app: &PhotocraftApp, idx: usize) {
     };
     let rect = ui.max_rect();
     SeamOverlay::new(tl!("Seam heatmap").to_owned(), &report, st.doc.bounds()).show_at(ui, rect);
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use craft_seamless::{ImageF32, TileAxis, analyze_seams};
+    use photocraft_doc::DocId;
+
+    use super::{Cached, prune_closed};
+
+    #[test]
+    fn prune_closed_removes_only_closed_doc_entries() {
+        let ctx = egui::Context::default();
+        let img = ImageF32::new(4, 4, [0.5; 4]).ok();
+        assert!(img.is_some());
+        let Some(img) = img else { return };
+        let rep = Arc::new(analyze_seams(&img, TileAxis::Both, true));
+
+        let open_id = DocId(10);
+        let closed_id = DocId(11);
+        let open_mem = egui::Id::unique(("pc-seam-overlay", open_id.0));
+        let closed_mem = egui::Id::unique(("pc-seam-overlay", closed_id.0));
+        ctx.data_mut(|d| {
+            d.insert_temp(open_mem, Cached { revision: 1, report: rep.clone() });
+            d.insert_temp(closed_mem, Cached { revision: 1, report: rep });
+        });
+
+        prune_closed(&ctx, &[closed_id]);
+        assert!(ctx.data(|d| d.get_temp::<Cached>(open_mem)).is_some());
+        assert!(ctx.data(|d| d.get_temp::<Cached>(closed_mem)).is_none());
+    }
 }

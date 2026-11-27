@@ -1,0 +1,180 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "jn_title",
+        "text": "晴日手账 · 小桃心愿追踪",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "jtl_0",
+        "text": "安居手记",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jtl_1",
+        "text": "生态图鉴",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jtl_2",
+        "text": "海岛日记",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jtl_3",
+        "text": "随身手作",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jwt_0",
+        "text": "想看你钓起一条鱼",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jws_0",
+        "text": "南湾栈桥垂钓 · 追踪中",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jwt_1",
+        "text": "想闻到灶台饭香",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jws_1",
+        "text": "料理灶烹制任意料理 · 0/1",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jwt_2",
+        "text": "想被摸摸头",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jws_2",
+        "text": "靠近小桃按 F 摸头 · 已完成",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jd_t",
+        "text": "小桃想看你钓起一条鱼",
+        "role": "label_title",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "jd_sub",
+        "text": "当前追踪中 · 完成后自动回退当前主线",
+        "role": "label_caption",
+        "fg": "#544C43",
+        "bg": "#FAF6EE",
+        "ratio": 7.8183637,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jd_stept",
+        "text": "下一步：带上钓竿去南岸栈桥钓一条鱼 (0/1)",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jd_rw1t",
+        "text": "小桃羁绊好感 +6",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jd_rw2t",
+        "text": "今日暖心回礼 ×1",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "jd_got",
+        "text": "追踪此心愿并回岛",
+        "role": "label_body",
+        "fg": "#26221E",
+        "bg": "#FAF6EE",
+        "ratio": 14.648213,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8183637,
+    "all_passed": true,
+    "warnings": []
+  }
+}

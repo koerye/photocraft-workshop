@@ -1,0 +1,35 @@
+{
+  "case_id": "010_peach_blossom_haven_ui",
+  "title": "桃花岛 · 晴日手账清新描边绘本 UI (Peach Blossom Haven Flagship UI)",
+  "category": "game_ui",
+  "created_at": "2026-11-26T16:10:00+08:00",
+  "pipeline": "PhotoCraft v5 Hybrid (Warm-Cocoa Outlined CraftSVG + 100% MaoKenZhuYuanTi Vector Glyphs + 12 Painterly Sprites + 7-Layer PSD)",
+  "style_dna_file": "peach_blossom_haven_style.json",
+  "style_dna": {
+    "file": "peach_blossom_haven_style.json",
+    "name": "peach_blossom_haven"
+  },
+  "deliverables": {
+    "style_dna": "peach_blossom_haven_style.json"
+  },
+  "default_screen": "01_peach_island_sanctuary_journal",
+  "screens": [
+    {
+      "id": "01_peach_island_sanctuary_journal",
+      "title": "桃花岛 · 晴日手账",
+      "spec": "screens/01_peach_island_sanctuary_journal/spec.json",
+      "composite": "screens/01_peach_island_sanctuary_journal/peach_island_sanctuary_journal_composite.png",
+      "psd": "01_peach_island_sanctuary_journal_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "metrics": {
+    "lint_score": 100,
+    "sibling_overlaps": 0,
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 5.75,
+    "craftsvg_skins": 24,
+    "painterly_sprites": 12,
+    "psd_layers": 7
+  }
+}

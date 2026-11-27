@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.44}}" fill="#FFFDF9" stroke="#DECBB0" stroke-width="1.6"/>
+  <path d="M {{w*0.36}},{{h*0.36}} L {{w*0.64}},{{h*0.64}} M {{w*0.64}},{{h*0.36}} L {{w*0.36}},{{h*0.64}}" stroke="#5B4D42" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="srow-f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFD"/>
+      <stop offset="100%" stop-color="#FAF0DC"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="{{w-4}}" height="{{h-6}}" rx="14" fill="#CEAA7E" stroke="#6E411E" stroke-width="2.2"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6.5}}" rx="14" fill="url(#srow-f)" stroke="#6E411E" stroke-width="2.4"/>
+  <path d="M 14,5.5 L {{w-14}},5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.86"/>
+</svg>

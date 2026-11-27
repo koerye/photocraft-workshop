@@ -29,6 +29,9 @@ Use this workflow whenever a user wants to create, modify, or pack physically-ba
 
   # Fast 3D GGX contact sheet preview only
   & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material preview graph.json --out verify_pbr_sheet.png
+
+  # Benchmark in-process cold evaluation & per-exposed-param EvalCache hot-refresh timings
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material bench graph.json --resolution 1024
   ```
 - **Built-in Showcase Presets**:
   1. `weathered_mossy_bricks` — Staggered chipped stone bricks + FloodFill tilt/color + HeightBlend mossy mortar
@@ -59,8 +62,10 @@ Use this workflow whenever a user wants to create, modify, or pack physically-ba
    - **6 Channel Thumbnails**: Verify `Height` spans a healthy `[0.1..0.9]` range, `AO` cleanly darkens crevices without crushing flat tops, `Roughness` has realistic contrast between worn/smooth tops and matte crevices, and `Normal` is rich pastel blue-violet (`#8080FF` flat areas) without noisy spikes.
 5. **Verify Seamless Scores & Export Engine Pack**:
    - Check `MaterialEvalReport`: both `base_color_seam.overall_seam_score` and `height_seam.overall_seam_score` must be `< 0.12` (`verdict == "seamless"`).
-   - Export with `PbrMaterialSet::save_to_dir(out_dir, pack)`:
+   - Export with `PbrMaterialSet::save_to_dir(out_dir, pack)` (and `NormalFormat` / 16-bit height export options where supported):
      - Always writes: `base_color.png`, `height.png`, `normal.png`, `roughness.png`, `metallic.png`, `ao.png` (+ `emissive.png` if present).
+     - **`NormalFormat` (`opengl` vs `directx`)**: `height_to_normal.format` (and export normal-format options) selects OpenGL `+Y` up (Unity / Godot / glTF) vs DirectX `-Y` down (Unreal Engine) tangent-space normal conventions.
+     - **16-bit Height Export**: When authoring displacement or steep parallax relief maps, export 16-bit grayscale height (`u16` / 16-bit PNG) to eliminate 8-bit contour stair-stepping on smooth slopes and bevels.
      - `EnginePack::UnityMaskMap` → `mask_map.png` (`R=Metallic, G=AO, B=DetailMask(1.0), A=1.0-Roughness`).
      - `EnginePack::UnrealOrm` / `EnginePack::GodotOrm` → `orm.png` (`R=AO, G=Roughness, B=Metallic`).
      - `EnginePack::All` → writes both `mask_map.png` and `orm.png`.
@@ -131,9 +136,9 @@ Use this workflow whenever a user wants to create, modify, or pack physically-ba
 
 ---
 
-## Complete Node Catalog (32 Production Torus Nodes)
+## Complete Node Catalog (37 Production Torus NodeOps: 36 Catalog Ops + `LiveImage`)
 
-### Generators
+### Generators (9)
 | `op` | Key Parameters | Inputs | Output Ports |
 |---|---|---|---|
 | `perlin_noise` | `scale_x`, `scale_y`, `octaves` (1..12), `persistence`, `lacunarity`, `seed`, `ridged` (bool) | — | `out` (Gray) |
@@ -144,13 +149,20 @@ Use this workflow whenever a user wants to create, modify, or pack physically-ba
 | `constant_gray` | `value` (0..1) | — | `out` (Gray) |
 | `constant_color` | `rgba`: `[r, g, b, a]` | — | `out` (Color) |
 | `bitmap_input` | `path` (file path, resized to graph resolution) | — | `out` (Color) |
+| `live_image` | `asset_id`, `label`, opt `fallback_path` (in-memory link from PhotoCraft PS workspace with portable PNG fallback) | — | `out` (Color) |
 
-### Pattern & Scatter
+### Pattern, Scatter & v2 Masonry / Drift Primitives (7)
+> v2 adds the lossless integer tile-topology bus `Value::Layout(Arc<TileLayoutBuf>)` plus 4 stylized sculpting & directional drift primitives (`TileContactLayout`, `PlanarChiselBevel`, `EdgeSeededFracture`, `WindDriftBlend`).
+
 | `op` | Key Parameters | Inputs | Output Ports |
 |---|---|---|---|
 | `tile_generator` | `count_x`, `count_y`, `offset_stagger`, `gap_x`, `gap_y`, `bevel`, `size_random`, `pos_random`, `rot_random_deg`, `luma_random`, `shape`: `brick\|square\|disc\|paraboloid`, `seed` | — | `height` *(default)*, `cell_id`, `mask` |
 | `tile_sampler` | `count_x`, `count_y`, `offset_stagger`, `scale`, `size_random`, `pos_random`, `rot_random_deg`, `luma_random`, `scale_map_strength`, `rot_map_strength`, `mask_threshold`, `blend_mode`: `max\|add\|alpha`, `seed` | `pattern`, opt `scale_map`, opt `rot_map`, opt `mask_map` | `out` (Gray) |
 | `splatter_circular` | `count`, `radius`, `scale`, `rot_align`, `rot_random_deg`, `size_random`, `luma_random`, `rings`, `seed` | `pattern` | `out` (Gray) |
+| `tile_contact_layout` | `count_x`, `count_y`, `offset_stagger`, `shared_edge_wobble`, `shared_edge_freq`, `contact_gap`, `retreat_depth`, `retreat_density`, `bevel_width`, `corner_round`, `tilt_strength`, `height_random`, `grout_height`, `offset_x`, `offset_y`, `seed` | — | `height` *(default)*, `mask`, `dist_to_edge`, `random_gray`, `random_slope`, `layout` (`TileLayoutBuf`) |
+| `planar_chisel_bevel` | `chip_density`, `max_corner_chips`, `max_edge_chips`, `chip_width`, `chip_depth`, `asymmetry`, `ridge_softness`, `irregularity`, `compound_prob`, `seed` | `layout` (`TileLayoutBuf`), `height` (`Gray`) | `height` *(default)*, `facet_mask`, `ridge_mask` |
+| `edge_seeded_fracture` | `crack_density`, `crack_width`, `crack_depth`, `crack_length`, `mouth_flare`, `shard_density`, `shard_size`, `shard_sink`, `shard_tilt`, `seed` | `layout` (`TileLayoutBuf`), `height` (`Gray`), opt `damage_weight` (`Gray`) | `height` *(default)*, `crack_mask`, `shard_mask`, `lip_mask` |
+| `wind_drift_blend` | `wind_angle_deg`, `max_distance`, `sand_elevation`, `source_threshold`, `decay_per_uv`, `occlusion_block`, `lateral_spread`, `coverage_scale`, `edge_crispness`, `detail_strength` | `stone_height` (`Gray`), `sand_source` (`Gray`), opt `sand_detail` (`Gray`) | `height` *(default)*, `sand_thickness`, `sand_coverage` |
 
 ### Sculpt & Deform
 | `op` | Key Parameters | Inputs | Output Ports |

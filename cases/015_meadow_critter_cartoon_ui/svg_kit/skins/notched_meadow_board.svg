@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="mb-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFEEB"/>
+      <stop offset="60%" stop-color="#FBF9CE"/>
+      <stop offset="100%" stop-color="#F5EEBF"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft sunlit meadow-green grounded shadow (external, zero stroke) -->
+  <path d="M 38,16 L {{w-38}},16 Q {{w-10}},16 {{w-10}},44 L {{w-10}},{{h*0.58}} L {{w-25}},{{h*0.61}} L {{w-10}},{{h*0.64}}
+           L {{w-10}},{{h-38}} Q {{w-10}},{{h-10}} {{w-38}},{{h-10}} L 38,{{h-10}} Q 10,{{h-10}} 10,{{h-38}}
+           L 10,{{h*0.28}} L 24,{{h*0.25}} L 10,{{h*0.22}} L 10,44 Q 10,16 38,16 Z"
+        fill="#4E8322" opacity="0.24"/>
+  <!-- Single unified hand-cut notched buttercream board (0px extrusion lip!) -->
+  <path d="M 36,8 L {{w-36}},8 Q {{w-10}},8 {{w-10}},34 L {{w-10}},{{h*0.57}} L {{w-24}},{{h*0.60}} L {{w-10}},{{h*0.63}}
+           L {{w-10}},{{h-42}} Q {{w-10}},{{h-16}} {{w-36}},{{h-16}} L 36,{{h-16}} Q 10,{{h-16}} 10,{{h-42}}
+           L 10,{{h*0.27}} L 23,{{h*0.24}} L 10,{{h*0.21}} L 10,34 Q 10,8 36,8 Z"
+        fill="url(#mb-cream)" stroke="#5C3824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Soft warm inner parchment cushion rim (light low-contrast tint, like REF 2) -->
+  <path d="M 40,17 L {{w-40}},17 Q {{w-19}},17 {{w-19}},38 L {{w-19}},{{h*0.565}} L {{w-31}},{{h*0.60}} L {{w-19}},{{h*0.635}}
+           L {{w-19}},{{h-44}} Q {{w-19}},{{h-25}} {{w-40}},{{h-25}} L 40,{{h-25}} Q 19,{{h-25}} 19,{{h-44}}
+           L 19,{{h*0.275}} L 30,{{h*0.24}} L 19,{{h*0.205}} L 19,38 Q 19,17 40,17 Z"
+        fill="none" stroke="#EFE6B6" stroke-width="4.0" stroke-linejoin="round" opacity="0.88"/>
+  <!-- Subtle grass sprouts tucked cleanly at bottom corners -->
+  <path d="M 28,{{h-20}} Q 22,{{h-34}} 32,{{h-38}} Q 38,{{h-30}} 36,{{h-20}} Z" fill="#9CE04B" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+  <path d="M 40,{{h-20}} Q 42,{{h-31}} 50,{{h-32}} Q 52,{{h-24}} 46,{{h-20}} Z" fill="#8BCE2C" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+  <path d="M {{w-30}},{{h-20}} Q {{w-22}},{{h-34}} {{w-34}},{{h-38}} Q {{w-40}},{{h-30}} {{w-38}},{{h-20}} Z" fill="#9CE04B" stroke="#5C3824" stroke-width="2.0" opacity="0.72"/>
+</svg>

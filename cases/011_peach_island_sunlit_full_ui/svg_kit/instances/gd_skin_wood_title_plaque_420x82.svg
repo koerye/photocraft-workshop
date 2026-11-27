@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420.00 82.00" width="420.00" height="82.00">
+  <defs>
+    <linearGradient id="plaque-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC47E"/>
+      <stop offset="28%" stop-color="#EAA25A"/>
+      <stop offset="82%" stop-color="#CE803C"/>
+      <stop offset="100%" stop-color="#B45B20"/>
+    </linearGradient>
+    <linearGradient id="plaque-inlay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBA35B"/>
+      <stop offset="100%" stop-color="#CE7E3A"/>
+    </linearGradient>
+    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8EE85C"/>
+      <stop offset="100%" stop-color="#48AE34"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M 18,30 Q 2,14 22,6 Q 44,12 46,30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.8"/>
+  <path d="M 402.00,30 Q 418.00,14 398.00,6 Q 376.00,12 374.00,30 Z" fill="url(#leaf-g)" stroke="#5C341A" stroke-width="2.8"/>
+
+  <path d="M 28,22 Q 210.00,12 392.00,22 Q 408.00,45.92 392.00,80.00 Q 210.00,72.00 28,80.00 Q 12,45.92 28,22 Z"
+        fill="#2C1406" opacity="0.28"/>
+
+  <path d="M 24,18 Q 210.00,8 396.00,18 Q 412.00,45.10 396.00,77.00 Q 210.00,69.00 24,77.00 Q 8,45.10 24,18 Z"
+        fill="#9C4918" stroke="#5C341A" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <path d="M 24,13 Q 210.00,3 396.00,13 Q 412.00,41.00 396.00,71.00 Q 210.00,63.00 24,71.00 Q 8,41.00 24,13 Z"
+        fill="url(#plaque-wood)" stroke="#5C341A" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <path d="M 38,20 Q 210.00,12 382.00,20 Q 396.00,41.00 382.00,64.00 Q 210.00,57.00 38,64.00 Q 24,41.00 38,20 Z"
+        fill="url(#plaque-inlay)" stroke="#7A4018" stroke-width="2.0" opacity="0.88"/>
+
+  <path d="M 36,15 Q 210.00,6 384.00,15" fill="none" stroke="#FFE0AA" stroke-width="3.4" stroke-linecap="round" opacity="0.88"/>
+
+  <circle cx="34" cy="39.36" r="4.8" fill="#F8CA86" stroke="#5C341A" stroke-width="2.2"/>
+  <circle cx="386.00" cy="39.36" r="4.8" fill="#F8CA86" stroke="#5C341A" stroke-width="2.2"/>
+
+  <path d="M 180.00,70.00 Q 200.00,56.00 216.00,69.00 Q 228.00,62.00 240.00,71.00 Q 210.00,79.00 180.00,70.00 Z"
+        fill="#5EE0F4" stroke="#5C341A" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M 192.00,68.00 Q 206.00,62.00 220.00,69.00" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

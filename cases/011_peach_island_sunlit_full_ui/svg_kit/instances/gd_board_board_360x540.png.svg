@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360.00 540.00" width="360.00" height="540.00">
+  <defs>
+    <linearGradient id="cedar-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFC682"/>
+      <stop offset="18%" stop-color="#EBA45C"/>
+      <stop offset="82%" stop-color="#D28440"/>
+      <stop offset="100%" stop-color="#B66024"/>
+    </linearGradient>
+    <linearGradient id="parch-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="62%" stop-color="#FFF6E6"/>
+      <stop offset="100%" stop-color="#FAECD0"/>
+    </linearGradient>
+    <linearGradient id="ocean-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AEF0FA" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#60D4EA" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#30B4D2" stop-opacity="0.98"/>
+    </linearGradient>
+    <clipPath id="cav-v">
+      <rect x="24" y="24" width="312.00" height="492.00" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="13" width="346.00" height="527.00" rx="26" fill="#2B180B" opacity="0.26"/>
+  <rect x="4" y="10" width="352.00" height="528.00" rx="24" fill="#A04C1A" stroke="#5C341A" stroke-width="3.6"/>
+  <rect x="4" y="4" width="352.00" height="524.00" rx="24" fill="url(#cedar-v)" stroke="#5C341A" stroke-width="3.6"/>
+  <path d="M 28,9 L 332.00,9" stroke="#FFE0AC" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+  <rect x="22" y="22" width="316.00" height="496.00" rx="20" fill="#9A5828" stroke="#5C341A" stroke-width="2.8"/>
+  <g clip-path="url(#cav-v)">
+    <rect x="24" y="24" width="312.00" height="492.00" fill="url(#parch-v)"/>
+    <path d="M 24,478.00 Q 126.00,462.00 234.00,480.00 T 336.00,476.00 L 336.00,516.00 L 24,516.00 Z" fill="url(#ocean-v)"/>
+    <path d="M 52,486.00 Q 126.00,476.00 234.00,488.00" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" opacity="0.88"/>
+  </g>
+  <rect x="24" y="24" width="312.00" height="492.00" rx="18" fill="none" stroke="#5C341A" stroke-width="2.8"/>
+</svg>

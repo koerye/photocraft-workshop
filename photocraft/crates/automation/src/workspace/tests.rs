@@ -1622,3 +1622,47 @@ fn csh_import_with_inline_data_ignores_an_unreadable_path() {
     assert_eq!(result["names"], serde_json::json!(["Inline"]), "{result}");
     assert_eq!(result["group"], "Inline Set", "{result}");
 }
+
+#[test]
+fn authorize_path_enforces_read_and_write_roots_and_blocks_traversal() {
+    let base = std::env::temp_dir().join(format!(
+        "photocraft-workspace-{}-authorize-path",
+        std::process::id()
+    ));
+    let _ = std::fs::remove_dir_all(&base);
+    let cases = base.join("cases");
+    let outputs = base.join("outputs");
+    let benchmarks = base.join("benchmarks");
+    let secret = base.join("secret");
+    std::fs::create_dir_all(cases.join("001")).unwrap();
+    std::fs::create_dir_all(&outputs).unwrap();
+    std::fs::create_dir_all(&benchmarks).unwrap();
+    std::fs::create_dir_all(&secret).unwrap();
+    std::fs::write(cases.join("001/meta.json"), "{}").unwrap();
+    std::fs::write(secret.join("key.txt"), "top-secret").unwrap();
+
+    let ws = AuthorizedWorkspace::with_read_roots([cases.as_path(), outputs.as_path(), benchmarks.as_path()], Some(&cases))
+        .unwrap()
+        .add_write_root(&outputs)
+        .unwrap();
+
+    // Allowed reads: existing file in cases, directory in benchmarks, relative path in cases
+    assert!(ws.authorize_path(&cases.join("001/meta.json"), false).is_ok());
+    assert!(ws.authorize_path(&benchmarks, false).is_ok());
+    assert!(ws.authorize_path(Path::new("001/meta.json"), false).is_ok());
+
+    // Allowed writes: new nested export dir in cases and in extra write root outputs
+    assert!(ws.authorize_path(&cases.join("new_case/sub"), true).is_ok());
+    assert!(ws.authorize_path(&outputs.join("export_run/pbr"), true).is_ok());
+
+    // Rejected writes: read-only benchmarks dir & outside secret dir
+    assert!(ws.authorize_path(&benchmarks.join("out.png"), true).is_err());
+    assert!(ws.authorize_path(&secret.join("out.png"), true).is_err());
+
+    // Rejected reads & parent traversal escapes
+    assert!(ws.authorize_path(&secret.join("key.txt"), false).is_err());
+    assert!(ws.authorize_path(Path::new("../secret/key.txt"), false).is_err());
+    assert!(ws.authorize_path(&cases.join("001/../../secret/key.txt"), false).is_err());
+    assert!(ws.authorize_path(&outputs.join("missing/../../secret/out.png"), true).is_err());
+    let _ = std::fs::remove_dir_all(&base);
+}

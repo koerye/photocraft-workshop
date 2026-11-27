@@ -1,0 +1,214 @@
+{
+  "name": "peach_blossom_haven",
+  "description": "Peach Blossom Haven Commercial UI Theme (桃花岛 · 晴日手账清新描边绘本风): Bright sunlit honey-maple bezel (#F5BE82 -> #D18448) with crisp warm espresso storybook outlines (#592B14), luminous milk-cream washi canvas (#FFFFFF -> #FDF5EA), fresh sky-azure (#29ABEC), spring apple-mint (#BFE892), airy sakura pink (#FFB9D4), and unified MaoKenZhuYuanTi typography.",
+  "palette": {
+    "bg_primary": "#FDF5EA",
+    "bg_secondary": "#F6EBDC",
+    "surface_elevated": "#C67236",
+    "frame_outer": "#D88D52",
+    "frame_inner": "#FFFDF8",
+    "frame_highlight": "#FFF4D8",
+    "accent_primary": "#29ABEC",
+    "accent_secondary": "#FFCA42",
+    "accent_glow": "#9CE6FF",
+    "text_primary": "#4E2614",
+    "text_secondary": "#7A4A32",
+    "text_disabled": "#9C7860",
+    "shadow_color": "#592B14",
+    "danger": "#E8566A",
+    "success": "#7BC84A"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 22.0,
+    "outer_border_width": 6.0,
+    "inner_border_width": 2.4,
+    "inner_inset": 3.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 2.4,
+    "ink_outline_color": "#592B14",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.12,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.04,
+    "seed": 10010
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 66.0,
+    "bevel_width": 4.8,
+    "bevel_height": 2.0,
+    "bevel_profile": "round",
+    "metallic": 0.1,
+    "roughness": 0.42,
+    "specular_strength": 0.38,
+    "rim_light_strength": 0.62,
+    "inner_ao_strength": 0.14,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      5.0
+    ],
+    "drop_shadow_blur": 9.0,
+    "drop_shadow_opacity": 0.28
+  },
+  "typography": {
+    "font_path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/fonts/MaoKenZhuYuanTi.ttf",
+    "title_font_path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/fonts/MaoKenZhuYuanTi.ttf",
+    "title_size": 24.0,
+    "body_size": 16.5,
+    "label_size": 13.8,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.35,
+    "subpanel_ink_scale": 0.45,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#C4956A",
+    "dotted_section_dividers": false,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.85,
+    "visual_budget": {
+      "emphasis": 0.8,
+      "ornament": 0.48,
+      "boundary": 0.64,
+      "density": 0.56,
+      "allow_borderless_subpanels": false,
+      "outer_halo_color": null
+    }
+  },
+  "asset_kit": {
+    "name": "peach_blossom_haven_kit_v2_outlined",
+    "hero_crown": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/crest_peach_lagoon_crown.png",
+      "anchor": "top_straddle",
+      "offset": [
+        0.0,
+        -34.0
+      ],
+      "scale": 0.56,
+      "opacity": 1.0
+    },
+    "corner_tl": null,
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": null,
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/svg_kit/skins/peach_close_btn.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        8.0,
+        -8.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "footer_crest": null,
+    "icon_stamps": {
+      "portrait_xiaotao_painterly": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/portrait_xiaotao_painterly.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_peach_cottage": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_peach_cottage.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_bamboo_fishing": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_bamboo_fishing.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_peach_mint_tea": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_peach_mint_tea.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_peach_pastries": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_peach_pastries.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_pearl_scallop": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_pearl_scallop.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_lagoon_watering_can": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_lagoon_watering_can.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_fluffy_lamb": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_fluffy_lamb.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_blossom_seed_pouch": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/010_peach_blossom_haven_ui/asset_kit/icon_blossom_seed_pouch.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

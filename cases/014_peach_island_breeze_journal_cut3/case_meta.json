@@ -1,0 +1,36 @@
+{
+  "case_id": "014_peach_island_breeze_journal_cut3",
+  "title": "桃花岛 · 晴风手账 切口 3 商业 UI 套件 (Breeze Journal V1.2 Cut-3)",
+  "category": "game_ui",
+  "created_at": "2026-11-27T14:32:00+08:00",
+  "pipeline": "PhotoCraft target/debug CLI + CraftSVG Safe Subset + 2x Retina + Dual-Font (MaoKenZhuYuanTi + ui_round)",
+  "style_dna": "peach_island_breeze_cut3_style.json",
+  "screens": [
+    {
+      "id": "01_breeze_open_title",
+      "title": "01 开放式海景主标题（双人长椅实景+有/无存档首要钮）",
+      "spec": "screens/01_breeze_open_title/spec.json",
+      "composite": "screens/01_breeze_open_title/breeze_open_title_composite.png"
+    },
+    {
+      "id": "02_breeze_plain_settings",
+      "title": "02 朴素双栏海岛设置（百分比滑杆+视角+缩放护栏）",
+      "spec": "screens/02_breeze_plain_settings/spec.json",
+      "composite": "screens/02_breeze_plain_settings/breeze_plain_settings_composite.png"
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_breeze_open_title": 96,
+      "02_breeze_plain_settings": 96
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 7.82,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 16,
+    "godot_skins_added": 14,
+    "psd_files": 2,
+    "psd_layers": 7
+  }
+}

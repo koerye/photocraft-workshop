@@ -1,6 +1,6 @@
 use std::f32::consts::PI;
 
-use craft_matgraph::PbrMaterialSet;
+use craft_matgraph::{NormalFormat, PbrMaterialSet};
 
 use crate::math3d::{Vec3, aces_tonemap, linear_to_srgb, smoothstep, srgb_to_linear};
 
@@ -83,8 +83,12 @@ pub fn sample_material_parallax(
     );
 
     let nm = mat.normal.sample_uv(u, v);
-    let normal_ts = Vec3::new(nm[0] * 2.0 - 1.0, nm[1] * 2.0 - 1.0, (nm[2] * 2.0 - 1.0).max(0.05))
-        .normalize();
+    let ny_raw = nm[1] * 2.0 - 1.0;
+    let ny = match mat.normal_format {
+        NormalFormat::Opengl => ny_raw,
+        NormalFormat::Directx => -ny_raw,
+    };
+    let normal_ts = Vec3::new(nm[0] * 2.0 - 1.0, ny, (nm[2] * 2.0 - 1.0).max(0.05)).normalize();
 
     let roughness = mat.roughness.sample_uv(u, v).clamp(0.045, 1.0);
     let metallic = mat.metallic.sample_uv(u, v).clamp(0.0, 1.0);
@@ -112,8 +116,76 @@ pub fn sample_material_parallax(
     }
 }
 
+/// Precomputed per-frame 3-point calibrated studio lighting rig + IBL azimuth rotation.
+/// Hoisted outside the per-subpixel shading loop so trig and light normalization happen once per frame.
+#[derive(Debug, Clone, Copy)]
+pub struct StudioLightRig {
+    pub rotate_rig: bool,
+    pub sin_l: f32,
+    pub cos_l: f32,
+    /// `(direction, linear_radiance)` for Key, Fill, and Rim studio lights.
+    pub lights: [(Vec3, Vec3); 3],
+}
+
+impl StudioLightRig {
+    pub fn new(light_azimuth_deg: f32, light_elevation_deg: Option<f32>) -> Self {
+        let rotate_rig = light_azimuth_deg.abs() > 1e-4;
+        let (sin_l, cos_l) = if rotate_rig {
+            light_azimuth_deg.to_radians().sin_cos()
+        } else {
+            (0.0, 1.0)
+        };
+        let rot = |dir: Vec3| -> Vec3 {
+            if rotate_rig {
+                rotate_y(dir, sin_l, cos_l)
+            } else {
+                dir
+            }
+        };
+
+        let base_key = if let Some(elev_deg) = light_elevation_deg {
+            let elev = elev_deg.clamp(6.0, 82.0).to_radians();
+            let (se, ce) = elev.sin_cos();
+            // Keep exact horizontal direction (-0.58, 0.48) normalized, replace vertical elevation
+            let horiz = Vec3::new(-0.58, 0.0, 0.48).normalize();
+            Vec3::new(horiz.x * ce, se, horiz.z * ce).normalize()
+        } else {
+            Vec3::new(-0.58, 0.66, 0.48).normalize()
+        };
+
+        // 3-point calibrated studio lighting rig:
+        // 1) Warm key light (front-upper-left, or raking grazing when elevation overridden)
+        // 2) Cool soft fill light (front-right)
+        // 3) Crisp studio rim light (upper-back-right)
+        let lights: [(Vec3, Vec3); 3] = [
+            (rot(base_key), Vec3::new(2.75, 2.58, 2.34)),
+            (
+                rot(Vec3::new(0.72, 0.28, 0.64).normalize()),
+                Vec3::new(0.62, 0.74, 0.94),
+            ),
+            (
+                rot(Vec3::new(0.54, 0.64, -0.55).normalize()),
+                Vec3::new(1.55, 1.72, 2.00),
+            ),
+        ];
+
+        Self {
+            rotate_rig,
+            sin_l,
+            cos_l,
+            lights,
+        }
+    }
+
+    /// World-space normalized direction toward the rotated key light.
+    #[inline]
+    pub const fn key_dir(&self) -> Vec3 {
+        self.lights[0].0
+    }
+}
+
 /// Evaluate Cook-Torrance GGX PBR shading with calibrated 3-point studio lighting + analytic
-/// softbox gradient IBL environment + ACES filmic tone mapping. Returns sRGB `[0..1]`.
+/// softbox gradient IBL environment. Returns linear HDR radiance.
 pub fn shade_pbr_linear(
     sample: &MaterialSample,
     world_n: Vec3,
@@ -121,7 +193,8 @@ pub fn shade_pbr_linear(
     view_dir: Vec3,
     exposure: f32,
 ) -> Vec3 {
-    shade_pbr_linear_rotated(sample, world_n, geom_n, view_dir, exposure, 0.0, None)
+    let rig = StudioLightRig::new(0.0, None);
+    shade_pbr_with_rig(sample, world_n, geom_n, view_dir, exposure, &rig)
 }
 
 #[inline]
@@ -131,7 +204,6 @@ fn rotate_y(v: Vec3, sin_a: f32, cos_a: f32) -> Vec3 {
 
 /// Evaluate Cook-Torrance GGX PBR shading with studio lighting rig optionally rotated around `+Y`
 /// by `light_azimuth_deg` degrees and optional key-light elevation override in degrees.
-/// Zero rotation + `None` elevation preserves bit-exact calibrated studio rig.
 pub fn shade_pbr_linear_rotated(
     sample: &MaterialSample,
     world_n: Vec3,
@@ -140,6 +212,26 @@ pub fn shade_pbr_linear_rotated(
     exposure: f32,
     light_azimuth_deg: f32,
     light_elevation_deg: Option<f32>,
+) -> Vec3 {
+    let rig = StudioLightRig::new(light_azimuth_deg, light_elevation_deg);
+    shade_pbr_with_rig(sample, world_n, geom_n, view_dir, exposure, &rig)
+}
+
+/// Karis / Lazarov split-sum environment specular reflectance (`F0 * scale + bias`).
+#[inline]
+pub fn env_brdf_reflectance(f0: Vec3, roughness: f32, n_dot_v: f32) -> Vec3 {
+    let (env_scale, env_bias) = env_brdf_approx(roughness, n_dot_v);
+    f0 * env_scale + Vec3::splat(env_bias)
+}
+
+/// Evaluate Cook-Torrance GGX PBR shading using a precomputed per-frame [`StudioLightRig`].
+pub fn shade_pbr_with_rig(
+    sample: &MaterialSample,
+    world_n: Vec3,
+    geom_n: Vec3,
+    view_dir: Vec3,
+    exposure: f32,
+    rig: &StudioLightRig,
 ) -> Vec3 {
     let n = world_n.normalize();
     let v = view_dir.normalize();
@@ -151,49 +243,9 @@ pub fn shade_pbr_linear_rotated(
     let alpha = r * r;
     let alpha2 = alpha * alpha;
 
-    let rotate_rig = light_azimuth_deg.abs() > 1e-4;
-    let (sin_l, cos_l) = if rotate_rig {
-        light_azimuth_deg.to_radians().sin_cos()
-    } else {
-        (0.0, 1.0)
-    };
-    let rot = |dir: Vec3| -> Vec3 {
-        if rotate_rig {
-            rotate_y(dir, sin_l, cos_l)
-        } else {
-            dir
-        }
-    };
-
-    let base_key = if let Some(elev_deg) = light_elevation_deg {
-        let elev = elev_deg.clamp(6.0, 82.0).to_radians();
-        let (se, ce) = elev.sin_cos();
-        // Keep exact horizontal direction (-0.58, 0.48) normalized, replace vertical elevation
-        let horiz = Vec3::new(-0.58, 0.0, 0.48).normalize();
-        Vec3::new(horiz.x * ce, se, horiz.z * ce).normalize()
-    } else {
-        Vec3::new(-0.58, 0.66, 0.48).normalize()
-    };
-
-    // 3-point calibrated studio lighting rig:
-    // 1) Warm key light (front-upper-left, or raking grazing when elevation overridden)
-    // 2) Cool soft fill light (front-right)
-    // 3) Crisp studio rim light (upper-back-right)
-    let lights: [(Vec3, Vec3); 3] = [
-        (rot(base_key), Vec3::new(2.75, 2.58, 2.34)),
-        (
-            rot(Vec3::new(0.72, 0.28, 0.64).normalize()),
-            Vec3::new(0.62, 0.74, 0.94),
-        ),
-        (
-            rot(Vec3::new(0.54, 0.64, -0.55).normalize()),
-            Vec3::new(1.55, 1.72, 2.00),
-        ),
-    ];
-
     let mut radiance = Vec3::splat(0.0);
 
-    for &(l_dir, l_col) in &lights {
+    for &(l_dir, l_col) in &rig.lights {
         let n_dot_l = n.dot(l_dir).max(0.0);
         if n_dot_l <= 0.0 {
             continue;
@@ -230,28 +282,27 @@ pub fn shade_pbr_linear_rotated(
     let f_ibl = fresnel_schlick_roughness(n_dot_v, f0, r);
     let kd_ibl = Vec3::splat(1.0) - f_ibl;
 
-    let irradiance = sample_studio_irradiance(if rotate_rig {
-        rotate_y(n, -sin_l, cos_l)
+    let irradiance = sample_studio_irradiance(if rig.rotate_rig {
+        rotate_y(n, -rig.sin_l, rig.cos_l)
     } else {
         n
     });
     let prefiltered_env = sample_studio_ibl(
-        if rotate_rig {
-            rotate_y(refl, -sin_l, cos_l)
+        if rig.rotate_rig {
+            rotate_y(refl, -rig.sin_l, rig.cos_l)
         } else {
             refl
         },
         r,
     );
 
-    // Environment BRDF scale-and-bias analytic approximation (Karis 2014)
-    let (env_scale, env_bias) = env_brdf_approx(r, n_dot_v);
+    // Environment BRDF scale-and-bias split-sum identity (Karis / Lazarov):
+    // `scale` and `bias` already integrate the Schlick Fresnel term, so multiply `f0` (not `f_ibl`)!
+    let spec_brdf = env_brdf_reflectance(f0, r, n_dot_v);
     let spec_ao = compute_specular_ao(n_dot_v, sample.ao, r);
 
     let ambient_diffuse = kd_ibl.mul_elem(diffuse_albedo).mul_elem(irradiance) * sample.ao;
-    let ambient_specular = prefiltered_env
-        .mul_elem(f_ibl * env_scale + Vec3::splat(env_bias))
-        * spec_ao;
+    let ambient_specular = prefiltered_env.mul_elem(spec_brdf) * spec_ao;
 
     radiance = radiance + ambient_diffuse + ambient_specular;
 

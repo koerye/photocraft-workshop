@@ -1,0 +1,300 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "hud_lv_txt",
+        "text": "Lv.24",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_player_name",
+        "text": "团子与小豆",
+        "role": "label_title",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "hud_stamina_val",
+        "text": "体力 112/120",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_meadow_weather",
+        "text": "晴 · 晨风",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cur_coin_val",
+        "text": "12,860",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cur_gem_val",
+        "text": "380",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cur_leaf_val",
+        "text": "112/120",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "util_mail_lbl",
+        "text": "信件",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "util_gift_lbl",
+        "text": "礼包",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "util_set_lbl",
+        "text": "设置",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q1_t",
+        "text": "烘焙草莓奶油卷",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q1_s",
+        "text": "草地茶话会",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q1_pv",
+        "text": "2/3",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q2_t",
+        "text": "赠礼金蜜橡果",
+        "role": "label_body",
+        "fg": "#4E2A1A",
+        "bg": "#FBF9CE",
+        "ratio": 11.702318,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q2_s",
+        "text": "可领取奖励",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_q2_pv",
+        "text": "可领奖",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_family_lbl",
+        "text": "家族",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_quest_lbl",
+        "text": "任务",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_codex_lbl",
+        "text": "图鉴",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_event_lbl",
+        "text": "活动",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_check_lbl",
+        "text": "签到",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rf_friend_lbl",
+        "text": "好友",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_chat_l1",
+        "text": "[家族] 小豆：快来草地野餐呀~",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_chat_l2",
+        "text": "[系统] 春日签到第 5 天可领取！",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_bag_lbl",
+        "text": "背包",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_hat_lbl",
+        "text": "装扮",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_lamp_lbl",
+        "text": "家园",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dk_gift_lbl",
+        "text": "商店",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "hud_cta_sub",
+        "text": "阳光草甸 · 第 3 章",
+        "role": "label_caption",
+        "fg": "#6E432C",
+        "bg": "#FBF9CE",
+        "ratio": 7.8103766,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.8103766,
+    "all_passed": true,
+    "warnings": []
+  }
+}

@@ -168,6 +168,9 @@ impl SpriteStampSpec {
             return Some(Arc::clone(img));
         }
         if let Some(svg) = self.load_svg_source() {
+            if !svg_skin::validate_svg_safe_subset(&svg).valid {
+                return None;
+            }
             let (nw, nh) = svg_skin::parse_svg_natural_size(&svg).ok()?;
             let s = self.scale.clamp(0.05, 8.0);
             let (tw, th) = clamp_svg_raster_dims(nw * s, nh * s);
@@ -202,11 +205,73 @@ fn clamp_svg_raster_dims(w: f32, h: f32) -> (u32, u32) {
     )
 }
 
-type ResizedPngCacheMap = HashMap<(u64, u32, u32), Arc<RgbaImage>>;
+const MAX_PNG_CACHE_ENTRIES: usize = 128;
+
+#[derive(Debug)]
+struct BoundedLruCache<K, V> {
+    max_entries: usize,
+    tick: u64,
+    entries: HashMap<K, (V, u64)>,
+}
+
+impl<K: Eq + std::hash::Hash + Clone, V: Clone> BoundedLruCache<K, V> {
+    fn new(max_entries: usize) -> Self {
+        Self {
+            max_entries,
+            tick: 0,
+            entries: HashMap::new(),
+        }
+    }
+
+    fn get(&mut self, key: &K) -> Option<V> {
+        self.tick = self.tick.wrapping_add(1);
+        let tick = self.tick;
+        let entry = self.entries.get_mut(key)?;
+        entry.1 = tick;
+        Some(entry.0.clone())
+    }
+
+    fn insert(&mut self, key: K, val: V) {
+        if self.max_entries == 0 {
+            return;
+        }
+        if !self.entries.contains_key(&key) && self.entries.len() >= self.max_entries {
+            let oldest = self
+                .entries
+                .iter()
+                .min_by_key(|(_, (_, last_used))| *last_used)
+                .map(|(k, _)| k.clone());
+            if let Some(evict_k) = oldest {
+                self.entries.remove(&evict_k);
+            }
+        }
+        self.tick = self.tick.wrapping_add(1);
+        self.entries.insert(key, (val, self.tick));
+    }
+}
+
+/// Extract `(mtime_ns, file_len)` so disk modifications cleanly invalidate PNG caches.
+fn file_mtime_and_len(path: &Path) -> Option<(u64, u64)> {
+    let meta = std::fs::metadata(path).ok()?;
+    let len = meta.len();
+    let mtime_ns = meta
+        .modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map_or(0u64, |d| {
+            d.as_secs()
+                .wrapping_mul(1_000_000_000)
+                .wrapping_add(u64::from(d.subsec_nanos()))
+        });
+    Some((mtime_ns, len))
+}
+
+type ResizedPngKey = (PathBuf, u64, u64, u32, u32);
+type ResizedPngCacheMap = BoundedLruCache<ResizedPngKey, Arc<RgbaImage>>;
 
 fn resized_png_cache() -> &'static Mutex<ResizedPngCacheMap> {
     static CACHE: OnceLock<Mutex<ResizedPngCacheMap>> = OnceLock::new();
-    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+    CACHE.get_or_init(|| Mutex::new(BoundedLruCache::new(MAX_PNG_CACHE_ENTRIES)))
 }
 
 fn lanczos_downscale_cached(
@@ -215,19 +280,16 @@ fn lanczos_downscale_cached(
     rw: u32,
     rh: u32,
 ) -> Arc<RgbaImage> {
-    let key = key_path.map(|p| {
-        let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-        for b in p.as_bytes() {
-            h ^= u64::from(*b);
-            h = h.wrapping_mul(0x0100_0000_01b3);
-        }
-        (h, rw, rh)
+    let key = key_path.and_then(|p| {
+        let path = Path::new(p);
+        let (mtime_ns, len) = file_mtime_and_len(path)?;
+        Some((path.to_path_buf(), mtime_ns, len, rw, rh))
     });
-    if let Some(k) = key
-        && let Ok(guard) = resized_png_cache().lock()
-        && let Some(hit) = guard.get(&k)
+    if let Some(ref k) = key
+        && let Ok(mut guard) = resized_png_cache().lock()
+        && let Some(hit) = guard.get(k)
     {
-        return Arc::clone(hit);
+        return hit;
     }
     let resized = Arc::new(image::imageops::resize(
         src,
@@ -238,9 +300,6 @@ fn lanczos_downscale_cached(
     if let Some(k) = key
         && let Ok(mut guard) = resized_png_cache().lock()
     {
-        if guard.len() >= 128 {
-            guard.clear();
-        }
         guard.insert(k, Arc::clone(&resized));
     }
     resized
@@ -332,19 +391,24 @@ impl AssetKit {
     }
 }
 
-static STAMP_PNG_CACHE: OnceLock<Mutex<HashMap<PathBuf, Arc<RgbaImage>>>> = OnceLock::new();
+type StampPngKey = (PathBuf, u64, u64);
+static STAMP_PNG_CACHE: OnceLock<Mutex<BoundedLruCache<StampPngKey, Arc<RgbaImage>>>> =
+    OnceLock::new();
 
 fn load_png_cached(path: &Path) -> Option<Arc<RgbaImage>> {
-    let cache = STAMP_PNG_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    if let Ok(guard) = cache.lock()
-        && let Some(img) = guard.get(path)
+    let (mtime_ns, len) = file_mtime_and_len(path)?;
+    let key = (path.to_path_buf(), mtime_ns, len);
+    let cache =
+        STAMP_PNG_CACHE.get_or_init(|| Mutex::new(BoundedLruCache::new(MAX_PNG_CACHE_ENTRIES)));
+    if let Ok(mut guard) = cache.lock()
+        && let Some(img) = guard.get(&key)
     {
-        return Some(Arc::clone(img));
+        return Some(img);
     }
     let dyn_img = image::open(path).ok()?;
     let rgba = Arc::new(dyn_img.to_rgba8());
     if let Ok(mut guard) = cache.lock() {
-        guard.insert(path.to_path_buf(), Arc::clone(&rgba));
+        guard.insert(key, Arc::clone(&rgba));
     }
     Some(rgba)
 }
@@ -357,7 +421,7 @@ fn compute_stamp_placement(
     preview_scale: f32,
 ) -> (f32, f32, f32, f32) {
     let s = stamp.scale.clamp(0.05, 8.0);
-    let ps = preview_scale.clamp(0.2, 2.0);
+    let ps = preview_scale.clamp(0.25, 3.0);
     let aspect = (natural_w / natural_h.max(1e-4)).max(1e-4);
 
     match stamp.anchor {
@@ -442,7 +506,7 @@ fn compute_stamp_placement(
 
 /// Composite a `SpriteStampSpec` onto `target` relative to `host_rect` using smooth bilinear sampling.
 /// Vector `.svg` / `svg_inline` stamps are rasterized directly at their exact target rendered pixel size
-/// via `resvg` (cached in the 64 MiB LRU cache) for razor-sharp vector scaling on all anchors.
+/// via `resvg` (cached in the 192 MiB LRU cache) for razor-sharp vector scaling on all anchors.
 /// Returns `true` if the stamp was resolved and rendered.
 pub fn composite_stamp_into_layer(
     target: &mut LayerBuffer,
@@ -457,6 +521,9 @@ pub fn composite_stamp_into_layer(
     let (img, dst_w, dst_h, dst_x, dst_y) = if stamp.inline_rgba.is_none()
         && let Some(svg) = stamp.load_svg_source()
     {
+        if !svg_skin::validate_svg_safe_subset(&svg).valid {
+            return false;
+        }
         let Ok((nw, nh)) = svg_skin::parse_svg_natural_size(&svg) else {
             return false;
         };
@@ -558,14 +625,31 @@ pub fn composite_stamp_into_layer(
             let p01 = img.get_pixel(ix0, iy1).0;
             let p11 = img.get_pixel(ix1, iy1).0;
 
-            let mut sample = [0.0_f32; 4];
-            for c in 0..4 {
-                let top = f32::from(p00[c]) * (1.0 - fx) + f32::from(p10[c]) * fx;
-                let bot = f32::from(p01[c]) * (1.0 - fx) + f32::from(p11[c]) * fx;
-                sample[c] = (top * (1.0 - fy) + bot * fy) / 255.0;
-            }
-            sample[3] *= opacity;
-            if sample[3] > 1e-4 {
+            // Premultiplied-alpha bilinear interpolation prevents dark fringe halos on translucent edges.
+            let w00 = (1.0 - fx) * (1.0 - fy);
+            let w10 = fx * (1.0 - fy);
+            let w01 = (1.0 - fx) * fy;
+            let w11 = fx * fy;
+
+            let a00 = f32::from(p00[3]) / 255.0;
+            let a10 = f32::from(p10[3]) / 255.0;
+            let a01 = f32::from(p01[3]) / 255.0;
+            let a11 = f32::from(p11[3]) / 255.0;
+
+            let out_a = (a00 * w00 + a10 * w10 + a01 * w01 + a11 * w11).clamp(0.0, 1.0);
+            let eff_a = (out_a * opacity).clamp(0.0, 1.0);
+            if eff_a > 1e-4 && out_a > 1e-5 {
+                let inv_a = 1.0 / out_a;
+                let mut sample = [0.0_f32; 4];
+                for c in 0..3 {
+                    let premul = (f32::from(p00[c]) * a00 * w00
+                        + f32::from(p10[c]) * a10 * w10
+                        + f32::from(p01[c]) * a01 * w01
+                        + f32::from(p11[c]) * a11 * w11)
+                        / 255.0;
+                    sample[c] = (premul * inv_a).clamp(0.0, 1.0);
+                }
+                sample[3] = eff_a;
                 let idx = dst_row + px as usize;
                 target.pixels[idx] = blend_over(sample, target.pixels[idx]);
             }

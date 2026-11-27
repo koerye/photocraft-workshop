@@ -90,8 +90,8 @@ fn opt_bool(cmd: &str, p: &Value, key: &str, default: bool) -> Result<bool> {
 }
 
 fn surface_to_image(surface: &Surface, bounds: Rect) -> Result<ImageF32> {
-    let w = bounds.width().max(0) as u32;
-    let h = bounds.height().max(0) as u32;
+    let w = bounds.width();
+    let h = bounds.height();
     let len = (w as usize).saturating_mul(h as usize);
     let mut px = vec![[0.0f32; 4]; len];
     surface.read_rgba_into(bounds, &mut px);
@@ -161,8 +161,8 @@ fn run_analyze(s: &mut Session, p: &Value) -> Result<Value> {
         surface_to_image(surf, bounds)?
     } else {
         let flat = photocraft_compose::flatten(&d.doc);
-        let w = flat.rect.width().max(0) as u32;
-        let h = flat.rect.height().max(0) as u32;
+        let w = flat.rect.width();
+        let h = flat.rect.height();
         ImageF32::from_pixels(w, h, flat.px.clone()).map_err(|e| EngineError::Other(e.to_string()))?
     };
 

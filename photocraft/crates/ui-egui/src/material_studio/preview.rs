@@ -39,6 +39,18 @@ impl Preview3DMode {
     }
 }
 
+/// Self-contained parameters sent to [`super::worker::MaterialWorker`] for off-UI-thread GGX rendering.
+#[derive(Clone, Copy, Debug)]
+pub struct Preview3DJobParams {
+    pub mode: Preview3DMode,
+    pub yaw_deg: f32,
+    pub pitch_deg: f32,
+    pub parallax_depth: f32,
+    pub dragging: bool,
+    /// Hash of the view/camera parameters alone (combined with `eval_generation` on completion).
+    pub key_without_gen: u64,
+}
+
 /// Persistent state for the Bottom-Left 3D GGX preview pane.
 pub struct Preview3DState {
     pub mode: Preview3DMode,
@@ -48,6 +60,7 @@ pub struct Preview3DState {
     pub dragging: bool,
     pub texture: Option<TextureHandle>,
     pub last_key: u64,
+    pub submitted_key: u64,
 }
 
 impl Default for Preview3DState {
@@ -60,8 +73,118 @@ impl Default for Preview3DState {
             dragging: false,
             texture: None,
             last_key: 0,
+            submitted_key: 0,
         }
     }
+}
+
+impl Preview3DState {
+    /// Snapshot the current 3D viewport parameters for a background worker render job.
+    pub fn job_params(&self) -> Preview3DJobParams {
+        let key_without_gen = preview_3d_params_key(
+            self.mode,
+            self.yaw_deg,
+            self.pitch_deg,
+            self.parallax_depth,
+            self.dragging,
+        );
+        Preview3DJobParams {
+            mode: self.mode,
+            yaw_deg: self.yaw_deg,
+            pitch_deg: self.pitch_deg,
+            parallax_depth: self.parallax_depth,
+            dragging: self.dragging,
+            key_without_gen,
+        }
+    }
+}
+
+/// Hash the 3D camera/mode/parallax parameters independently of `eval_generation`.
+pub fn preview_3d_params_key(
+    mode: Preview3DMode,
+    yaw_deg: f32,
+    pitch_deg: f32,
+    parallax_depth: f32,
+    dragging: bool,
+) -> u64 {
+    let mut h = DefaultHasher::new();
+    mode.hash(&mut h);
+    yaw_deg.to_bits().hash(&mut h);
+    pitch_deg.to_bits().hash(&mut h);
+    parallax_depth.to_bits().hash(&mut h);
+    dragging.hash(&mut h);
+    h.finish()
+}
+
+/// Combine `eval_generation` with `params_key` into a unique 3D texture cache key.
+pub fn preview_3d_key(eval_gen: u64, params_key: u64) -> u64 {
+    let mut h = DefaultHasher::new();
+    eval_gen.hash(&mut h);
+    params_key.hash(&mut h);
+    h.finish()
+}
+
+/// Render a 3D GGX sphere, 2×2 tiled plane, or 6-channel contact sheet to an `egui::ColorImage`.
+/// Intended to run on [`super::worker::MaterialWorker`] off the UI thread.
+pub fn render_3d_preview_image(
+    mat: &PbrMaterialSet,
+    params: &Preview3DJobParams,
+) -> Result<ColorImage, String> {
+    let high_q = !params.dragging;
+    let opts = PreviewOptions {
+        sphere_size: if high_q { 320 } else { 220 },
+        tiling_sphere: 1.5,
+        tiling_plane: 2.0,
+        parallax_depth: params.parallax_depth,
+        exposure: 1.18,
+        msaa_2x2: high_q,
+        material_name: Some(mat.name.clone()),
+        sphere_yaw_deg: params.yaw_deg,
+        sphere_pitch_deg: params.pitch_deg,
+        ..PreviewOptions::default()
+    };
+
+    let rendered = match params.mode {
+        Preview3DMode::Sphere => {
+            let sz = if high_q { 320 } else { 220 };
+            render_pbr_sphere(mat, sz, sz, &opts)
+        }
+        Preview3DMode::TiledPlane => {
+            let (w, h_px) = if high_q { (384, 288) } else { (256, 192) };
+            render_pbr_tiled_plane(mat, w, h_px, &opts)
+        }
+        Preview3DMode::ContactSheet => {
+            let sheet_opts = PreviewOptions {
+                sphere_size: 280,
+                ..opts
+            };
+            render_pbr_sheet(mat, &sheet_opts)
+        }
+    };
+
+    rendered
+        .map(|img_f32| image_f32_to_color_image(&img_f32))
+        .map_err(|e| e.to_string())
+}
+
+/// Upload a background-rendered 3D GGX preview image into the reused GPU texture handle.
+pub fn apply_3d_preview_image(
+    ctx: &egui::Context,
+    state: &mut Preview3DState,
+    key: u64,
+    color_img: ColorImage,
+) {
+    match &mut state.texture {
+        Some(handle) => handle.set(color_img, TextureOptions::LINEAR),
+        None => {
+            state.texture = Some(ctx.load_texture(
+                "material_studio_3d_preview",
+                color_img,
+                TextureOptions::LINEAR,
+            ));
+        }
+    }
+    state.last_key = key;
 }
 
 /// Source currently inspected in the Bottom-Middle 2D Preview pane.
@@ -261,14 +384,16 @@ pub fn pbr_channel_value(mat: &PbrMaterialSet, ch: PbrChannel) -> Value {
     }
 }
 
-/// Render Pane 2: Bottom-Left `3D 预览 (3D VIEW)` with interactive orbit & adaptive MSAA.
+/// Render Pane 2: Bottom-Left `3D 预览 (3D VIEW)` with interactive orbit & non-blocking render requests.
+/// Returns `Some((cache_key, params))` when the background worker should render a fresh 3D frame.
 pub fn show_3d_pane(
     ui: &mut Ui,
     rect: Rect,
     state: &mut Preview3DState,
     mat: Option<&PbrMaterialSet>,
     eval_gen: u64,
-) {
+    is_rendering: bool,
+) -> Option<(u64, Preview3DJobParams)> {
     let header_h = 28.0;
     let header_rect = Rect::from_min_max(rect.min, pos2(rect.max.x, (rect.min.y + header_h).min(rect.max.y)));
     let body_rect = Rect::from_min_max(pos2(rect.min.x, header_rect.max.y), rect.max);
@@ -276,16 +401,16 @@ pub fn show_3d_pane(
     paint_pane_chrome(ui, rect, header_rect);
     draw_3d_header(ui, header_rect, state);
 
-    let Some(material) = mat else {
+    if mat.is_none() {
         ui.painter().text(
             body_rect.center(),
             Align2::CENTER_CENTER,
-            "暂无 3D 预览数据",
+            if is_rendering { "正在后台求值与渲染 3D 预览..." } else { "暂无 3D 预览数据" },
             FontId::proportional(13.0),
             Color32::from_rgb(140, 145, 154),
         );
-        return;
-    };
+        return None;
+    }
 
     let resp = ui.interact(body_rect, ui.scope_id().with("mat_3d_orbit"), Sense::click_and_drag());
     if resp.dragged() {
@@ -297,12 +422,26 @@ pub fn show_3d_pane(
         state.dragging = false;
     }
 
-    ensure_3d_texture(ui.ctx(), state, material, eval_gen);
+    let params = state.job_params();
+    let key = preview_3d_key(eval_gen, params.key_without_gen);
+    let pending_job = if (state.last_key != key || state.texture.is_none()) && state.submitted_key != key {
+        Some((key, params))
+    } else {
+        None
+    };
 
     ui.painter()
         .rect_filled(body_rect, CornerRadius::ZERO, Color32::from_rgb(0x16, 0x17, 0x1A));
     if let Some(tex) = &state.texture {
         draw_fitted_texture(ui, body_rect.shrink(6.0), tex);
+    } else {
+        ui.painter().text(
+            body_rect.center(),
+            Align2::CENTER_CENTER,
+            "正在后台渲染 3D GGX 预览...",
+            FontId::proportional(12.5),
+            Color32::from_rgb(160, 168, 180),
+        );
     }
 
     let hint = match state.mode {
@@ -321,6 +460,7 @@ pub fn show_3d_pane(
         FontId::proportional(11.0),
         Color32::from_rgba_unmultiplied(205, 210, 220, 185),
     );
+    pending_job
 }
 
 fn draw_3d_header(ui: &mut Ui, header_rect: Rect, state: &mut Preview3DState) {
@@ -364,78 +504,13 @@ fn draw_3d_header(ui: &mut Ui, header_rect: Rect, state: &mut Preview3DState) {
     );
 }
 
-fn ensure_3d_texture(
-    ctx: &egui::Context,
-    state: &mut Preview3DState,
-    mat: &PbrMaterialSet,
-    eval_gen: u64,
-) {
-    let mut h = DefaultHasher::new();
-    eval_gen.hash(&mut h);
-    state.mode.hash(&mut h);
-    state.yaw_deg.to_bits().hash(&mut h);
-    state.pitch_deg.to_bits().hash(&mut h);
-    state.parallax_depth.to_bits().hash(&mut h);
-    state.dragging.hash(&mut h);
-    let key = h.finish();
-    if state.last_key == key && state.texture.is_some() {
-        return;
-    }
-
-    let high_q = !state.dragging;
-    let opts = PreviewOptions {
-        sphere_size: if high_q { 320 } else { 220 },
-        tiling_sphere: 1.5,
-        tiling_plane: 2.0,
-        parallax_depth: state.parallax_depth,
-        exposure: 1.18,
-        msaa_2x2: high_q,
-        material_name: Some(mat.name.clone()),
-        sphere_yaw_deg: state.yaw_deg,
-        sphere_pitch_deg: state.pitch_deg,
-        ..PreviewOptions::default()
-    };
-
-    let rendered = match state.mode {
-        Preview3DMode::Sphere => {
-            let sz = if high_q { 320 } else { 220 };
-            render_pbr_sphere(mat, sz, sz, &opts)
-        }
-        Preview3DMode::TiledPlane => {
-            let (w, h_px) = if high_q { (384, 288) } else { (256, 192) };
-            render_pbr_tiled_plane(mat, w, h_px, &opts)
-        }
-        Preview3DMode::ContactSheet => {
-            let sheet_opts = PreviewOptions {
-                sphere_size: 280,
-                ..opts
-            };
-            render_pbr_sheet(mat, &sheet_opts)
-        }
-    };
-
-    if let Ok(img_f32) = rendered {
-        let color_img = image_f32_to_color_image(&img_f32);
-        match &mut state.texture {
-            Some(handle) => handle.set(color_img, TextureOptions::LINEAR),
-            None => {
-                state.texture = Some(ctx.load_texture(
-                    "material_studio_3d_preview",
-                    color_img,
-                    TextureOptions::LINEAR,
-                ));
-            }
-        }
-        state.last_key = key;
-    }
-}
-
 /// Selection context passed into the 2D Preview pane.
 pub struct Preview2DContext<'a> {
     pub graph: &'a MaterialGraph,
     pub mat: Option<&'a PbrMaterialSet>,
     pub report: Option<&'a MaterialEvalReport>,
     pub node_outputs: &'a HashMap<String, NodeOutput>,
+    pub eval_generation: u64,
     pub selected_node_id: Option<&'a str>,
     pub selected_sink: Option<PbrChannel>,
     pub selected_port: &'a mut Option<String>,
@@ -469,7 +544,7 @@ pub fn show_2d_pane(ui: &mut Ui, rect: Rect, state: &mut Preview2DState, mut ctx
         .rect_filled(body_inner, CornerRadius::ZERO, Color32::from_rgb(0x14, 0x15, 0x17));
 
     if let Some(val) = resolved {
-        ensure_2d_texture(ui.ctx(), state, &val);
+        ensure_2d_texture(ui.ctx(), state, &val, ctx_2d.eval_generation);
         if let Some(tex) = &state.texture {
             let img_rect = draw_fitted_texture(ui, body_inner.shrink(8.0), tex);
             if state.tile_2x2 {
@@ -625,11 +700,22 @@ fn resolve_2d_value(state: &Preview2DState, ctx_2d: &Preview2DContext<'_>) -> Op
     }
 }
 
-fn ensure_2d_texture(ctx: &egui::Context, state: &mut Preview2DState, val: &Value) {
+/// Cache key for the 2D preview texture incorporating `eval_generation` to prevent `Arc::as_ptr` ABA collisions.
+pub fn preview_2d_cache_key(eval_gen: u64, val: &Value, tile_2x2: bool) -> u64 {
     let mut h = DefaultHasher::new();
+    eval_gen.hash(&mut h);
     value_identity(val).hash(&mut h);
-    state.tile_2x2.hash(&mut h);
-    let key = h.finish();
+    tile_2x2.hash(&mut h);
+    h.finish()
+}
+
+fn ensure_2d_texture(
+    ctx: &egui::Context,
+    state: &mut Preview2DState,
+    val: &Value,
+    eval_gen: u64,
+) {
+    let key = preview_2d_cache_key(eval_gen, val, state.tile_2x2);
     if state.last_key == key && state.texture.is_some() {
         return;
     }

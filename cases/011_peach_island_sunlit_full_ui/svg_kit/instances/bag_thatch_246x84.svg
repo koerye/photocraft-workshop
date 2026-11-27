@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246.00 84.00" width="246.00" height="84.00">
+  <defs>
+    <linearGradient id="straw-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEE9E"/>
+      <stop offset="48%" stop-color="#FFCF5A"/>
+      <stop offset="100%" stop-color="#E49C2E"/>
+    </linearGradient>
+    <linearGradient id="straw-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DF9228"/>
+      <stop offset="100%" stop-color="#B0651A"/>
+    </linearGradient>
+  </defs>
+  <path d="M 10,76.00 L 240.00,70.00 L 230.00,82.00 L 16,83.00 Z" fill="#4A240D" opacity="0.28"/>
+  <path d="M 10,68.00 L 32,74.00 L 56,68.00 L 84,75.00 L 112,69.00 L 144,75.00 L 176,69.00 L 208,74.00 L 238.00,66.00 L 232.00,58.00 L 16,60.00 Z"
+        fill="url(#straw-lip)" stroke="#5C341A" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 38,10 Q 123.00,4 220.00,18 L 240.00,62.00 L 218.00,68.00 L 192.00,62.00 L 162.00,69.00 L 130.00,62.00 L 98.00,69.00 L 66.00,62.00 L 34,69.00 L 8,62.00 Z"
+        fill="url(#straw-top)" stroke="#5C341A" stroke-width="3.2" stroke-linejoin="round"/>
+  <g stroke="#BD761E" stroke-width="2.2" stroke-linecap="round" opacity="0.82">
+    <line x1="56" y1="14" x2="36" y2="64.00"/>
+    <line x1="86" y1="13" x2="70" y2="66.00"/>
+    <line x1="118" y1="13" x2="108" y2="65.00"/>
+    <line x1="150" y1="15" x2="146" y2="66.00"/>
+    <line x1="180" y1="17" x2="184" y2="65.00"/>
+    <line x1="208" y1="20" x2="216" y2="64.00"/>
+  </g>
+  <path d="M 48,17 Q 108,12 186,20" fill="none" stroke="#FFF8D2" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/>
+</svg>

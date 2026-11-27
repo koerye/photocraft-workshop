@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052.00 574.00" width="1052.00" height="574.00">
+  <defs>
+    <linearGradient id="cedar-bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C186"/>
+      <stop offset="30%" stop-color="#E59F62"/>
+      <stop offset="82%" stop-color="#D28549"/>
+      <stop offset="100%" stop-color="#BA6E36"/>
+    </linearGradient>
+    <linearGradient id="washi-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="46%" stop-color="#FFFBF4"/>
+      <stop offset="86%" stop-color="#FDF5EA"/>
+      <stop offset="100%" stop-color="#F8E9D5"/>
+    </linearGradient>
+    <linearGradient id="top-cast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B87644" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#DDA272" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#DDA272" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curl-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F5DFC4" stop-opacity="0.45"/>
+    </linearGradient>
+    <clipPath id="board-outer-clip">
+      <rect x="4" y="4" width="1044.00" height="562.00" rx="28"/>
+    </clipPath>
+    <clipPath id="washi-clip">
+      <rect x="20" y="20" width="1012.00" height="532.00" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft breezy drop shadow -->
+  <rect x="10" y="14" width="1032.00" height="560.00" rx="30" fill="#1C3448" opacity="0.28"/>
+
+  <!-- Single unified wooden board body (bevel lip INSIDE the single outer contour!) -->
+  <g clip-path="url(#board-outer-clip)">
+    <rect x="4" y="4" width="1044.00" height="562.00" fill="#A45824"/>
+    <rect x="4" y="4" width="1044.00" height="556.00" rx="26" fill="url(#cedar-bezel)"/>
+    <!-- Bright morning sunlight top & left bevel highlight -->
+    <path d="M 32,8.5 L 1020.00,8.5" stroke="#FFF5DA" stroke-width="3.2" stroke-linecap="round" opacity="0.94"/>
+    <path d="M 8.5,32 L 8.5,532.00" stroke="#FDE6C4" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+    <!-- Subtle crisp wood plank seams -->
+    <line x1="210" y1="5" x2="210" y2="20" stroke="#7A3E1D" stroke-width="1.8" opacity="0.48"/>
+    <line x1="842.00" y1="5" x2="842.00" y2="20" stroke="#7A3E1D" stroke-width="1.8" opacity="0.48"/>
+    <line x1="290" y1="550.00" x2="290" y2="566.00" stroke="#6E3618" stroke-width="1.8" opacity="0.44"/>
+    <line x1="762.00" y1="550.00" x2="762.00" y2="566.00" stroke="#6E3618" stroke-width="1.8" opacity="0.44"/>
+  </g>
+  <!-- Single crisp outer #542812 storybook outline -->
+  <rect x="4" y="4" width="1044.00" height="562.00" rx="28" fill="none" stroke="#542812" stroke-width="3.2"/>
+
+  <!-- Bright sunlit milk-cream paper canvas -->
+  <g clip-path="url(#washi-clip)">
+    <rect x="19" y="19" width="1014.00" height="534.00" fill="url(#washi-body)"/>
+    <ellipse cx="547.04" cy="206.64" rx="441.84" ry="172.20" fill="#FFFFFF" opacity="0.70"/>
+    <ellipse cx="64" cy="520.00" rx="110" ry="56" fill="#FFC2D6" opacity="0.16"/>
+    <ellipse cx="988.00" cy="520.00" rx="124" ry="58" fill="#9EE5FF" opacity="0.18"/>
+    <ellipse cx="972.00" cy="92" rx="90" ry="48" fill="#FFE6B8" opacity="0.18"/>
+    <rect x="19" y="19" width="1014.00" height="34" fill="url(#top-cast)"/>
+    <ellipse cx="942.00" cy="462.00" rx="16" ry="9" fill="#FF98BC" opacity="0.14" transform="rotate(-24 942.00 462.00)"/>
+    <ellipse cx="968.00" cy="440.00" rx="11" ry="6" fill="#FF98BC" opacity="0.12" transform="rotate(18 968.00 440.00)"/>
+    <ellipse cx="98" cy="118" rx="12" ry="6.5" fill="#FF98BC" opacity="0.11" transform="rotate(-18 98 118)"/>
+    <path d="M 24,542.00 Q 526.00,538.00 1028.00,542.00 L 1032.00,552.00 L 20,552.00 Z" fill="url(#curl-sheen)" opacity="0.72"/>
+  </g>
+  <!-- Crisp inner wood-to-paper storybook outline -->
+  <rect x="20" y="20" width="1012.00" height="532.00" rx="18" fill="none" stroke="#703B1D" stroke-width="2.4"/>
+  <path d="M 40,22.5 L 1012.00,22.5" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="bg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFAAC"/><stop offset="52%" stop-color="#BFE892"/><stop offset="100%" stop-color="#A0DC68"/></linearGradient>
+    <clipPath id="bg-clip"><rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3.5}}" rx="{{h*0.44}}"/></clipPath>
+  </defs>
+  <g clip-path="url(#bg-clip)">
+    <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3.5}}" fill="#74BA42"/>
+    <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-5.8}}" rx="{{h*0.42}}" fill="url(#bg-g)"/>
+    <path d="M 12,4.0 L {{w-12}},4.0" stroke="#F4FFE4" stroke-width="1.8" stroke-linecap="round" opacity="0.94"/>
+  </g>
+  <rect x="1.5" y="1.5" width="{{w-3}}" height="{{h-3.5}}" rx="{{h*0.44}}" fill="none" stroke="#468828" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,160 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "st_main_frame",
+        "text": "海岛设置 · 偏好",
+        "role": "panel_title",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "st_tabs[0]",
+        "text": "画面与天气",
+        "role": "tab_active",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_tabs[1]",
+        "text": "海浪音效",
+        "role": "tab_inactive",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_tabs[2]",
+        "text": "快捷操作",
+        "role": "tab_inactive",
+        "fg": "#724B2D",
+        "bg": "#F6E5C6",
+        "ratio": 6.138745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_d1",
+        "text": "海岛体验开关",
+        "role": "divider_title",
+        "fg": "#4A2511",
+        "bg": "#F8E6B8",
+        "ratio": 10.871707,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_t1",
+        "text": "海浪与椰林微风环境音",
+        "role": "toggle_label",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_t2",
+        "text": "动态晴雨与昼夜阳光光照",
+        "role": "toggle_label",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_t3",
+        "text": "靠近掉落素材自动拾取",
+        "role": "toggle_label",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_d2",
+        "text": "音量与视角调节",
+        "role": "divider_title",
+        "fg": "#4A2511",
+        "bg": "#F8E6B8",
+        "ratio": 10.871707,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_s1",
+        "text": "海岛背景音乐音量",
+        "role": "slider_label",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_s1",
+        "text": "82%",
+        "role": "slider_value",
+        "fg": "#FFFDF5",
+        "bg": "#0C4C60",
+        "ratio": 9.295626,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_s2",
+        "text": "庭院俯视镜头缩放灵敏度",
+        "role": "slider_label",
+        "fg": "#4A2511",
+        "bg": "#FFFFF6",
+        "ratio": 13.355643,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_s2",
+        "text": "65%",
+        "role": "slider_value",
+        "fg": "#FFFDF5",
+        "bg": "#0C4C60",
+        "ratio": 9.295626,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_btn_reset",
+        "text": "恢复默认",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#127796",
+        "ratio": 5.023476,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_btn_save",
+        "text": "保存偏好",
+        "role": "button",
+        "fg": "#4A2511",
+        "bg": "#FFC838",
+        "ratio": 8.6776,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.023476,
+    "all_passed": true,
+    "warnings": []
+  }
+}

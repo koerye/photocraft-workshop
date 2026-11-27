@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.00 94.00" width="392.00" height="94.00">
+  <defs>
+    <linearGradient id="qi-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FAF0E2"/>
+    </linearGradient>
+    <clipPath id="qi-clip">
+      <rect x="2" y="2" width="388.00" height="89.00" rx="17"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="6" width="384.00" height="88.00" rx="17" fill="#7A5230" opacity="0.10"/>
+  <g clip-path="url(#qi-clip)">
+    <rect x="2" y="2" width="388.00" height="89.00" fill="#DEC2A2"/>
+    <rect x="2" y="2" width="388.00" height="85.50" rx="15.5" fill="url(#qi-bg)"/>
+    <path d="M 18,4.8 L 374.00,4.8" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" opacity="0.96"/>
+  </g>
+  <rect x="2" y="2" width="388.00" height="89.00" rx="17" fill="none" stroke="#9A6E4A" stroke-width="2.0"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152.00 50.00" width="152.00" height="50.00">
+  <defs>
+    <linearGradient id="btn-p-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFBFC4"/>
+      <stop offset="100%" stop-color="#F2848E"/>
+    </linearGradient>
+    <clipPath id="btn-p-env">
+      <rect x="3" y="3.00" width="146.00" height="42.00" rx="18.0"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="7.00" width="144.00" height="42.00" rx="18.0" fill="#7C2A3E" opacity="0.18"/>
+  <g clip-path="url(#btn-p-env)">
+    <!-- Full envelope filled with bottom shade band -->
+    <rect x="3" y="3.00" width="146.00" height="42.00" rx="18.0" fill="#BF4862"/>
+    <!-- Unstroked top face: bottom edge compresses cleanly, zero dark top eyebrow! -->
+    <rect x="3" y="3.00" width="146.00" height="37.00" rx="16.0" fill="url(#btn-p-face)"/>
+    <!-- Gentle sunlit top-edge gloss pill -->
+    <rect x="18" y="7.00" width="116.00" height="6.0" rx="3.0" fill="#FFE6E9" opacity="0.62"/>
+  </g>
+  <!-- Single unified outer contour stroke (bottom stays planted, top sinks when pressed!) -->
+  <rect x="3" y="3.00" width="146.00" height="42.00" rx="18.0" fill="none" stroke="#4E2A1A" stroke-width="2.8"/>
+</svg>
