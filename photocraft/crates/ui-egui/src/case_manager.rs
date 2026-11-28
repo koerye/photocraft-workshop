@@ -456,57 +456,51 @@ fn draw_modal_layers(st: &mut CaseManagerState, ctx: &egui::Context) -> ModalAct
     let mut action = ModalAction::None;
     let screen_rect = ctx.content_rect();
 
-    // 1. Full-viewport dimmed scrim blocking background clicks.
-    egui::Area::new(Id::unique("case_manager_scrim"))
-        .order(Order::Foreground)
-        .fixed_pos(screen_rect.min)
-        .show(ctx, |ui| {
-            let (rect, resp) = ui.allocate_exact_size(screen_rect.size(), Sense::click());
-            ui.painter()
-                .rect_filled(rect, CornerRadius::ZERO, Color32::from_black_alpha(178));
-            if resp.clicked() && st.pending_delete.is_empty() && st.lightbox.is_none() {
-                action = ModalAction::Close;
-            }
+    // 1. Centered main Visual Case Library Modal (single-layer `egui::Modal` so the dimmed
+    //    backdrop and modal panel share one layer and the scrim can never jump above the panel).
+    let modal_w = (screen_rect.width() * 0.88)
+        .clamp(680.0, 1380.0)
+        .min((screen_rect.width() - 24.0).max(320.0));
+    let modal_h = (screen_rect.height() * 0.86)
+        .clamp(480.0, 880.0)
+        .min((screen_rect.height() - 24.0).max(300.0));
+
+    let modal_frame = Frame::new()
+        .fill(MODAL_BG)
+        .stroke(Stroke::new(1.0, Color32::from_rgb(0x3B, 0x42, 0x52)))
+        .corner_radius(CornerRadius::same(10))
+        .shadow(egui::Shadow {
+            offset: [0, 10],
+            blur: 28,
+            spread: 2,
+            color: Color32::from_black_alpha(150),
         });
 
-    // 2. Centered main Visual Case Library Modal.
-    let modal_w = (screen_rect.width() * 0.88).clamp(680.0, 1380.0).min((screen_rect.width() - 24.0).max(320.0));
-    let modal_h = (screen_rect.height() * 0.86).clamp(480.0, 880.0).min((screen_rect.height() - 24.0).max(300.0));
-    let modal_pos = pos2(
-        screen_rect.center().x - modal_w * 0.5,
-        screen_rect.center().y - modal_h * 0.5,
-    );
-
-    egui::Area::new(Id::unique("case_manager_window"))
-        .order(Order::Foreground)
-        .fixed_pos(modal_pos)
+    let modal_resp = egui::Modal::new(Id::unique("case_manager_window"))
+        .backdrop_color(Color32::from_black_alpha(178))
+        .frame(modal_frame)
         .show(ctx, |ui| {
-            Frame::new()
-                .fill(MODAL_BG)
-                .stroke(Stroke::new(1.0, Color32::from_rgb(0x3B, 0x42, 0x52)))
-                .corner_radius(CornerRadius::same(10))
-                .shadow(egui::Shadow {
-                    offset: [0, 10],
-                    blur: 28,
-                    spread: 2,
-                    color: Color32::from_black_alpha(150),
-                })
-                .show(ui, |ui| {
-                    ui.allocate_ui_with_layout(
-                        vec2(modal_w, modal_h),
-                        Layout::top_down(Align::Min),
-                        |ui| {
-                            ui.spacing_mut().item_spacing.y = 0.0;
-                            let modal_act = show_manager_body(ui, ctx, st, modal_w, modal_h);
-                            if !matches!(modal_act, ModalAction::None) {
-                                action = modal_act;
-                            }
-                        },
-                    );
-                });
+            ui.allocate_ui_with_layout(
+                vec2(modal_w, modal_h),
+                Layout::top_down(Align::Min),
+                |ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    show_manager_body(ui, ctx, st, modal_w, modal_h)
+                },
+            )
+            .inner
         });
 
-    // 3. Optional Lightbox high-resolution preview overlay.
+    if !matches!(modal_resp.inner, ModalAction::None) {
+        action = modal_resp.inner;
+    } else if modal_resp.backdrop_response.clicked()
+        && st.pending_delete.is_empty()
+        && st.lightbox.is_none()
+    {
+        action = ModalAction::Close;
+    }
+
+    // 2. Optional Lightbox high-resolution preview overlay.
     if let Some(lb) = st.lightbox.clone() {
         let lb_act = show_lightbox_overlay(ctx, st, &lb, screen_rect);
         if !matches!(lb_act, ModalAction::None) {
@@ -514,7 +508,7 @@ fn draw_modal_layers(st: &mut CaseManagerState, ctx: &egui::Context) -> ModalAct
         }
     }
 
-    // 4. Optional Safe Delete Confirmation modal (highest priority).
+    // 3. Optional Safe Delete Confirmation modal (highest priority).
     if !st.pending_delete.is_empty() {
         let del_act = show_delete_confirm_overlay(ctx, st, screen_rect);
         if !matches!(del_act, ModalAction::None) {
@@ -1271,108 +1265,104 @@ fn show_lightbox_overlay(
     let mut action = ModalAction::None;
     let mut close_lightbox = false;
 
-    egui::Area::new(Id::unique("case_manager_lightbox_scrim"))
-        .order(Order::Tooltip)
-        .fixed_pos(screen_rect.min)
+    let box_w = (screen_rect.width() * 0.84)
+        .clamp(560.0, 1280.0)
+        .min((screen_rect.width() - 24.0).max(320.0));
+    let box_h = (screen_rect.height() * 0.84)
+        .clamp(420.0, 820.0)
+        .min((screen_rect.height() - 24.0).max(280.0));
+
+    let lb_id = Id::unique("case_manager_lightbox_panel");
+    let lb_frame = Frame::new()
+        .fill(Color32::from_rgb(0x16, 0x18, 0x1E))
+        .stroke(Stroke::new(1.0, Color32::from_rgb(0x4B, 0x55, 0x69)))
+        .corner_radius(CornerRadius::same(10))
+        .inner_margin(Margin::same(14));
+
+    let modal_resp = egui::Modal::new(lb_id)
+        .area(egui::Modal::default_area(lb_id).order(Order::Tooltip))
+        .backdrop_color(Color32::from_black_alpha(205))
+        .frame(lb_frame)
         .show(ctx, |ui| {
-            let (rect, resp) = ui.allocate_exact_size(screen_rect.size(), Sense::click());
-            ui.painter()
-                .rect_filled(rect, CornerRadius::ZERO, Color32::from_black_alpha(205));
-            if resp.clicked() {
-                close_lightbox = true;
-            }
-        });
+            ui.set_min_size(vec2(box_w - 28.0, box_h - 28.0));
+            ui.set_max_size(vec2(box_w - 28.0, box_h - 28.0));
 
-    let box_w = (screen_rect.width() * 0.84).clamp(560.0, 1280.0);
-    let box_h = (screen_rect.height() * 0.84).clamp(420.0, 820.0);
-    let box_pos = pos2(
-        screen_rect.center().x - box_w * 0.5,
-        screen_rect.center().y - box_h * 0.5,
-    );
-
-    egui::Area::new(Id::unique("case_manager_lightbox_panel"))
-        .order(Order::Tooltip)
-        .fixed_pos(box_pos)
-        .show(ctx, |ui| {
-            Frame::new()
-                .fill(Color32::from_rgb(0x16, 0x18, 0x1E))
-                .stroke(Stroke::new(1.0, Color32::from_rgb(0x4B, 0x55, 0x69)))
-                .corner_radius(CornerRadius::same(10))
-                .inner_margin(Margin::same(14))
-                .show(ui, |ui| {
-                    ui.set_min_size(vec2(box_w - 28.0, box_h - 28.0));
-                    ui.set_max_size(vec2(box_w - 28.0, box_h - 28.0));
-
-                    ui.allocate_ui_with_layout(
-                        vec2(box_w - 28.0, 28.0),
-                        Layout::left_to_right(Align::Center),
-                        |ui| {
-                        ui.label(
-                            RichText::new(format!("{} · {}", lb.title, lb.subtitle))
-                                .strong()
-                                .size(14.0)
-                                .color(TEXT_PRIMARY),
-                        );
-                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            if ui.button("关闭预览 (Esc)").clicked() {
-                                close_lightbox = true;
-                            }
-                            if ui.button("打开目录").clicked() {
-                                action = ModalAction::OpenFolder(lb.folder_path.clone());
-                            }
-                            if ui
-                                .add(
-                                    egui::Button::new(
-                                        RichText::new("直接打开案例")
-                                            .strong()
-                                            .color(Color32::WHITE),
-                                    )
-                                    .fill(ACCENT_PRIMARY),
-                                )
-                                .clicked()
-                            {
-                                action = ModalAction::OpenCase {
-                                    case_id: lb.case_id.clone(),
-                                    screen_id: lb.screen_id.clone(),
-                                };
-                                close_lightbox = true;
-                            }
-                        });
-                        },
-                    );
-
-                    ui.add_space(8.0);
-                    let img_area_size = vec2(box_w - 28.0, (box_h - 92.0).max(200.0));
-                    let (rect, _) = ui.allocate_exact_size(img_area_size, Sense::hover());
-                    ui.painter()
-                        .rect_filled(rect, CornerRadius::same(6), Color32::from_rgb(0x0E, 0x10, 0x14));
-
-                    if let Some(tex) = st.request_or_get_thumb(ctx, &lb.image_path, LIGHTBOX_MAX_DIM) {
-                        let fit = aspect_fit_rect(rect.shrink(6.0), tex.size_vec2());
-                        ui.painter().image(
-                            tex.id(),
-                            fit,
-                            Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
-                            Color32::WHITE,
-                        );
-                    } else {
-                        ui.painter().text(
-                            rect.center(),
-                            egui::Align2::CENTER_CENTER,
-                            "正在解码高清预览图...",
-                            egui::FontId::proportional(13.0),
-                            TEXT_MUTED,
-                        );
-                    }
-
-                    ui.add_space(6.0);
+            ui.allocate_ui_with_layout(
+                vec2(box_w - 28.0, 28.0),
+                Layout::left_to_right(Align::Center),
+                |ui| {
                     ui.label(
-                        RichText::new(path_display_slash(&lb.image_path))
-                            .size(11.0)
-                            .color(TEXT_MUTED),
+                        RichText::new(format!("{} · {}", lb.title, lb.subtitle))
+                            .strong()
+                            .size(14.0)
+                            .color(TEXT_PRIMARY),
                     );
-                });
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        if ui.button("关闭预览 (Esc)").clicked() {
+                            close_lightbox = true;
+                        }
+                        if ui.button("打开目录").clicked() {
+                            action = ModalAction::OpenFolder(lb.folder_path.clone());
+                        }
+                        if ui
+                            .add(
+                                egui::Button::new(
+                                    RichText::new("直接打开案例")
+                                        .strong()
+                                        .color(Color32::WHITE),
+                                )
+                                .fill(ACCENT_PRIMARY),
+                            )
+                            .clicked()
+                        {
+                            action = ModalAction::OpenCase {
+                                case_id: lb.case_id.clone(),
+                                screen_id: lb.screen_id.clone(),
+                            };
+                            close_lightbox = true;
+                        }
+                    });
+                },
+            );
+
+            ui.add_space(8.0);
+            let img_area_size = vec2(box_w - 28.0, (box_h - 92.0).max(200.0));
+            let (rect, _) = ui.allocate_exact_size(img_area_size, Sense::hover());
+            ui.painter().rect_filled(
+                rect,
+                CornerRadius::same(6),
+                Color32::from_rgb(0x0E, 0x10, 0x14),
+            );
+
+            if let Some(tex) = st.request_or_get_thumb(ctx, &lb.image_path, LIGHTBOX_MAX_DIM) {
+                let fit = aspect_fit_rect(rect.shrink(6.0), tex.size_vec2());
+                ui.painter().image(
+                    tex.id(),
+                    fit,
+                    Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
+                    Color32::WHITE,
+                );
+            } else {
+                ui.painter().text(
+                    rect.center(),
+                    egui::Align2::CENTER_CENTER,
+                    "正在解码高清预览图...",
+                    egui::FontId::proportional(13.0),
+                    TEXT_MUTED,
+                );
+            }
+
+            ui.add_space(6.0);
+            ui.label(
+                RichText::new(path_display_slash(&lb.image_path))
+                    .size(11.0)
+                    .color(TEXT_MUTED),
+            );
         });
+
+    if modal_resp.backdrop_response.clicked() {
+        close_lightbox = true;
+    }
 
     if close_lightbox {
         st.close_lightbox();
@@ -1389,125 +1379,112 @@ fn show_delete_confirm_overlay(
     let mut cancel = false;
     let pending = st.pending_delete.clone();
 
-    egui::Area::new(Id::unique("case_manager_delete_scrim"))
-        .order(Order::Tooltip)
-        .fixed_pos(screen_rect.min)
-        .show(ctx, |ui| {
-            let (rect, _) = ui.allocate_exact_size(screen_rect.size(), Sense::click());
-            ui.painter()
-                .rect_filled(rect, CornerRadius::ZERO, Color32::from_black_alpha(190));
-        });
-
     let dlg_w = 520.0_f32.min((screen_rect.width() - 32.0).max(320.0));
-    let dlg_pos = pos2(
-        screen_rect.center().x - dlg_w * 0.5,
-        screen_rect.center().y - 180.0,
-    );
+    let dlg_id = Id::unique("case_manager_delete_dialog");
+    let dlg_frame = Frame::new()
+        .fill(Color32::from_rgb(0x21, 0x23, 0x2B))
+        .stroke(Stroke::new(1.5, DANGER_BRIGHT))
+        .corner_radius(CornerRadius::same(10))
+        .inner_margin(Margin::same(18));
 
-    egui::Area::new(Id::unique("case_manager_delete_dialog"))
-        .order(Order::Tooltip)
-        .fixed_pos(dlg_pos)
+    egui::Modal::new(dlg_id)
+        .area(egui::Modal::default_area(dlg_id).order(Order::Tooltip))
+        .backdrop_color(Color32::from_black_alpha(190))
+        .frame(dlg_frame)
         .show(ctx, |ui| {
+            ui.set_width(dlg_w - 36.0);
+            ui.spacing_mut().item_spacing.y = 10.0;
+
+            let headline = if pending.len() == 1 {
+                "确认永久删除此案例？".to_owned()
+            } else {
+                format!("确认批量永久删除 {} 个案例？", pending.len())
+            };
+            ui.label(
+                RichText::new(headline)
+                    .strong()
+                    .size(16.0)
+                    .color(Color32::from_rgb(0xFF, 0x9E, 0xA4)),
+            );
+
+            ui.label(
+                RichText::new(
+                    "以下案例文件夹/工程文件将从本地磁盘永久移除，并自动清理 cases/index.json 与 cases/README.md 中的登记记录（不可撤销）：",
+                )
+                .size(12.0)
+                .color(TEXT_PRIMARY),
+            );
+
             Frame::new()
-                .fill(Color32::from_rgb(0x21, 0x23, 0x2B))
-                .stroke(Stroke::new(1.5, DANGER_BRIGHT))
-                .corner_radius(CornerRadius::same(10))
-                .inner_margin(Margin::same(18))
+                .fill(Color32::from_rgb(0x16, 0x18, 0x1E))
+                .corner_radius(CornerRadius::same(6))
+                .inner_margin(Margin::same(10))
                 .show(ui, |ui| {
-                    ui.set_width(dlg_w - 36.0);
-                    ui.spacing_mut().item_spacing.y = 10.0;
-
-                    let headline = if pending.len() == 1 {
-                        "确认永久删除此案例？".to_owned()
-                    } else {
-                        format!("确认批量永久删除 {} 个案例？", pending.len())
-                    };
-                    ui.label(
-                        RichText::new(headline)
-                            .strong()
-                            .size(16.0)
-                            .color(Color32::from_rgb(0xFF, 0x9E, 0xA4)),
-                    );
-
-                    ui.label(
-                        RichText::new(
-                            "以下案例文件夹/工程文件将从本地磁盘永久移除，并自动清理 cases/index.json 与 cases/README.md 中的登记记录（不可撤销）：",
-                        )
-                        .size(12.0)
-                        .color(TEXT_PRIMARY),
-                    );
-
-                    Frame::new()
-                        .fill(Color32::from_rgb(0x16, 0x18, 0x1E))
-                        .corner_radius(CornerRadius::same(6))
-                        .inner_margin(Margin::same(10))
+                    ScrollArea::vertical()
+                        .id_salt("case_manager_delete_list")
+                        .max_height(180.0)
                         .show(ui, |ui| {
-                            ScrollArea::vertical()
-                                .id_salt("case_manager_delete_list")
-                                .max_height(180.0)
-                                .show(ui, |ui| {
-                                    for item in &pending {
-                                        let kind_tag = match item.category {
-                                            CaseCategory::GameUi => "[游戏UI]",
-                                            CaseCategory::PbrMaterial => "[PBR贴图]",
-                                        };
-                                        ui.label(
-                                            RichText::new(format!("{kind_tag} {} — {}", item.id, item.title))
-                                                .strong()
-                                                .size(12.0)
-                                                .color(TEXT_PRIMARY),
-                                        );
-                                        let target_path = item
-                                            .loose_file
-                                            .as_deref()
-                                            .unwrap_or(item.dir.as_path());
-                                        ui.label(
-                                            RichText::new(path_display_slash(target_path))
-                                                .size(10.5)
-                                                .color(TEXT_MUTED),
-                                        );
-                                        ui.add_space(4.0);
-                                    }
-                                });
+                            for item in &pending {
+                                let kind_tag = match item.category {
+                                    CaseCategory::GameUi => "[游戏UI]",
+                                    CaseCategory::PbrMaterial => "[PBR贴图]",
+                                };
+                                ui.label(
+                                    RichText::new(format!("{kind_tag} {} — {}", item.id, item.title))
+                                        .strong()
+                                        .size(12.0)
+                                        .color(TEXT_PRIMARY),
+                                );
+                                let target_path = item
+                                    .loose_file
+                                    .as_deref()
+                                    .unwrap_or(item.dir.as_path());
+                                ui.label(
+                                    RichText::new(path_display_slash(target_path))
+                                        .size(10.5)
+                                        .color(TEXT_MUTED),
+                                );
+                                ui.add_space(4.0);
+                            }
                         });
-
-                    ui.allocate_ui_with_layout(
-                        vec2(dlg_w - 36.0, 30.0),
-                        Layout::right_to_left(Align::Center),
-                        |ui| {
-                            ui.spacing_mut().item_spacing.x = 8.0;
-                            if ui
-                                .add(
-                                    egui::Button::new(
-                                        RichText::new("确认永久删除")
-                                            .strong()
-                                            .size(12.5)
-                                            .color(Color32::WHITE),
-                                    )
-                                    .fill(DANGER_BRIGHT)
-                                    .corner_radius(CornerRadius::same(5))
-                                    .min_size(vec2(108.0, 28.0)),
-                                )
-                                .clicked()
-                            {
-                                action = ModalAction::ConfirmDelete(pending.clone());
-                            }
-                            if ui
-                                .add(
-                                    egui::Button::new(
-                                        RichText::new("取消").size(12.5).color(TEXT_PRIMARY),
-                                    )
-                                    .fill(Color32::from_rgb(0x36, 0x3B, 0x47))
-                                    .corner_radius(CornerRadius::same(5))
-                                    .min_size(vec2(72.0, 28.0)),
-                                )
-                                .clicked()
-                            {
-                                cancel = true;
-                            }
-                        },
-                    );
                 });
+
+            ui.allocate_ui_with_layout(
+                vec2(dlg_w - 36.0, 30.0),
+                Layout::right_to_left(Align::Center),
+                |ui| {
+                    ui.spacing_mut().item_spacing.x = 8.0;
+                    if ui
+                        .add(
+                            egui::Button::new(
+                                RichText::new("确认永久删除")
+                                    .strong()
+                                    .size(12.5)
+                                    .color(Color32::WHITE),
+                            )
+                            .fill(DANGER_BRIGHT)
+                            .corner_radius(CornerRadius::same(5))
+                            .min_size(vec2(108.0, 28.0)),
+                        )
+                        .clicked()
+                    {
+                        action = ModalAction::ConfirmDelete(pending.clone());
+                    }
+                    if ui
+                        .add(
+                            egui::Button::new(
+                                RichText::new("取消").size(12.5).color(TEXT_PRIMARY),
+                            )
+                            .fill(Color32::from_rgb(0x36, 0x3B, 0x47))
+                            .corner_radius(CornerRadius::same(5))
+                            .min_size(vec2(72.0, 28.0)),
+                        )
+                        .clicked()
+                    {
+                        cancel = true;
+                    }
+                },
+            );
         });
 
     if cancel {
@@ -1948,5 +1925,92 @@ mod tests {
 
         // Explicit drop must close tx and join thread without hanging.
         drop(st.worker.take());
+    }
+
+    #[test]
+    fn modal_stays_above_backdrop_across_reopen_and_center_clicks() {
+        let ctx = egui::Context::default();
+        let mut st = CaseManagerState::default();
+        st.open = true;
+
+        let screen = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(1280.0, 720.0));
+        let run_pass = |ctx: &egui::Context, raw: egui::RawInput, f: &mut dyn FnMut(&mut egui::Ui)| {
+            let mut out = ctx.run_ui(raw, f);
+            out.textures_delta.clear();
+        };
+        let click_at = |ctx: &egui::Context, st: &mut CaseManagerState, pos: egui::Pos2| -> bool {
+            let mut closed = false;
+            for pressed in [true, false] {
+                let raw = egui::RawInput {
+                    screen_rect: Some(screen),
+                    events: vec![
+                        egui::Event::PointerMoved(pos),
+                        egui::Event::PointerButton {
+                            pos,
+                            button: egui::PointerButton::Primary,
+                            pressed,
+                            modifiers: egui::Modifiers::NONE,
+                        },
+                    ],
+                    ..Default::default()
+                };
+                run_pass(ctx, raw, &mut |ui| {
+                    let act = super::draw_modal_layers(st, ui.ctx());
+                    if matches!(act, super::ModalAction::Close) {
+                        closed = true;
+                    }
+                });
+            }
+            closed
+        };
+
+        // Settle initial sizing pass.
+        for _ in 0..3 {
+            let raw = egui::RawInput {
+                screen_rect: Some(screen),
+                ..Default::default()
+            };
+            run_pass(&ctx, raw, &mut |ui| {
+                let _ = super::draw_modal_layers(&mut st, ui.ctx());
+            });
+        }
+
+        // 1. Clicking inside the modal center must NOT close it.
+        assert!(
+            !click_at(&ctx, &mut st, screen.center()),
+            "clicking inside the modal panel must not trigger backdrop close"
+        );
+
+        // 2. Clicking outside on the dimmed backdrop closes it.
+        assert!(
+            click_at(&ctx, &mut st, egui::pos2(8.0, 8.0)),
+            "clicking outside the modal panel should close it"
+        );
+
+        // 3. Re-open after closing via backdrop click (this previously buried the modal
+        //    under the separate `case_manager_scrim` Area on `Order::Foreground`).
+        run_pass(
+            &ctx,
+            egui::RawInput {
+                screen_rect: Some(screen),
+                ..Default::default()
+            },
+            &mut |_| {},
+        );
+        for _ in 0..3 {
+            let raw = egui::RawInput {
+                screen_rect: Some(screen),
+                ..Default::default()
+            };
+            run_pass(&ctx, raw, &mut |ui| {
+                let _ = super::draw_modal_layers(&mut st, ui.ctx());
+            });
+        }
+
+        // 4. Clicking inside the reopened modal center must STILL NOT close it.
+        assert!(
+            !click_at(&ctx, &mut st, screen.center()),
+            "reopened modal must remain interactive above its backdrop"
+        );
     }
 }
