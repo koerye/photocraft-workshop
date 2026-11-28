@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **开源与魔改说明 / Open-Source Derivative Notice**
+>
+> - 本项目（**PhotoCraft Workshop**）是基于开源项目 **[PhotoCraft](https://github.com/storytold/photocraft)**（由 ArtCraft Team / Storytold 开发）的**二次魔改衍生版本**，在原版纯 Rust 图像编辑器基础上扩展了三独立工作区（图像与无缝 / 程序化 PBR 材质节点 / 游戏 UI 工作室）、`craft-studio` 引擎、39 个实时 MCP 工具与动态案例库。
+> - 本项目非 ArtCraft / Storytold 官方出品，与其无隶属或背书关系；完整遵循并保留原项目的 **`MIT OR Apache-2.0`** 开源许可协议、版权声明及第三方致谢（详见 [`LICENSE`](LICENSE)、[`LICENSE-MIT`](LICENSE-MIT)、[`LICENSE-APACHE`](LICENSE-APACHE)、[`NOTICE`](NOTICE) 与 [`ATTRIBUTION.md`](ATTRIBUTION.md)）。
+> - **仓库权限说明**：本仓库已开放公开只读访问，**仅允许下载、克隆与学习使用，不开放外部上传或直接推送改动**。
+>
+> *This repository (**PhotoCraft Workshop**) is an unofficial community fork/modification built on top of the open-source [PhotoCraft](https://github.com/storytold/photocraft) project by ArtCraft Team / Storytold, distributed under the same `MIT OR Apache-2.0` license. It is published as a read-only open repository for downloading and local use; direct external pushes are not permitted.*
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>
