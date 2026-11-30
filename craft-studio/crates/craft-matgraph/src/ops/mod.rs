@@ -4,6 +4,7 @@ pub mod masonry;
 pub mod pattern;
 pub mod pbr;
 pub mod sculpt;
+pub mod strata;
 pub mod tone;
 
 use std::collections::BTreeMap;
@@ -495,6 +496,158 @@ pub fn evaluate_node(
                 *invert,
                 *min_roughness,
                 *max_roughness,
+            ))
+        }
+
+        // ===== Pure-A Sculpted Strata, Curve, Directional Normal & Chisel/Fracture =====
+        NodeOp::PlanarVoronoiStrata {
+            count_x,
+            count_y,
+            stagger,
+            jitter,
+            angle_deg,
+            elong_y,
+            weight_random,
+            warp_intensity,
+            tier_snap,
+            tier_steps,
+            height_random,
+            tilt_strength,
+            wall_scale,
+            min_wall,
+            max_wall,
+            wall_gamma,
+            lip_threshold,
+            lip_rounding,
+            seed,
+        } => {
+            let prior = inputs.get("elevation_prior").map(Value::as_gray);
+            let wx = inputs.get("warp_x").map(Value::as_gray);
+            let wy = inputs.get("warp_y").map(Value::as_gray);
+            Ok(strata::eval_planar_voronoi_strata(
+                resolution,
+                prior.as_deref(),
+                wx.as_deref(),
+                wy.as_deref(),
+                *count_x,
+                *count_y,
+                *stagger,
+                *jitter,
+                *angle_deg,
+                *elong_y,
+                *weight_random,
+                *warp_intensity,
+                *tier_snap,
+                *tier_steps,
+                *height_random,
+                *tilt_strength,
+                *wall_scale,
+                *min_wall,
+                *max_wall,
+                *wall_gamma,
+                *lip_threshold,
+                *lip_rounding,
+                mix_seed(*seed),
+            ))
+        }
+        NodeOp::Curve { points, linear } => {
+            let src = req("input")?;
+            Ok(tone::eval_curve(src, points, *linear))
+        }
+        NodeOp::SmoothMinMax {
+            mode,
+            smoothness,
+            b_offset,
+        } => {
+            let a = req("a")?.as_gray();
+            let b = req("b")?.as_gray();
+            Ok(tone::eval_smooth_min_max(&a, &b, *mode, *smoothness, *b_offset))
+        }
+        NodeOp::NormalToSlope {
+            azimuth_deg,
+            elevation_deg,
+            format,
+            low,
+            high,
+            gamma,
+        } => {
+            let src = req("input")?;
+            Ok(pbr::eval_normal_to_slope(
+                src,
+                *azimuth_deg,
+                *elevation_deg,
+                *format,
+                *low,
+                *high,
+                *gamma,
+            ))
+        }
+        NodeOp::RidgeChiselBevel {
+            strength,
+            lip_bevel_width,
+            lip_bevel_slope,
+            wedge_count,
+            wedge_depth,
+            wedge_width,
+            wedge_length,
+            angle_deg,
+            angle_random_deg,
+            smoothness,
+            seed,
+        } => {
+            let h = req("height")?.as_gray();
+            let ld = req("lip_dist")?.as_gray();
+            let lp = req("lip_drop")?.as_gray();
+            Ok(strata::eval_ridge_chisel_bevel(
+                &h,
+                &ld,
+                &lp,
+                *strength,
+                *lip_bevel_width,
+                *lip_bevel_slope,
+                *wedge_count,
+                *wedge_depth,
+                *wedge_width,
+                *wedge_length,
+                *angle_deg,
+                *angle_random_deg,
+                *smoothness,
+                mix_seed(*seed),
+            ))
+        }
+        NodeOp::StressFractureTrace {
+            strength,
+            crack_count,
+            min_lip_drop,
+            crack_length,
+            crack_width,
+            crack_depth,
+            step_amplitude,
+            branch_prob,
+            sand_width_scale,
+            seed,
+        } => {
+            let h = req("height")?.as_gray();
+            let ld = req("lip_dist")?.as_gray();
+            let lp = req("lip_drop")?.as_gray();
+            let ldx = req("lip_dir_x")?.as_gray();
+            let ldy = req("lip_dir_y")?.as_gray();
+            Ok(strata::eval_stress_fracture_trace(
+                &h,
+                &ld,
+                &lp,
+                &ldx,
+                &ldy,
+                *strength,
+                *crack_count,
+                *min_lip_drop,
+                *crack_length,
+                *crack_width,
+                *crack_depth,
+                *step_amplitude,
+                *branch_prob,
+                *sand_width_scale,
+                mix_seed(*seed),
             ))
         }
     }

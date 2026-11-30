@@ -2,8 +2,8 @@
   "schema_version": 1,
   "library_name": "PhotoCraft AI Art Case Library (AI 作品案例库)",
   "root_dir": "cases",
-  "next_case_number": 16,
-  "updated_at": "2026-11-27T17:12:00+08:00",
+  "next_case_number": 17,
+  "updated_at": "2026-11-27T19:13:00+08:00",
   "archival_policy": "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_<slug>/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
   "cases": [
     {
@@ -717,6 +717,49 @@
         "godot_nine_slice_skins": 33,
         "psd_files": 3,
         "psd_layers": 7
+      }
+    },
+    {
+      "id": "016_stylized_sculpted_cliff_rock",
+      "number": 16,
+      "title": "风格化雕刻崖壁岩石无缝 PBR 贴图 v2 (Pure-A PlanarVoronoiStrata / Stylized Sculpted Cliff Rock Wall)",
+      "category": "pbr_material",
+      "created_at": "2026-11-30T10:30:00+08:00",
+      "dir": "cases/016_stylized_sculpted_cliff_rock",
+      "meta": "cases/016_stylized_sculpted_cliff_rock/case_meta.json",
+      "reference": "cases/016_stylized_sculpted_cliff_rock/reference/ref_stylized_cliff_rock.jpg",
+      "primary_preview": "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
+      "base_color": "cases/016_stylized_sculpted_cliff_rock/base_color.png",
+      "verification_sheets": [
+        "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
+        "cases/016_stylized_sculpted_cliff_rock/reference_vs_generated_compare.png",
+        "cases/016_stylized_sculpted_cliff_rock/seamless_check_sheet.png"
+      ],
+      "editable_sources": [
+        "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_graph.json"
+      ],
+      "engine_packs": [
+        "cases/016_stylized_sculpted_cliff_rock/mask_map.png",
+        "cases/016_stylized_sculpted_cliff_rock/orm.png"
+      ],
+      "layered_psd": "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_6layers.psd",
+      "metrics": {
+        "resolution": [
+          1024,
+          1024
+        ],
+        "engine_version": "craft-matgraph v3 (Pure-A)",
+        "node_count": 101,
+        "eval_ms_1024": 1456.02,
+        "eval_ms_512_cold": 358.35,
+        "hot_normal_eval_ms_512": 0.89,
+        "hot_roughness_eval_ms_512": 1.57,
+        "hot_warm_sand_eval_ms_512": 11.97,
+        "base_color_seam_score": 0.0047,
+        "height_seam_score": 0.00842,
+        "seamless_verdict": "seamless",
+        "exposed_params_count": 7,
+        "psd_layers": 6
       }
     }
   ],

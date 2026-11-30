@@ -19,7 +19,7 @@ pub use eval::{
 pub use graph::{
     BevelCornerMode, BlendMode, ExposedParam, GradientKind, InputRef, MaterialGraph, MultiWarpMode,
     NodeDef, NodeOp, NormalFormat, ParamBinding, ParamValue, PbrOutputMap, ScatterBlendMode,
-    ShapeKind, SlopeBlurMode, TileShape,
+    ShapeKind, SlopeBlurMode, SmoothCombineMode, TileShape,
 };
 pub use presets::{
     aged_wood_planks, builtin_presets, get_preset, preset_names, scifi_brushed_metal_panel,
@@ -29,6 +29,8 @@ pub use presets::{
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeMap;
+    use std::sync::Arc;
 
     #[test]
     fn all_builtin_presets_evaluate_deterministically_and_tile_seamlessly() {
@@ -1406,5 +1408,343 @@ mod tests {
             val > 0.5,
             "expected sand drift to reach 0.44 UV at 1024px without 180-step truncation, got cov={val}"
         );
+    }
+
+    #[test]
+    fn planar_voronoi_strata_is_periodic_planar_and_resolution_independent() {
+        let eval_at = |res: u32| {
+            let prior = crate::ops::generators::eval_perlin_noise(res, 3.0, 1.0, 2, 0.5, 2.0, 77, false)
+                .resolve("pr", None)
+                .unwrap_or_else(|e| unreachable!("{e}"))
+                .as_gray();
+            let wx = crate::ops::generators::eval_perlin_noise(res, 2.0, 2.0, 3, 0.5, 2.0, 88, false)
+                .resolve("wx", None)
+                .unwrap_or_else(|e| unreachable!("{e}"))
+                .as_gray();
+            let wy = crate::ops::generators::eval_perlin_noise(res, 2.0, 2.0, 3, 0.5, 2.0, 99, false)
+                .resolve("wy", None)
+                .unwrap_or_else(|e| unreachable!("{e}"))
+                .as_gray();
+            crate::ops::strata::eval_planar_voronoi_strata(
+                res,
+                Some(&prior),
+                Some(&wx),
+                Some(&wy),
+                3,
+                2,
+                0.5,
+                0.76,
+                -15.0,
+                0.38,
+                0.032,
+                0.036,
+                0.42,
+                2.2,
+                0.06,
+                0.22,
+                0.24,
+                0.014,
+                0.095,
+                1.85,
+                0.065,
+                0.0065,
+                101,
+            )
+        };
+
+        let out_hi = eval_at(256);
+        let h_hi = out_hi
+            .resolve("st", Some("height"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let pid_hi = out_hi
+            .resolve("st", Some("plate_id"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let cw_hi = out_hi
+            .resolve("st", Some("cliff_wall"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let ld_hi = out_hi
+            .resolve("st", Some("lip_dist"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let lp_hi = out_hi
+            .resolve("st", Some("lip_drop"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let dx_hi = out_hi
+            .resolve("st", Some("lip_dir_x"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let dy_hi = out_hi
+            .resolve("st", Some("lip_dir_y"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+
+        // 1. All 7 ports finite and in [0..1]
+        for buf in [&h_hi, &pid_hi, &cw_hi, &ld_hi, &lp_hi, &dx_hi, &dy_hi] {
+            assert!(buf.data.iter().all(|v| v.is_finite() && (0.0..=1.0).contains(v)));
+        }
+
+        // 2. Quantitative Torus seamlessness check (both axes!)
+        let h_img = h_hi.to_image_f32().unwrap_or_else(|e| unreachable!("{e}"));
+        let seam = craft_seamless::analyze_seams(&h_img, craft_seamless::TileAxis::Both, false);
+        assert!(
+            seam.overall_seam_score < 0.08,
+            "PlanarVoronoiStrata must be 100% periodic on Torus, got seam={:?}",
+            seam
+        );
+        // Also verify boundary row/col gradient matches interior mean (zero wrap seam!)
+        let mut bx_diff = 0.0f64;
+        let mut ix_diff = 0.0f64;
+        let mut by_diff = 0.0f64;
+        let mut iy_diff = 0.0f64;
+        for i in 0..256i32 {
+            bx_diff += (h_hi.get_wrap(0, i) - h_hi.get_wrap(255, i)).abs() as f64;
+            ix_diff += (h_hi.get_wrap(128, i) - h_hi.get_wrap(127, i)).abs() as f64;
+            by_diff += (h_hi.get_wrap(i, 0) - h_hi.get_wrap(i, 255)).abs() as f64;
+            iy_diff += (h_hi.get_wrap(i, 128) - h_hi.get_wrap(i, 127)).abs() as f64;
+        }
+        assert!(
+            (bx_diff / 256.0) < 0.04 && (by_diff / 256.0) < 0.04,
+            "boundary jumps must be smooth on torus: bx={:.4} (int={:.4}), by={:.4} (int={:.4})",
+            bx_diff / 256.0,
+            ix_diff / 256.0,
+            by_diff / 256.0,
+            iy_diff / 256.0
+        );
+
+        // 3. Plate interior second-difference flatness (exact affine planes => ~0 Laplacian inside plates!)
+        let mut lap_sum = 0.0f64;
+        let mut lap_cnt = 0usize;
+        let margin = 8i32; // stay strictly away from cliff wall & minor transition zones
+        for y in 0..256i32 {
+            for x in 0..256i32 {
+                let idx = (y as u32 * 256 + x as u32) as usize;
+                let h0 = h_hi.data[idx];
+                if cw_hi.data[idx] < 1e-4 && ld_hi.data[idx] > 0.03 && h0 > 0.01 && h0 < 0.99 {
+                    let id0 = pid_hi.data[idx];
+                    let same_plate = (pid_hi.get_wrap(x - margin, y) - id0).abs() < 1e-5
+                        && (pid_hi.get_wrap(x + margin, y) - id0).abs() < 1e-5
+                        && (pid_hi.get_wrap(x, y - margin) - id0).abs() < 1e-5
+                        && (pid_hi.get_wrap(x, y + margin) - id0).abs() < 1e-5
+                        && cw_hi.get_wrap(x - 1, y) < 1e-4
+                        && cw_hi.get_wrap(x + 1, y) < 1e-4
+                        && cw_hi.get_wrap(x, y - 1) < 1e-4
+                        && cw_hi.get_wrap(x, y + 1) < 1e-4;
+                    if same_plate {
+                        let lap = (h_hi.get_wrap(x - 1, y)
+                            + h_hi.get_wrap(x + 1, y)
+                            + h_hi.get_wrap(x, y - 1)
+                            + h_hi.get_wrap(x, y + 1)
+                            - 4.0 * h0)
+                            .abs();
+                        lap_sum += lap as f64;
+                        lap_cnt += 1;
+                    }
+                }
+            }
+        }
+        assert!(lap_cnt > 1000, "expected large flat plate interior area, got {lap_cnt} px");
+        let mean_lap = lap_sum / lap_cnt as f64;
+        assert!(
+            mean_lap < 1e-5,
+            "plate interiors must be exact affine planes (mean |Laplacian| < 1e-5), got {mean_lap:.6}"
+        );
+
+        // 4. Resolution independence across 128 vs 256
+        let out_lo = eval_at(128);
+        let h_lo = out_lo
+            .resolve("st", Some("height"))
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        let mut mae = 0.0f64;
+        for y in 0..128 {
+            let v = (y as f32 + 0.5) / 128.0;
+            for x in 0..128 {
+                let u = (x as f32 + 0.5) / 128.0;
+                mae += (h_lo.data[(y * 128 + x) as usize] - h_hi.sample_uv(u, v)).abs() as f64;
+            }
+        }
+        mae /= (128 * 128) as f64;
+        assert!(
+            mae < 0.02,
+            "PlanarVoronoiStrata must be resolution-independent across 128 vs 256, got MAE={mae:.4}"
+        );
+    }
+
+    #[test]
+    fn ridge_chisel_bevel_zero_strength_and_out_of_support_exact_identity() {
+        let res = 128u32;
+        let flat_h = GrayBuf::new(res, res, 0.72);
+        let far_lip = GrayBuf::new(res, res, 1.0);
+        let no_drop = GrayBuf::new(res, res, 0.0);
+
+        // 1. Zero strength => bit-for-bit identity
+        let z_out = crate::ops::strata::eval_ridge_chisel_bevel(
+            &flat_h, &far_lip, &no_drop, 0.0, 0.05, 1.5, 16, 0.05, 0.04, 0.10, -50.0, 20.0, 0.004, 420,
+        );
+        let z_h = z_out.resolve("c", Some("height")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let z_f = z_out.resolve("c", Some("facet_mask")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        assert_eq!(z_h.data, flat_h.data, "zero strength must be bit-for-bit identical");
+        assert!(z_f.data.iter().all(|&v| v == 0.0));
+
+        // 2. Active single compact wedge (zero lip_drop) => pixels far outside wedge must have ZERO drift (no k/4 drop!)
+        let w_out = crate::ops::strata::eval_ridge_chisel_bevel(
+            &flat_h, &far_lip, &no_drop, 1.0, 0.05, 1.5, 1, 0.06, 0.03, 0.08, -45.0, 0.0, 0.005, 123,
+        );
+        let w_h = w_out.resolve("c", Some("height")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let untouched = w_h.data.iter().filter(|&&v| (v - 0.72).abs() == 0.0).count();
+        let carved = w_h.data.iter().filter(|&&v| v < 0.719).count();
+        assert!(carved > 5, "single wedge should carve local pixels, got {carved}");
+        assert!(
+            untouched > (res * res) as usize * 80 / 100,
+            "outside compact wedge support must have exact 0.0 drift (no smin k/4 drop), untouched={untouched}"
+        );
+    }
+
+    #[test]
+    fn stress_fracture_trace_zero_strength_identity_and_carves_along_lips() {
+        let res = 128u32;
+        let strata = crate::ops::strata::eval_planar_voronoi_strata(
+            res, None, None, None, 3, 2, 0.5, 0.75, -15.0, 0.40, 0.03, 0.0, 0.4, 2.2, 0.12, 0.15,
+            0.22, 0.014, 0.09, 1.85, 0.05, 0.006, 202,
+        );
+        let h = strata.resolve("s", Some("height")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let ld = strata.resolve("s", Some("lip_dist")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let lp = strata.resolve("s", Some("lip_drop")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let dx = strata.resolve("s", Some("lip_dir_x")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let dy = strata.resolve("s", Some("lip_dir_y")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+
+        let z_out = crate::ops::strata::eval_stress_fracture_trace(
+            &h, &ld, &lp, &dx, &dy, 0.0, 8, 0.05, 0.25, 0.004, 0.03, 0.015, 0.7, 2.4, 888,
+        );
+        let zh = z_out.resolve("f", Some("height")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        assert_eq!(zh.data, h.data, "zero-strength fracture must be bit-for-bit identical");
+
+        let a_out = crate::ops::strata::eval_stress_fracture_trace(
+            &h, &ld, &lp, &dx, &dy, 1.0, 8, 0.05, 0.25, 0.005, 0.03, 0.015, 0.7, 2.4, 888,
+        );
+        let cm = a_out.resolve("f", Some("crack_mask")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let sf = a_out.resolve("f", Some("sand_fill")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        assert!(cm.data.iter().any(|&v| v > 0.5), "expected stress cracks carved");
+        assert!(sf.data.iter().any(|&v| v > 0.5), "expected sand_fill shoulder mask");
+    }
+
+    #[test]
+    fn curve_monotone_smooth_min_max_zero_drift_and_normal_to_slope_conventions() {
+        // 1. Curve monotonicity & endpoint fidelity (no spline overshoot)
+        let ramp = GrayBuf::from_fn(64, 64, |x, _, _, _| x as f32 / 63.0);
+        let pts = vec![[0.0, 0.05], [0.35, 0.15], [0.55, 0.85], [1.0, 0.95]];
+        let c_out = crate::ops::tone::eval_curve(&Value::Gray(Arc::new(ramp)), &pts, false)
+            .resolve("c", None)
+            .unwrap_or_else(|e| unreachable!("{e}"))
+            .as_gray();
+        for x in 1..64 {
+            assert!(
+                c_out.data[x] >= c_out.data[x - 1] - 1e-5,
+                "Fritsch-Carlson curve must stay monotone non-decreasing"
+            );
+        }
+        assert!((c_out.data[0] - 0.05).abs() < 1e-3);
+        assert!((c_out.data[63] - 0.95).abs() < 1e-3);
+
+        // 2. SmoothMinMax zero-drift outside smoothness band & crisp binary dominant_mask
+        let a = GrayBuf::from_fn(32, 32, |x, _, _, _| if x < 16 { 0.8 } else { 0.2 });
+        let b = GrayBuf::from_fn(32, 32, |x, _, _, _| if x < 16 { 0.2 } else { 0.8 });
+        let sm = crate::ops::tone::eval_smooth_min_max(&a, &b, SmoothCombineMode::Max, 0.05, 0.0);
+        let smh = sm.resolve("sm", Some("height")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let dom = sm.resolve("sm", Some("dominant_mask")).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        assert!((smh.data[0] - 0.8).abs() < 1e-6, "exact max outside smoothness k");
+        assert_eq!(dom.data[0], 0.0);
+        assert_eq!(dom.data[20], 1.0);
+
+        // 3. NormalToSlope OpenGL (+Y up) vs DirectX (-Y up) equivalence
+        let up_gl = ColorBuf::new(16, 16, [0.5, 0.85, 0.85, 1.0]); // tilted toward +Y
+        let up_dx = ColorBuf::new(16, 16, [0.5, 0.15, 0.85, 1.0]); // same geometric slope in DirectX
+        let s_gl = crate::ops::pbr::eval_normal_to_slope(&Value::color(up_gl), 90.0, 30.0, NormalFormat::Opengl, 0.0, 1.0, 1.0)
+            .resolve("ng", None).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        let s_dx = crate::ops::pbr::eval_normal_to_slope(&Value::color(up_dx), 90.0, 30.0, NormalFormat::Directx, 0.0, 1.0, 1.0)
+            .resolve("nd", None).unwrap_or_else(|e| unreachable!("{e}")).as_gray();
+        assert!((s_gl.data[0] - s_dx.data[0]).abs() < 1e-5, "OpenGL and DirectX normal projections must match");
+        assert!(s_gl.data[0] > 0.8, "upward slope should score high at azimuth=90 deg");
+    }
+
+    #[test]
+    fn strata_downstream_param_tweak_reuses_eval_cache() {
+        let mut g = MaterialGraph {
+            name: "strata_cache_test".to_string(),
+            seed: 101,
+            resolution: 128,
+            exposed_params: BTreeMap::from([(
+                "normal_strength".to_string(),
+                ExposedParam {
+                    description: "Normal depth".to_string(),
+                    value: ParamValue::Float { value: 4.0 },
+                    min: Some(1.0),
+                    max: Some(8.0),
+                    bindings: vec![ParamBinding {
+                        node_id: "nrm".to_string(),
+                        field: "strength".to_string(),
+                        scale: 1.0,
+                        bias: 0.0,
+                    }],
+                },
+            )]),
+            nodes: vec![
+                NodeDef::new("strata", NodeOp::PlanarVoronoiStrata {
+                    count_x: 3, count_y: 2, stagger: 0.5, jitter: 0.76, angle_deg: -15.0,
+                    elong_y: 0.38, weight_random: 0.032, warp_intensity: 0.0, tier_snap: 0.42,
+                    tier_steps: 2.2, height_random: 0.06, tilt_strength: 0.22, wall_scale: 0.24,
+                    min_wall: 0.014, max_wall: 0.095, wall_gamma: 1.85, lip_threshold: 0.065,
+                    lip_rounding: 0.0065, seed: 101,
+                }),
+                NodeDef::new("chisel", NodeOp::RidgeChiselBevel {
+                    strength: 1.0, lip_bevel_width: 0.05, lip_bevel_slope: 1.4, wedge_count: 10,
+                    wedge_depth: 0.04, wedge_width: 0.04, wedge_length: 0.10, angle_deg: -50.0,
+                    angle_random_deg: 20.0, smoothness: 0.0035, seed: 420,
+                })
+                .with_input("height", "strata.height")
+                .with_input("lip_dist", "strata.lip_dist")
+                .with_input("lip_drop", "strata.lip_drop"),
+                NodeDef::new("cracks", NodeOp::StressFractureTrace {
+                    strength: 1.0, crack_count: 6, min_lip_drop: 0.06, crack_length: 0.22,
+                    crack_width: 0.004, crack_depth: 0.026, step_amplitude: 0.012,
+                    branch_prob: 0.7, sand_width_scale: 2.4, seed: 888,
+                })
+                .with_input("height", "chisel.height")
+                .with_input("lip_dist", "strata.lip_dist")
+                .with_input("lip_drop", "strata.lip_drop")
+                .with_input("lip_dir_x", "strata.lip_dir_x")
+                .with_input("lip_dir_y", "strata.lip_dir_y"),
+                NodeDef::new("nrm", NodeOp::HeightToNormal {
+                    strength: 4.0, format: NormalFormat::Opengl, detail_weight: 0.55,
+                }).with_input("input", "cracks.height"),
+                NodeDef::new("slope", NodeOp::NormalToSlope {
+                    azimuth_deg: 145.0, elevation_deg: 30.0, format: NormalFormat::Opengl,
+                    low: 0.45, high: 0.85, gamma: 1.0,
+                }).with_input("input", "nrm"),
+            ],
+            outputs: PbrOutputMap {
+                base_color: Some("slope".into()),
+                height: Some("cracks.height".into()),
+                normal: Some("nrm".into()),
+                roughness: None,
+                metallic: None,
+                ao: None,
+                emissive: None,
+            },
+        };
+
+        let mut cache = EvalCache::new();
+        let (_m1, rep1) = evaluate_graph(&g, Some(&mut cache)).unwrap_or_else(|e| unreachable!("{e}"));
+        assert_eq!(rep1.stats.cache_misses, 5);
+
+        g.set_param("normal_strength", ParamValue::Float { value: 6.2 }).unwrap_or_else(|e| unreachable!("{e}"));
+        let (_m2, rep2) = evaluate_graph(&g, Some(&mut cache)).unwrap_or_else(|e| unreachable!("{e}"));
+        // Upstream strata + chisel + cracks (3 nodes) must be 100% cache hits!
+        assert_eq!(rep2.stats.cache_hits, 3, "upstream strata/chisel/cracks must hit EvalCache");
+        assert_eq!(rep2.stats.cache_misses, 2, "only nrm + slope should recompute");
     }
 }

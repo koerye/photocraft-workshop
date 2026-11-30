@@ -300,6 +300,16 @@ pub enum BlendMode {
     Min,
     SoftLight,
     Divide,
+    SmoothMin,
+    SmoothMax,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum SmoothCombineMode {
+    #[default]
+    Max,
+    Min,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -995,6 +1005,148 @@ pub enum NodeOp {
         #[serde(default = "default_roughness_max")]
         max_roughness: f32,
     },
+
+    // ===== Pure-A Sculpted Strata, Curve, Directional Normal & Chisel/Fracture Ops =====
+    /// Periodic rotated-anisotropic Laguerre-Voronoi affine-plane strata generator with exact
+    /// sub-pixel analytic bisector one-sided steep cliff drops on the low-plate side.
+    ///
+    /// Optional inputs: `elevation_prior` (`Gray`), `warp_x` (`Gray`), `warp_y` (`Gray`).
+    /// Multi-port outputs: `height` (default), `plate_id`, `cliff_wall`, `lip_dist`, `lip_drop`,
+    /// `lip_dir_x`, `lip_dir_y` (where `lip_dir_x/y` encode `0.5 + 0.5 * unit_vec` pointing high -> low).
+    PlanarVoronoiStrata {
+        #[serde(default = "default_strata_count_x")]
+        count_x: u32,
+        #[serde(default = "default_strata_count_y")]
+        count_y: u32,
+        #[serde(default = "default_strata_stagger")]
+        stagger: f32,
+        #[serde(default = "default_strata_jitter")]
+        jitter: f32,
+        #[serde(default = "default_strata_angle")]
+        angle_deg: f32,
+        #[serde(default = "default_strata_elong")]
+        elong_y: f32,
+        #[serde(default = "default_strata_weight")]
+        weight_random: f32,
+        #[serde(default = "default_strata_warp")]
+        warp_intensity: f32,
+        #[serde(default = "default_strata_tier")]
+        tier_snap: f32,
+        #[serde(default = "default_strata_tier_steps")]
+        tier_steps: f32,
+        #[serde(default = "default_strata_h_rand")]
+        height_random: f32,
+        #[serde(default = "default_strata_tilt")]
+        tilt_strength: f32,
+        #[serde(default = "default_strata_wall_scale")]
+        wall_scale: f32,
+        #[serde(default = "default_strata_min_wall")]
+        min_wall: f32,
+        #[serde(default = "default_strata_max_wall")]
+        max_wall: f32,
+        #[serde(default = "default_strata_wall_gamma")]
+        wall_gamma: f32,
+        #[serde(default = "default_strata_lip_thresh")]
+        lip_threshold: f32,
+        #[serde(default = "default_strata_lip_round")]
+        lip_rounding: f32,
+        #[serde(default)]
+        seed: u64,
+    },
+    /// Monotone piecewise spline / linear LUT curve remapping (operates on Gray or Color).
+    Curve {
+        #[serde(default = "default_curve_points")]
+        points: Vec<[f32; 2]>,
+        #[serde(default)]
+        linear: bool,
+    },
+    /// Zero-drift C1 scalar SmoothMin / SmoothMax height combiner with exact coherent binary
+    /// dominant-layer selection mask (`0.0 = a wins`, `1.0 = b wins`) so dual-layer geometry
+    /// metadata (`plate_id`, `lip_dist`, `lip_drop`, `lip_dir_x/y`) can be selected without bleeding.
+    ///
+    /// Inputs: `a` (`Gray`), `b` (`Gray`).
+    /// Multi-port outputs: `height` (default), `dominant_mask`.
+    SmoothMinMax {
+        #[serde(default)]
+        mode: SmoothCombineMode,
+        #[serde(default = "default_smooth_k")]
+        smoothness: f32,
+        #[serde(default)]
+        b_offset: f32,
+    },
+    /// Directional projection `dot(N, L(azimuth_deg, elevation_deg))` from a tangent-space Normal map.
+    /// Convention matches `HeightToNormal`: `+X` right, `+Y` up (OpenGL), `+Z` out; `azimuth_deg = 0` is `+X`,
+    /// `90` is `+Y`, `145` is upper-left sun.
+    NormalToSlope {
+        #[serde(default = "default_slope_azimuth")]
+        azimuth_deg: f32,
+        #[serde(default = "default_slope_elevation")]
+        elevation_deg: f32,
+        #[serde(default)]
+        format: NormalFormat,
+        #[serde(default = "default_slope_low")]
+        low: f32,
+        #[serde(default = "default_slope_high")]
+        high: f32,
+        #[serde(default = "default_one")]
+        gamma: f32,
+    },
+    /// Independent local analytical ZBrush TrimDynamic ridge & shoulder wedge bevels using
+    /// zero-drift C1 positive-hinge subtraction (bit-for-bit identity at `strength == 0` and outside support).
+    ///
+    /// Strictly 3 inputs: `height` (`Gray`), `lip_dist` (`Gray`), `lip_drop` (`Gray`).
+    /// Multi-port outputs: `height` (default), `facet_mask`.
+    RidgeChiselBevel {
+        #[serde(default = "default_one")]
+        strength: f32,
+        #[serde(default = "default_chisel_lip_w")]
+        lip_bevel_width: f32,
+        #[serde(default = "default_chisel_lip_slope")]
+        lip_bevel_slope: f32,
+        #[serde(default = "default_chisel_wedges")]
+        wedge_count: u32,
+        #[serde(default = "default_chisel_w_depth")]
+        wedge_depth: f32,
+        #[serde(default = "default_chisel_w_width")]
+        wedge_width: f32,
+        #[serde(default = "default_chisel_w_len")]
+        wedge_length: f32,
+        #[serde(default = "default_chisel_w_ang")]
+        angle_deg: f32,
+        #[serde(default = "default_chisel_w_ang_rnd")]
+        angle_random_deg: f32,
+        #[serde(default = "default_chisel_smooth")]
+        smoothness: f32,
+        #[serde(default = "default_chisel_seed")]
+        seed: u64,
+    },
+    /// Independent high-stress cliff-lip-seeded branching fracture tracer with tapered groove width,
+    /// endpoint-tapered asymmetric micro-step, and creamy sand-fill shoulder mask.
+    ///
+    /// Strictly 5 inputs: `height`, `lip_dist`, `lip_drop`, `lip_dir_x`, `lip_dir_y` (all `Gray`).
+    /// Multi-port outputs: `height` (default), `crack_mask`, `sand_fill`.
+    StressFractureTrace {
+        #[serde(default = "default_one")]
+        strength: f32,
+        #[serde(default = "default_fracture_count")]
+        crack_count: u32,
+        #[serde(default = "default_fracture_min_drop")]
+        min_lip_drop: f32,
+        #[serde(default = "default_fracture_len")]
+        crack_length: f32,
+        #[serde(default = "default_fracture_w")]
+        crack_width: f32,
+        #[serde(default = "default_fracture_d")]
+        crack_depth: f32,
+        #[serde(default = "default_fracture_step")]
+        step_amplitude: f32,
+        #[serde(default = "default_fracture_branch")]
+        branch_prob: f32,
+        #[serde(default = "default_fracture_sand_w")]
+        sand_width_scale: f32,
+        #[serde(default = "default_fracture_seed")]
+        seed: u64,
+    },
 }
 
 const fn default_true() -> bool {
@@ -1004,3 +1156,54 @@ const fn default_true() -> bool {
 const fn default_rings() -> u32 {
     1
 }
+
+const fn default_strata_count_x() -> u32 { 3 }
+const fn default_strata_count_y() -> u32 { 2 }
+const fn default_strata_stagger() -> f32 { 0.5 }
+const fn default_strata_jitter() -> f32 { 0.76 }
+const fn default_strata_angle() -> f32 { -15.0 }
+const fn default_strata_elong() -> f32 { 0.38 }
+const fn default_strata_weight() -> f32 { 0.032 }
+const fn default_strata_warp() -> f32 { 0.036 }
+const fn default_strata_tier() -> f32 { 0.42 }
+const fn default_strata_tier_steps() -> f32 { 2.2 }
+const fn default_strata_h_rand() -> f32 { 0.06 }
+const fn default_strata_tilt() -> f32 { 0.22 }
+const fn default_strata_wall_scale() -> f32 { 0.24 }
+const fn default_strata_min_wall() -> f32 { 0.014 }
+const fn default_strata_max_wall() -> f32 { 0.095 }
+const fn default_strata_wall_gamma() -> f32 { 1.85 }
+const fn default_strata_lip_thresh() -> f32 { 0.065 }
+const fn default_strata_lip_round() -> f32 { 0.0065 }
+
+fn default_curve_points() -> Vec<[f32; 2]> {
+    vec![[0.0, 0.0], [1.0, 1.0]]
+}
+
+const fn default_smooth_k() -> f32 { 0.010 }
+
+const fn default_slope_azimuth() -> f32 { 146.0 }
+const fn default_slope_elevation() -> f32 { 30.0 }
+const fn default_slope_low() -> f32 { 0.48 }
+const fn default_slope_high() -> f32 { 0.80 }
+
+const fn default_chisel_lip_w() -> f32 { 0.054 }
+const fn default_chisel_lip_slope() -> f32 { 1.45 }
+const fn default_chisel_wedges() -> u32 { 18 }
+const fn default_chisel_w_depth() -> f32 { 0.042 }
+const fn default_chisel_w_width() -> f32 { 0.042 }
+const fn default_chisel_w_len() -> f32 { 0.105 }
+const fn default_chisel_w_ang() -> f32 { -52.0 }
+const fn default_chisel_w_ang_rnd() -> f32 { 24.0 }
+const fn default_chisel_smooth() -> f32 { 0.0035 }
+const fn default_chisel_seed() -> u64 { 420 }
+
+const fn default_fracture_count() -> u32 { 9 }
+const fn default_fracture_min_drop() -> f32 { 0.08 }
+const fn default_fracture_len() -> f32 { 0.26 }
+const fn default_fracture_w() -> f32 { 0.0032 }
+const fn default_fracture_d() -> f32 { 0.026 }
+const fn default_fracture_step() -> f32 { 0.014 }
+const fn default_fracture_branch() -> f32 { 0.72 }
+const fn default_fracture_sand_w() -> f32 { 2.4 }
+const fn default_fracture_seed() -> u64 { 888 }

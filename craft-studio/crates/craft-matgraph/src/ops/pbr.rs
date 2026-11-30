@@ -174,3 +174,67 @@ pub fn eval_roughness_from_height(
         data,
     }))
 }
+
+/// Directional normal-to-slope projection `dot(N, L(azimuth_deg, elevation_deg))` remapped smoothly
+/// through `[low, high]` with optional `gamma`.
+///
+/// Coordinate convention matches `eval_height_to_normal`:
+/// - `+X` = right (`azimuth = 0°`), `+Y` = up in OpenGL (`azimuth = 90°`), `+Z` = outward (`elevation = 90°`).
+/// - Upper-left key direction is `azimuth ≈ 145°`, `elevation ≈ 30°`.
+/// - When `format == NormalFormat::Directx`, the input green channel (`-Y`) is flipped to OpenGL `+Y` before projection.
+pub fn eval_normal_to_slope(
+    input: &Value,
+    azimuth_deg: f32,
+    elevation_deg: f32,
+    format: NormalFormat,
+    low: f32,
+    high: f32,
+    gamma: f32,
+) -> NodeOutput {
+    let az = azimuth_deg.to_radians();
+    let el = elevation_deg.clamp(-89.0, 89.9).to_radians();
+    let lx = el.cos() * az.cos();
+    let ly = el.cos() * az.sin();
+    let lz = el.sin();
+
+    let y_sign = match format {
+        NormalFormat::Opengl => 1.0f32,
+        NormalFormat::Directx => -1.0f32,
+    };
+    let span = (high - low).max(1e-5);
+    let inv_g = 1.0 / gamma.clamp(0.05, 10.0);
+
+    match input {
+        Value::Color(c) => {
+            let data = c
+                .data
+                .par_iter()
+                .map(|p| {
+                    let nx = p[0] * 2.0 - 1.0;
+                    let ny = (p[1] * 2.0 - 1.0) * y_sign;
+                    let nz = p[2] * 2.0 - 1.0;
+                    let inv_len = 1.0 / (nx * nx + ny * ny + nz * nz).sqrt().max(1e-6);
+                    let dot = (nx * lx + ny * ly + nz * lz) * inv_len;
+                    let t = ((dot - low) / span).clamp(0.0, 1.0);
+                    t.powf(inv_g).clamp(0.0, 1.0)
+                })
+                .collect();
+            NodeOutput::single(Value::gray(GrayBuf {
+                width: c.width,
+                height: c.height,
+                data,
+            }))
+        }
+        Value::Gray(g) => {
+            // Neutral flat normal fallback `(0, 0, 1)` when a grayscale buffer is mistakenly wired
+            let dot = lz;
+            let val = (((dot - low) / span).clamp(0.0, 1.0)).powf(inv_g).clamp(0.0, 1.0);
+            NodeOutput::single(Value::gray(GrayBuf::new(g.width, g.height, val)))
+        }
+        Value::Layout(l) => {
+            let dot = lz;
+            let val = (((dot - low) / span).clamp(0.0, 1.0)).powf(inv_g).clamp(0.0, 1.0);
+            NodeOutput::single(Value::gray(GrayBuf::new(l.width, l.height, val)))
+        }
+    }
+}

@@ -3,9 +3,27 @@ use std::collections::BTreeMap;
 use rayon::prelude::*;
 
 use crate::buffer::{ColorBuf, GrayBuf, NodeOutput, Value};
-use crate::graph::BlendMode;
+use crate::graph::{BlendMode, SmoothCombineMode};
 use crate::math::{hsl_to_rgb, lerp, linear_to_srgb, rgb_to_hsl, smoothstep, srgb_to_linear};
 use crate::ops::sculpt::{blur_color, blur_gray};
+
+/// Zero-drift C1 smooth positive part `max(x, 0)`:
+/// - `x <= -k` -> strictly `0.0` (exact zero drift outside support)
+/// - `x >= +k` -> strictly `x` (exact linear identity inside support)
+/// - `-k < x < k` -> `(x + k)^2 / (4k)` (C1 value & slope continuous at both `-k` and `+k`)
+#[inline]
+pub fn soft_positive_hinge(x: f32, k: f32) -> f32 {
+    if k <= 1e-7 {
+        x.max(0.0)
+    } else if x <= -k {
+        0.0
+    } else if x >= k {
+        x
+    } else {
+        let t = x + k;
+        (t * t) / (4.0 * k)
+    }
+}
 
 #[inline]
 fn remap_level(v: f32, in_low: f32, in_high: f32, gamma: f32, out_low: f32, out_high: f32) -> f32 {
@@ -166,6 +184,8 @@ fn blend_scalar(bg: f32, fg: f32, mode: BlendMode) -> f32 {
             ((1.0 - 2.0 * fg) * bg * bg + 2.0 * fg * bg).clamp(0.0, 1.0)
         }
         BlendMode::Divide => (bg / fg.max(1e-4)).clamp(0.0, 1.0),
+        BlendMode::SmoothMin => (bg - soft_positive_hinge(bg - fg, 0.025)).clamp(0.0, 1.0),
+        BlendMode::SmoothMax => (bg + soft_positive_hinge(fg - bg, 0.025)).clamp(0.0, 1.0),
     }
 }
 
@@ -423,4 +443,202 @@ pub fn eval_sharpen(input: &Value, intensity: f32) -> NodeOutput {
         }
         Value::Layout(l) => eval_sharpen(&Value::gray(l.to_random_gray()), intensity),
     }
+}
+
+/// Evaluate monotone Fritsch-Carlson cubic spline (or piecewise linear) LUT over `[0..1]`.
+fn build_curve_lut(points: &[[f32; 2]], linear: bool) -> [f32; 1025] {
+    let mut pts: Vec<[f32; 2]> = if points.len() < 2 {
+        vec![[0.0, 0.0], [1.0, 1.0]]
+    } else {
+        points
+            .iter()
+            .map(|p| [p[0].clamp(0.0, 1.0), p[1].clamp(0.0, 1.0)])
+            .collect()
+    };
+    pts.sort_by(|a, b| a[0].total_cmp(&b[0]));
+
+    // Deduplicate identical x coordinates (keeping last)
+    let mut clean: Vec<[f32; 2]> = Vec::with_capacity(pts.len());
+    for p in pts {
+        if let Some(last) = clean.last_mut()
+            && (p[0] - last[0]).abs() < 1e-5
+        {
+            *last = p;
+            continue;
+        }
+        clean.push(p);
+    }
+    if clean.len() < 2 {
+        clean = vec![[0.0, 0.0], [1.0, 1.0]];
+    }
+
+    let n = clean.len();
+    let mut tangents = vec![0.0f32; n];
+    if !linear && n >= 2 {
+        let mut h = vec![0.0f32; n - 1];
+        let mut delta = vec![0.0f32; n - 1];
+        for i in 0..n - 1 {
+            h[i] = (clean[i + 1][0] - clean[i][0]).max(1e-6);
+            delta[i] = (clean[i + 1][1] - clean[i][1]) / h[i];
+        }
+        tangents[0] = delta[0];
+        tangents[n - 1] = delta[n - 2];
+        for i in 1..n - 1 {
+            if delta[i - 1] * delta[i] <= 0.0 {
+                tangents[i] = 0.0;
+            } else {
+                let w1 = 2.0 * h[i] + h[i - 1];
+                let w2 = h[i] + 2.0 * h[i - 1];
+                tangents[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+            }
+        }
+        // Fritsch-Carlson overshoot clamp
+        for i in 0..n - 1 {
+            if delta[i].abs() < 1e-6 {
+                tangents[i] = 0.0;
+                tangents[i + 1] = 0.0;
+            } else {
+                let alpha = tangents[i] / delta[i];
+                let beta = tangents[i + 1] / delta[i];
+                let r2 = alpha * alpha + beta * beta;
+                if r2 > 9.0 {
+                    let tau = 3.0 / r2.sqrt();
+                    tangents[i] = tau * alpha * delta[i];
+                    tangents[i + 1] = tau * beta * delta[i];
+                }
+            }
+        }
+    }
+
+    let mut lut = [0.0f32; 1025];
+    for (idx, dst) in lut.iter_mut().enumerate() {
+        let x = idx as f32 / 1024.0;
+        if x <= clean[0][0] {
+            *dst = clean[0][1];
+            continue;
+        }
+        if x >= clean[n - 1][0] {
+            *dst = clean[n - 1][1];
+            continue;
+        }
+        let mut seg = 0usize;
+        while seg + 1 < n - 1 && x > clean[seg + 1][0] {
+            seg += 1;
+        }
+        let x0 = clean[seg][0];
+        let x1 = clean[seg + 1][0];
+        let y0 = clean[seg][1];
+        let y1 = clean[seg + 1][1];
+        let dx = (x1 - x0).max(1e-6);
+        let t = ((x - x0) / dx).clamp(0.0, 1.0);
+        let val = if linear {
+            lerp(y0, y1, t)
+        } else {
+            let t2 = t * t;
+            let t3 = t2 * t;
+            let h00 = 2.0 * t3 - 3.0 * t2 + 1.0;
+            let h10 = t3 - 2.0 * t2 + t;
+            let h01 = -2.0 * t3 + 3.0 * t2;
+            let h11 = t3 - t2;
+            h00 * y0 + h10 * dx * tangents[seg] + h01 * y1 + h11 * dx * tangents[seg + 1]
+        };
+        *dst = val.clamp(0.0, 1.0);
+    }
+    lut
+}
+
+#[inline]
+fn sample_curve_lut(lut: &[f32; 1025], v: f32) -> f32 {
+    let f = v.clamp(0.0, 1.0) * 1024.0;
+    let i0 = (f.floor() as usize).min(1023);
+    let frac = f - i0 as f32;
+    lerp(lut[i0], lut[i0 + 1], frac)
+}
+
+/// Monotone spline / linear LUT curve remapping (`Gray` or `Color`).
+pub fn eval_curve(input: &Value, points: &[[f32; 2]], linear: bool) -> NodeOutput {
+    let lut = build_curve_lut(points, linear);
+    match input {
+        Value::Gray(g) => {
+            let data = g.data.par_iter().map(|&v| sample_curve_lut(&lut, v)).collect();
+            NodeOutput::single(Value::gray(GrayBuf {
+                width: g.width,
+                height: g.height,
+                data,
+            }))
+        }
+        Value::Color(c) => {
+            let data = c
+                .data
+                .par_iter()
+                .map(|p| {
+                    [
+                        sample_curve_lut(&lut, p[0]),
+                        sample_curve_lut(&lut, p[1]),
+                        sample_curve_lut(&lut, p[2]),
+                        p[3],
+                    ]
+                })
+                .collect();
+            NodeOutput::single(Value::color(ColorBuf {
+                width: c.width,
+                height: c.height,
+                data,
+            }))
+        }
+        Value::Layout(l) => eval_curve(&Value::gray(l.to_random_gray()), points, linear),
+    }
+}
+
+/// Zero-drift C1 scalar SmoothMin / SmoothMax height combiner with exact coherent binary
+/// dominant-layer mask (`0.0 = a wins`, `1.0 = b wins`).
+pub fn eval_smooth_min_max(
+    a: &GrayBuf,
+    b: &GrayBuf,
+    mode: SmoothCombineMode,
+    smoothness: f32,
+    b_offset: f32,
+) -> NodeOutput {
+    let k = smoothness.max(0.0);
+    let len = a.data.len();
+    let mut out_h = vec![0.0f32; len];
+    let mut out_dom = vec![0.0f32; len];
+
+    out_h
+        .par_iter_mut()
+        .zip(out_dom.par_iter_mut())
+        .enumerate()
+        .for_each(|(i, (dh, dd))| {
+            let va = a.data[i];
+            let vb = (b.data[i] + b_offset).clamp(0.0, 1.0);
+            match mode {
+                SmoothCombineMode::Max => {
+                    *dh = (va + soft_positive_hinge(vb - va, k)).clamp(0.0, 1.0);
+                    *dd = if vb > va { 1.0 } else { 0.0 };
+                }
+                SmoothCombineMode::Min => {
+                    *dh = (va - soft_positive_hinge(va - vb, k)).clamp(0.0, 1.0);
+                    *dd = if vb < va { 1.0 } else { 0.0 };
+                }
+            }
+        });
+
+    let mut ports = BTreeMap::new();
+    ports.insert(
+        "height".to_string(),
+        Value::gray(GrayBuf {
+            width: a.width,
+            height: a.height,
+            data: out_h,
+        }),
+    );
+    ports.insert(
+        "dominant_mask".to_string(),
+        Value::gray(GrayBuf {
+            width: a.width,
+            height: a.height,
+            data: out_dom,
+        }),
+    );
+    NodeOutput::multi("height", ports)
 }

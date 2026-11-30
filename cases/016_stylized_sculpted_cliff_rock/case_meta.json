@@ -1,0 +1,59 @@
+{
+  "case_id": "016_stylized_sculpted_cliff_rock",
+  "title": "风格化雕刻崖壁岩石无缝 PBR 贴图 v2 (Pure-A PlanarVoronoiStrata / Stylized Sculpted Cliff Rock Wall)",
+  "category": "pbr_material",
+  "workspace": "material",
+  "created_at": "2026-11-30T10:30:00+08:00",
+  "engine_version": "craft-matgraph v3 (Pure-A PlanarVoronoiStrata + SmoothMinMax Coherent Metadata + RidgeChiselBevel + StressFractureTrace + NormalToSlope + Curve)",
+  "resolution": 1024,
+  "node_count": 101,
+  "exposed_params": [
+    "normal_strength",
+    "warm_sand_wash",
+    "roughness_base",
+    "chisel_strength",
+    "crack_strength",
+    "sand_drift_elevation",
+    "cliff_wall_scale"
+  ],
+  "deliverables": {
+    "reference": "reference/ref_stylized_cliff_rock.jpg",
+    "material_graph": "stylized_sculpted_cliff_rock_graph.json",
+    "pbr_preview_sheet": "pbr_preview_sheet.png",
+    "reference_compare": "reference_vs_generated_compare.png",
+    "seamless_check": "seamless_check_sheet.png",
+    "psd": "stylized_sculpted_cliff_rock_6layers.psd",
+    "maps": [
+      "base_color.png",
+      "height.png",
+      "normal.png",
+      "normal_dx.png",
+      "roughness.png",
+      "metallic.png",
+      "ao.png",
+      "mask_map.png",
+      "orm.png"
+    ]
+  },
+  "verification": {
+    "cold_eval_ms_1k": 1456.02,
+    "cold_eval_ms_512": 358.35,
+    "hot_param_eval_ms_512": {
+      "normal_strength": 0.89,
+      "roughness_base": 1.57,
+      "warm_sand_wash": 11.97,
+      "sand_drift_elevation": 56.89,
+      "chisel_strength": 123.46,
+      "crack_strength": 150.21,
+      "cliff_wall_scale": 170.96
+    },
+    "seam_score_1k": {
+      "base_color": 0.0047,
+      "height": 0.00842
+    },
+    "seamless_verdict": "seamless",
+    "height_bit_depth": 16,
+    "normal_gl_dx_verified": true,
+    "psd_size_kib": 11149.0
+  }
+}

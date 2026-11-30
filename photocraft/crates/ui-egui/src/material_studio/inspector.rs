@@ -1,12 +1,12 @@
 //! Right-hand Substance-Designer-style Properties Inspector (`节点属性 PROPERTIES`):
 //! - Base Parameters: node metadata, live input slot list with disconnect, 1-click PBR output
 //!   channel assignment, global material seed, and preview resolution
-//! - Specific Parameters: full interactive editors for ALL 36 catalog / 37 total `craft_matgraph::NodeOp` variants
+//! - Specific Parameters: full interactive editors for ALL 42 catalog / 43 total `craft_matgraph::NodeOp` variants
 //! - Exposed Parameters: sliders/controls for all `graph.exposed_params` with Chinese labels
 
 use craft_matgraph::{
     BevelCornerMode, BlendMode, GradientKind, MaterialGraph, MultiWarpMode, NodeOp, NormalFormat,
-    ParamValue, ScatterBlendMode, ShapeKind, SlopeBlurMode, TileShape,
+    ParamValue, ScatterBlendMode, ShapeKind, SlopeBlurMode, SmoothCombineMode, TileShape,
 };
 use egui::{
     Align, Color32, CornerRadius, DragValue, Layout, Rect, RichText, ScrollArea, Slider, Stroke,
@@ -532,11 +532,12 @@ fn show_exposed_section(ui: &mut Ui, graph: &mut MaterialGraph, events: &mut Ins
     });
 }
 
-/// Dispatch interactive parameter editing across all 32 `NodeOp` variants.
+/// Dispatch interactive parameter editing across all 43 `NodeOp` variants.
 fn edit_node_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
     match op {
         NodeOp::PerlinNoise { .. }
         | NodeOp::VoronoiCells { .. }
+        | NodeOp::PlanarVoronoiStrata { .. }
         | NodeOp::WhiteNoise { .. }
         | NodeOp::Shape { .. }
         | NodeOp::Gradient { .. }
@@ -553,6 +554,8 @@ fn edit_node_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         NodeOp::PlanarChiselBevel { .. }
         | NodeOp::EdgeSeededFracture { .. }
         | NodeOp::WindDriftBlend { .. }
+        | NodeOp::RidgeChiselBevel { .. }
+        | NodeOp::StressFractureTrace { .. }
         | NodeOp::DirectionalWarp { .. }
         | NodeOp::MultiDirectionalWarp { .. }
         | NodeOp::SlopeBlur { .. }
@@ -563,10 +566,12 @@ fn edit_node_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         | NodeOp::Transform2D { .. } => edit_sculpt_op(ui, op),
 
         NodeOp::Levels { .. }
+        | NodeOp::Curve { .. }
         | NodeOp::HistogramScan { .. }
         | NodeOp::HistogramRange { .. }
         | NodeOp::Invert
         | NodeOp::Blend { .. }
+        | NodeOp::SmoothMinMax { .. }
         | NodeOp::HeightBlend { .. }
         | NodeOp::GradientMap { .. }
         | NodeOp::HslAdjust { .. }
@@ -575,6 +580,7 @@ fn edit_node_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         NodeOp::HeightToNormal { .. }
         | NodeOp::HeightToAo { .. }
         | NodeOp::HeightToCurvature { .. }
+        | NodeOp::NormalToSlope { .. }
         | NodeOp::RoughnessFromHeight { .. } => edit_pbr_op(ui, op),
     }
 }
@@ -635,6 +641,47 @@ fn edit_generator_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
             ch |= slider_f32(ui, "X 密度:", scale_x, 1.0, 32.0);
             ch |= slider_f32(ui, "Y 密度:", scale_y, 1.0, 32.0);
             ch |= slider_f32(ui, "随机抖动:", jitter, 0.0, 1.0);
+            ch |= seed_row(ui, seed);
+        }
+        NodeOp::PlanarVoronoiStrata {
+            count_x,
+            count_y,
+            stagger,
+            jitter,
+            angle_deg,
+            elong_y,
+            weight_random,
+            warp_intensity,
+            tier_snap,
+            tier_steps,
+            height_random,
+            tilt_strength,
+            wall_scale,
+            min_wall,
+            max_wall,
+            wall_gamma,
+            lip_threshold,
+            lip_rounding,
+            seed,
+        } => {
+            ch |= slider_u32(ui, "X 岩板数:", count_x, 1, 16);
+            ch |= slider_u32(ui, "Y 岩板数:", count_y, 1, 16);
+            ch |= slider_f32(ui, "错行偏移:", stagger, 0.0, 1.0);
+            ch |= slider_f32(ui, "随机抖动:", jitter, 0.0, 0.95);
+            ch |= slider_f32(ui, "走向角度 (°):", angle_deg, -90.0, 90.0);
+            ch |= slider_f32(ui, "纵向拉长比:", elong_y, 0.25, 1.0);
+            ch |= slider_f32(ui, "面积权重差:", weight_random, 0.0, 0.12);
+            ch |= slider_f32(ui, "界线扭曲:", warp_intensity, 0.0, 0.18);
+            ch |= slider_f32(ui, "阶梯吸附:", tier_snap, 0.0, 1.0);
+            ch |= slider_f32(ui, "阶梯级数:", tier_steps, 1.0, 10.0);
+            ch |= slider_f32(ui, "板高随机:", height_random, 0.0, 0.40);
+            ch |= slider_f32(ui, "平面倾角:", tilt_strength, 0.0, 0.70);
+            ch |= slider_f32(ui, "陡壁宽比例:", wall_scale, 0.02, 0.60);
+            ch |= slider_f32(ui, "最小陡壁宽:", min_wall, 0.002, 0.10);
+            ch |= slider_f32(ui, "最大陡壁宽:", max_wall, 0.01, 0.22);
+            ch |= slider_f32(ui, "陡壁坡度 γ:", wall_gamma, 0.6, 5.0);
+            ch |= slider_f32(ui, "崖唇落差阈:", lip_threshold, 0.01, 0.35);
+            ch |= slider_f32(ui, "崖唇微柔边:", lip_rounding, 0.0, 0.025);
             ch |= seed_row(ui, seed);
         }
         NodeOp::WhiteNoise { seed } => {
@@ -899,6 +946,54 @@ fn edit_sculpt_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
             ch |= slider_f32(ui, "边缘锐利度:", edge_crispness, 0.0, 0.95);
             ch |= slider_f32(ui, "沙纹细节:", detail_strength, 0.0, 0.10);
         }
+        NodeOp::RidgeChiselBevel {
+            strength,
+            lip_bevel_width,
+            lip_bevel_slope,
+            wedge_count,
+            wedge_depth,
+            wedge_width,
+            wedge_length,
+            angle_deg,
+            angle_random_deg,
+            smoothness,
+            seed,
+        } => {
+            ch |= slider_f32(ui, "削切强度:", strength, 0.0, 2.0);
+            ch |= slider_f32(ui, "崖唇斜切宽:", lip_bevel_width, 0.005, 0.16);
+            ch |= slider_f32(ui, "崖唇斜切率:", lip_bevel_slope, 0.2, 4.0);
+            ch |= slider_u32(ui, "楔面数量:", wedge_count, 0, 48);
+            ch |= slider_f32(ui, "楔面深度:", wedge_depth, 0.005, 0.20);
+            ch |= slider_f32(ui, "楔面宽度:", wedge_width, 0.008, 0.16);
+            ch |= slider_f32(ui, "楔面长度:", wedge_length, 0.015, 0.30);
+            ch |= slider_f32(ui, "刀向角度 (°):", angle_deg, -180.0, 180.0);
+            ch |= slider_f32(ui, "角度随机 (°):", angle_random_deg, 0.0, 90.0);
+            ch |= slider_f32(ui, "零漂移过渡:", smoothness, 0.0005, 0.03);
+            ch |= seed_row(ui, seed);
+        }
+        NodeOp::StressFractureTrace {
+            strength,
+            crack_count,
+            min_lip_drop,
+            crack_length,
+            crack_width,
+            crack_depth,
+            step_amplitude,
+            branch_prob,
+            sand_width_scale,
+            seed,
+        } => {
+            ch |= slider_f32(ui, "裂纹强度:", strength, 0.0, 2.0);
+            ch |= slider_u32(ui, "主裂纹数量:", crack_count, 0, 24);
+            ch |= slider_f32(ui, "起裂落差阈:", min_lip_drop, 0.01, 0.35);
+            ch |= slider_f32(ui, "裂纹长度:", crack_length, 0.03, 0.55);
+            ch |= slider_f32(ui, "裂纹宽度:", crack_width, 0.001, 0.02);
+            ch |= slider_f32(ui, "裂纹深度:", crack_depth, 0.002, 0.12);
+            ch |= slider_f32(ui, "错位阶差:", step_amplitude, 0.0, 0.06);
+            ch |= slider_f32(ui, "分叉概率:", branch_prob, 0.0, 1.0);
+            ch |= slider_f32(ui, "积沙肩宽比:", sand_width_scale, 1.0, 5.0);
+            ch |= seed_row(ui, seed);
+        }
         NodeOp::DirectionalWarp {
             intensity,
             angle_deg,
@@ -995,6 +1090,32 @@ fn edit_tone_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
             ch |= slider_f32(ui, "输出黑场:", out_low, 0.0, 1.0);
             ch |= slider_f32(ui, "输出白场:", out_high, 0.0, 1.0);
         }
+        NodeOp::Curve { points, linear } => {
+            ch |= ui.checkbox(linear, "分段线性 (Linear)").changed();
+            let mut remove_idx: Option<usize> = None;
+            let can_remove = points.len() > 2;
+            for (idx, pt) in points.iter_mut().enumerate() {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(format!("P{}", idx + 1)).size(11.0));
+                    ch |= ui.add(DragValue::new(&mut pt[0]).range(0.0..=1.0).speed(0.01).prefix("x:")).changed();
+                    ch |= ui.add(DragValue::new(&mut pt[1]).range(0.0..=1.0).speed(0.01).prefix("y:")).changed();
+                    if can_remove && ui.small_button("×").clicked() {
+                        remove_idx = Some(idx);
+                    }
+                });
+            }
+            if let Some(i) = remove_idx
+                && i < points.len()
+            {
+                points.remove(i);
+                ch = true;
+            }
+            if ui.small_button("+ 添加控制点").clicked() {
+                points.push([0.5, 0.5]);
+                points.sort_by(|a, b| a[0].total_cmp(&b[0]));
+                ch = true;
+            }
+        }
         NodeOp::HistogramScan {
             position,
             contrast,
@@ -1018,6 +1139,15 @@ fn edit_tone_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         NodeOp::Blend { mode, opacity } => {
             ch |= combo_blend_mode(ui, mode);
             ch |= slider_f32(ui, "不透明度:", opacity, 0.0, 1.0);
+        }
+        NodeOp::SmoothMinMax {
+            mode,
+            smoothness,
+            b_offset,
+        } => {
+            ch |= combo_smooth_combine_mode(ui, mode);
+            ch |= slider_f32(ui, "平滑带 k:", smoothness, 0.0, 0.15);
+            ch |= slider_f32(ui, "B 层偏移:", b_offset, -0.5, 0.5);
         }
         NodeOp::HeightBlend {
             height_offset,
@@ -1072,6 +1202,21 @@ fn edit_pbr_op(ui: &mut Ui, op: &mut NodeOp) -> bool {
         NodeOp::HeightToCurvature { strength, radius } => {
             ch |= slider_f32(ui, "曲率强度:", strength, 0.0, 5.0);
             ch |= slider_f32(ui, "采样半径:", radius, 0.002, 0.08);
+        }
+        NodeOp::NormalToSlope {
+            azimuth_deg,
+            elevation_deg,
+            format,
+            low,
+            high,
+            gamma,
+        } => {
+            ch |= slider_f32(ui, "方位角 (°):", azimuth_deg, -180.0, 360.0);
+            ch |= slider_f32(ui, "仰角 (°):", elevation_deg, -90.0, 90.0);
+            ch |= combo_normal_format(ui, format);
+            ch |= slider_f32(ui, "输入下限:", low, -1.0, 1.0);
+            ch |= slider_f32(ui, "输入上限:", high, -1.0, 1.0);
+            ch |= slider_f32(ui, "伽马 Gamma:", gamma, 0.2, 4.0);
         }
         NodeOp::RoughnessFromHeight {
             base_roughness,
@@ -1273,10 +1418,20 @@ fn combo_blend_mode(ui: &mut Ui, val: &mut BlendMode) -> bool {
         (BlendMode::Overlay, "叠加 (Overlay)"),
         (BlendMode::Max, "变亮 (Max)"),
         (BlendMode::Min, "变暗 (Min)"),
+        (BlendMode::SmoothMax, "平滑变亮 (SmoothMax)"),
+        (BlendMode::SmoothMin, "平滑变暗 (SmoothMin)"),
         (BlendMode::SoftLight, "柔光 (SoftLight)"),
         (BlendMode::Divide, "划分 (Divide)"),
     ];
     enum_combo(ui, "blend_mode", "混合模式:", val, &items)
+}
+
+fn combo_smooth_combine_mode(ui: &mut Ui, val: &mut SmoothCombineMode) -> bool {
+    let items = [
+        (SmoothCombineMode::Max, "平滑最大值 (Max)"),
+        (SmoothCombineMode::Min, "平滑最小值 (Min)"),
+    ];
+    enum_combo(ui, "smooth_combine_mode", "合成模式:", val, &items)
 }
 
 fn combo_normal_format(ui: &mut Ui, val: &mut NormalFormat) -> bool {

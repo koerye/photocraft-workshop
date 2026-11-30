@@ -1,9 +1,9 @@
 //! Static Chinese metadata, port definitions, category colors, and factory helpers
-//! for all 36 catalog / 37 total `craft_matgraph::NodeOp` variants and the 6 PBR output sink channels.
+//! for all 42 catalog / 43 total `craft_matgraph::NodeOp` variants and the 6 PBR output sink channels.
 
 use craft_matgraph::{
     BevelCornerMode, BlendMode, GradientKind, InputRef, MultiWarpMode, NodeOp, NormalFormat,
-    PbrOutputMap, ScatterBlendMode, ShapeKind, SlopeBlurMode, TileShape,
+    PbrOutputMap, ScatterBlendMode, ShapeKind, SlopeBlurMode, SmoothCombineMode, TileShape,
 };
 use egui::Color32;
 
@@ -182,6 +182,33 @@ const SLOTS_WIND_DRIFT: &[SlotMeta] = &[
     SlotMeta { key: "sand_source", label: "供沙图", required: true, color_hint: false },
     SlotMeta { key: "sand_detail", label: "沙纹细节", required: false, color_hint: false },
 ];
+const SLOTS_PLANAR_STRATA: &[SlotMeta] = &[
+    SlotMeta { key: "elevation_prior", label: "高程先验", required: false, color_hint: false },
+    SlotMeta { key: "warp_x", label: "X 扭曲", required: false, color_hint: false },
+    SlotMeta { key: "warp_y", label: "Y 扭曲", required: false, color_hint: false },
+];
+const SLOTS_SMOOTH_MIN_MAX: &[SlotMeta] = &[
+    SlotMeta { key: "a", label: "高度 A", required: true, color_hint: false },
+    SlotMeta { key: "b", label: "高度 B", required: true, color_hint: false },
+];
+const SLOTS_NORMAL_INPUT: &[SlotMeta] = &[SlotMeta {
+    key: "input",
+    label: "法线输入",
+    required: true,
+    color_hint: true,
+}];
+const SLOTS_RIDGE_CHISEL: &[SlotMeta] = &[
+    SlotMeta { key: "height", label: "高度输入", required: true, color_hint: false },
+    SlotMeta { key: "lip_dist", label: "崖唇距离", required: true, color_hint: false },
+    SlotMeta { key: "lip_drop", label: "崖唇落差", required: true, color_hint: false },
+];
+const SLOTS_STRESS_FRACTURE: &[SlotMeta] = &[
+    SlotMeta { key: "height", label: "高度输入", required: true, color_hint: false },
+    SlotMeta { key: "lip_dist", label: "崖唇距离", required: true, color_hint: false },
+    SlotMeta { key: "lip_drop", label: "崖唇落差", required: true, color_hint: false },
+    SlotMeta { key: "lip_dir_x", label: "崖唇方向 X", required: true, color_hint: false },
+    SlotMeta { key: "lip_dir_y", label: "崖唇方向 Y", required: true, color_hint: false },
+];
 
 const PORTS_SINGLE_GRAY: &[PortMeta] = &[PortMeta {
     key: "out",
@@ -249,6 +276,28 @@ const PORTS_HEIGHT_BLEND: &[PortMeta] = &[
     PortMeta { key: "mask", label: "混合遮罩", is_default: false, color_hint: false },
     PortMeta { key: "color", label: "混合色彩", is_default: false, color_hint: true },
 ];
+const PORTS_PLANAR_STRATA: &[PortMeta] = &[
+    PortMeta { key: "height", label: "岩层高度", is_default: true, color_hint: false },
+    PortMeta { key: "plate_id", label: "岩板 ID", is_default: false, color_hint: false },
+    PortMeta { key: "cliff_wall", label: "陡壁遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "lip_dist", label: "崖唇距离", is_default: false, color_hint: false },
+    PortMeta { key: "lip_drop", label: "崖唇落差", is_default: false, color_hint: false },
+    PortMeta { key: "lip_dir_x", label: "崖唇方向 X", is_default: false, color_hint: false },
+    PortMeta { key: "lip_dir_y", label: "崖唇方向 Y", is_default: false, color_hint: false },
+];
+const PORTS_SMOOTH_MIN_MAX: &[PortMeta] = &[
+    PortMeta { key: "height", label: "平滑高度", is_default: true, color_hint: false },
+    PortMeta { key: "dominant_mask", label: "占优层遮罩", is_default: false, color_hint: false },
+];
+const PORTS_RIDGE_CHISEL: &[PortMeta] = &[
+    PortMeta { key: "height", label: "削切高度", is_default: true, color_hint: false },
+    PortMeta { key: "facet_mask", label: "切面遮罩", is_default: false, color_hint: false },
+];
+const PORTS_STRESS_FRACTURE: &[PortMeta] = &[
+    PortMeta { key: "height", label: "裂纹高度", is_default: true, color_hint: false },
+    PortMeta { key: "crack_mask", label: "裂纹遮罩", is_default: false, color_hint: false },
+    PortMeta { key: "sand_fill", label: "积沙肩带", is_default: false, color_hint: false },
+];
 
 /// Input slots accepted by a given `NodeOp`.
 pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
@@ -264,16 +313,21 @@ pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
         | NodeOp::LiveImage { .. }
         | NodeOp::TileGenerator { .. }
         | NodeOp::TileContactLayout { .. } => SLOTS_EMPTY,
+        NodeOp::PlanarVoronoiStrata { .. } => SLOTS_PLANAR_STRATA,
         NodeOp::PlanarChiselBevel { .. } => SLOTS_PLANAR_CHISEL,
         NodeOp::EdgeSeededFracture { .. } => SLOTS_EDGE_FRACTURE,
         NodeOp::WindDriftBlend { .. } => SLOTS_WIND_DRIFT,
+        NodeOp::RidgeChiselBevel { .. } => SLOTS_RIDGE_CHISEL,
+        NodeOp::StressFractureTrace { .. } => SLOTS_STRESS_FRACTURE,
         NodeOp::TileSampler { .. } => SLOTS_TILE_SAMPLER,
         NodeOp::SplatterCircular { .. } => SLOTS_PATTERN_ONLY,
         NodeOp::DirectionalWarp { .. } | NodeOp::MultiDirectionalWarp { .. } => SLOTS_WARP,
         NodeOp::SlopeBlur { .. } => SLOTS_SLOPE_BLUR,
         NodeOp::FloodFill { .. } => SLOTS_MASK_INPUT,
         NodeOp::Blend { .. } => SLOTS_BLEND,
+        NodeOp::SmoothMinMax { .. } => SLOTS_SMOOTH_MIN_MAX,
         NodeOp::HeightBlend { .. } => SLOTS_HEIGHT_BLEND,
+        NodeOp::NormalToSlope { .. } => SLOTS_NORMAL_INPUT,
         NodeOp::HeightToNormal { .. }
         | NodeOp::HeightToAo { .. }
         | NodeOp::HeightToCurvature { .. }
@@ -283,6 +337,7 @@ pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
         | NodeOp::EdgeDetect { .. }
         | NodeOp::Transform2D { .. }
         | NodeOp::Levels { .. }
+        | NodeOp::Curve { .. }
         | NodeOp::HistogramScan { .. }
         | NodeOp::HistogramRange { .. }
         | NodeOp::Invert
@@ -292,17 +347,21 @@ pub fn input_slots(op: &NodeOp) -> &'static [SlotMeta] {
     }
 }
 
-/// Output ports produced by a given `NodeOp` (exhaustive over all 37 `NodeOp` variants).
+/// Output ports produced by a given `NodeOp` (exhaustive over all 43 `NodeOp` variants).
 pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
     match op {
         NodeOp::VoronoiCells { .. } => PORTS_VORONOI,
+        NodeOp::PlanarVoronoiStrata { .. } => PORTS_PLANAR_STRATA,
         NodeOp::TileGenerator { .. } => PORTS_TILE_GEN,
         NodeOp::TileContactLayout { .. } => PORTS_TILE_CONTACT,
         NodeOp::PlanarChiselBevel { .. } => PORTS_PLANAR_CHISEL,
         NodeOp::EdgeSeededFracture { .. } => PORTS_EDGE_FRACTURE,
         NodeOp::WindDriftBlend { .. } => PORTS_WIND_DRIFT,
+        NodeOp::RidgeChiselBevel { .. } => PORTS_RIDGE_CHISEL,
+        NodeOp::StressFractureTrace { .. } => PORTS_STRESS_FRACTURE,
         NodeOp::FloodFill { .. } => PORTS_FLOOD_FILL,
         NodeOp::HeightBlend { .. } => PORTS_HEIGHT_BLEND,
+        NodeOp::SmoothMinMax { .. } => PORTS_SMOOTH_MIN_MAX,
         NodeOp::ConstantColor { .. }
         | NodeOp::BitmapInput { .. }
         | NodeOp::LiveImage { .. }
@@ -323,6 +382,7 @@ pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
         | NodeOp::EdgeDetect { .. }
         | NodeOp::Transform2D { .. }
         | NodeOp::Levels { .. }
+        | NodeOp::Curve { .. }
         | NodeOp::HistogramScan { .. }
         | NodeOp::HistogramRange { .. }
         | NodeOp::Invert
@@ -331,6 +391,7 @@ pub fn output_ports(op: &NodeOp) -> &'static [PortMeta] {
         | NodeOp::Sharpen { .. }
         | NodeOp::HeightToAo { .. }
         | NodeOp::HeightToCurvature { .. }
+        | NodeOp::NormalToSlope { .. }
         | NodeOp::RoughnessFromHeight { .. } => PORTS_SINGLE_GRAY,
     }
 }
@@ -349,6 +410,7 @@ pub fn category_of(op: &NodeOp) -> NodeCategory {
     match op {
         NodeOp::PerlinNoise { .. }
         | NodeOp::VoronoiCells { .. }
+        | NodeOp::PlanarVoronoiStrata { .. }
         | NodeOp::WhiteNoise { .. }
         | NodeOp::Shape { .. }
         | NodeOp::Gradient { .. }
@@ -362,6 +424,8 @@ pub fn category_of(op: &NodeOp) -> NodeCategory {
         NodeOp::PlanarChiselBevel { .. }
         | NodeOp::EdgeSeededFracture { .. }
         | NodeOp::WindDriftBlend { .. }
+        | NodeOp::RidgeChiselBevel { .. }
+        | NodeOp::StressFractureTrace { .. }
         | NodeOp::DirectionalWarp { .. }
         | NodeOp::MultiDirectionalWarp { .. }
         | NodeOp::SlopeBlur { .. }
@@ -371,10 +435,12 @@ pub fn category_of(op: &NodeOp) -> NodeCategory {
         | NodeOp::FloodFill { .. }
         | NodeOp::Transform2D { .. } => NodeCategory::Sculpt,
         NodeOp::Levels { .. }
+        | NodeOp::Curve { .. }
         | NodeOp::HistogramScan { .. }
         | NodeOp::HistogramRange { .. }
         | NodeOp::Invert
         | NodeOp::Blend { .. }
+        | NodeOp::SmoothMinMax { .. }
         | NodeOp::HeightBlend { .. }
         | NodeOp::GradientMap { .. }
         | NodeOp::HslAdjust { .. }
@@ -382,6 +448,7 @@ pub fn category_of(op: &NodeOp) -> NodeCategory {
         NodeOp::HeightToNormal { .. }
         | NodeOp::HeightToAo { .. }
         | NodeOp::HeightToCurvature { .. }
+        | NodeOp::NormalToSlope { .. }
         | NodeOp::RoughnessFromHeight { .. } => NodeCategory::Pbr,
         NodeOp::LiveImage { .. } => NodeCategory::LiveBridge,
     }
@@ -392,6 +459,7 @@ pub fn op_title(op: &NodeOp) -> &'static str {
     match op {
         NodeOp::PerlinNoise { .. } => "柏林噪声",
         NodeOp::VoronoiCells { .. } => "泰森多边形",
+        NodeOp::PlanarVoronoiStrata { .. } => "平面断层岩板",
         NodeOp::WhiteNoise { .. } => "白噪声",
         NodeOp::Shape { .. } => "基础形状",
         NodeOp::Gradient { .. } => "渐变",
@@ -406,6 +474,8 @@ pub fn op_title(op: &NodeOp) -> &'static str {
         NodeOp::PlanarChiselBevel { .. } => "平面凿角",
         NodeOp::EdgeSeededFracture { .. } => "边缘裂纹与碎角",
         NodeOp::WindDriftBlend { .. } => "风吹积沙传播",
+        NodeOp::RidgeChiselBevel { .. } => "山脊楔面平切",
+        NodeOp::StressFractureTrace { .. } => "崖唇应力裂纹",
         NodeOp::DirectionalWarp { .. } => "方向扭曲",
         NodeOp::MultiDirectionalWarp { .. } => "多向扭曲",
         NodeOp::SlopeBlur { .. } => "斜坡模糊",
@@ -415,10 +485,12 @@ pub fn op_title(op: &NodeOp) -> &'static str {
         NodeOp::FloodFill { .. } => "区域填充",
         NodeOp::Transform2D { .. } => "2D 变换",
         NodeOp::Levels { .. } => "色阶",
+        NodeOp::Curve { .. } => "曲线 Curve",
         NodeOp::HistogramScan { .. } => "直方图扫描",
         NodeOp::HistogramRange { .. } => "直方图范围",
         NodeOp::Invert => "反相",
         NodeOp::Blend { .. } => "混合 Blend",
+        NodeOp::SmoothMinMax { .. } => "平滑极值合成",
         NodeOp::HeightBlend { .. } => "高度混合",
         NodeOp::GradientMap { .. } => "渐变映射",
         NodeOp::HslAdjust { .. } => "HSL 调整",
@@ -426,6 +498,7 @@ pub fn op_title(op: &NodeOp) -> &'static str {
         NodeOp::HeightToNormal { .. } => "高度转法线",
         NodeOp::HeightToAo { .. } => "高度转 AO",
         NodeOp::HeightToCurvature { .. } => "高度转曲率",
+        NodeOp::NormalToSlope { .. } => "法线定向坡面",
         NodeOp::RoughnessFromHeight { .. } => "高度转粗糙度",
     }
 }
@@ -440,12 +513,13 @@ pub fn node_display_title(op: &NodeOp) -> &str {
     op_title(op)
 }
 
-/// Catalog enum of all 36 user-creatable node types (37 total with `LiveImage`) for the "+ 添加节点 ▾" menu.
+/// Catalog enum of all 42 user-creatable node types (43 total with `LiveImage`) for the "+ 添加节点 ▾" menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OpKind {
-    // Generator (8)
+    // Generator (9)
     PerlinNoise,
     VoronoiCells,
+    PlanarVoronoiStrata,
     WhiteNoise,
     Shape,
     Gradient,
@@ -457,10 +531,12 @@ pub enum OpKind {
     TileContactLayout,
     TileSampler,
     SplatterCircular,
-    // Sculpt (11)
+    // Sculpt (13)
     PlanarChiselBevel,
     EdgeSeededFracture,
     WindDriftBlend,
+    RidgeChiselBevel,
+    StressFractureTrace,
     DirectionalWarp,
     MultiDirectionalWarp,
     SlopeBlur,
@@ -469,28 +545,32 @@ pub enum OpKind {
     EdgeDetect,
     FloodFill,
     Transform2D,
-    // Tone (9)
+    // Tone (11)
     Levels,
+    Curve,
     HistogramScan,
     HistogramRange,
     Invert,
     Blend,
+    SmoothMinMax,
     HeightBlend,
     GradientMap,
     HslAdjust,
     Sharpen,
-    // PBR (4)
+    // PBR (5)
     HeightToNormal,
     HeightToAo,
     HeightToCurvature,
+    NormalToSlope,
     RoughnessFromHeight,
 }
 
 impl OpKind {
-    /// All 36 node kinds in catalog order.
-    pub const ALL: [OpKind; 36] = [
+    /// All 42 node kinds in catalog order.
+    pub const ALL: [OpKind; 42] = [
         OpKind::PerlinNoise,
         OpKind::VoronoiCells,
+        OpKind::PlanarVoronoiStrata,
         OpKind::WhiteNoise,
         OpKind::Shape,
         OpKind::Gradient,
@@ -504,6 +584,8 @@ impl OpKind {
         OpKind::PlanarChiselBevel,
         OpKind::EdgeSeededFracture,
         OpKind::WindDriftBlend,
+        OpKind::RidgeChiselBevel,
+        OpKind::StressFractureTrace,
         OpKind::DirectionalWarp,
         OpKind::MultiDirectionalWarp,
         OpKind::SlopeBlur,
@@ -513,10 +595,12 @@ impl OpKind {
         OpKind::FloodFill,
         OpKind::Transform2D,
         OpKind::Levels,
+        OpKind::Curve,
         OpKind::HistogramScan,
         OpKind::HistogramRange,
         OpKind::Invert,
         OpKind::Blend,
+        OpKind::SmoothMinMax,
         OpKind::HeightBlend,
         OpKind::GradientMap,
         OpKind::HslAdjust,
@@ -524,6 +608,7 @@ impl OpKind {
         OpKind::HeightToNormal,
         OpKind::HeightToAo,
         OpKind::HeightToCurvature,
+        OpKind::NormalToSlope,
         OpKind::RoughnessFromHeight,
     ];
 
@@ -531,6 +616,7 @@ impl OpKind {
         match self {
             OpKind::PerlinNoise
             | OpKind::VoronoiCells
+            | OpKind::PlanarVoronoiStrata
             | OpKind::WhiteNoise
             | OpKind::Shape
             | OpKind::Gradient
@@ -546,6 +632,8 @@ impl OpKind {
             OpKind::PlanarChiselBevel
             | OpKind::EdgeSeededFracture
             | OpKind::WindDriftBlend
+            | OpKind::RidgeChiselBevel
+            | OpKind::StressFractureTrace
             | OpKind::DirectionalWarp
             | OpKind::MultiDirectionalWarp
             | OpKind::SlopeBlur
@@ -555,10 +643,12 @@ impl OpKind {
             | OpKind::FloodFill
             | OpKind::Transform2D => NodeCategory::Sculpt,
             OpKind::Levels
+            | OpKind::Curve
             | OpKind::HistogramScan
             | OpKind::HistogramRange
             | OpKind::Invert
             | OpKind::Blend
+            | OpKind::SmoothMinMax
             | OpKind::HeightBlend
             | OpKind::GradientMap
             | OpKind::HslAdjust
@@ -566,6 +656,7 @@ impl OpKind {
             OpKind::HeightToNormal
             | OpKind::HeightToAo
             | OpKind::HeightToCurvature
+            | OpKind::NormalToSlope
             | OpKind::RoughnessFromHeight => NodeCategory::Pbr,
         }
     }
@@ -574,6 +665,7 @@ impl OpKind {
         match self {
             OpKind::PerlinNoise => "柏林噪声 (PerlinNoise)",
             OpKind::VoronoiCells => "泰森多边形 (VoronoiCells)",
+            OpKind::PlanarVoronoiStrata => "平面断层岩板 (PlanarVoronoiStrata)",
             OpKind::WhiteNoise => "白噪声 (WhiteNoise)",
             OpKind::Shape => "基础形状 (Shape)",
             OpKind::Gradient => "渐变 (Gradient)",
@@ -587,6 +679,8 @@ impl OpKind {
             OpKind::PlanarChiselBevel => "平面凿角 (PlanarChiselBevel)",
             OpKind::EdgeSeededFracture => "边缘裂纹与碎角 (EdgeSeededFracture)",
             OpKind::WindDriftBlend => "风吹积沙传播 (WindDriftBlend)",
+            OpKind::RidgeChiselBevel => "山脊楔面平切 (RidgeChiselBevel)",
+            OpKind::StressFractureTrace => "崖唇应力裂纹 (StressFractureTrace)",
             OpKind::DirectionalWarp => "方向扭曲 (DirectionalWarp)",
             OpKind::MultiDirectionalWarp => "多向扭曲 (MultiDirectionalWarp)",
             OpKind::SlopeBlur => "斜坡模糊 (SlopeBlur)",
@@ -596,10 +690,12 @@ impl OpKind {
             OpKind::FloodFill => "区域填充 (FloodFill)",
             OpKind::Transform2D => "2D 变换 (Transform2D)",
             OpKind::Levels => "色阶 (Levels)",
+            OpKind::Curve => "曲线 (Curve)",
             OpKind::HistogramScan => "直方图扫描 (HistogramScan)",
             OpKind::HistogramRange => "直方图范围 (HistogramRange)",
             OpKind::Invert => "反相 (Invert)",
             OpKind::Blend => "混合 (Blend)",
+            OpKind::SmoothMinMax => "平滑极值合成 (SmoothMinMax)",
             OpKind::HeightBlend => "高度混合 (HeightBlend)",
             OpKind::GradientMap => "渐变映射 (GradientMap)",
             OpKind::HslAdjust => "HSL 调整 (HslAdjust)",
@@ -607,6 +703,7 @@ impl OpKind {
             OpKind::HeightToNormal => "高度转法线 (HeightToNormal)",
             OpKind::HeightToAo => "高度转 AO (HeightToAo)",
             OpKind::HeightToCurvature => "高度转曲率 (HeightToCurvature)",
+            OpKind::NormalToSlope => "法线定向坡面 (NormalToSlope)",
             OpKind::RoughnessFromHeight => "高度转粗糙度 (RoughnessFromHeight)",
         }
     }
@@ -615,6 +712,7 @@ impl OpKind {
         match self {
             OpKind::PerlinNoise => "perlin",
             OpKind::VoronoiCells => "voronoi",
+            OpKind::PlanarVoronoiStrata => "strata",
             OpKind::WhiteNoise => "white_noise",
             OpKind::Shape => "shape",
             OpKind::Gradient => "gradient",
@@ -628,6 +726,8 @@ impl OpKind {
             OpKind::PlanarChiselBevel => "planar_chisel",
             OpKind::EdgeSeededFracture => "edge_fracture",
             OpKind::WindDriftBlend => "wind_drift",
+            OpKind::RidgeChiselBevel => "ridge_chisel",
+            OpKind::StressFractureTrace => "stress_fracture",
             OpKind::DirectionalWarp => "dir_warp",
             OpKind::MultiDirectionalWarp => "multi_warp",
             OpKind::SlopeBlur => "slope_blur",
@@ -637,10 +737,12 @@ impl OpKind {
             OpKind::FloodFill => "flood_fill",
             OpKind::Transform2D => "transform_2d",
             OpKind::Levels => "levels",
+            OpKind::Curve => "curve",
             OpKind::HistogramScan => "hist_scan",
             OpKind::HistogramRange => "hist_range",
             OpKind::Invert => "invert",
             OpKind::Blend => "blend",
+            OpKind::SmoothMinMax => "smooth_minmax",
             OpKind::HeightBlend => "height_blend",
             OpKind::GradientMap => "grad_map",
             OpKind::HslAdjust => "hsl",
@@ -648,6 +750,7 @@ impl OpKind {
             OpKind::HeightToNormal => "normal",
             OpKind::HeightToAo => "ao",
             OpKind::HeightToCurvature => "curvature",
+            OpKind::NormalToSlope => "normal_slope",
             OpKind::RoughnessFromHeight => "roughness",
         }
     }
@@ -668,6 +771,27 @@ impl OpKind {
                 scale_y: 4.0,
                 jitter: 0.85,
                 seed: 1,
+            },
+            OpKind::PlanarVoronoiStrata => NodeOp::PlanarVoronoiStrata {
+                count_x: 3,
+                count_y: 2,
+                stagger: 0.5,
+                jitter: 0.76,
+                angle_deg: -15.0,
+                elong_y: 0.38,
+                weight_random: 0.032,
+                warp_intensity: 0.036,
+                tier_snap: 0.42,
+                tier_steps: 2.2,
+                height_random: 0.06,
+                tilt_strength: 0.22,
+                wall_scale: 0.24,
+                min_wall: 0.014,
+                max_wall: 0.095,
+                wall_gamma: 1.85,
+                lip_threshold: 0.065,
+                lip_rounding: 0.0065,
+                seed: 101,
             },
             OpKind::WhiteNoise => NodeOp::WhiteNoise { seed: 1 },
             OpKind::Shape => NodeOp::Shape {
@@ -783,6 +907,31 @@ impl OpKind {
                 edge_crispness: 0.68,
                 detail_strength: 0.025,
             },
+            OpKind::RidgeChiselBevel => NodeOp::RidgeChiselBevel {
+                strength: 1.0,
+                lip_bevel_width: 0.045,
+                lip_bevel_slope: 1.45,
+                wedge_count: 14,
+                wedge_depth: 0.042,
+                wedge_width: 0.040,
+                wedge_length: 0.105,
+                angle_deg: -50.0,
+                angle_random_deg: 22.0,
+                smoothness: 0.0035,
+                seed: 420,
+            },
+            OpKind::StressFractureTrace => NodeOp::StressFractureTrace {
+                strength: 1.0,
+                crack_count: 6,
+                min_lip_drop: 0.065,
+                crack_length: 0.24,
+                crack_width: 0.0040,
+                crack_depth: 0.026,
+                step_amplitude: 0.012,
+                branch_prob: 0.70,
+                sand_width_scale: 2.4,
+                seed: 888,
+            },
             OpKind::DirectionalWarp => NodeOp::DirectionalWarp {
                 intensity: 0.04,
                 angle_deg: 0.0,
@@ -828,6 +977,10 @@ impl OpKind {
                 out_low: 0.0,
                 out_high: 1.0,
             },
+            OpKind::Curve => NodeOp::Curve {
+                points: vec![[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]],
+                linear: false,
+            },
             OpKind::HistogramScan => NodeOp::HistogramScan {
                 position: 0.5,
                 contrast: 0.5,
@@ -841,6 +994,11 @@ impl OpKind {
             OpKind::Blend => NodeOp::Blend {
                 mode: BlendMode::Copy,
                 opacity: 1.0,
+            },
+            OpKind::SmoothMinMax => NodeOp::SmoothMinMax {
+                mode: SmoothCombineMode::Max,
+                smoothness: 0.012,
+                b_offset: 0.0,
             },
             OpKind::HeightBlend => NodeOp::HeightBlend {
                 height_offset: 0.0,
@@ -873,6 +1031,14 @@ impl OpKind {
             OpKind::HeightToCurvature => NodeOp::HeightToCurvature {
                 strength: 1.0,
                 radius: 0.012,
+            },
+            OpKind::NormalToSlope => NodeOp::NormalToSlope {
+                azimuth_deg: 145.0,
+                elevation_deg: 32.0,
+                format: NormalFormat::Opengl,
+                low: 0.45,
+                high: 0.85,
+                gamma: 1.0,
             },
             OpKind::RoughnessFromHeight => NodeOp::RoughnessFromHeight {
                 base_roughness: 0.55,
@@ -1009,6 +1175,12 @@ pub fn exposed_param_label(key: &str) -> &'static str {
         "grain_depth" => "木纹凹凸深度",
         "wood_roughness" => "木材粗糙度",
         "knot_warp" => "木节扭曲强度",
+        "chisel_strength" => "平切削面强度",
+        "crack_strength" => "应力裂纹强度",
+        "warm_sand_wash" => "暖沙受光晕染",
+        "sand_drift_elevation" => "积沙高程基准",
+        "cliff_wall_scale" => "陡壁坡宽比例",
+        "strata_tilt" => "岩板倾斜幅度",
         _ => "",
     }
 }

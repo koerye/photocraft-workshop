@@ -1651,8 +1651,8 @@ mod tests {
     }
 
     #[test]
-    fn all_36_op_kinds_have_valid_metadata_and_ports() {
-        assert_eq!(OpKind::ALL.len(), 36);
+    fn all_42_op_kinds_have_valid_metadata_and_ports() {
+        assert_eq!(OpKind::ALL.len(), 42);
         for kind in OpKind::ALL {
             assert!(!kind.label().is_empty());
             let op = kind.default_op();

@@ -1,33 +1,22 @@
-# Build outputs & Rust targets
-target/
-**/target/
-*.exe
-*.dll
-*.pdb
-*.rlib
+# PhotoCraft Workspace Root .gitignore
 
-# Local runtime secrets & MCP tokens (NEVER commit!)
+# Local MCP control secrets (NEVER commit)
 .photocraft_mcp.token
-.env
-.env.*
-mcp_config.json
-PhotoCraftData/
-portable.txt
 
-# Python / Node / QA / OS caches
-__pycache__/
+# Rust & build artifacts
+**/target/
+dist/
+*.exe
+*.pdb
+
+# Python bytecode & caches
 **/__pycache__/
 *.pyc
-*.pyo
-node_modules/
-dist/
-.qa/
-.pytest_cache/
-user-presets/
+
+# Transient outputs & runtime logs
+outputs/
+PhotoCraftData/logs/
+
+# OS metadata
 .DS_Store
 Thumbs.db
-*.log
-
-# Ephemeral scratch & large raw benchmark dumps
-outputs/
-benchmarks/
