@@ -9,11 +9,11 @@
 
 ## 当前可运行状态
 - **最新构建与便携打包产物**（Windows x64 | i9-14900KF | 64 GB RAM | RTX 4090 D | Rust `1.100.0`）：
-  - **根目录便携版（已同步最新 矢量工坊 + 实机体验 Release 版）**：`photocraft.exe`（`274.34 MiB`，`2026-12-04 14:50`，SHA-256 `5A4E51AE…`）、`photocraft-cli.exe`（`85.34 MiB`）、`craft-studio.exe`（`13.10 MiB`，`2026-12-04 14:16`），与 `target\release\` SHA-256 逐字节一致。
-  - **Windows 便携压缩包**：`dist\release\photocraft-0.23.1-workshop-windows-x64-portable.zip`（`143.45 MiB`，含旧版 `2026-11-30` 便携快照）及 `dist\release\SHA256SUMS.txt`（待下次打包时更新至最新矢量工坊版）。
-  - `craft-studio\target\release\craft-studio.exe`：最新 Release 编成（`2026-12-04`，已同步至根目录 `craft-studio.exe`，新增 `svg_trace.rs` 含 OKLCH 主题主色自动对齐、W3C 白底去边透明 PNG 回退、4 格实时预览、`GET /health` 探测与 `svg purify / recolor / compare / trace` 4 条命令）。
+  - **根目录便携版（已同步最新 功能语义 v5.1 + 矢量工坊 + 实机体验 Release 版）**：`photocraft.exe`（`274.36 MiB`，`2026-12-04 19:20`，SHA-256 `71FA9293…`）、`photocraft-cli.exe`（`85.34 MiB`）、`craft-studio.exe`（`2026-12-04`，SHA-256 `91A804DD…`），与 `target\release\` SHA-256 逐字节一致。
+  - **Windows 便携压缩包**：`dist\release\photocraft-0.23.1-workshop-windows-x64-portable.zip`（`143.81 MiB`，`2026-12-04 19:21`，SHA-256 `F558DE16…`，已同步最新 `photocraft.exe` / `craft-studio.exe` / `photocraft-cli.exe`）及 `dist\release\SHA256SUMS.txt`。
+  - `craft-studio\target\release\craft-studio.exe`：最新 Release 编成（`2026-12-04`，已同步至根目录 `craft-studio.exe`，新增 `color outline`、`color role-budget`、`svg validate --role --luminance-key` 与 `svg_trace.rs` 4 条命令）。
   - `photocraft\target\release\photocraft-cli.exe`：`85.34 MiB`（`2026-11-27 14:25`，`1,020` 条命令，已含全部安全/MCP 修复）。
-  - `photocraft\target\release\photocraft.exe`：`274.34 MiB`（`2026-12-04 14:50`，E-core Release 编成，新增 **✦ 矢量工坊 · 图像→CraftSVG** 全流程弹窗与 `studio.ui.svg_workshop` 安全 RPC，已实机 DX12 验收 Case `011` 3 屏含槽位实时注入）。
+  - `photocraft\target\release\photocraft.exe`：`274.36 MiB`（`2026-12-04 19:20`，E-core Release 编成 `26m49s`，已集成 StyleDNA Inspector v5.1「功能语义边界 & 同色系描边推算」卡片 + 矢量工坊 + 实机体验模式）。
 - **构建稳定提示**：i9-14900KF 执行 ThinLTO Release 链接偶发 `rustc_driver.dll` `0xc0000005`；PowerShell 绑定 16 颗 E-core 请使用 `[IntPtr]::new([int64]4294901760)`（勿直接用负号截断的 `0xFFFF0000`）。
 
 ## 启动 / 构建 / 测试命令
