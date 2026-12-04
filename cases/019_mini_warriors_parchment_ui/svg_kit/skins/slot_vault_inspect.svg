@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <radialGradient id="insWell" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#382619"/>
+      <stop offset="100%" stop-color="#1C120B"/>
+    </radialGradient>
+    <clipPath id="sviClip"><rect x="6" y="6" width="{{w-12}}" height="{{h-12}}" rx="8"/></clipPath>
+  </defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="11" fill="#7D5E3C" stroke="#1A110B" stroke-width="3.2"/>
+  <g clip-path="url(#sviClip)">
+    <rect x="6" y="6" width="{{w-12}}" height="{{h-12}}" fill="url(#insWell)"/>
+    <rect x="6" y="6" width="{{w-12}}" height="12" fill="#0F0906" opacity="0.45"/>
+    <rect x="8" y="8" width="{{w-16}}" height="{{h-16}}" rx="6" fill="none" stroke="#B58E5B" stroke-width="1.4" opacity="0.55"/>
+  </g>
+</svg>

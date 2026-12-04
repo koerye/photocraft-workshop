@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <circle cx="{{w*0.5}}" cy="{{h*0.5+3}}" r="{{w*0.44}}" fill="#4A2C1B" opacity="0.28"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.44}}" fill="#E4B476" stroke="#6E4120" stroke-width="3"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.36}}" fill="#FFFBF0" stroke="#C48F52" stroke-width="1.8"/>
+</svg>

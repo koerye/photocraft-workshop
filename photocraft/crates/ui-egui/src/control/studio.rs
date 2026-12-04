@@ -40,6 +40,8 @@ pub(super) fn studio_methods(
         "studio.material.export" => material_export(app, p),
         "studio.material.bridge" => material_bridge(app, ctx, p),
         "studio.ui.load" => ui_load(app, ctx, p),
+        "studio.ui.playtest" => ui_playtest(app, ctx, p),
+        "studio.ui.svg_workshop" => ui_svg_workshop(app, ctx, p),
         "studio.ui.export" => ui_export(app, ctx, p),
         "studio.ui.sendToPhoto" => ui_send_to_photo(app, ctx),
         "studio.ui.importPsStamp" => ui_import_ps_stamp(app, ctx, p),
@@ -138,6 +140,19 @@ fn status_json(app: &PhotocraftApp) -> Value {
             "assetKitStamps": ui.style().asset_kit.configured_stamp_count(),
             "lint": ui_lint,
             "nineSlice": nine_slice,
+            "playtest": {
+                "active": ui.is_playtest_active(),
+                "device": ui.playtest.device.slug(),
+                "usabilityScore": ui.playtest.audit.usability_score,
+                "verdict": ui.playtest.audit.verdict_zh,
+                "totalTargets": ui.playtest.audit.total_targets,
+                "testedTargets": ui.playtest.tested_count(),
+                "tooSmallTargets": ui.playtest.audit.too_small_targets,
+                "safeAreaCollisions": ui.playtest.audit.safe_area_collisions,
+                "crowdedPairs": ui.playtest.audit.crowded_pair_count,
+                "textStress": ui.playtest.text_stress_enabled,
+            },
+            "svgWorkshop": ui.svg_workshop.to_status_json(),
         },
     })
 }
@@ -761,6 +776,73 @@ fn ui_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
     }))
 }
 
+fn ui_playtest(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
+    let enabled = p.get("enabled").and_then(Value::as_bool).unwrap_or(true);
+    if enabled {
+        app.studio_mode = StudioMode::UiStudio;
+        app.ui_studio.enter_playtest();
+        if let Some(dev_raw) = p.get("device").and_then(Value::as_str) {
+            let Some(dev) = crate::ui_studio::playtest::DeviceProfile::from_str_loose(dev_raw) else {
+                return err(format!(
+                    "unknown `device` `{dev_raw}` (expected `desktop` | `game_window` | `mobile` | `handheld`)"
+                ));
+            };
+            app.ui_studio.playtest.device = dev;
+        }
+        if let Some(v) = p.get("showHitTargets").and_then(Value::as_bool) {
+            app.ui_studio.playtest.show_hit_targets = v;
+        }
+        if let Some(v) = p.get("showThumbZones").and_then(Value::as_bool) {
+            app.ui_studio.playtest.show_thumb_zones = v;
+        }
+        if let Some(v) = p.get("showClickTrail").and_then(Value::as_bool) {
+            app.ui_studio.playtest.show_click_trail = v;
+        }
+        if let Some(v) = p.get("consoleCollapsed").and_then(Value::as_bool) {
+            app.ui_studio.playtest.console_collapsed = v;
+        }
+        if p.get("reset").and_then(Value::as_bool) == Some(true) {
+            app.ui_studio.reset_playtest_sandbox();
+        }
+        if let Some(stress) = p.get("textStress").and_then(Value::as_bool) {
+            app.ui_studio.set_playtest_text_stress(stress);
+        }
+        if let Some(path_arr) = p.get("clickPath").and_then(Value::as_array) {
+            let path: Vec<usize> = path_arr
+                .iter()
+                .filter_map(|v| v.as_u64().map(|n| n as usize))
+                .collect();
+            let sub = p.get("clickSubIndex").and_then(Value::as_u64).unwrap_or(0) as usize;
+            app.ui_studio.trigger_playtest_click(&path, sub);
+        }
+        app.ui_studio.refresh_playtest_audit();
+        app.ui_studio.sync_bake_now(ctx);
+    } else {
+        app.ui_studio.exit_playtest();
+        app.ui_studio.sync_bake_now(ctx);
+    }
+    ctx.request_repaint();
+
+    let audit = &app.ui_studio.playtest.audit;
+    ok(json!({
+        "active": app.ui_studio.is_playtest_active(),
+        "device": app.ui_studio.playtest.device.slug(),
+        "showHitTargets": app.ui_studio.playtest.show_hit_targets,
+        "showThumbZones": app.ui_studio.playtest.show_thumb_zones,
+        "textStress": app.ui_studio.playtest.text_stress_enabled,
+        "usabilityScore": audit.usability_score,
+        "verdict": audit.verdict_zh,
+        "totalTargets": audit.total_targets,
+        "goodTargets": audit.good_targets,
+        "tightTargets": audit.tight_targets,
+        "tooSmallTargets": audit.too_small_targets,
+        "crowdedPairs": audit.crowded_pair_count,
+        "safeAreaCollisions": audit.safe_area_collisions,
+        "testedTargets": app.ui_studio.playtest.tested_count(),
+        "interactionCount": app.ui_studio.playtest.interaction_count,
+    }))
+}
+
 fn ui_export(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
     let Some(out_dir) = p
         .get("outDir")
@@ -797,6 +879,253 @@ fn ui_import_ps_stamp(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -
         Ok(v) => ok(v),
         Err(e) => err(e),
     }
+}
+
+fn ui_svg_workshop(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
+    use craft_ui_composer::{SvgTraceMode, compute_theme_hue_shift};
+    use crate::ui_studio::svg_workshop::WorkshopInjectTarget;
+
+    let open = p.get("open").and_then(Value::as_bool).unwrap_or(true);
+    if open {
+        app.studio_mode = StudioMode::UiStudio;
+        app.ui_studio.svg_workshop.open = true;
+    } else {
+        app.ui_studio.svg_workshop.close_workshop();
+    }
+
+    if let Some(mode_raw) = p.get("mode").and_then(Value::as_str) {
+        let mode = match mode_raw.trim().to_ascii_lowercase().as_str() {
+            "icon" => SvgTraceMode::Icon,
+            "ornament" => SvgTraceMode::Ornament,
+            "widget_skin" | "widget-skin" | "skin" => SvgTraceMode::WidgetSkin,
+            other => {
+                return err(format!(
+                    "unknown `mode` `{other}` (expected `icon` | `ornament` | `widget_skin`)"
+                ));
+            }
+        };
+        app.ui_studio.svg_workshop.set_mode(mode);
+    }
+    if let Some(v) = p.get("stripBg").and_then(Value::as_bool) {
+        app.ui_studio.svg_workshop.strip_bg = v;
+    }
+    if let Some(v) = p.get("stripText").and_then(Value::as_bool) {
+        app.ui_studio.svg_workshop.strip_text = v;
+    }
+    if let Some(v) = p.get("tightCrop").and_then(Value::as_bool) {
+        app.ui_studio.svg_workshop.tight_crop = v;
+    }
+    if let Some(target_raw) = p.get("injectTarget").and_then(Value::as_str) {
+        let Some(t) = WorkshopInjectTarget::from_str_loose(target_raw) else {
+            return err(format!(
+                "unknown `injectTarget` `{target_raw}` (expected `selected_widget` | `hero_crown` | `panel_svg_skin` | `asset_kit_only`)"
+            ));
+        };
+        app.ui_studio.svg_workshop.inject_target = t;
+    }
+    if let Some(s) = p.get("injectScale").and_then(Value::as_f64) {
+        app.ui_studio.svg_workshop.inject_scale = (s as f32).clamp(0.4, 2.5);
+    }
+
+    // Source image ingestion (disk path OR live PS canvas)
+    if let Some(src_raw) = p
+        .get("sourcePath")
+        .or_else(|| p.get("source_path"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+    {
+        let checked = match check_studio_path(app, Path::new(src_raw), false) {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        if let Err(e) = app.ui_studio.svg_workshop.load_source_path_sync(ctx, &checked) {
+            return err(e);
+        }
+    } else if p.get("importPsCanvas").and_then(Value::as_bool) == Some(true)
+        && let Err(e) = crate::ui_studio::import_active_ps_canvas_to_workshop(app, ctx)
+    {
+        return err(e);
+    }
+
+    // Apply explicit `stampName` AFTER sourcePath so caller override takes priority over filename stem.
+    if let Some(name) = p.get("stampName").and_then(Value::as_str)
+        && !name.trim().is_empty()
+    {
+        app.ui_studio.svg_workshop.stamp_name = name.trim().to_owned();
+    }
+
+    if let Some(arr) = p.get("crop").and_then(Value::as_array)
+        && arr.len() == 4
+    {
+        let nums: Vec<f32> = arr.iter().filter_map(|v| v.as_f64().map(|n| n as f32)).collect();
+        if nums.len() == 4 {
+            app.ui_studio.svg_workshop.crop_norm = [
+                nums[0].clamp(0.0, 0.98),
+                nums[1].clamp(0.0, 0.98),
+                nums[2].clamp(0.02, 1.0),
+                nums[3].clamp(0.02, 1.0),
+            ];
+        }
+    }
+
+    let theme_surface = app.ui_studio.style().palette.surface_elevated;
+
+    // SVG ingestion (disk path OR inline SVG string)
+    if let Some(svg_raw) = p
+        .get("svgPath")
+        .or_else(|| p.get("svg_path"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+    {
+        let checked = match check_studio_path(app, Path::new(svg_raw), false) {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        let raw_svg = match std::fs::read_to_string(&checked) {
+            Ok(s) => s,
+            Err(e) => return err(format!("failed to read svgPath `{svg_raw}`: {e}")),
+        };
+        let label = checked
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "imported.svg".to_owned());
+        if let Err(e) = app
+            .ui_studio
+            .svg_workshop
+            .load_and_purify_svg_sync(ctx, raw_svg, Some(&label), theme_surface)
+        {
+            return err(e);
+        }
+    } else if let Some(svg_inline) = p
+        .get("svgInline")
+        .or_else(|| p.get("svg_inline"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+        && let Err(e) = app.ui_studio.svg_workshop.load_and_purify_svg_sync(
+            ctx,
+            svg_inline.to_owned(),
+            None,
+            theme_surface,
+        )
+    {
+        return err(e);
+    }
+
+    // Perceptual OKLCH theme alignment or manual sliders
+    let mut oklch_touched = false;
+    if let Some(align) = p.get("alignToTheme").and_then(Value::as_str) {
+        match align.trim().to_ascii_lowercase().as_str() {
+            "primary" => {
+                let accent = app.ui_studio.style().palette.accent_primary;
+                if let Some(svg) = app.ui_studio.svg_workshop.purified_svg() {
+                    app.ui_studio.svg_workshop.hue_shift_deg = compute_theme_hue_shift(svg, accent);
+                    app.ui_studio.svg_workshop.chroma_scale = 1.05;
+                    app.ui_studio.svg_workshop.lightness_shift = 0.0;
+                    oklch_touched = true;
+                }
+            }
+            "secondary" => {
+                let accent = app.ui_studio.style().palette.accent_secondary;
+                if let Some(svg) = app.ui_studio.svg_workshop.purified_svg() {
+                    app.ui_studio.svg_workshop.hue_shift_deg = compute_theme_hue_shift(svg, accent);
+                    app.ui_studio.svg_workshop.chroma_scale = 1.0;
+                    app.ui_studio.svg_workshop.lightness_shift = 0.0;
+                    oklch_touched = true;
+                }
+            }
+            "reset" => {
+                app.ui_studio.svg_workshop.reset_oklch();
+                oklch_touched = true;
+            }
+            other => {
+                return err(format!(
+                    "unknown `alignToTheme` `{other}` (expected `primary` | `secondary` | `reset`)"
+                ));
+            }
+        }
+    }
+    if let Some(h) = p.get("hueShiftDeg").and_then(Value::as_f64) {
+        app.ui_studio.svg_workshop.hue_shift_deg = (h as f32).clamp(-180.0, 180.0);
+        oklch_touched = true;
+    }
+    if let Some(c) = p.get("chromaScale").and_then(Value::as_f64) {
+        app.ui_studio.svg_workshop.chroma_scale = (c as f32).clamp(0.2, 1.8);
+        oklch_touched = true;
+    }
+    if let Some(l) = p.get("lightnessShift").and_then(Value::as_f64) {
+        app.ui_studio.svg_workshop.lightness_shift = (l as f32).clamp(-0.2, 0.2);
+        oklch_touched = true;
+    }
+    if oklch_touched
+        && let Err(e) = app
+            .ui_studio
+            .svg_workshop
+            .recompute_preview_sync(ctx, theme_surface)
+    {
+        return err(e);
+    }
+
+    // Optional authorized SVG export
+    if let Some(save_raw) = p
+        .get("savePath")
+        .or_else(|| p.get("save_path"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
+    {
+        let checked = match check_studio_path(app, Path::new(save_raw), true) {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        let Some(svg) = app.ui_studio.svg_workshop.display_svg() else {
+            return err("no purified SVG available to save");
+        };
+        if let Some(parent) = checked.parent()
+            && !parent.as_os_str().is_empty()
+            && let Err(e) = std::fs::create_dir_all(parent)
+        {
+            return err(format!("failed to create save parent dir: {e}"));
+        }
+        if let Err(e) = std::fs::write(&checked, svg.as_bytes()) {
+            return err(format!("failed to write SVG `{save_raw}`: {e}"));
+        }
+    }
+
+    // Optional action (`apply_svg` | `apply_fallback_png` | `probe_server`)
+    let mut action_msg: Option<String> = None;
+    if let Some(act) = p.get("action").and_then(Value::as_str) {
+        match act.trim().to_ascii_lowercase().as_str() {
+            "none" | "" => {}
+            "apply_svg" | "apply" => {
+                match crate::ui_studio::apply_svg_workshop_inject_now(app, ctx, false) {
+                    Ok(m) => action_msg = Some(m),
+                    Err(e) => return err(e),
+                }
+            }
+            "apply_fallback_png" | "fallback_png" => {
+                match crate::ui_studio::apply_svg_workshop_inject_now(app, ctx, true) {
+                    Ok(m) => action_msg = Some(m),
+                    Err(e) => return err(e),
+                }
+            }
+            "probe_server" | "probe" => {
+                app.ui_studio.svg_workshop.trigger_health_probe(ctx);
+            }
+            other => {
+                return err(format!(
+                    "unknown `action` `{other}` (expected `apply_svg` | `apply_fallback_png` | `probe_server`)"
+                ));
+            }
+        }
+    }
+
+    ctx.request_repaint();
+    let mut out = app.ui_studio.svg_workshop.to_status_json();
+    if let Some(m) = action_msg
+        && let Some(obj) = out.as_object_mut()
+    {
+        obj.insert("actionMessage".to_owned(), Value::String(m));
+    }
+    ok(out)
 }
 
 #[cfg(test)]
@@ -886,6 +1215,8 @@ mod tests {
             ("studio.ui.load", json!({"stylePath": outside_json.to_string_lossy()})),
             ("studio.ui.load", json!({"specPath": outside_json.to_string_lossy()})),
             ("studio.ui.load", json!({"briefPath": outside_json.to_string_lossy()})),
+            ("studio.ui.svg_workshop", json!({"sourcePath": outside_json.to_string_lossy()})),
+            ("studio.ui.svg_workshop", json!({"svgPath": outside_json.to_string_lossy()})),
         ] {
             let reply = call(&mut app, &ctx, method, params);
             assert_eq!(reply["ok"], false, "{method} should reject outside read path: {reply}");
@@ -910,6 +1241,8 @@ mod tests {
             ),
             ("studio.ui.export", json!({"outDir": outside_export.to_string_lossy()})),
             ("studio.ui.export", json!({"outDir": read_only_export.to_string_lossy()})),
+            ("studio.ui.svg_workshop", json!({"savePath": outside.join("leak.svg").to_string_lossy()})),
+            ("studio.ui.svg_workshop", json!({"savePath": read_root.join("leak.svg").to_string_lossy()})),
         ] {
             let reply = call(&mut app, &ctx, method, params);
             assert_eq!(reply["ok"], false, "{method} should reject outside write path: {reply}");
@@ -920,5 +1253,36 @@ mod tests {
         // Authorized read path succeeds:
         let ok_list = call(&mut app, &ctx, "studio.cases.list", json!({"dir": read_root.to_string_lossy()}));
         assert_eq!(ok_list["ok"], true, "authorized read_root must be allowed: {ok_list}");
+    }
+
+    #[test]
+    fn svg_workshop_rpc_purifies_aligns_theme_and_injects_into_ui() {
+        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Services::default());
+        let ctx = app.ctx().clone();
+        let raw_svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="background"><rect x="0" y="0" width="512" height="512" fill="#ffffff"/></g>
+  <g id="badge"><circle cx="256" cy="256" r="180" fill="#ff6644" stroke="#3b2218" stroke-width="18"/></g>
+</svg>"##;
+
+        let res = call(
+            &mut app,
+            &ctx,
+            "studio.ui.svg_workshop",
+            json!({
+                "open": true,
+                "mode": "icon",
+                "stampName": "rpc_orb",
+                "svgInline": raw_svg,
+                "alignToTheme": "primary",
+                "injectTarget": "selected_widget",
+                "action": "apply_svg"
+            }),
+        );
+        assert_eq!(res["ok"], true, "svg_workshop RPC failed: {res}");
+        let body = &res["result"];
+        assert_eq!(body["hasSvg"], true, "unexpected result payload: {res}");
+        assert_eq!(body["purify"]["removedBgNodes"], 1);
+        assert!(body["actionMessage"].as_str().unwrap_or_default().contains("rpc_orb"));
+        assert!(app.ui_studio.style().asset_kit.icon_stamps.contains_key("rpc_orb"));
     }
 }

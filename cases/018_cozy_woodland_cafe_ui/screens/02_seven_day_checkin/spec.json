@@ -1,0 +1,2926 @@
+{
+  "canvas_width": 640,
+  "canvas_height": 1136,
+  "backdrop_color": "#FFFDF5",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "woodland_checkin_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 640.0
+        },
+        "height": {
+          "fixed": 1136.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_backdrop",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/backdrop_woodland_scrim.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 18.0,
+        "offset_y": 22.0,
+        "width": {
+          "fixed": 84.0
+        },
+        "height": {
+          "fixed": 84.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_avatar_ring",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_avatar_ring.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 26.0,
+        "offset_y": 28.0,
+        "width": {
+          "fixed": 68.0
+        },
+        "height": {
+          "fixed": 68.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_avatar_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/mascot_red_panda.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.06,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 106.0,
+        "offset_y": 40.0,
+        "width": {
+          "fixed": 174.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_earn_pill",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_earn_pill.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 296.0,
+        "offset_y": 36.0,
+        "width": {
+          "fixed": 164.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cur_gold",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_cur_gold.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 294.0,
+        "offset_y": 34.0,
+        "width": {
+          "fixed": 46.0
+        },
+        "height": {
+          "fixed": 46.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cur_gold_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gold_coins.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.05,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 468.0,
+        "offset_y": 36.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cur_rose",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_cur_rose.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 466.0,
+        "offset_y": 34.0,
+        "width": {
+          "fixed": 46.0
+        },
+        "height": {
+          "fixed": 46.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cur_rose_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_yellow_rose.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.05,
+                "opacity": 0.34
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 82.0,
+        "offset_y": 934.0,
+        "width": {
+          "fixed": 144.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_tab_0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_tab_0_idle.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 412.0,
+        "offset_y": 934.0,
+        "width": {
+          "fixed": 144.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_tab_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_tab_2_idle.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 18.0,
+        "offset_y": 192.0,
+        "width": {
+          "fixed": 604.0
+        },
+        "height": {
+          "fixed": 764.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_board",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_board.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 239.0,
+        "offset_y": 916.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 76.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_tab_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_tab_1_act.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 70.0,
+        "offset_y": 50.0,
+        "width": {
+          "fixed": 500.0
+        },
+        "height": {
+          "fixed": 188.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_crown",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/crown_bird_garland.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 108.0,
+        "offset_y": 168.0,
+        "width": {
+          "fixed": 424.0
+        },
+        "height": {
+          "fixed": 80.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_header",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_header.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 522.0,
+        "offset_y": 214.0,
+        "width": {
+          "fixed": 48.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_btn_close",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_btn_close.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 2.0,
+        "offset_y": 796.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 162.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_vine_bl",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/vine_corner_bl.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 528.0,
+        "offset_y": 822.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 138.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_vine_br",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/vine_corner_br.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 64.0,
+        "offset_y": 266.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 174.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day1_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 87.0,
+        "offset_y": 322.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 104.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day1_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day1_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 97.0,
+        "offset_y": 327.0,
+        "width": {
+          "fixed": 90.0
+        },
+        "height": {
+          "fixed": 90.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day1_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_travel_pack.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 0.66
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 153.0,
+        "offset_y": 400.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day1_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day1_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 91.0,
+        "offset_y": 308.0,
+        "width": {
+          "fixed": 116.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day1_check",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day1_check.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 240.0,
+        "offset_y": 262.0,
+        "width": {
+          "fixed": 160.0
+        },
+        "height": {
+          "fixed": 180.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day2_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 263.0,
+        "offset_y": 318.0,
+        "width": {
+          "fixed": 114.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day2_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day2_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 273.0,
+        "offset_y": 323.0,
+        "width": {
+          "fixed": 94.0
+        },
+        "height": {
+          "fixed": 94.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day2_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gift_box.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 333.0,
+        "offset_y": 400.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day2_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day2_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 418.0,
+        "offset_y": 266.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 174.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day3_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 441.0,
+        "offset_y": 322.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 104.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day3_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day3_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 451.0,
+        "offset_y": 327.0,
+        "width": {
+          "fixed": 90.0
+        },
+        "height": {
+          "fixed": 90.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day3_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_yellow_rose.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 507.0,
+        "offset_y": 400.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day3_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day3_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 64.0,
+        "offset_y": 452.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 174.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day4",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day4_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 95.0,
+        "offset_y": 504.0,
+        "width": {
+          "fixed": 94.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day4_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/mascot_red_panda.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 56.0,
+        "offset_y": 488.0,
+        "width": {
+          "fixed": 66.0
+        },
+        "height": {
+          "fixed": 38.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day4_sr",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day4_sr.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 241.0,
+        "offset_y": 452.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 174.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day5",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day5_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 264.0,
+        "offset_y": 508.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 104.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day5_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day5_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 274.0,
+        "offset_y": 513.0,
+        "width": {
+          "fixed": 90.0
+        },
+        "height": {
+          "fixed": 90.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day5_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_flower_basket.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 330.0,
+        "offset_y": 586.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day5_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day5_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 418.0,
+        "offset_y": 452.0,
+        "width": {
+          "fixed": 156.0
+        },
+        "height": {
+          "fixed": 174.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day6",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day6_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 441.0,
+        "offset_y": 508.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 104.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day6_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day6_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 451.0,
+        "offset_y": 513.0,
+        "width": {
+          "fixed": 90.0
+        },
+        "height": {
+          "fixed": 90.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day6_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_acorn_box.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 507.0,
+        "offset_y": 586.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day6_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day6_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 62.0,
+        "offset_y": 640.0,
+        "width": {
+          "fixed": 516.0
+        },
+        "height": {
+          "fixed": 186.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day7",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day7_card.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 78.0,
+        "offset_y": 696.0,
+        "width": {
+          "fixed": 114.0
+        },
+        "height": {
+          "fixed": 114.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day7_shiba",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/mascot_shiba_manager.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 54.0,
+        "offset_y": 662.0,
+        "width": {
+          "fixed": 94.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_day7_ssr",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_day7_ssr.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 206.0,
+        "offset_y": 702.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 106.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r0_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r0_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 215.0,
+        "offset_y": 708.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r0_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gold_coins.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 270.0,
+        "offset_y": 782.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r0_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r0_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 324.0,
+        "offset_y": 702.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 106.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r1_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r1_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 333.0,
+        "offset_y": 708.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r1_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_emerald_chest.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 388.0,
+        "offset_y": 782.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r1_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r1_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 442.0,
+        "offset_y": 702.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 106.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r2_tile",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r2_tile.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 451.0,
+        "offset_y": 708.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r2_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gift_box.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 506.0,
+        "offset_y": 782.0,
+        "width": {
+          "fixed": 50.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_d7_r2_qty",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_d7_r2_qty.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 104.0,
+        "offset_y": 842.0,
+        "width": {
+          "fixed": 166.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "label",
+          "id": "chk_tip_line1",
+          "text": "累计签到7天免费解锁",
+          "role": "body",
+          "align": "left",
+          "color_override": "#4A2C1B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 262.0,
+        "offset_y": 840.0,
+        "width": {
+          "fixed": 54.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_tip_ssr",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_tip_ssr.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 318.0,
+        "offset_y": 842.0,
+        "width": {
+          "fixed": 72.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "label",
+          "id": "chk_tip_line1b",
+          "text": "级员工",
+          "role": "body",
+          "align": "left",
+          "color_override": "#4A2C1B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 104.0,
+        "offset_y": 872.0,
+        "width": {
+          "fixed": 286.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "chk_tip_line2",
+          "text": "及丰厚森林茶会奖励~",
+          "role": "body",
+          "align": "left",
+          "color_override": "#6E462D",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 416.0,
+        "offset_y": 842.0,
+        "width": {
+          "fixed": 146.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_btn_shiba",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_btn_shiba.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 204.0,
+        "offset_y": 1020.0,
+        "width": {
+          "fixed": 26.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cb_mute",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_cb_mute.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 236.0,
+        "offset_y": 1018.0,
+        "width": {
+          "fixed": 210.0
+        },
+        "height": {
+          "fixed": 32.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "chk_cb_txt",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/instances/chk_cb_txt.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="rpa2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD459"/>
+      <stop offset="55%" stop-color="#D99018"/>
+      <stop offset="100%" stop-color="#8C5308"/>
+    </linearGradient>
+    <radialGradient id="rglow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5AD" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#FFD54F" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFD54F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rpaClip"><rect x="4" y="{{h*0.30}}" width="{{w-8}}" height="{{h*0.68}}" rx="10"/></clipPath>
+  </defs>
+  <!-- Pure Circular Radial Halo Behind Active Rank Crest (Zero Rectangular Cutoff!) -->
+  <circle cx="{{w*0.5}}" cy="{{h*0.24}}" r="{{w*0.47}}" fill="url(#rglow2)"/>
+  <rect x="6" y="{{h*0.32}}" width="{{w-8}}" height="{{h*0.67}}" rx="10" fill="#3B2106" opacity="0.42"/>
+  <g clip-path="url(#rpaClip)">
+    <rect x="4" y="{{h*0.30}}" width="{{w-8}}" height="{{h*0.68}}" fill="url(#rpa2)"/>
+    <rect x="4" y="{{h*0.30}}" width="{{w-8}}" height="14" fill="#FFF2A8" opacity="0.72"/>
+    <rect x="4" y="{{h-12}}" width="{{w-8}}" height="10" fill="#6B3D06"/>
+  </g>
+  <rect x="4" y="{{h*0.30}}" width="{{w-8}}" height="{{h*0.68}}" rx="10" fill="none" stroke="#1A110B" stroke-width="3.4"/>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "case_id": "017_rustic_terracotta_floor_tiles",
+  "title": "地中海复古手工陶土方砖无缝 PBR 贴图 (Rustic Terracotta / Travertine 2×2 Clay Floor Tiles)",
+  "category": "pbr_material",
+  "workspace": "material",
+  "created_at": "2026-11-30T17:50:00+08:00",
+  "engine_version": "craft-matgraph v3 (TileContactLayout + Per-Tile Clay/Efflorescence/Ash Weathering + Sparse Lime Calcite Flecks & Pinholes + Deckled Hand-Pressed Edges)",
+  "resolution": 1024,
+  "node_count": 104,
+  "exposed_params": [
+    "normal_strength",
+    "roughness_base",
+    "efflorescence",
+    "lime_flecks",
+    "grout_width",
+    "clay_saturation"
+  ],
+  "deliverables": {
+    "reference": "reference/ref_rustic_terracotta_tiles.png",
+    "material_graph": "rustic_terracotta_floor_tiles_graph.json",
+    "pbr_preview_sheet": "pbr_preview_sheet.png",
+    "reference_compare": "reference_vs_generated_compare.png",
+    "seamless_check": "seamless_check_sheet.png",
+    "live_screenshot": "live_photocraft_case017_material.png",
+    "psd": "rustic_terracotta_floor_tiles_6layers.psd",
+    "maps": [
+      "base_color.png",
+      "height.png",
+      "normal.png",
+      "normal_dx.png",
+      "roughness.png",
+      "metallic.png",
+      "ao.png",
+      "mask_map.png",
+      "orm.png"
+    ]
+  },
+  "verification": {
+    "cold_eval_ms_1k": 707.12,
+    "cold_eval_ms_512": 210.40,
+    "hot_param_eval_ms_512": {
+      "normal_strength": 0.87,
+      "roughness_base": 1.55,
+      "lime_flecks": 10.21,
+      "clay_saturation": 13.35,
+      "efflorescence": 13.51,
+      "grout_width": 100.01
+    },
+    "seam_score_1k": {
+      "base_color": 0.0,
+      "height": 0.0
+    },
+    "seamless_verdict": "seamless",
+    "forensic_color_match": {
+      "ref_grout_ratio": 0.1003,
+      "gen_grout_ratio": 0.1025,
+      "ref_grout_rgb": [0.917, 0.896, 0.877],
+      "gen_grout_rgb": [0.914, 0.895, 0.877],
+      "ref_tile_rgb_mean": [0.804, 0.655, 0.525],
+      "gen_tile_rgb_mean": [0.795, 0.650, 0.523]
+    },
+    "height_bit_depth": 16,
+    "normal_gl_dx_verified": true,
+    "psd_size_kib": 14642.8
+  }
+}

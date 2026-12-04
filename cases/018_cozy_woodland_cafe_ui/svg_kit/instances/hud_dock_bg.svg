@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="128" viewBox="0 0 612 128">
+  <defs>
+    <linearGradient id="wdock2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A67146"/>
+      <stop offset="100%" stop-color="#704525"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="22" width="600" height="104" rx="24" fill="url(#wdock2)" stroke="#5A3318" stroke-width="3.2"/>
+  <rect x="16" y="28" width="580" height="9" rx="4.5" fill="#D19D6E" opacity="0.52"/>
+  <!-- Elevated Radiant Golden Center Feature Medallion -->
+  <circle cx="306" cy="46" r="50" fill="#FFE05C" opacity="0.26"/>
+  <circle cx="306" cy="46" r="46" fill="#FFE25E" stroke="#8C4B06" stroke-width="3.4"/>
+  <circle cx="306" cy="46" r="38" fill="#FFF9DE" stroke="#D4901A" stroke-width="2"/>
+</svg>

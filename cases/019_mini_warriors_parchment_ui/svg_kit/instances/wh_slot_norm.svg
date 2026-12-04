@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136">
+  <defs>
+    <clipPath id="svnClip"><rect x="2" y="2" width="132" height="132" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#svnClip)">
+    <rect x="2" y="2" width="132" height="132" fill="#231710"/>
+    <rect x="2" y="2" width="132" height="11" fill="#0F0906" opacity="0.55"/>
+    <rect x="6" y="6" width="124" height="124" rx="7" fill="none" stroke="#5A402B" stroke-width="1.6" opacity="0.68"/>
+  </g>
+  <rect x="2" y="2" width="132" height="132" rx="10" fill="none" stroke="#110A06" stroke-width="2.8"/>
+</svg>

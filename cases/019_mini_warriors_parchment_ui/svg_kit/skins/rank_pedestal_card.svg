@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="rpc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8F6E4B"/>
+      <stop offset="65%" stop-color="#694C31"/>
+      <stop offset="100%" stop-color="#48311D"/>
+    </linearGradient>
+    <clipPath id="rpcClip"><rect x="4" y="{{h*0.34}}" width="{{w-8}}" height="{{h*0.64}}" rx="9"/></clipPath>
+  </defs>
+  <rect x="6" y="{{h*0.36}}" width="{{w-8}}" height="{{h*0.63}}" rx="9" fill="#2A190D" opacity="0.34"/>
+  <g clip-path="url(#rpcClip)">
+    <rect x="4" y="{{h*0.34}}" width="{{w-8}}" height="{{h*0.64}}" fill="url(#rpc2)"/>
+    <!-- Chamfered Top Plinth Cap -->
+    <rect x="4" y="{{h*0.34}}" width="{{w-8}}" height="12" fill="#B38E63" opacity="0.65"/>
+    <!-- Subtle Vertical Plinth Fluting -->
+    <rect x="14" y="{{h*0.44}}" width="6" height="{{h*0.48}}" rx="3" fill="#3B2616" opacity="0.24"/>
+    <rect x="{{w-20}}" y="{{h*0.44}}" width="6" height="{{h*0.48}}" rx="3" fill="#3B2616" opacity="0.24"/>
+    <rect x="4" y="{{h-12}}" width="{{w-8}}" height="10" fill="#332113"/>
+  </g>
+  <rect x="4" y="{{h*0.34}}" width="{{w-8}}" height="{{h*0.64}}" rx="9" fill="none" stroke="#1A110B" stroke-width="3"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="cbv2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA07E"/>
+      <stop offset="55%" stop-color="#F06D4E"/>
+      <stop offset="100%" stop-color="#D44C32"/>
+    </linearGradient>
+    <clipPath id="cbClip"><circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.44}}"/></clipPath>
+  </defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5+2.5}}" r="{{w*0.44}}" fill="#9C4E35" opacity="0.28"/>
+  <g clip-path="url(#cbClip)">
+    <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.44}}" fill="url(#cbv2)"/>
+    <ellipse cx="{{w*0.5}}" cy="{{h*0.26}}" rx="{{w*0.28}}" ry="{{h*0.12}}" fill="#FFD7C6" opacity="0.58"/>
+  </g>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.44}}" fill="none" stroke="#9A3623" stroke-width="2.6"/>
+  <line x1="{{w*0.33}}" y1="{{h*0.33}}" x2="{{w*0.67}}" y2="{{h*0.67}}" stroke="#FFFDF8" stroke-width="5.4" stroke-linecap="round"/>
+  <line x1="{{w*0.67}}" y1="{{h*0.33}}" x2="{{w*0.33}}" y2="{{h*0.67}}" stroke="#FFFDF8" stroke-width="5.4" stroke-linecap="round"/>
+</svg>

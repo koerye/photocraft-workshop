@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="46" viewBox="0 0 148 46">
+  <defs>
+    <linearGradient id="pbg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0F052"/>
+      <stop offset="78%" stop-color="#76CA28"/>
+      <stop offset="100%" stop-color="#539E18"/>
+    </linearGradient>
+    <clipPath id="pbg2Clip"><rect x="2" y="2" width="144" height="42" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#pbg2Clip)">
+    <rect x="2" y="2" width="144" height="42" fill="url(#pbg2)"/>
+    <rect x="2" y="38" width="144" height="8" fill="#468714"/>
+    <rect x="12" y="5" width="124" height="6.5" rx="3.25" fill="#E4FFB0" opacity="0.74"/>
+  </g>
+  <rect x="2" y="2" width="144" height="42" rx="18" fill="none" stroke="#2B6514" stroke-width="2.8"/>
+
+  <text x="74.0" y="30.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.0" font-weight="700" fill="#356314" stroke="#356314" stroke-width="4.2" stroke-linejoin="round" opacity="0.48">联系客服</text>
+  <text x="74.0" y="29.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.0" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#356314" stroke-width="3.6" stroke-linejoin="round">联系客服</text>
+</svg>

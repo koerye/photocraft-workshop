@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="pkShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFAAD1"/>
+      <stop offset="52%" stop-color="#F672AE"/>
+      <stop offset="100%" stop-color="#D94588"/>
+    </linearGradient>
+    <radialGradient id="pkLeftGlow" cx="17%" cy="64%" r="28%">
+      <stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF5FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pkInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9FC"/>
+      <stop offset="100%" stop-color="#FFE9F4"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft Rosy Grand-Prize Outer Glow -->
+  <rect x="0" y="7" width="{{w}}" height="{{h-7}}" rx="23" fill="#FF86BD" opacity="0.26"/>
+  <!-- 4-Sided Thick Cherry-Pink Bezel Shell (Chromatic #9A1B54 Outline, ZERO Black!) -->
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-13}}" rx="20" fill="url(#pkShell)" stroke="#9A1B54" stroke-width="3.6"/>
+  <!-- Crisp White Inner Piping Shine along Top Rim -->
+  <rect x="16" y="13" width="{{w-32}}" height="5.5" rx="2.75" fill="#FFD9EB" opacity="0.78"/>
+  <!-- Soft Blush-White Interior Window Tucked Inside 7.5px Thick Pink Bezel! -->
+  <path d="M 11 52 Q {{w*0.5}} 56 {{w-11}} 52 L {{w-11}} {{h-22}} Q {{w-11}} {{h-10}} {{w-23}} {{h-10}} L 23 {{h-10}} Q 11 {{h-10}} 11 {{h-22}} Z" fill="url(#pkInner)"/>
+  <!-- Warm Spotlight Behind Left SSR Mascot -->
+  <rect x="12" y="54" width="{{w-24}}" height="{{h-66}}" rx="12" fill="url(#pkLeftGlow)"/>
+  <!-- Diamond Sparkles Flanking Title -->
+  <polygon points="{{w*0.36}},26 {{w*0.36+4}},31 {{w*0.36}},36 {{w*0.36-4}},31" fill="#FFFDF8" opacity="0.88"/>
+  <polygon points="{{w*0.64}},26 {{w*0.64+4}},31 {{w*0.64}},36 {{w*0.64-4}},31" fill="#FFFDF8" opacity="0.88"/>
+  <!-- Double Cherry-Pink Binder Rings -->
+  <circle cx="{{w*0.40+6}}" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <circle cx="{{w*0.60-6}}" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <rect x="{{w*0.40}}" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+  <rect x="{{w*0.60-12}}" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+</svg>

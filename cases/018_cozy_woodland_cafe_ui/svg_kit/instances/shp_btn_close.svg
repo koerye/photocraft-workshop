@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="cbv2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA07E"/>
+      <stop offset="55%" stop-color="#F06D4E"/>
+      <stop offset="100%" stop-color="#D44C32"/>
+    </linearGradient>
+    <clipPath id="cbClip"><circle cx="24" cy="24" r="21.12"/></clipPath>
+  </defs>
+  <circle cx="24" cy="26.5" r="21.12" fill="#9C4E35" opacity="0.28"/>
+  <g clip-path="url(#cbClip)">
+    <circle cx="24" cy="24" r="21.12" fill="url(#cbv2)"/>
+    <ellipse cx="24" cy="12.48" rx="13.44" ry="5.76" fill="#FFD7C6" opacity="0.58"/>
+  </g>
+  <circle cx="24" cy="24" r="21.12" fill="none" stroke="#9A3623" stroke-width="2.6"/>
+  <line x1="15.84" y1="15.84" x2="32.16" y2="32.16" stroke="#FFFDF8" stroke-width="5.4" stroke-linecap="round"/>
+  <line x1="32.16" y1="15.84" x2="15.84" y2="32.16" stroke="#FFFDF8" stroke-width="5.4" stroke-linecap="round"/>
+</svg>

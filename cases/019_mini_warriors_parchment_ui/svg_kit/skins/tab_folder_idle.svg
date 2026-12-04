@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="tfi2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#614631"/>
+      <stop offset="100%" stop-color="#3C291B"/>
+    </linearGradient>
+  </defs>
+  <path d="M 4 {{h}} L 4 12 Q 4 4 12 4 L {{w-12}} 4 Q {{w-4}} 4 {{w-4}} 12 L {{w-4}} {{h}} Z" fill="url(#tfi2)" stroke="#1A110B" stroke-width="2.8"/>
+  <line x1="12" y1="9" x2="{{w-12}}" y2="9" stroke="#8C6A4D" stroke-width="1.4" opacity="0.4"/>
+</svg>

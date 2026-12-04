@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="224" viewBox="0 0 158 224">
+  <defs>
+    <linearGradient id="rpa2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD459"/>
+      <stop offset="55%" stop-color="#D99018"/>
+      <stop offset="100%" stop-color="#8C5308"/>
+    </linearGradient>
+    <radialGradient id="rglow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5AD" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#FFD54F" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFD54F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rpaClip"><rect x="4" y="67.2" width="150" height="152.32" rx="10"/></clipPath>
+  </defs>
+  <!-- Pure Circular Radial Halo Behind Active Rank Crest (Zero Rectangular Cutoff!) -->
+  <circle cx="79" cy="53.76" r="74.26" fill="url(#rglow2)"/>
+  <rect x="6" y="71.68" width="150" height="150.08" rx="10" fill="#3B2106" opacity="0.42"/>
+  <g clip-path="url(#rpaClip)">
+    <rect x="4" y="67.2" width="150" height="152.32" fill="url(#rpa2)"/>
+    <rect x="4" y="67.2" width="150" height="14" fill="#FFF2A8" opacity="0.72"/>
+    <rect x="4" y="212" width="150" height="10" fill="#6B3D06"/>
+  </g>
+  <rect x="4" y="67.2" width="150" height="152.32" rx="10" fill="none" stroke="#1A110B" stroke-width="3.4"/>
+
+  <text x="79.0" y="126.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">黄金</text>
+  <text x="79.0" y="125.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" paint-order="stroke fill" fill="#FFF6D6" stroke="#1A110B" stroke-width="3.8" stroke-linejoin="round">黄金</text>
+  <text x="79.0" y="162.3" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round" opacity="0.48">I ~ III</text>
+  <text x="79.0" y="161.3" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" paint-order="stroke fill" fill="#F2DFB4" stroke="#1A110B" stroke-width="2.8" stroke-linejoin="round">I ~ III</text>
+  <text x="79.0" y="198.1" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.5" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round" opacity="0.48">1001+</text>
+  <text x="79.0" y="197.1" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.5" font-weight="700" paint-order="stroke fill" fill="#FFE37E" stroke="#1A110B" stroke-width="2.8" stroke-linejoin="round">1001+</text>
+</svg>

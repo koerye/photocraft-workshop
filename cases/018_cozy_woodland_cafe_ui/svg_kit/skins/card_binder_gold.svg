@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="ygShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEA61"/>
+      <stop offset="52%" stop-color="#FFC226"/>
+      <stop offset="100%" stop-color="#E59310"/>
+    </linearGradient>
+    <radialGradient id="ygBurst" cx="50%" cy="58%" r="60%">
+      <stop offset="0%" stop-color="#FFFCE0"/>
+      <stop offset="58%" stop-color="#FFEC8A"/>
+      <stop offset="100%" stop-color="#FFD44D"/>
+    </radialGradient>
+    <clipPath id="ygWin"><path d="M 11 49 Q {{w*0.5}} 54 {{w-11}} 49 L {{w-11}} {{h-22}} Q {{w-11}} {{h-10}} {{w-23}} {{h-10}} L 23 {{h-10}} Q 11 {{h-10}} 11 {{h-22}} Z"/></clipPath>
+  </defs>
+  <!-- Radiant Outer Golden Beacon Halo -->
+  <rect x="0" y="7" width="{{w}}" height="{{h-7}}" rx="22" fill="#FFD94A" opacity="0.34"/>
+  <!-- 4-Sided Thick Radiant Gold Bezel Shell (Chromatic #8F4A06 Outline!) -->
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-13}}" rx="19" fill="url(#ygShell)" stroke="#8F4A06" stroke-width="3.5"/>
+  <!-- Glossy Top Highlight Bar -->
+  <rect x="14" y="13" width="{{w-28}}" height="5.5" rx="2.75" fill="#FFF7B8" opacity="0.82"/>
+  <!-- Radiant Full-Card Sunburst Interior (Clamped cleanly inside window!) -->
+  <g clip-path="url(#ygWin)">
+    <rect x="10" y="46" width="{{w-20}}" height="{{h-54}}" fill="url(#ygBurst)"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} {{w*0.36}},44 {{w*0.64}},44" fill="#FFFDF2" opacity="0.65"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} {{w}},46 {{w}},{{h*0.44}}" fill="#FFFDF2" opacity="0.58"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} {{w}},{{h*0.72}} {{w}},{{h}}" fill="#FFFDF2" opacity="0.60"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} {{w*0.34}},{{h}} {{w*0.66}},{{h}}" fill="#FFFDF2" opacity="0.65"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} 0,{{h*0.72}} 0,{{h}}" fill="#FFFDF2" opacity="0.60"/>
+    <polygon points="{{w*0.5}},{{h*0.60}} 0,46 0,{{h*0.44}}" fill="#FFFDF2" opacity="0.58"/>
+  </g>
+  <!-- Cute Header Star Sparkles -->
+  <circle cx="22" cy="31" r="2.8" fill="#FFFCE0" opacity="0.9"/>
+  <circle cx="{{w-22}}" cy="31" r="2.8" fill="#FFFCE0" opacity="0.9"/>
+  <!-- Double Golden Binder Rings -->
+  <circle cx="{{w*0.24+6}}" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <circle cx="{{w*0.76-6}}" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <rect x="{{w*0.24}}" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.5"/>
+  <rect x="{{w*0.76-12}}" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.5"/>
+</svg>

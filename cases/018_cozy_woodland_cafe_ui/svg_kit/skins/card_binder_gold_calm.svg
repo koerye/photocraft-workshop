@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="ygcShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE661"/>
+      <stop offset="55%" stop-color="#F7BC26"/>
+      <stop offset="100%" stop-color="#DD8E10"/>
+    </linearGradient>
+    <linearGradient id="ygcInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="100%" stop-color="#FFF6D6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="13" width="{{w-8}}" height="{{h-13}}" rx="19" fill="#B88224" opacity="0.20"/>
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-13}}" rx="19" fill="url(#ygcShell)" stroke="#8F4A06" stroke-width="3.2"/>
+  <rect x="14" y="13" width="{{w-28}}" height="5" rx="2.5" fill="#FFF7B8" opacity="0.78"/>
+  <path d="M 10 49 Q {{w*0.5}} 53 {{w-10}} 49 L {{w-10}} {{h-22}} Q {{w-10}} {{h-10}} {{w-22}} {{h-10}} L 22 {{h-10}} Q 10 {{h-10}} 10 {{h-22}} Z" fill="url(#ygcInner)"/>
+  <circle cx="{{w*0.24+6}}" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <circle cx="{{w*0.76-6}}" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <rect x="{{w*0.24}}" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.4"/>
+  <rect x="{{w*0.76-12}}" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.4"/>
+</svg>

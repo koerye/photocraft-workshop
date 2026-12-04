@@ -1,0 +1,40 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "chk_tip_line1",
+        "text": "累计签到7天免费解锁",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "chk_tip_line1b",
+        "text": "级员工",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "chk_tip_line2",
+        "text": "及丰厚森林茶会奖励~",
+        "role": "label_body",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.001933,
+    "all_passed": true,
+    "warnings": []
+  }
+}

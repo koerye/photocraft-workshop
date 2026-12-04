@@ -2194,6 +2194,271 @@ pub fn inspect_glyph_legibility_from_paths(
     ))
 }
 
+// ============================================================================
+// Function-First Visual Semantics & Chromatic Self-Tinted Outline Engine (v5.1)
+// ============================================================================
+
+/// Semantic functional intent of a game UI card, slot, or container.
+///
+/// Visual energy (sunburst radiance, outer glow, bezel mass, outline tinting) MUST be
+/// governed by functional intent — never blindly applying reward-celebration effects to
+/// high-frequency selection cursors, detail inspection frames, or multi-row settings panels.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FunctionalRole {
+    /// Urgent claimable reward / ready daily gift (`可领取`, drives immediate click action).
+    UrgentRewardClaim,
+    /// Ultimate grand prize / featured limited bundle (`第7天 SSR / 限定大礼盒`).
+    GrandPrizeAnchor,
+    /// Current player progression milestone (`当前段位 / 活跃里程碑`).
+    ActiveMilestone,
+    /// High-frequency inventory / skill / list selection cursor (`仓库/背包选中格`).
+    GridSelectionCursor,
+    /// Calm item inspection showcase in a detail inspector (`右侧物品预览框`).
+    DetailInspectShowcase,
+    /// Standard day / item / action card (`普通卡片`).
+    StandardCard,
+    /// Claimed / completed / sold-out receded state (`已领取 / 已售罄`).
+    RecededCompleted,
+    /// Multi-row settings / form container (`设置/表单分组卡`).
+    SettingsFormSection,
+}
+
+impl FunctionalRole {
+    pub const ALL: [Self; 8] = [
+        Self::UrgentRewardClaim,
+        Self::GrandPrizeAnchor,
+        Self::ActiveMilestone,
+        Self::GridSelectionCursor,
+        Self::DetailInspectShowcase,
+        Self::StandardCard,
+        Self::RecededCompleted,
+        Self::SettingsFormSection,
+    ];
+
+    pub fn slug(self) -> &'static str {
+        match self {
+            Self::UrgentRewardClaim => "urgent_reward_claim",
+            Self::GrandPrizeAnchor => "grand_prize_anchor",
+            Self::ActiveMilestone => "active_milestone",
+            Self::GridSelectionCursor => "grid_selection_cursor",
+            Self::DetailInspectShowcase => "detail_inspect_showcase",
+            Self::StandardCard => "standard_card",
+            Self::RecededCompleted => "receded_completed",
+            Self::SettingsFormSection => "settings_form_section",
+        }
+    }
+
+    pub fn label_zh(self) -> &'static str {
+        match self {
+            Self::UrgentRewardClaim => "可领取焦点 (Urgent Claim)",
+            Self::GrandPrizeAnchor => "终极大奖锚点 (Grand Prize)",
+            Self::ActiveMilestone => "当前段位/进度 (Active Milestone)",
+            Self::GridSelectionCursor => "网格高频选中态 (Selection Cursor)",
+            Self::DetailInspectShowcase => "详情预览橱窗 (Inspect Showcase)",
+            Self::StandardCard => "常规功能卡 (Standard Card)",
+            Self::RecededCompleted => "已领/售罄退后态 (Receded Done)",
+            Self::SettingsFormSection => "多行设置表单区 (Settings Form)",
+        }
+    }
+}
+
+/// Deterministic visual-energy constraints derived from a widget's [`FunctionalRole`]
+/// and the screen's [`LuminanceKey`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FunctionalEnergyBudget {
+    pub role: FunctionalRole,
+    pub luminance_key: LuminanceKey,
+    /// Whether radial sunburst rays or bright celebration backlights are permitted.
+    pub allow_sunburst_rays: bool,
+    /// Whether soft outer glow halos bleeding outside the control silhouette are permitted.
+    pub allow_outer_glow: bool,
+    /// True when the control should rely strictly on a crisp high-contrast rim over a calm well.
+    pub selection_rim_only: bool,
+    /// True when the interior must remain calm/pattern-free to protect reading or artwork clarity.
+    pub calm_interior_required: bool,
+    /// True when colored frames should derive chromatic self-tinted outlines instead of dark brown/black.
+    pub use_chromatic_outline: bool,
+    /// Recommended 4-sided bezel thickness in logical pixels (`0.0` for rim-only selection).
+    pub bezel_thickness_px: f32,
+    /// Recommended icon-to-slot occupancy ratio `[min, max]` (`0.82..0.88` for juicy game slots).
+    pub icon_fill_ratio_range: [f32; 2],
+    /// Concise UX rationale explaining the functional boundary.
+    pub rationale_zh: String,
+}
+
+/// Resolve the Function-First Visual Energy Budget for a given widget role and luminance architecture.
+pub fn resolve_functional_energy(
+    role: FunctionalRole,
+    luminance_key: LuminanceKey,
+) -> FunctionalEnergyBudget {
+    let cozy_chromatic = matches!(luminance_key, LuminanceKey::HighKeySunlit);
+    match role {
+        FunctionalRole::UrgentRewardClaim => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: true,
+            allow_outer_glow: true,
+            selection_rim_only: false,
+            calm_interior_required: false,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 7.5,
+            icon_fill_ratio_range: [0.82, 0.88],
+            rationale_zh: "高优先领奖行动点：允许整卡放射光芒与外光晕，引导玩家第一时间点击领取。".to_owned(),
+        },
+        FunctionalRole::GrandPrizeAnchor => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: true,
+            allow_outer_glow: true,
+            selection_rim_only: false,
+            calm_interior_required: false,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 7.5,
+            icon_fill_ratio_range: [0.82, 0.88],
+            rationale_zh: "终极大奖视觉锚点：使用最厚同色双层壳与聚光底，拉开与常规项的能量落差。".to_owned(),
+        },
+        FunctionalRole::ActiveMilestone => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: true,
+            allow_outer_glow: true,
+            selection_rim_only: false,
+            calm_interior_required: false,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 6.5,
+            icon_fill_ratio_range: [0.80, 0.88],
+            rationale_zh: "当前段位/阶段里程碑：允许圆形径向光晕与状态小缎带，快速定位玩家所处位置。".to_owned(),
+        },
+        FunctionalRole::GridSelectionCursor => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: false,
+            allow_outer_glow: false,
+            selection_rim_only: true,
+            calm_interior_required: true,
+            use_chromatic_outline: false,
+            bezel_thickness_px: 3.0,
+            icon_fill_ratio_range: [0.80, 0.86],
+            rationale_zh: "高频网格选中态：只用干脆高亮选框 + 沉稳暗底，禁止放射光与外溢强光，避免切换疲劳和语义混同。".to_owned(),
+        },
+        FunctionalRole::DetailInspectShowcase => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: false,
+            allow_outer_glow: false,
+            selection_rim_only: false,
+            calm_interior_required: true,
+            use_chromatic_outline: false,
+            bezel_thickness_px: 4.0,
+            icon_fill_ratio_range: [0.76, 0.84],
+            rationale_zh: "详情检视展示框：采用沉稳哑光暗底橱窗与克制边饰，将焦点完整让给物品本体与下方说明。".to_owned(),
+        },
+        FunctionalRole::StandardCard => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: false,
+            allow_outer_glow: false,
+            selection_rim_only: false,
+            calm_interior_required: true,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 6.5,
+            icon_fill_ratio_range: [0.82, 0.88],
+            rationale_zh: "常规功能卡：四季/同色系厚彩壳四周兜底 + 干净内窗，克制退让给焦点项与终极大奖。".to_owned(),
+        },
+        FunctionalRole::RecededCompleted => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: false,
+            allow_outer_glow: false,
+            selection_rim_only: false,
+            calm_interior_required: true,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 5.5,
+            icon_fill_ratio_range: [0.78, 0.84],
+            rationale_zh: "已领取/已售罄退后态：整卡与槽位明显降明去饱和，配合破框完成印记主动退居视觉二线。".to_owned(),
+        },
+        FunctionalRole::SettingsFormSection => FunctionalEnergyBudget {
+            role,
+            luminance_key,
+            allow_sunburst_rays: false,
+            allow_outer_glow: false,
+            selection_rim_only: false,
+            calm_interior_required: true,
+            use_chromatic_outline: cozy_chromatic,
+            bezel_thickness_px: 6.0,
+            icon_fill_ratio_range: [0.72, 0.80],
+            rationale_zh: "多行设置/表单分组：保留同色系厚壳，但内部必须静谧无射线底纹，保障滑条开关与正文阅读舒适。".to_owned(),
+        },
+    }
+}
+
+/// Complete OKLCH-derived chromatic self-tinted outline and 4-sided thick bezel ramp for a card/button.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ChromaticBezelSpec {
+    pub input_hex: String,
+    pub outline_hex: String,
+    pub bezel_top_hex: String,
+    pub bezel_mid_hex: String,
+    pub bezel_lip_hex: String,
+    pub inner_window_hex: String,
+    pub outline_contrast_vs_fill: f32,
+    pub outline_oklch: Oklch,
+    pub material: MaterialShadowProfile,
+}
+
+/// Derive a perceptually self-tinted chromatic outline + 4-sided thick bezel ramp in OKLCH space.
+///
+/// Replaces uniform harsh dark-brown/black wireframe outlines (`#4A2C1B`) on high-key cozy colored
+/// cards/buttons: preserves the surface's hue family via circular material hue-shifting (`shade_oklch`),
+/// retains chromatic richness (`C`), and guarantees crisp boundary separation (`WCAG >= 3.2:1` vs fill).
+pub fn derive_chromatic_outline(
+    fill: Color,
+    material: MaterialShadowProfile,
+    is_high_key: bool,
+) -> ChromaticBezelSpec {
+    let base_lch = rgb_to_oklch(fill);
+    let temp = if is_high_key { 0.35 } else { 0.15 };
+
+    // Top gloss highlight & 2.5D bottom lip derived continuously via OKLCH material curves
+    let (bezel_top, _) = shade_oklch(fill, 0.095, material, temp);
+    let (bezel_lip, _) = shade_oklch(fill, -0.14, material, temp);
+
+    // Target outline lightness: deep enough for crisp >= 3.2:1 separation while preserving vivid hue!
+    let mut delta_l = if is_high_key { -0.36 } else { -0.44 };
+    let mut outline_col = shade_oklch(fill, delta_l, material, temp).0;
+    let mut ratio = contrast_ratio(outline_col, fill);
+
+    // Iteratively deepen in OKLCH (with chroma preservation) until boundary separation >= 3.2:1
+    for _ in 0..8 {
+        if ratio >= 3.2 || delta_l <= -0.68 {
+            break;
+        }
+        delta_l -= 0.04;
+        outline_col = shade_oklch(fill, delta_l, material, temp).0;
+        ratio = contrast_ratio(outline_col, fill);
+    }
+
+    // Softly tinted pale interior paper window sharing the same hue family
+    let win_l = if is_high_key { 0.976 } else { 0.91 };
+    let win_c = (base_lch.c * 0.14).clamp(0.008, 0.028);
+    let inner_window = gamut_map_srgb(win_l, win_c, base_lch.h_deg, 255).color;
+
+    let outline_oklch = rgb_to_oklch(outline_col);
+
+    ChromaticBezelSpec {
+        input_hex: fill.to_hex(),
+        outline_hex: outline_col.to_hex(),
+        bezel_top_hex: bezel_top.to_hex(),
+        bezel_mid_hex: fill.to_hex(),
+        bezel_lip_hex: bezel_lip.to_hex(),
+        inner_window_hex: inner_window.to_hex(),
+        outline_contrast_vs_fill: ratio,
+        outline_oklch,
+        material,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2480,6 +2745,70 @@ mod tests {
                 col.b > 140 && col.r < 80,
                 "transparent red pixels must be ignored during extraction, got {col:?}"
             );
+        }
+    }
+
+    #[test]
+    fn chromatic_outline_preserves_hue_and_avoids_muddy_black_across_cozy_palette() {
+        let samples = [
+            ("lime_card", Color::rgb(0x84, 0xD8, 0x30)),
+            ("gold_card", Color::rgb(0xFF, 0xC2, 0x26)),
+            ("pink_ssr", Color::rgb(0xF6, 0x72, 0xAE)),
+            ("coral_close", Color::rgb(0xF0, 0x6D, 0x4E)),
+        ];
+        for (name, col) in samples {
+            let spec = derive_chromatic_outline(col, MaterialShadowProfile::CandyEnamel, true);
+            assert!(
+                spec.outline_contrast_vs_fill >= 3.2,
+                "{name}: outline {} vs fill {} contrast too weak ({:.2})",
+                spec.outline_hex,
+                spec.input_hex,
+                spec.outline_contrast_vs_fill
+            );
+            assert!(
+                spec.outline_oklch.c >= 0.06,
+                "{name}: chromatic outline {} collapsed toward muddy black (C={:.3})",
+                spec.outline_hex,
+                spec.outline_oklch.c
+            );
+            assert!(
+                spec.outline_oklch.l < rgb_to_oklch(col).l - 0.25,
+                "{name}: outline lightness must sit clearly deeper than fill"
+            );
+        }
+    }
+
+    #[test]
+    fn functional_energy_forbids_sunburst_on_selection_inspect_and_settings() {
+        for role in [
+            FunctionalRole::GridSelectionCursor,
+            FunctionalRole::DetailInspectShowcase,
+            FunctionalRole::SettingsFormSection,
+            FunctionalRole::StandardCard,
+            FunctionalRole::RecededCompleted,
+        ] {
+            let b = resolve_functional_energy(role, LuminanceKey::SplitChiaroscuro);
+            assert!(
+                !b.allow_sunburst_rays && !b.allow_outer_glow,
+                "role {:?} must strictly forbid celebration sunburst/glow",
+                role
+            );
+            assert!(b.calm_interior_required);
+        }
+        let sel = resolve_functional_energy(
+            FunctionalRole::GridSelectionCursor,
+            LuminanceKey::SplitChiaroscuro,
+        );
+        assert!(sel.selection_rim_only);
+
+        for role in [
+            FunctionalRole::UrgentRewardClaim,
+            FunctionalRole::GrandPrizeAnchor,
+            FunctionalRole::ActiveMilestone,
+        ] {
+            let b = resolve_functional_energy(role, LuminanceKey::HighKeySunlit);
+            assert!(b.allow_sunburst_rays && b.allow_outer_glow);
+            assert!(b.use_chromatic_outline);
         }
     }
 }

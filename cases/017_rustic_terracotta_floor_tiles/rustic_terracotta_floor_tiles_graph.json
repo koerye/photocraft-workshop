@@ -1,0 +1,1610 @@
+{
+  "name": "rustic_terracotta_floor_tiles",
+  "seed": 107,
+  "resolution": 1024,
+  "exposed_params": {
+    "normal_strength": {
+      "description": "Tangent-space normal depth for clay bevels, travertine grain & pores (fast hot-cache tweak)",
+      "type": "float",
+      "value": 4.0,
+      "min": 0.8,
+      "max": 8.0,
+      "bindings": [
+        {
+          "node_id": "normal_final",
+          "field": "strength",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "roughness_base": {
+      "description": "Honed fired terracotta clay base roughness (fast hot-cache tweak)",
+      "type": "float",
+      "value": 0.76,
+      "min": 0.45,
+      "max": 0.94,
+      "bindings": [
+        {
+          "node_id": "clay_rough_base",
+          "field": "base_roughness",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "efflorescence": {
+      "description": "Powdery pale limestone / dusty ash mineral bloom intensity on clay tiles",
+      "type": "float",
+      "value": 0.68,
+      "min": 0.0,
+      "max": 1.0,
+      "bindings": [
+        {
+          "node_id": "clay_efflor",
+          "field": "opacity",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "lime_flecks": {
+      "description": "Sparse crisp white calcite / lime mineral speck visibility on terracotta tiles",
+      "type": "float",
+      "value": 0.94,
+      "min": 0.0,
+      "max": 1.0,
+      "bindings": [
+        {
+          "node_id": "clay_lime_col",
+          "field": "opacity",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "grout_width": {
+      "description": "Half-width of bright off-white mortar grout joints (tile-local units)",
+      "type": "float",
+      "value": 0.025,
+      "min": 0.008,
+      "max": 0.048,
+      "bindings": [
+        {
+          "node_id": "layout",
+          "field": "contact_gap",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    },
+    "clay_saturation": {
+      "description": "Terracotta clay saturation shift (-0.4 muted sand .. +0.4 rich fired terracotta)",
+      "type": "float",
+      "value": 0.0,
+      "min": -0.4,
+      "max": 0.4,
+      "bindings": [
+        {
+          "node_id": "clay_warm_adj",
+          "field": "saturation",
+          "scale": 1.0,
+          "bias": 0.0
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "layout",
+      "op": {
+        "op": "tile_contact_layout",
+        "count_x": 2,
+        "count_y": 2,
+        "offset_stagger": 0.0,
+        "shared_edge_wobble": 0.0022,
+        "shared_edge_freq": 2.0,
+        "contact_gap": 0.025,
+        "retreat_depth": 0.0022,
+        "retreat_density": 0.45,
+        "bevel_width": 0.0078,
+        "corner_round": 0.0024,
+        "tilt_strength": 0.014,
+        "height_random": 0.022,
+        "grout_height": 0.44,
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "seed": 107
+      },
+      "inputs": {}
+    },
+    {
+      "id": "edge_wobble_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 22.0,
+        "scale_y": 22.0,
+        "octaves": 4,
+        "persistence": 0.56,
+        "lacunarity": 2.0,
+        "seed": 111,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "edge_chip_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 30.0,
+        "scale_y": 30.0,
+        "octaves": 3,
+        "persistence": 0.56,
+        "lacunarity": 2.0,
+        "seed": 112,
+        "ridged": true
+      },
+      "inputs": {}
+    },
+    {
+      "id": "tile_h_warped",
+      "op": {
+        "op": "multi_directional_warp",
+        "intensity": 0.0019,
+        "directions": 4,
+        "mode": "average",
+        "angle_offset_deg": 18.0
+      },
+      "inputs": {
+        "source": "layout.height",
+        "warp": "edge_wobble_noise"
+      }
+    },
+    {
+      "id": "tile_h_chipped",
+      "op": {
+        "op": "slope_blur",
+        "intensity": 0.0018,
+        "samples": 10,
+        "mode": "min"
+      },
+      "inputs": {
+        "source": "tile_h_warped",
+        "slope": "edge_chip_noise"
+      }
+    },
+    {
+      "id": "tile_mask",
+      "op": {
+        "op": "levels",
+        "in_low": 0.56,
+        "in_high": 0.64,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "tile_h_chipped"
+      }
+    },
+    {
+      "id": "grout_mask",
+      "op": {
+        "op": "invert"
+      },
+      "inputs": {
+        "input": "tile_mask"
+      }
+    },
+    {
+      "id": "tile_mask_blur",
+      "op": {
+        "op": "blur",
+        "radius": 0.0032
+      },
+      "inputs": {
+        "input": "tile_mask"
+      }
+    },
+    {
+      "id": "tile_edge_diff",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tile_mask",
+        "fg": "tile_mask_blur"
+      }
+    },
+    {
+      "id": "tile_edge_lip",
+      "op": {
+        "op": "levels",
+        "in_low": 0.02,
+        "in_high": 0.34,
+        "gamma": 0.82,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "tile_edge_diff"
+      }
+    },
+    {
+      "id": "grout_edge_diff",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tile_mask_blur",
+        "fg": "tile_mask"
+      }
+    },
+    {
+      "id": "grout_contact_rim",
+      "op": {
+        "op": "levels",
+        "in_low": 0.02,
+        "in_high": 0.38,
+        "gamma": 0.92,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "grout_edge_diff"
+      }
+    },
+    {
+      "id": "edge_smudge_noise",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 14.0,
+        "scale_y": 14.0,
+        "octaves": 4,
+        "persistence": 0.58,
+        "lacunarity": 2.0,
+        "seed": 115,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "edge_smudge_gate",
+      "op": {
+        "op": "levels",
+        "in_low": 0.56,
+        "in_high": 0.72,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "edge_smudge_noise"
+      }
+    },
+    {
+      "id": "edge_mortar_bleed",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.65
+      },
+      "inputs": {
+        "bg": "tile_edge_lip",
+        "fg": "edge_smudge_gate"
+      }
+    },
+    {
+      "id": "clay_undul_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.52,
+        "lacunarity": 2.0,
+        "seed": 201,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_undul",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.24,
+        "angle_deg": 37.0
+      },
+      "inputs": {
+        "source": "clay_undul_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "mottle_macro_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 4.0,
+        "scale_y": 3.0,
+        "octaves": 4,
+        "persistence": 0.6,
+        "lacunarity": 2.0,
+        "seed": 211,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "mottle_macro_dec",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.34,
+        "angle_deg": 42.0
+      },
+      "inputs": {
+        "source": "mottle_macro_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "mottle_warp_src",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 6.0,
+        "scale_y": 6.0,
+        "octaves": 3,
+        "persistence": 0.54,
+        "lacunarity": 2.0,
+        "seed": 212,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "mottle_macro",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.07,
+        "angle_deg": 24.0
+      },
+      "inputs": {
+        "source": "mottle_macro_dec",
+        "warp": "mottle_warp_src"
+      }
+    },
+    {
+      "id": "mottle_meso_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 12.0,
+        "scale_y": 7.0,
+        "octaves": 4,
+        "persistence": 0.62,
+        "lacunarity": 2.0,
+        "seed": 213,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "mottle_meso_dec",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.28,
+        "angle_deg": 128.0
+      },
+      "inputs": {
+        "source": "mottle_meso_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "mottle_meso",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.036,
+        "angle_deg": -28.0
+      },
+      "inputs": {
+        "source": "mottle_meso_dec",
+        "warp": "mottle_warp_src"
+      }
+    },
+    {
+      "id": "clay_grain_iso",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 44.0,
+        "scale_y": 44.0,
+        "octaves": 4,
+        "persistence": 0.64,
+        "lacunarity": 2.0,
+        "seed": 221,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_grain_drag",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 34.0,
+        "scale_y": 16.0,
+        "octaves": 4,
+        "persistence": 0.62,
+        "lacunarity": 2.0,
+        "seed": 222,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_grain_mix",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.52
+      },
+      "inputs": {
+        "bg": "clay_grain_iso",
+        "fg": "clay_grain_drag"
+      }
+    },
+    {
+      "id": "clay_grain_warp",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.2,
+        "angle_deg": 65.0
+      },
+      "inputs": {
+        "source": "clay_grain_mix",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "clay_grain",
+      "op": {
+        "op": "sharpen",
+        "intensity": 0.55
+      },
+      "inputs": {
+        "input": "clay_grain_warp"
+      }
+    },
+    {
+      "id": "efflor_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 4.0,
+        "scale_y": 4.0,
+        "octaves": 4,
+        "persistence": 0.6,
+        "lacunarity": 2.0,
+        "seed": 301,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "efflor_dec",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.36,
+        "angle_deg": 148.0
+      },
+      "inputs": {
+        "source": "efflor_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "efflor_warp",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.06,
+        "angle_deg": -26.0
+      },
+      "inputs": {
+        "source": "efflor_dec",
+        "warp": "mottle_meso"
+      }
+    },
+    {
+      "id": "efflor_shaped",
+      "op": {
+        "op": "curve",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.04
+          ],
+          [
+            0.58,
+            0.46
+          ],
+          [
+            0.76,
+            0.88
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "linear": false
+      },
+      "inputs": {
+        "input": "efflor_warp"
+      }
+    },
+    {
+      "id": "efflor_grit_mod",
+      "op": {
+        "op": "levels",
+        "in_low": 0.14,
+        "in_high": 0.84,
+        "gamma": 1.0,
+        "out_low": 0.32,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "clay_grain"
+      }
+    },
+    {
+      "id": "efflor_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "efflor_shaped",
+        "fg": "efflor_grit_mod"
+      }
+    },
+    {
+      "id": "ash_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 4,
+        "persistence": 0.58,
+        "lacunarity": 2.0,
+        "seed": 315,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "ash_dec",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.34,
+        "angle_deg": -115.0
+      },
+      "inputs": {
+        "source": "ash_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "ash_mask_raw",
+      "op": {
+        "op": "levels",
+        "in_low": 0.52,
+        "in_high": 0.8,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "ash_dec"
+      }
+    },
+    {
+      "id": "ash_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "ash_mask_raw",
+        "fg": "efflor_grit_mod"
+      }
+    },
+    {
+      "id": "warm_patch_raw",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 4.0,
+        "scale_y": 4.0,
+        "octaves": 4,
+        "persistence": 0.58,
+        "lacunarity": 2.0,
+        "seed": 319,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "warm_patch_dec",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.32,
+        "angle_deg": -52.0
+      },
+      "inputs": {
+        "source": "warm_patch_raw",
+        "warp": "layout.random_gray"
+      }
+    },
+    {
+      "id": "warm_patch_mask",
+      "op": {
+        "op": "levels",
+        "in_low": 0.48,
+        "in_high": 0.8,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "warm_patch_dec"
+      }
+    },
+    {
+      "id": "pit_cells",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 12.0,
+        "scale_y": 12.0,
+        "jitter": 0.96,
+        "seed": 501
+      },
+      "inputs": {}
+    },
+    {
+      "id": "pit_dots",
+      "op": {
+        "op": "levels",
+        "in_low": 0.028,
+        "in_high": 0.072,
+        "gamma": 0.8,
+        "out_low": 1.0,
+        "out_high": 0.0
+      },
+      "inputs": {
+        "input": "pit_cells.f1"
+      }
+    },
+    {
+      "id": "pit_dots_warp",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.0038,
+        "angle_deg": 32.0
+      },
+      "inputs": {
+        "source": "pit_dots",
+        "warp": "edge_wobble_noise"
+      }
+    },
+    {
+      "id": "pit_cluster_src",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.54,
+        "lacunarity": 2.0,
+        "seed": 503,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "pit_cluster_gate",
+      "op": {
+        "op": "levels",
+        "in_low": 0.72,
+        "in_high": 0.78,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "pit_cluster_src"
+      }
+    },
+    {
+      "id": "pit_mask_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "pit_dots_warp",
+        "fg": "pit_cluster_gate"
+      }
+    },
+    {
+      "id": "pit_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "pit_mask_raw",
+        "fg": "tile_mask"
+      }
+    },
+    {
+      "id": "lime_cells_a",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 11.0,
+        "scale_y": 11.0,
+        "jitter": 0.96,
+        "seed": 601
+      },
+      "inputs": {}
+    },
+    {
+      "id": "lime_dots_a",
+      "op": {
+        "op": "levels",
+        "in_low": 0.032,
+        "in_high": 0.068,
+        "gamma": 0.75,
+        "out_low": 1.0,
+        "out_high": 0.0
+      },
+      "inputs": {
+        "input": "lime_cells_a.f1"
+      }
+    },
+    {
+      "id": "lime_cells_b",
+      "op": {
+        "op": "voronoi_cells",
+        "scale_x": 18.0,
+        "scale_y": 18.0,
+        "jitter": 0.96,
+        "seed": 602
+      },
+      "inputs": {}
+    },
+    {
+      "id": "lime_dots_b",
+      "op": {
+        "op": "levels",
+        "in_low": 0.025,
+        "in_high": 0.062,
+        "gamma": 0.75,
+        "out_low": 1.0,
+        "out_high": 0.0
+      },
+      "inputs": {
+        "input": "lime_cells_b.f1"
+      }
+    },
+    {
+      "id": "lime_dots_raw",
+      "op": {
+        "op": "blend",
+        "mode": "max",
+        "opacity": 0.88
+      },
+      "inputs": {
+        "bg": "lime_dots_a",
+        "fg": "lime_dots_b"
+      }
+    },
+    {
+      "id": "lime_dots_warp",
+      "op": {
+        "op": "directional_warp",
+        "intensity": 0.0052,
+        "angle_deg": -40.0
+      },
+      "inputs": {
+        "source": "lime_dots_raw",
+        "warp": "edge_wobble_noise"
+      }
+    },
+    {
+      "id": "lime_cluster_src",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 5.0,
+        "scale_y": 5.0,
+        "octaves": 3,
+        "persistence": 0.56,
+        "lacunarity": 2.0,
+        "seed": 603,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "lime_cluster_gate",
+      "op": {
+        "op": "levels",
+        "in_low": 0.62,
+        "in_high": 0.69,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "lime_cluster_src"
+      }
+    },
+    {
+      "id": "lime_mask_raw",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "lime_dots_warp",
+        "fg": "lime_cluster_gate"
+      }
+    },
+    {
+      "id": "lime_mask",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "lime_mask_raw",
+        "fg": "tile_mask"
+      }
+    },
+    {
+      "id": "tile_h_undul",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.065
+      },
+      "inputs": {
+        "bg": "tile_h_chipped",
+        "fg": "clay_undul"
+      }
+    },
+    {
+      "id": "tile_h_meso",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.055
+      },
+      "inputs": {
+        "bg": "tile_h_undul",
+        "fg": "mottle_meso"
+      }
+    },
+    {
+      "id": "tile_h_grain",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.048
+      },
+      "inputs": {
+        "bg": "tile_h_meso",
+        "fg": "clay_grain"
+      }
+    },
+    {
+      "id": "pit_depth",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 0.04
+      },
+      "inputs": {
+        "input": "pit_mask"
+      }
+    },
+    {
+      "id": "tile_h_pitted",
+      "op": {
+        "op": "blend",
+        "mode": "subtract",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "tile_h_grain",
+        "fg": "pit_depth"
+      }
+    },
+    {
+      "id": "grout_grit_fine",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 46.0,
+        "scale_y": 46.0,
+        "octaves": 4,
+        "persistence": 0.6,
+        "lacunarity": 2.0,
+        "seed": 701,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "grout_grit_med",
+      "op": {
+        "op": "perlin_noise",
+        "scale_x": 14.0,
+        "scale_y": 14.0,
+        "octaves": 3,
+        "persistence": 0.54,
+        "lacunarity": 2.0,
+        "seed": 702,
+        "ridged": false
+      },
+      "inputs": {}
+    },
+    {
+      "id": "grout_grit_mix",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.45
+      },
+      "inputs": {
+        "bg": "grout_grit_fine",
+        "fg": "grout_grit_med"
+      }
+    },
+    {
+      "id": "grout_h",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.4,
+        "out_high": 0.49
+      },
+      "inputs": {
+        "input": "grout_grit_mix"
+      }
+    },
+    {
+      "id": "h_final",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "grout_h",
+        "fg": "tile_h_pitted",
+        "mask": "tile_mask"
+      }
+    },
+    {
+      "id": "normal_final",
+      "op": {
+        "op": "height_to_normal",
+        "strength": 4.0,
+        "format": "opengl",
+        "detail_weight": 0.62
+      },
+      "inputs": {
+        "input": "h_final"
+      }
+    },
+    {
+      "id": "ao_final",
+      "op": {
+        "op": "height_to_ao",
+        "radius": 0.018,
+        "strength": 1.08,
+        "directions": 16,
+        "steps": 10
+      },
+      "inputs": {
+        "input": "h_final"
+      }
+    },
+    {
+      "id": "clay_tone_1",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.5
+      },
+      "inputs": {
+        "bg": "mottle_macro",
+        "fg": "mottle_meso"
+      }
+    },
+    {
+      "id": "clay_tone_2",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.3
+      },
+      "inputs": {
+        "bg": "clay_tone_1",
+        "fg": "clay_grain"
+      }
+    },
+    {
+      "id": "clay_tone_driver",
+      "op": {
+        "op": "levels",
+        "in_low": 0.2,
+        "in_high": 0.8,
+        "gamma": 1.0,
+        "out_low": 0.0,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "clay_tone_2"
+      }
+    },
+    {
+      "id": "clay_base_col",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.68,
+              0.506,
+              0.368,
+              1.0
+            ]
+          ],
+          [
+            0.18,
+            [
+              0.742,
+              0.574,
+              0.432,
+              1.0
+            ]
+          ],
+          [
+            0.4,
+            [
+              0.788,
+              0.624,
+              0.482,
+              1.0
+            ]
+          ],
+          [
+            0.62,
+            [
+              0.822,
+              0.668,
+              0.53,
+              1.0
+            ]
+          ],
+          [
+            0.82,
+            [
+              0.854,
+              0.716,
+              0.592,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.888,
+              0.77,
+              0.662,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "clay_tone_driver"
+      }
+    },
+    {
+      "id": "tile_kiln_tint",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.768,
+              0.608,
+              0.472,
+              1.0
+            ]
+          ],
+          [
+            0.33,
+            [
+              0.816,
+              0.654,
+              0.514,
+              1.0
+            ]
+          ],
+          [
+            0.66,
+            [
+              0.796,
+              0.642,
+              0.514,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.828,
+              0.672,
+              0.538,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "layout.random_gray"
+      }
+    },
+    {
+      "id": "clay_kiln_mix",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.2
+      },
+      "inputs": {
+        "bg": "clay_base_col",
+        "fg": "tile_kiln_tint"
+      }
+    },
+    {
+      "id": "warm_bloom_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.72,
+          0.548,
+          0.402,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_warm_bloom",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.46
+      },
+      "inputs": {
+        "bg": "clay_kiln_mix",
+        "fg": "warm_bloom_col",
+        "mask": "warm_patch_mask"
+      }
+    },
+    {
+      "id": "ash_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.72,
+          0.654,
+          0.594,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_ash",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.56
+      },
+      "inputs": {
+        "bg": "clay_warm_bloom",
+        "fg": "ash_col",
+        "mask": "ash_mask"
+      }
+    },
+    {
+      "id": "efflor_col",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.768,
+              0.692,
+              0.616,
+              1.0
+            ]
+          ],
+          [
+            0.5,
+            [
+              0.842,
+              0.758,
+              0.676,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.9,
+              0.828,
+              0.756,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "mottle_meso"
+      }
+    },
+    {
+      "id": "clay_efflor",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.68
+      },
+      "inputs": {
+        "bg": "clay_ash",
+        "fg": "efflor_col",
+        "mask": "efflor_mask"
+      }
+    },
+    {
+      "id": "clay_warm_adj",
+      "op": {
+        "op": "hsl_adjust",
+        "hue_deg": 0.0,
+        "saturation": 0.0,
+        "lightness": 0.0
+      },
+      "inputs": {
+        "input": "clay_efflor"
+      }
+    },
+    {
+      "id": "edge_dark_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.505,
+          0.382,
+          0.288,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_edge_shaded",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.64
+      },
+      "inputs": {
+        "bg": "clay_warm_adj",
+        "fg": "edge_dark_col",
+        "mask": "tile_edge_lip"
+      }
+    },
+    {
+      "id": "pit_dark_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.575,
+          0.454,
+          0.358,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_pitted_col",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.54
+      },
+      "inputs": {
+        "bg": "clay_edge_shaded",
+        "fg": "pit_dark_col",
+        "mask": "pit_mask"
+      }
+    },
+    {
+      "id": "lime_fleck_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.95,
+          0.936,
+          0.916,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "clay_lime_col",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.94
+      },
+      "inputs": {
+        "bg": "clay_pitted_col",
+        "fg": "lime_fleck_col",
+        "mask": "lime_mask"
+      }
+    },
+    {
+      "id": "clay_mortar_edge",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.62
+      },
+      "inputs": {
+        "bg": "clay_lime_col",
+        "fg": "lime_fleck_col",
+        "mask": "edge_mortar_bleed"
+      }
+    },
+    {
+      "id": "clay_grain_col",
+      "op": {
+        "op": "blend",
+        "mode": "soft_light",
+        "opacity": 0.34
+      },
+      "inputs": {
+        "bg": "clay_mortar_edge",
+        "fg": "clay_grain"
+      }
+    },
+    {
+      "id": "ao_tile_tint",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.78,
+        "out_high": 1.0
+      },
+      "inputs": {
+        "input": "ao_final"
+      }
+    },
+    {
+      "id": "clay_final_col",
+      "op": {
+        "op": "blend",
+        "mode": "multiply",
+        "opacity": 0.26
+      },
+      "inputs": {
+        "bg": "clay_grain_col",
+        "fg": "ao_tile_tint"
+      }
+    },
+    {
+      "id": "grout_base_col",
+      "op": {
+        "op": "gradient_map",
+        "stops": [
+          [
+            0.0,
+            [
+              0.876,
+              0.856,
+              0.838,
+              1.0
+            ]
+          ],
+          [
+            0.35,
+            [
+              0.914,
+              0.896,
+              0.878,
+              1.0
+            ]
+          ],
+          [
+            0.7,
+            [
+              0.942,
+              0.926,
+              0.91,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.968,
+              0.956,
+              0.944,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "inputs": {
+        "input": "grout_grit_mix"
+      }
+    },
+    {
+      "id": "grout_contact_col",
+      "op": {
+        "op": "constant_color",
+        "rgba": [
+          0.765,
+          0.728,
+          0.692,
+          1.0
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "id": "grout_final_col",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 0.36
+      },
+      "inputs": {
+        "bg": "grout_base_col",
+        "fg": "grout_contact_col",
+        "mask": "grout_contact_rim"
+      }
+    },
+    {
+      "id": "bc_final",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "grout_final_col",
+        "fg": "clay_final_col",
+        "mask": "tile_mask"
+      }
+    },
+    {
+      "id": "clay_rough_base",
+      "op": {
+        "op": "roughness_from_height",
+        "base_roughness": 0.76,
+        "variation": 0.12,
+        "invert": true,
+        "min_roughness": 0.64,
+        "max_roughness": 0.9
+      },
+      "inputs": {
+        "input": "tile_h_pitted"
+      }
+    },
+    {
+      "id": "clay_rough_eff",
+      "op": {
+        "op": "blend",
+        "mode": "add",
+        "opacity": 0.09
+      },
+      "inputs": {
+        "bg": "clay_rough_base",
+        "fg": "efflor_mask"
+      }
+    },
+    {
+      "id": "clay_rough_grain",
+      "op": {
+        "op": "blend",
+        "mode": "overlay",
+        "opacity": 0.16
+      },
+      "inputs": {
+        "bg": "clay_rough_eff",
+        "fg": "clay_grain"
+      }
+    },
+    {
+      "id": "grout_rough",
+      "op": {
+        "op": "levels",
+        "in_low": 0.0,
+        "in_high": 1.0,
+        "gamma": 1.0,
+        "out_low": 0.9,
+        "out_high": 0.96
+      },
+      "inputs": {
+        "input": "grout_grit_mix"
+      }
+    },
+    {
+      "id": "rough_final",
+      "op": {
+        "op": "blend",
+        "mode": "copy",
+        "opacity": 1.0
+      },
+      "inputs": {
+        "bg": "grout_rough",
+        "fg": "clay_rough_grain",
+        "mask": "tile_mask"
+      }
+    },
+    {
+      "id": "metallic_zero",
+      "op": {
+        "op": "constant_gray",
+        "value": 0.0
+      },
+      "inputs": {}
+    }
+  ],
+  "outputs": {
+    "base_color": "bc_final",
+    "normal": "normal_final",
+    "roughness": "rough_final",
+    "metallic": "metallic_zero",
+    "ao": "ao_final",
+    "height": "h_final"
+  }
+}

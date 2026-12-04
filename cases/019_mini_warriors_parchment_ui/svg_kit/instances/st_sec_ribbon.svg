@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334" height="46" viewBox="0 0 334 46">
+  <defs>
+    <linearGradient id="rch2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9362B"/>
+      <stop offset="55%" stop-color="#A62018"/>
+      <stop offset="100%" stop-color="#6B100B"/>
+    </linearGradient>
+  </defs>
+  <path d="M 6 7 L 332 7 L 320 25 L 332 45 L 6 45 L 18 25 Z" fill="#140A06" opacity="0.38"/>
+  <path d="M 4 4 L 330 4 L 318 23 L 330 42 L 4 42 L 16 23 Z" fill="url(#rch2)" stroke="#1A110B" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="20" y1="9" x2="314" y2="9" stroke="#FF9282" stroke-width="1.6" opacity="0.58"/>
+  <line x1="20" y1="37" x2="314" y2="37" stroke="#F0C66B" stroke-width="1.5" opacity="0.6"/>
+
+  <text x="167.0" y="31.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" fill="#240804" stroke="#240804" stroke-width="4.2" stroke-linejoin="round" opacity="0.48">战场音效与操控</text>
+  <text x="167.0" y="30.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" paint-order="stroke fill" fill="#FFF4D4" stroke="#240804" stroke-width="3.6" stroke-linejoin="round">战场音效与操控</text>
+</svg>

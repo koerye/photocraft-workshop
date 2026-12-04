@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="240" viewBox="0 0 158 240">
+  <defs>
+    <linearGradient id="rpc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8F6E4B"/>
+      <stop offset="65%" stop-color="#694C31"/>
+      <stop offset="100%" stop-color="#48311D"/>
+    </linearGradient>
+    <clipPath id="rpcClip"><rect x="4" y="81.6" width="150" height="153.6" rx="9"/></clipPath>
+  </defs>
+  <rect x="6" y="86.4" width="150" height="151.2" rx="9" fill="#2A190D" opacity="0.34"/>
+  <g clip-path="url(#rpcClip)">
+    <rect x="4" y="81.6" width="150" height="153.6" fill="url(#rpc2)"/>
+    <!-- Chamfered Top Plinth Cap -->
+    <rect x="4" y="81.6" width="150" height="12" fill="#B38E63" opacity="0.65"/>
+    <!-- Subtle Vertical Plinth Fluting -->
+    <rect x="14" y="105.6" width="6" height="115.2" rx="3" fill="#3B2616" opacity="0.24"/>
+    <rect x="138" y="105.6" width="6" height="115.2" rx="3" fill="#3B2616" opacity="0.24"/>
+    <rect x="4" y="228" width="150" height="10" fill="#332113"/>
+  </g>
+  <rect x="4" y="81.6" width="150" height="153.6" rx="9" fill="none" stroke="#1A110B" stroke-width="3"/>
+
+  <text x="79.0" y="135.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">专家</text>
+  <text x="79.0" y="134.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" paint-order="stroke fill" fill="#FFF6D6" stroke="#1A110B" stroke-width="3.8" stroke-linejoin="round">专家</text>
+  <text x="79.0" y="173.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round" opacity="0.48">I ~ III</text>
+  <text x="79.0" y="172.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" paint-order="stroke fill" fill="#F2DFB4" stroke="#1A110B" stroke-width="2.8" stroke-linejoin="round">I ~ III</text>
+  <text x="79.0" y="212.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.5" font-weight="700" fill="#1A110B" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round" opacity="0.48">1401+</text>
+  <text x="79.0" y="211.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.5" font-weight="700" paint-order="stroke fill" fill="#FFE37E" stroke="#1A110B" stroke-width="2.8" stroke-linejoin="round">1401+</text>
+</svg>

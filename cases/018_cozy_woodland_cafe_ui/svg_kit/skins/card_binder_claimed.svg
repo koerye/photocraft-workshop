@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="clShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#839E6E"/>
+      <stop offset="100%" stop-color="#5C754A"/>
+    </linearGradient>
+    <linearGradient id="clInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6B593"/>
+      <stop offset="100%" stop-color="#8F9E7D"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-13}}" rx="19" fill="url(#clShell)" stroke="#3B542E" stroke-width="2.8"/>
+  <path d="M 10 49 Q {{w*0.5}} 52 {{w-10}} 49 L {{w-10}} {{h-22}} Q {{w-10}} {{h-10}} {{w-22}} {{h-10}} L 22 {{h-10}} Q 10 {{h-10}} 10 {{h-22}} Z" fill="url(#clInner)"/>
+  <circle cx="{{w*0.24+6}}" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <circle cx="{{w*0.76-6}}" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <rect x="{{w*0.24}}" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+  <rect x="{{w*0.76-12}}" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+</svg>

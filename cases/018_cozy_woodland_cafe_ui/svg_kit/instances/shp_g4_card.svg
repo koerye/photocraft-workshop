@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="192" viewBox="0 0 156 192">
+  <defs>
+    <linearGradient id="gbShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8EE4E"/>
+      <stop offset="55%" stop-color="#84D830"/>
+      <stop offset="100%" stop-color="#61B61E"/>
+    </linearGradient>
+    <linearGradient id="gbInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBFFF0"/>
+      <stop offset="100%" stop-color="#F1F9D8"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm paper drop shadow -->
+  <rect x="4" y="13" width="148" height="179" rx="19" fill="#6F8C46" opacity="0.22"/>
+  <!-- 4-Sided Thick Chromatic Green Bezel Shell (Chromatic #2C6E19 Outline, ZERO Black!) -->
+  <rect x="3" y="10" width="150" height="179" rx="19" fill="url(#gbShell)" stroke="#2C6E19" stroke-width="3.0"/>
+  <!-- Soft Top Rim Highlight inside Green Shell -->
+  <rect x="14" y="13" width="128" height="5" rx="2.5" fill="#D8FF9C" opacity="0.65"/>
+  <!-- Inner Soft Cream-Mint Paper Window (Tucked cleanly inside thick 6.5px 4-sided bezel!) -->
+  <path d="M 10 49 Q 78 53 146 49 L 146 170 Q 146 182 134 182 L 22 182 Q 10 182 10 170 Z" fill="url(#gbInner)"/>
+  <!-- Subtle inner top shadow under curved header lip -->
+  <path d="M 12 49 Q 78 53 144 49 L 144 52 Q 78 56 12 52 Z" fill="#62AD20" opacity="0.22"/>
+  <!-- Cute tiny header sparkle dots -->
+  <circle cx="24" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <circle cx="132" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <!-- Punch Holes & Double Binder Rings (Chromatic #2C6E19 Outline) -->
+  <circle cx="43.44" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <circle cx="112.56" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <rect x="37.44" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+  <rect x="106.56" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+
+  <text x="78.0" y="38.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.5" font-weight="700" fill="#2B6C18" stroke="#2B6C18" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">翡翠宝箱</text>
+  <text x="78.0" y="37.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#2B6C18" stroke-width="3.8" stroke-linejoin="round">翡翠宝箱</text>
+</svg>

@@ -1,0 +1,1743 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#E2C79B",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "warcamp_arena_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 1280.0
+        },
+        "height": {
+          "fixed": 720.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_backdrop",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/backdrop_warcamp_scrim.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 68.0,
+        "offset_y": 34.0,
+        "width": {
+          "fixed": 1144.0
+        },
+        "height": {
+          "fixed": 652.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_frame",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_frame.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 84.0,
+        "offset_y": 48.0,
+        "width": {
+          "fixed": 232.0
+        },
+        "height": {
+          "fixed": 56.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_banner",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_banner.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 334.0,
+        "offset_y": 58.0,
+        "width": {
+          "fixed": 148.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_tab_0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_tab_0_idle.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 490.0,
+        "offset_y": 58.0,
+        "width": {
+          "fixed": 148.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_tab_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_tab_1_act.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 646.0,
+        "offset_y": 58.0,
+        "width": {
+          "fixed": 148.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_tab_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_tab_2_idle.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 802.0,
+        "offset_y": 58.0,
+        "width": {
+          "fixed": 148.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_tab_3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_tab_3_idle.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1146.0,
+        "offset_y": 48.0,
+        "width": {
+          "fixed": 52.0
+        },
+        "height": {
+          "fixed": 52.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_btn_close",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_btn_close.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 96.0,
+        "offset_y": 114.0,
+        "width": {
+          "fixed": 1088.0
+        },
+        "height": {
+          "fixed": 546.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_parchment_page",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_parchment_page.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 128.0,
+        "offset_y": 134.0,
+        "width": {
+          "fixed": 96.0
+        },
+        "height": {
+          "fixed": 96.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_cmd_ring",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_cmd_ring.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 138.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 76.0
+        },
+        "height": {
+          "fixed": 76.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_cmd_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/commander_knight.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 240.0,
+        "offset_y": 142.0,
+        "width": {
+          "fixed": 340.0
+        },
+        "height": {
+          "fixed": 28.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_my_rank",
+          "text": "当前军衔：黄金 II  ·  荣誉值 1,640",
+          "role": "subtitle",
+          "align": "left",
+          "color_override": "#2A170B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 240.0,
+        "offset_y": 176.0,
+        "width": {
+          "fixed": 460.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_my_rule",
+          "text": "战胜对手提升荣誉等级，军衔越高每周军饷奖励越丰厚！",
+          "role": "body",
+          "align": "left",
+          "color_override": "#543824",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 240.0,
+        "offset_y": 204.0,
+        "width": {
+          "fixed": 380.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_my_rec",
+          "text": "本季进攻胜利：28 场    ·    防守成功：14 场",
+          "role": "caption",
+          "align": "left",
+          "color_override": "#4B2E16",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 748.0,
+        "offset_y": 144.0,
+        "width": {
+          "fixed": 110.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_rew_lbl",
+          "text": "胜利奖励：",
+          "role": "caption",
+          "align": "left",
+          "color_override": "#4B2E16",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 748.0,
+        "offset_y": 172.0,
+        "width": {
+          "fixed": 42.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_rew_ic1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_gold_coin.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 794.0,
+        "offset_y": 182.0,
+        "width": {
+          "fixed": 56.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_rew_v1",
+          "text": "400",
+          "role": "body",
+          "align": "left",
+          "color_override": "#2A170B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 856.0,
+        "offset_y": 172.0,
+        "width": {
+          "fixed": 42.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_rew_ic2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_blue_crystal.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 902.0,
+        "offset_y": 182.0,
+        "width": {
+          "fixed": 46.0
+        },
+        "height": {
+          "fixed": 24.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_rew_v2",
+          "text": "10",
+          "role": "body",
+          "align": "left",
+          "color_override": "#2A170B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 978.0,
+        "offset_y": 158.0,
+        "width": {
+          "fixed": 168.0
+        },
+        "height": {
+          "fixed": 52.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_btn_leaderboard",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_btn_leaderboard.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 126.0,
+        "offset_y": 366.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 184.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r0_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 151.0,
+        "offset_y": 344.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r0_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_bronze.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 298.0,
+        "offset_y": 348.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 202.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r1_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 323.0,
+        "offset_y": 326.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r1_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_silver.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 470.0,
+        "offset_y": 326.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 224.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r2_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 495.0,
+        "offset_y": 304.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r2_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_gold.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 493.0,
+        "offset_y": 278.0,
+        "width": {
+          "fixed": 112.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r2_cur_tag",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r2_cur_tag.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 642.0,
+        "offset_y": 310.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 240.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r3_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 667.0,
+        "offset_y": 288.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r3_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_expert_violet.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 814.0,
+        "offset_y": 292.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 258.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r4",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r4_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 839.0,
+        "offset_y": 270.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r4_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_master_emerald.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 986.0,
+        "offset_y": 274.0,
+        "width": {
+          "fixed": 158.0
+        },
+        "height": {
+          "fixed": 276.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r5",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_r5_ped.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 1011.0,
+        "offset_y": 252.0,
+        "width": {
+          "fixed": 108.0
+        },
+        "height": {
+          "fixed": 108.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_r5_ic",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_champion_crown.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 126.0,
+        "offset_y": 566.0,
+        "width": {
+          "fixed": 72.0
+        },
+        "height": {
+          "fixed": 72.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_emblem_l",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/emblem_swords_shield.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.08,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 206.0,
+        "offset_y": 592.0,
+        "width": {
+          "fixed": 240.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "label",
+          "id": "ar_chances",
+          "text": "今日剩余战书：8 / 10",
+          "role": "body",
+          "align": "left",
+          "color_override": "#2A170B",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 498.0,
+        "offset_y": 572.0,
+        "width": {
+          "fixed": 286.0
+        },
+        "height": {
+          "fixed": 62.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_btn_search",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_btn_search.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 966.0,
+        "offset_y": 574.0,
+        "width": {
+          "fixed": 184.0
+        },
+        "height": {
+          "fixed": 58.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "ar_btn_exchange",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/instances/ar_btn_exchange.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      }
+    ]
+  }
+}

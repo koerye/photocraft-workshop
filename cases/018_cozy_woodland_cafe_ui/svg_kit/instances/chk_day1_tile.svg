@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="104" viewBox="0 0 110 104">
+  <defs>
+    <clipPath id="clGingClip"><rect x="2" y="2" width="106" height="100" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#clGingClip)">
+    <rect x="2" y="2" width="106" height="100" fill="#9EA178"/>
+    <rect x="36.3" y="2" width="37.4" height="100" fill="#81865D" opacity="0.48"/>
+    <rect x="2" y="34.32" width="106" height="35.36" fill="#81865D" opacity="0.48"/>
+  </g>
+  <rect x="2" y="2" width="106" height="100" rx="15" fill="none" stroke="#4D5C37" stroke-width="2.6"/>
+</svg>

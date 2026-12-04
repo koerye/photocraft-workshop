@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="pby2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE666"/>
+      <stop offset="78%" stop-color="#F7A91B"/>
+      <stop offset="100%" stop-color="#CC7D0C"/>
+    </linearGradient>
+    <clipPath id="pby2Clip"><rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#pby2Clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#pby2)"/>
+    <rect x="2" y="{{h-8}}" width="{{w-4}}" height="8" fill="#B56B08"/>
+    <rect x="12" y="5" width="{{w-24}}" height="6.5" rx="3.25" fill="#FFF7C4" opacity="0.78"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="18" fill="none" stroke="#8C4B06" stroke-width="2.8"/>
+</svg>

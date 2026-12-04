@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="186" viewBox="0 0 516 186">
+  <defs>
+    <linearGradient id="pkShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFAAD1"/>
+      <stop offset="52%" stop-color="#F672AE"/>
+      <stop offset="100%" stop-color="#D94588"/>
+    </linearGradient>
+    <radialGradient id="pkLeftGlow" cx="17%" cy="64%" r="28%">
+      <stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF5FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pkInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9FC"/>
+      <stop offset="100%" stop-color="#FFE9F4"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft Rosy Grand-Prize Outer Glow -->
+  <rect x="0" y="7" width="516" height="179" rx="23" fill="#FF86BD" opacity="0.26"/>
+  <!-- 4-Sided Thick Cherry-Pink Bezel Shell (Chromatic #9A1B54 Outline, ZERO Black!) -->
+  <rect x="3" y="10" width="510" height="173" rx="20" fill="url(#pkShell)" stroke="#9A1B54" stroke-width="3.6"/>
+  <!-- Crisp White Inner Piping Shine along Top Rim -->
+  <rect x="16" y="13" width="484" height="5.5" rx="2.75" fill="#FFD9EB" opacity="0.78"/>
+  <!-- Soft Blush-White Interior Window Tucked Inside 7.5px Thick Pink Bezel! -->
+  <path d="M 11 52 Q 258 56 505 52 L 505 164 Q 505 176 493 176 L 23 176 Q 11 176 11 164 Z" fill="url(#pkInner)"/>
+  <!-- Warm Spotlight Behind Left SSR Mascot -->
+  <rect x="12" y="54" width="492" height="120" rx="12" fill="url(#pkLeftGlow)"/>
+  <!-- Diamond Sparkles Flanking Title -->
+  <polygon points="185.76,26 189.76,31 185.76,36 181.76,31" fill="#FFFDF8" opacity="0.88"/>
+  <polygon points="330.24,26 334.24,31 330.24,36 326.24,31" fill="#FFFDF8" opacity="0.88"/>
+  <!-- Double Cherry-Pink Binder Rings -->
+  <circle cx="212.4" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <circle cx="303.6" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <rect x="206.4" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+  <rect x="297.6" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+
+  <text x="258.0" y="42.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" fill="#981B54" stroke="#981B54" stroke-width="5.0" stroke-linejoin="round" opacity="0.48">第7天</text>
+  <text x="258.0" y="41.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" paint-order="stroke fill" fill="#FFFDF8" stroke="#981B54" stroke-width="4.4" stroke-linejoin="round">第7天</text>
+</svg>

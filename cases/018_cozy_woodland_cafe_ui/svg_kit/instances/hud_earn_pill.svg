@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="48" viewBox="0 0 174 48">
+  <rect x="2" y="3" width="170" height="43" rx="20" fill="#4B2E1B" opacity="0.88" stroke="#361E10" stroke-width="2.4"/>
+  <rect x="6" y="6" width="162" height="36" rx="16" fill="#68432A" opacity="0.72"/>
+  <circle cx="155" cy="24" r="13" fill="#8CD843" stroke="#2C6414" stroke-width="2.2"/>
+  <line x1="150" y1="24" x2="160" y2="24" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+  <line x1="155" y1="19" x2="155" y2="29" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+
+  <text x="34.0" y="21.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#F9E08D">收益</text>
+  <text x="84.0" y="41.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#361E10" stroke="#361E10" stroke-width="3.6" stroke-linejoin="round" opacity="0.48">28.5K/10M</text>
+  <text x="84.0" y="40.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#361E10" stroke-width="3.0" stroke-linejoin="round">28.5K/10M</text>
+</svg>

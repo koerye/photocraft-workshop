@@ -2,10 +2,55 @@ use std::path::PathBuf;
 
 use clap::{Subcommand, ValueEnum};
 use craft_ui_composer::{
-    Color, ColorIntentSpec, MaterialShadowProfile, SemanticRegionSpec,
-    extract_palette_from_path, inspect_glyph_legibility_from_paths, shade_oklch,
+    Color, ColorIntentSpec, FunctionalRole, LuminanceKey, MaterialShadowProfile,
+    SemanticRegionSpec, derive_chromatic_outline, extract_palette_from_path,
+    inspect_glyph_legibility_from_paths, resolve_functional_energy, shade_oklch,
     synthesize_palettes_from_intent,
 };
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum FunctionalRoleArg {
+    UrgentRewardClaim,
+    GrandPrizeAnchor,
+    ActiveMilestone,
+    GridSelectionCursor,
+    DetailInspectShowcase,
+    StandardCard,
+    RecededCompleted,
+    SettingsFormSection,
+}
+
+impl From<FunctionalRoleArg> for FunctionalRole {
+    fn from(v: FunctionalRoleArg) -> Self {
+        match v {
+            FunctionalRoleArg::UrgentRewardClaim => Self::UrgentRewardClaim,
+            FunctionalRoleArg::GrandPrizeAnchor => Self::GrandPrizeAnchor,
+            FunctionalRoleArg::ActiveMilestone => Self::ActiveMilestone,
+            FunctionalRoleArg::GridSelectionCursor => Self::GridSelectionCursor,
+            FunctionalRoleArg::DetailInspectShowcase => Self::DetailInspectShowcase,
+            FunctionalRoleArg::StandardCard => Self::StandardCard,
+            FunctionalRoleArg::RecededCompleted => Self::RecededCompleted,
+            FunctionalRoleArg::SettingsFormSection => Self::SettingsFormSection,
+        }
+    }
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum LuminanceKeyArg {
+    HighKeySunlit,
+    SplitChiaroscuro,
+    LowKeyLuminous,
+}
+
+impl From<LuminanceKeyArg> for LuminanceKey {
+    fn from(v: LuminanceKeyArg) -> Self {
+        match v {
+            LuminanceKeyArg::HighKeySunlit => Self::HighKeySunlit,
+            LuminanceKeyArg::SplitChiaroscuro => Self::SplitChiaroscuro,
+            LuminanceKeyArg::LowKeyLuminous => Self::LowKeyLuminous,
+        }
+    }
+}
 
 #[derive(Clone, Copy, ValueEnum)]
 pub enum MaterialArg {
@@ -82,6 +127,24 @@ pub enum ColorCmd {
         intent: PathBuf,
         #[arg(long)]
         out: Option<PathBuf>,
+    },
+    /// Derive a chromatic self-tinted outline & 4-sided thick bezel ramp in OKLCH space (replaces uniform harsh black outlines on cozy cards).
+    Outline {
+        /// Surface base hex color (e.g. `#84D830` or `#F672AE`).
+        #[arg(long)]
+        hex: String,
+        #[arg(long, value_enum, default_value_t = MaterialArg::CandyEnamel)]
+        material: MaterialArg,
+        /// Enable HighKeySunlit daylight curve (lighter outline shift & brighter interior paper tint).
+        #[arg(long, default_value_t = true)]
+        high_key: bool,
+    },
+    /// Query the deterministic Function-First Visual Energy Budget for a UI widget role (e.g. GridSelectionCursor vs UrgentRewardClaim).
+    RoleBudget {
+        #[arg(long, value_enum)]
+        role: FunctionalRoleArg,
+        #[arg(long, value_enum, default_value_t = LuminanceKeyArg::HighKeySunlit)]
+        luminance_key: LuminanceKeyArg,
     },
 }
 
@@ -182,6 +245,22 @@ pub fn run_color(cmd: ColorCmd) -> Result<String, String> {
                 std::fs::write(&out_path, &json).map_err(|e| e.to_string())?;
             }
             Ok(json)
+        }
+        ColorCmd::Outline {
+            hex,
+            material,
+            high_key,
+        } => {
+            let color = Color::from_hex(&hex).map_err(|e| format!("invalid --hex `{hex}`: {e}"))?;
+            let spec = derive_chromatic_outline(color, material.into(), high_key);
+            serde_json::to_string_pretty(&spec).map_err(|e| e.to_string())
+        }
+        ColorCmd::RoleBudget {
+            role,
+            luminance_key,
+        } => {
+            let budget = resolve_functional_energy(role.into(), luminance_key.into());
+            serde_json::to_string_pretty(&budget).map_err(|e| e.to_string())
         }
     }
 }

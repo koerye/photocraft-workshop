@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="162" viewBox="0 0 512 162">
+  <defs>
+    <linearGradient id="pkShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFAAD1"/>
+      <stop offset="52%" stop-color="#F672AE"/>
+      <stop offset="100%" stop-color="#D94588"/>
+    </linearGradient>
+    <radialGradient id="pkLeftGlow" cx="17%" cy="64%" r="28%">
+      <stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF5FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pkInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9FC"/>
+      <stop offset="100%" stop-color="#FFE9F4"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft Rosy Grand-Prize Outer Glow -->
+  <rect x="0" y="7" width="512" height="155" rx="23" fill="#FF86BD" opacity="0.26"/>
+  <!-- 4-Sided Thick Cherry-Pink Bezel Shell (Chromatic #9A1B54 Outline, ZERO Black!) -->
+  <rect x="3" y="10" width="506" height="149" rx="20" fill="url(#pkShell)" stroke="#9A1B54" stroke-width="3.6"/>
+  <!-- Crisp White Inner Piping Shine along Top Rim -->
+  <rect x="16" y="13" width="480" height="5.5" rx="2.75" fill="#FFD9EB" opacity="0.78"/>
+  <!-- Soft Blush-White Interior Window Tucked Inside 7.5px Thick Pink Bezel! -->
+  <path d="M 11 52 Q 256 56 501 52 L 501 140 Q 501 152 489 152 L 23 152 Q 11 152 11 140 Z" fill="url(#pkInner)"/>
+  <!-- Warm Spotlight Behind Left SSR Mascot -->
+  <rect x="12" y="54" width="488" height="96" rx="12" fill="url(#pkLeftGlow)"/>
+  <!-- Diamond Sparkles Flanking Title -->
+  <polygon points="184.32,26 188.32,31 184.32,36 180.32,31" fill="#FFFDF8" opacity="0.88"/>
+  <polygon points="327.68,26 331.68,31 327.68,36 323.68,31" fill="#FFFDF8" opacity="0.88"/>
+  <!-- Double Cherry-Pink Binder Rings -->
+  <circle cx="210.8" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <circle cx="301.2" cy="18" r="4.2" fill="#9A1B54" opacity="0.45"/>
+  <rect x="204.8" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+  <rect x="295.2" y="2" width="12" height="18" rx="6" fill="#FFC9E2" stroke="#9A1B54" stroke-width="2.5"/>
+
+  <text x="256.0" y="38.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" fill="#9E285E" stroke="#9E285E" stroke-width="4.6" stroke-linejoin="round" opacity="0.48">今日限定 · 森林茶会礼盒</text>
+  <text x="256.0" y="37.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#9E285E" stroke-width="4.0" stroke-linejoin="round">今日限定 · 森林茶会礼盒</text>
+</svg>

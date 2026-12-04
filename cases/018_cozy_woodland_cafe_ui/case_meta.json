@@ -1,0 +1,95 @@
+{
+  "case_id": "018_cozy_woodland_cafe_ui",
+  "number": 18,
+  "title": "森系手账萌宠经营 UI 四界面商业套件 (Cozy Woodland Cafe 4-Screen Portrait UI Suite)",
+  "category": "game_ui",
+  "created_at": "2026-12-04T16:15:00+08:00",
+  "pipeline": "game-ui-design SKILL v5.1 (Architectural v2: Chromatic Self-Tinted Outlines + 4-Sided Thick Bezel Framing + 4-Tier Importance Hierarchy + Organic Silhouette Breakouts) + craft-ui-composer v5 + color_policy_version: 2 (HighKeySunlit / CandyEnamel) + 27 CraftSVG Skins + W3C 3-Backdrop Decontaminated Painterly Sheet + 4x 7-Layer PSD",
+  "style_dna": {
+    "name": "cozy_woodland_cafe_v1",
+    "file": "cozy_woodland_cafe_style.json",
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "surface_kind": "parchment",
+    "canvas_size": [
+      640,
+      1136
+    ],
+    "svg_skins_count": 27,
+    "painterly_assets_count": 16
+  },
+  "screens": [
+    {
+      "id": "01_main_garden_hud",
+      "label": "01 主界面 · 森林小店 HUD (640×1136)",
+      "spec": "screens/01_main_garden_hud/spec.json",
+      "composite": "screens/01_main_garden_hud/output/01_main_garden_hud_composite.png",
+      "ui_bounds": "screens/01_main_garden_hud/output/01_main_garden_hud_ui_bounds.json",
+      "nine_slice": "screens/01_main_garden_hud/output/01_main_garden_hud_nine_slice.json",
+      "lint": "screens/01_main_garden_hud/output/01_main_garden_hud_lint.json",
+      "psd": "01_main_garden_hud_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_seven_day_checkin",
+      "label": "02 7日登录签到弹窗 (640×1136 · 参考标杆致敬)",
+      "spec": "screens/02_seven_day_checkin/spec.json",
+      "composite": "screens/02_seven_day_checkin/output/02_seven_day_checkin_composite.png",
+      "ui_bounds": "screens/02_seven_day_checkin/output/02_seven_day_checkin_ui_bounds.json",
+      "nine_slice": "screens/02_seven_day_checkin/output/02_seven_day_checkin_nine_slice.json",
+      "lint": "screens/02_seven_day_checkin/output/02_seven_day_checkin_lint.json",
+      "psd": "02_seven_day_checkin_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "03_pet_staff_shop",
+      "label": "03 萌宠商店与限定礼盒 (640×1136)",
+      "spec": "screens/03_pet_staff_shop/spec.json",
+      "composite": "screens/03_pet_staff_shop/output/03_pet_staff_shop_composite.png",
+      "ui_bounds": "screens/03_pet_staff_shop/output/03_pet_staff_shop_ui_bounds.json",
+      "nine_slice": "screens/03_pet_staff_shop/output/03_pet_staff_shop_nine_slice.json",
+      "lint": "screens/03_pet_staff_shop/output/03_pet_staff_shop_lint.json",
+      "psd": "03_pet_staff_shop_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "04_garden_settings",
+      "label": "04 游戏设置与音效面板 (640×1136)",
+      "spec": "screens/04_garden_settings/spec.json",
+      "composite": "screens/04_garden_settings/output/04_garden_settings_composite.png",
+      "ui_bounds": "screens/04_garden_settings/output/04_garden_settings_ui_bounds.json",
+      "nine_slice": "screens/04_garden_settings/output/04_garden_settings_nine_slice.json",
+      "lint": "screens/04_garden_settings/output/04_garden_settings_lint.json",
+      "psd": "04_garden_settings_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "showcase_board": "cozy_woodland_cafe_showcase.png",
+  "reference": "reference/ref_cozy_woodland_cafe.jpg",
+  "verification_sheets": [
+    "cozy_woodland_cafe_showcase.png",
+    "qa_018_v1_vs_v2_compare.png",
+    "qa_018_ref_compare.png",
+    "qa_018_3backdrops.png",
+    "cozy_woodland_stress_sheet.png",
+    "live_photocraft_case018.png"
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_main_garden_hud": 100,
+      "02_seven_day_checkin": 100,
+      "03_pet_staff_shop": 100,
+      "04_garden_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 5.76,
+    "stress_sheet_min_ratio": 5.28,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 27,
+    "painterly_assets": 16,
+    "psd_files": 4,
+    "psd_layers": 7
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="48" viewBox="0 0 148 48">
+  <defs>
+    <linearGradient id="tfi2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#614631"/>
+      <stop offset="100%" stop-color="#3C291B"/>
+    </linearGradient>
+  </defs>
+  <path d="M 4 48 L 4 12 Q 4 4 12 4 L 136 4 Q 144 4 144 12 L 144 48 Z" fill="url(#tfi2)" stroke="#1A110B" stroke-width="2.8"/>
+  <line x1="12" y1="9" x2="136" y2="9" stroke="#8C6A4D" stroke-width="1.4" opacity="0.4"/>
+
+  <text x="74.0" y="33.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="18.0" font-weight="700" fill="#140C08" stroke="#140C08" stroke-width="3.8" stroke-linejoin="round" opacity="0.48">防卫记录</text>
+  <text x="74.0" y="32.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="18.0" font-weight="700" paint-order="stroke fill" fill="#E6D2AF" stroke="#140C08" stroke-width="3.2" stroke-linejoin="round">防卫记录</text>
+</svg>

@@ -1072,6 +1072,10 @@ pub fn open_case(
                 app.ui_studio.load_custom_brief(brief, 0, Some(active_screen_label.clone()));
             }
 
+            app.ui_studio.set_active_case_screen(
+                Some(case.id.clone()),
+                chosen_screen.map(|s| s.id.clone()),
+            );
             app.studio_mode = StudioMode::UiStudio;
             if let Some(c) = ctx {
                 app.ui_studio.sync_bake_now(c);

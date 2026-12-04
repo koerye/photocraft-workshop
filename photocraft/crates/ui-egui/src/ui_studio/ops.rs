@@ -266,6 +266,7 @@ impl LayerSlot {
 pub enum PreviewMode {
     #[default]
     MainCanvas,
+    Playtest,
     StressSheet,
     SingleLayer(LayerSlot),
 }

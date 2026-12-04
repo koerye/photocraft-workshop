@@ -1,0 +1,140 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "st_lbl_bgm",
+        "text": "战鼓背景乐",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_val_bgm",
+        "text": "80%",
+        "role": "label_body",
+        "fg": "#543824",
+        "bg": "#E2C79B",
+        "ratio": 6.542545,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_lbl_sfx",
+        "text": "战场厮杀音效",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_val_sfx",
+        "text": "92%",
+        "role": "label_body",
+        "fg": "#543824",
+        "bg": "#E2C79B",
+        "ratio": 6.542545,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_ts0_lbl",
+        "text": "自动释放英雄战技",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_ts1_lbl",
+        "text": "千人同屏高清粒子特效",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_ts2_lbl",
+        "text": "城池遭袭战报推送提醒",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_ts3_lbl",
+        "text": "行军省电低帧率模式",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_cmd_name",
+        "text": "统帅：EMGOOD",
+        "role": "label_subtitle",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "st_cmd_id",
+        "text": "军团编号：#4092",
+        "role": "label_caption",
+        "fg": "#543824",
+        "bg": "#E2C79B",
+        "ratio": 6.542545,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_cmd_srv",
+        "text": "战区：1区 曙光荒原",
+        "role": "label_caption",
+        "fg": "#543824",
+        "bg": "#E2C79B",
+        "ratio": 6.542545,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_sync_1",
+        "text": "军团云存档已安全同步",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "st_sync_2",
+        "text": "当前语言：简体中文 (CN)",
+        "role": "label_caption",
+        "fg": "#4B2E16",
+        "bg": "#E2C79B",
+        "ratio": 7.567453,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 6.542545,
+    "all_passed": true,
+    "warnings": []
+  }
+}

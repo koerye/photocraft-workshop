@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="52" viewBox="0 0 168 52">
+  <defs>
+    <linearGradient id="blb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#755338"/>
+      <stop offset="76%" stop-color="#523723"/>
+      <stop offset="100%" stop-color="#332013"/>
+    </linearGradient>
+    <clipPath id="blb2Clip"><rect x="2" y="2" width="164" height="48" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#blb2Clip)">
+    <rect x="2" y="2" width="164" height="48" fill="url(#blb2)"/>
+    <rect x="2" y="44" width="164" height="8" fill="#26170D"/>
+    <line x1="10" y1="6" x2="158" y2="6" stroke="#A67E5A" stroke-width="1.6" opacity="0.52"/>
+  </g>
+  <rect x="2" y="2" width="164" height="48" rx="10" fill="none" stroke="#140C08" stroke-width="3"/>
+  <circle cx="11" cy="25" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+  <circle cx="157" cy="25" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+
+  <text x="84.0" y="35.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="20.0" font-weight="700" fill="#140C08" stroke="#140C08" stroke-width="4.0" stroke-linejoin="round" opacity="0.48">排 行 榜</text>
+  <text x="84.0" y="34.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="20.0" font-weight="700" paint-order="stroke fill" fill="#FFF2CE" stroke="#140C08" stroke-width="3.4" stroke-linejoin="round">排 行 榜</text>
+</svg>

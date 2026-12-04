@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="208" viewBox="0 0 512 208">
+  <defs>
+    <linearGradient id="ygcShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE661"/>
+      <stop offset="55%" stop-color="#F7BC26"/>
+      <stop offset="100%" stop-color="#DD8E10"/>
+    </linearGradient>
+    <linearGradient id="ygcInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="100%" stop-color="#FFF6D6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="13" width="504" height="195" rx="19" fill="#B88224" opacity="0.20"/>
+  <rect x="3" y="10" width="506" height="195" rx="19" fill="url(#ygcShell)" stroke="#8F4A06" stroke-width="3.2"/>
+  <rect x="14" y="13" width="484" height="5" rx="2.5" fill="#FFF7B8" opacity="0.78"/>
+  <path d="M 10 49 Q 256 53 502 49 L 502 186 Q 502 198 490 198 L 22 198 Q 10 198 10 186 Z" fill="url(#ygcInner)"/>
+  <circle cx="128.88" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <circle cx="383.12" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <rect x="122.88" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.4"/>
+  <rect x="377.12" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.4"/>
+
+  <text x="256.0" y="38.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" fill="#8F4A06" stroke="#8F4A06" stroke-width="4.6" stroke-linejoin="round" opacity="0.48">画面与经营提醒</text>
+  <text x="256.0" y="37.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#8F4A06" stroke-width="4.0" stroke-linejoin="round">画面与经营提醒</text>
+</svg>

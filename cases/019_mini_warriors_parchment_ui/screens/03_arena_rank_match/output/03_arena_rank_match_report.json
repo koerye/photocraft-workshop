@@ -1,0 +1,80 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ar_my_rank",
+        "text": "当前军衔：黄金 II  ·  荣誉值 1,640",
+        "role": "label_subtitle",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ar_my_rule",
+        "text": "战胜对手提升荣誉等级，军衔越高每周军饷奖励越丰厚！",
+        "role": "label_body",
+        "fg": "#543824",
+        "bg": "#E2C79B",
+        "ratio": 6.542545,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ar_my_rec",
+        "text": "本季进攻胜利：28 场    ·    防守成功：14 场",
+        "role": "label_caption",
+        "fg": "#4B2E16",
+        "bg": "#E2C79B",
+        "ratio": 7.567453,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ar_rew_lbl",
+        "text": "胜利奖励：",
+        "role": "label_caption",
+        "fg": "#4B2E16",
+        "bg": "#E2C79B",
+        "ratio": 7.567453,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ar_rew_v1",
+        "text": "400",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ar_rew_v2",
+        "text": "10",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ar_chances",
+        "text": "今日剩余战书：8 / 10",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 6.542545,
+    "all_passed": true,
+    "warnings": []
+  }
+}

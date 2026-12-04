@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="54" viewBox="0 0 174 54">
+  <defs>
+    <linearGradient id="bcb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E64132"/>
+      <stop offset="56%" stop-color="#B82118"/>
+      <stop offset="100%" stop-color="#70100B"/>
+    </linearGradient>
+    <clipPath id="bcb2Clip"><rect x="3" y="3" width="168" height="48" rx="11"/></clipPath>
+  </defs>
+  <!-- Warm Crimson Power Shadow -->
+  <rect x="1" y="5" width="172" height="50" rx="12" fill="#2A0804" opacity="0.45"/>
+  <g clip-path="url(#bcb2Clip)">
+    <rect x="3" y="3" width="168" height="48" fill="url(#bcb2)"/>
+    <rect x="3" y="44" width="168" height="8" fill="#4D0A06"/>
+    <rect x="12" y="6" width="150" height="7" rx="3.5" fill="#FFA494" opacity="0.58"/>
+  </g>
+  <rect x="3" y="3" width="168" height="48" rx="11" fill="none" stroke="#1A0A06" stroke-width="3.4"/>
+  <circle cx="13" cy="26" r="3" fill="#FFD778" stroke="#1A110B" stroke-width="1.4"/>
+  <circle cx="161" cy="26" r="3" fill="#FFD778" stroke="#1A110B" stroke-width="1.4"/>
+
+  <text x="87.0" y="36.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" fill="#240804" stroke="#240804" stroke-width="4.6" stroke-linejoin="round" opacity="0.48">使 用</text>
+  <text x="87.0" y="35.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22.0" font-weight="700" paint-order="stroke fill" fill="#FFF4D4" stroke="#240804" stroke-width="4.0" stroke-linejoin="round">使 用</text>
+</svg>

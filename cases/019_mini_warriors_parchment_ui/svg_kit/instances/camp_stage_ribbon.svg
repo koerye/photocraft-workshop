@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="48" viewBox="0 0 316 48">
+  <defs>
+    <linearGradient id="rch2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9362B"/>
+      <stop offset="55%" stop-color="#A62018"/>
+      <stop offset="100%" stop-color="#6B100B"/>
+    </linearGradient>
+  </defs>
+  <path d="M 6 7 L 314 7 L 302 26 L 314 47 L 6 47 L 18 26 Z" fill="#140A06" opacity="0.38"/>
+  <path d="M 4 4 L 312 4 L 300 24 L 312 44 L 4 44 L 16 24 Z" fill="url(#rch2)" stroke="#1A110B" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="20" y1="9" x2="296" y2="9" stroke="#FF9282" stroke-width="1.6" opacity="0.58"/>
+  <line x1="20" y1="39" x2="296" y2="39" stroke="#F0C66B" stroke-width="1.5" opacity="0.6"/>
+
+  <text x="158.0" y="32.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.0" font-weight="700" fill="#1A0A06" stroke="#1A0A06" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">第 26 关 · 荒原前哨</text>
+  <text x="158.0" y="31.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.0" font-weight="700" paint-order="stroke fill" fill="#FFF4D6" stroke="#1A0A06" stroke-width="3.8" stroke-linejoin="round">第 26 关 · 荒原前哨</text>
+</svg>

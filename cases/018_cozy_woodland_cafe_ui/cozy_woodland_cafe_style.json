@@ -1,0 +1,232 @@
+{
+  "name": "cozy_woodland_cafe_v1",
+  "description": "Cozy Woodland Pet-Cafe Storybook Journal UI Suite (森系手账萌宠经营风 · 9:16 竖屏商业套件): warm cocoa-brown cartoon ink outlines (#4A2C1B), caramel journal board with masking tape, lush bird+mushroom foliage crown, coral paw title ribbon, double-ring green/gold/pink binder cards, gingham item tiles, and bookmark tabs.",
+  "palette": {
+    "bg_primary": "#FFFDF5",
+    "bg_secondary": "#F7F1DE",
+    "surface_elevated": "#9FE04E",
+    "frame_outer": "#C7966B",
+    "frame_inner": "#FFFDF5",
+    "frame_highlight": "#F58565",
+    "accent_primary": "#FFD447",
+    "accent_secondary": "#87D438",
+    "accent_glow": "#FFF2A6",
+    "text_primary": "#4A2C1B",
+    "text_secondary": "#6E462D",
+    "text_disabled": "#9C846E",
+    "shadow_color": "#3B2113",
+    "danger": "#E85C42",
+    "success": "#70BE29"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 20.0,
+    "outer_border_width": 6.0,
+    "inner_border_width": 2.4,
+    "inner_inset": 4.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#4A2C1B",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.1,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.04,
+    "seed": 1801
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 72.0,
+    "bevel_width": 4.0,
+    "bevel_height": 1.8,
+    "bevel_profile": "round",
+    "metallic": 0.04,
+    "roughness": 0.45,
+    "specular_strength": 0.34,
+    "rim_light_strength": 0.55,
+    "inner_ao_strength": 0.1,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      4.0
+    ],
+    "drop_shadow_blur": 8.0,
+    "drop_shadow_opacity": 0.24
+  },
+  "typography": {
+    "font_path": "e:/YYeGame/Github/PhotoCraft/cases/011_peach_island_sunlit_full_ui/fonts/MaoKenZhuYuanTi.ttf",
+    "title_font_path": "e:/YYeGame/Github/PhotoCraft/cases/011_peach_island_sunlit_full_ui/fonts/MaoKenZhuYuanTi.ttf",
+    "title_size": 24.0,
+    "body_size": 16.0,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.45,
+    "subpanel_ink_scale": 0.8,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#EFE2C4",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.14,
+    "target_whitespace_max": 0.85,
+    "visual_budget": {
+      "emphasis": 0.8,
+      "ornament": 0.52,
+      "boundary": 0.48,
+      "density": 0.58,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel"
+  },
+  "asset_kit": {
+    "name": "cozy_woodland_cafe_kit_v1",
+    "hero_crown": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/crown_bird_garland.png",
+      "anchor": "top_straddle",
+      "offset": [
+        0.0,
+        -34.0
+      ],
+      "scale": 0.55,
+      "opacity": 1.0
+    },
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/svg_kit/skins/close_btn_coral.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        8.0,
+        -8.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "icon_stamps": {
+      "mascot_red_panda": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/mascot_red_panda.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "mascot_shiba_manager": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/mascot_shiba_manager.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gift_box": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gift_box.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_yellow_rose": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_yellow_rose.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_flower_basket": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_flower_basket.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_travel_pack": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_travel_pack.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gold_coins": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_gold_coins.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_emerald_chest": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_emerald_chest.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_honey_tea": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_honey_tea.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_sakura_chime": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_sakura_chime.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_acorn_box": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/018_cozy_woodland_cafe_ui/asset_kit/icon_acorn_box.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

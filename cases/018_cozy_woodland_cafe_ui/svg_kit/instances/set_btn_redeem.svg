@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="46" viewBox="0 0 148 46">
+  <defs>
+    <linearGradient id="pby2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE666"/>
+      <stop offset="78%" stop-color="#F7A91B"/>
+      <stop offset="100%" stop-color="#CC7D0C"/>
+    </linearGradient>
+    <clipPath id="pby2Clip"><rect x="2" y="2" width="144" height="42" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#pby2Clip)">
+    <rect x="2" y="2" width="144" height="42" fill="url(#pby2)"/>
+    <rect x="2" y="38" width="144" height="8" fill="#B56B08"/>
+    <rect x="12" y="5" width="124" height="6.5" rx="3.25" fill="#FFF7C4" opacity="0.78"/>
+  </g>
+  <rect x="2" y="2" width="144" height="42" rx="18" fill="none" stroke="#8C4B06" stroke-width="2.8"/>
+
+  <text x="74.0" y="30.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.0" font-weight="700" fill="#784106" stroke="#784106" stroke-width="4.2" stroke-linejoin="round" opacity="0.48">兑换礼包</text>
+  <text x="74.0" y="29.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.0" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#784106" stroke-width="3.6" stroke-linejoin="round">兑换礼包</text>
+</svg>

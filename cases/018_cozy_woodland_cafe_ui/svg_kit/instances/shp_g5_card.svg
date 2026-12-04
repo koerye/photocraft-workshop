@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="192" viewBox="0 0 156 192">
+  <defs>
+    <linearGradient id="clShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#839E6E"/>
+      <stop offset="100%" stop-color="#5C754A"/>
+    </linearGradient>
+    <linearGradient id="clInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6B593"/>
+      <stop offset="100%" stop-color="#8F9E7D"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="10" width="150" height="179" rx="19" fill="url(#clShell)" stroke="#3B542E" stroke-width="2.8"/>
+  <path d="M 10 49 Q 78 52 146 49 L 146 170 Q 146 182 134 182 L 22 182 Q 10 182 10 170 Z" fill="url(#clInner)"/>
+  <circle cx="43.44" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <circle cx="112.56" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <rect x="37.44" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+  <rect x="106.56" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+
+  <text x="78.0" y="38.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.5" font-weight="700" fill="#314A25" stroke="#314A25" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">探险背囊</text>
+  <text x="78.0" y="37.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.5" font-weight="700" paint-order="stroke fill" fill="#D0E2BD" stroke="#314A25" stroke-width="3.8" stroke-linejoin="round">探险背囊</text>
+</svg>

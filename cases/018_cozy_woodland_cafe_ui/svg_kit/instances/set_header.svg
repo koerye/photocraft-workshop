@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="80" viewBox="0 0 424 80">
+  <defs>
+    <linearGradient id="coralFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9B78"/>
+      <stop offset="52%" stop-color="#F16E4F"/>
+      <stop offset="100%" stop-color="#D74C32"/>
+    </linearGradient>
+    <linearGradient id="coralWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E86548"/>
+      <stop offset="100%" stop-color="#B53822"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm Paper Cast Drop Shadow Below Arched Ribbon -->
+  <path d="M 30 24 Q 212 14.4 394 24 L 398 76 Q 212 83 26 76 Z" fill="#8C4E2C" opacity="0.28"/>
+  <!-- Left & Right Drooping Curved Ribbon Ears -->
+  <path d="M 42 20.8 Q 12 19.2 6 35.2 Q 3 52.8 14 62.4 Q 24 68.8 46 64 Z" fill="url(#coralWing)" stroke="#8A2D1C" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M 382 20.8 Q 412 19.2 418 35.2 Q 421 52.8 410 62.4 Q 400 68.8 378 64 Z" fill="url(#coralWing)" stroke="#8A2D1C" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Arched Organic Scalloped Center Plaque (Chromatic Deep-Coral Outline, Zero Black!) -->
+  <path d="M 48 12 Q 212 1 376 12 Q 398 16 398 36.8 Q 398 68 374 70 Q 305.28 76 212 73 Q 118.72 76 50 70 Q 26 68 26 36.8 Q 26 16 48 12 Z" fill="url(#coralFace)" stroke="#8A2D1C" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Soft Pastel Top Gloss Arch -->
+  <path d="M 56 17 Q 212 8 368 17 Q 212 14 56 17 Z" fill="#FFD4C2" opacity="0.72"/>
+  <!-- Lower Darker Coral Thickness Rim -->
+  <path d="M 52 65 Q 212 71 372 65 L 372 68 Q 212 74 52 68 Z" fill="#B53822" opacity="0.45"/>
+  <!-- Cute Translucent Paw Prints Left & Right -->
+  <circle cx="64" cy="43.2" r="4.8" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="55" cy="32" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="64" cy="26.4" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="73" cy="32" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="360" cy="43.2" r="4.8" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="351" cy="32" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="360" cy="26.4" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+  <circle cx="369" cy="32" r="2.5" fill="#FFD3BF" opacity="0.48"/>
+
+  <text x="212.0" y="52.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="31.0" font-weight="700" fill="#7A2B18" stroke="#7A2B18" stroke-width="6.2" stroke-linejoin="round" opacity="0.48">游戏设置</text>
+  <text x="212.0" y="50.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="31.0" font-weight="700" paint-order="stroke fill" fill="#FFFDF8" stroke="#7A2B18" stroke-width="5.6" stroke-linejoin="round">游戏设置</text>
+</svg>

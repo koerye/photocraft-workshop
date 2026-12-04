@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="764" viewBox="0 0 604 764">
+  <defs>
+    <linearGradient id="woodFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7AB7F"/>
+      <stop offset="55%" stop-color="#BD8C60"/>
+      <stop offset="100%" stop-color="#9A6842"/>
+    </linearGradient>
+    <linearGradient id="creamPage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="88%" stop-color="#FCF5E6"/>
+      <stop offset="100%" stop-color="#F5E8CE"/>
+    </linearGradient>
+    <linearGradient id="earCoral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F88864"/>
+      <stop offset="65%" stop-color="#E56141"/>
+      <stop offset="100%" stop-color="#BF4128"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft grounded backdrop shadow -->
+  <path d="M 38 14 L 566 14 Q 588 14 586 38 L 578 742 Q 576 762 556 762 L 48 762 Q 28 762 26 742 L 18 38 Q 16 14 38 14 Z" fill="#2A170C" opacity="0.34"/>
+  <!-- Left & Right Protruding Coral Bookmark Ribbon Ears (Organic Breakout Silhouette!) -->
+  <path d="M 24 99.32 Q 4 114.6 5 160.44 Q 3 198.64 12 221.56 L 25 229.2 Z" fill="url(#earCoral)" stroke="#8F3321" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M 580 99.32 Q 600 114.6 599 160.44 Q 601 198.64 592 221.56 L 579 229.2 Z" fill="url(#earCoral)" stroke="#8F3321" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Slightly Tapered Caramel Clipboard Outer Shell (Warm Chromatic Wood Outline, Zero Harsh Black!) -->
+  <path d="M 36 8 L 568 8 Q 590 8 588 32 L 580 736 Q 578 756 558 756 L 46 756 Q 26 756 24 736 L 16 32 Q 14 8 36 8 Z" fill="url(#woodFace)" stroke="#6C4124" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- 3D Lower Board Bevel Lip -->
+  <path d="M 27 740 Q 29 753 46 753 L 558 753 Q 575 753 577 740 L 575 746 Q 573 749 558 749 L 46 749 Q 31 749 29 746 Z" fill="#825330" opacity="0.58"/>
+  <!-- Soft Paper Contact Shadow Inside Board -->
+  <path d="M 46 21 L 558 21 Q 574 21 573 37 L 567 732 Q 566 746 552 746 L 52 746 Q 38 746 37 732 L 31 37 Q 30 21 46 21 Z" fill="#7D502D" opacity="0.22"/>
+  <!-- Inner Sunlit Cream Journal Page -->
+  <path d="M 45 18 L 559 18 Q 574 18 573 34 L 567 729 Q 566 743 552 743 L 52 743 Q 38 743 37 729 L 31 34 Q 30 18 45 18 Z" fill="url(#creamPage)"/>
+  <!-- Subtle Top Paper Highlight Gloss -->
+  <rect x="46" y="23" width="512" height="8" rx="4" fill="#FFFFFF" opacity="0.80"/>
+  <!-- Diagonal Cross-Edge Translucent Masking Tape (Breaks Outside Top-Left Caramel Corner!) -->
+  <polygon points="8,62 66,4 94,16 24,86" fill="#FFFBF0" opacity="0.78"/>
+  <line x1="8" y1="62" x2="66" y2="4" stroke="#DECBB0" stroke-width="1.5" opacity="0.85"/>
+  <line x1="24" y1="86" x2="94" y2="16" stroke="#DECBB0" stroke-width="1.5" opacity="0.85"/>
+  <line x1="8" y1="62" x2="24" y2="86" stroke="#E8D8BF" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.8"/>
+</svg>

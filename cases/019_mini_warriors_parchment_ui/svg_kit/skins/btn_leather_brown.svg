@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="blb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#755338"/>
+      <stop offset="76%" stop-color="#523723"/>
+      <stop offset="100%" stop-color="#332013"/>
+    </linearGradient>
+    <clipPath id="blb2Clip"><rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#blb2Clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#blb2)"/>
+    <rect x="2" y="{{h-8}}" width="{{w-4}}" height="8" fill="#26170D"/>
+    <line x1="10" y1="6" x2="{{w-10}}" y2="6" stroke="#A67E5A" stroke-width="1.6" opacity="0.52"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="10" fill="none" stroke="#140C08" stroke-width="3"/>
+  <circle cx="11" cy="{{h*0.5-1}}" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+  <circle cx="{{w-11}}" cy="{{h*0.5-1}}" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+</svg>

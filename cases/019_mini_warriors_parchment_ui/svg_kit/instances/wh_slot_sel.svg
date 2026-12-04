@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136">
+  <defs>
+    <radialGradient id="selWell" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#4A321C"/>
+      <stop offset="100%" stop-color="#22160E"/>
+    </radialGradient>
+    <clipPath id="svsClip"><rect x="6" y="6" width="124" height="124" rx="7"/></clipPath>
+  </defs>
+  <!-- Crisp Gold Selection Frame (Instant Cursor Readability Across 12-Slot Grid, Zero Halo Bleed!) -->
+  <rect x="2" y="2" width="132" height="132" rx="10" fill="#F0BD42" stroke="#140C08" stroke-width="3.0"/>
+  <g clip-path="url(#svsClip)">
+    <rect x="6" y="6" width="124" height="124" fill="url(#selWell)"/>
+    <!-- Subtle Inner Rim Sheen Without Competing Against Item Silhouette or Qty Count -->
+    <rect x="7" y="7" width="122" height="122" rx="6" fill="none" stroke="#FFE996" stroke-width="1.8" opacity="0.82"/>
+  </g>
+</svg>

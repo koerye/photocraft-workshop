@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="48" viewBox="0 0 152 48">
+  <defs>
+    <linearGradient id="tfa2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2DEB6"/>
+      <stop offset="100%" stop-color="#D4B280"/>
+    </linearGradient>
+  </defs>
+  <path d="M 4 48 L 4 12 Q 4 3 13 3 L 139 3 Q 148 3 148 12 L 148 48 Z" fill="url(#tfa2)" stroke="#1A110B" stroke-width="3.2"/>
+  <line x1="12" y1="8" x2="140" y2="8" stroke="#FFF9E6" stroke-width="2" opacity="0.72"/>
+
+  <text x="76.0" y="32.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.0" font-weight="700" paint-order="stroke fill" fill="#2C190C" stroke="#F7E5BE" stroke-width="2.4" stroke-linejoin="round">宝箱</text>
+</svg>

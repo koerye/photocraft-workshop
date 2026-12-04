@@ -1,0 +1,95 @@
+{
+  "case_id": "019_mini_warriors_parchment_ui",
+  "number": 19,
+  "title": "中世纪暗金羊皮纸战棋 UI 四界面商业套件 (Mini Warriors Parchment Tactics 4-Screen Landscape UI Suite)",
+  "category": "game_ui",
+  "created_at": "2026-12-04T16:15:00+08:00",
+  "pipeline": "game-ui-design SKILL v5.1 (Function-First Semantics: Heavy Timber/Rivets + Aged Roasted Deckled Parchment + Clean Selection Rim & Calm Inspect Frame + Sculpted Plinth Hierarchy) + craft-ui-composer v5 + color_policy_version: 2 (SplitChiaroscuro / ParchmentPaper) + 26 CraftSVG Skins + W3C 3-Backdrop Decontaminated Painterly Sheet + 4x 7-Layer PSD",
+  "style_dna": {
+    "name": "mini_warriors_parchment_v1",
+    "file": "mini_warriors_parchment_style.json",
+    "color_policy_version": 2,
+    "luminance_key": "split_chiaroscuro",
+    "shadow_material": "parchment_paper",
+    "surface_kind": "parchment",
+    "canvas_size": [
+      1280,
+      720
+    ],
+    "svg_skins_count": 26,
+    "painterly_assets_count": 20
+  },
+  "screens": [
+    {
+      "id": "01_war_camp_main_hud",
+      "label": "01 主界面 · 战营沙盘 HUD (1280×720)",
+      "spec": "screens/01_war_camp_main_hud/spec.json",
+      "composite": "screens/01_war_camp_main_hud/output/01_war_camp_main_hud_composite.png",
+      "ui_bounds": "screens/01_war_camp_main_hud/output/01_war_camp_main_hud_ui_bounds.json",
+      "nine_slice": "screens/01_war_camp_main_hud/output/01_war_camp_main_hud_nine_slice.json",
+      "lint": "screens/01_war_camp_main_hud/output/01_war_camp_main_hud_lint.json",
+      "psd": "01_war_camp_main_hud_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_armory_warehouse",
+      "label": "02 军需仓库与荣耀宝箱 (1280×720)",
+      "spec": "screens/02_armory_warehouse/spec.json",
+      "composite": "screens/02_armory_warehouse/output/02_armory_warehouse_composite.png",
+      "ui_bounds": "screens/02_armory_warehouse/output/02_armory_warehouse_ui_bounds.json",
+      "nine_slice": "screens/02_armory_warehouse/output/02_armory_warehouse_nine_slice.json",
+      "lint": "screens/02_armory_warehouse/output/02_armory_warehouse_lint.json",
+      "psd": "02_armory_warehouse_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "03_arena_rank_match",
+      "label": "03 竞技场对战与六阶军衔 (1280×720)",
+      "spec": "screens/03_arena_rank_match/spec.json",
+      "composite": "screens/03_arena_rank_match/output/03_arena_rank_match_composite.png",
+      "ui_bounds": "screens/03_arena_rank_match/output/03_arena_rank_match_ui_bounds.json",
+      "nine_slice": "screens/03_arena_rank_match/output/03_arena_rank_match_nine_slice.json",
+      "lint": "screens/03_arena_rank_match/output/03_arena_rank_match_lint.json",
+      "psd": "03_arena_rank_match_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "04_commander_settings",
+      "label": "04 战营系统设置与统帅档案 (1280×720)",
+      "spec": "screens/04_commander_settings/spec.json",
+      "composite": "screens/04_commander_settings/output/04_commander_settings_composite.png",
+      "ui_bounds": "screens/04_commander_settings/output/04_commander_settings_ui_bounds.json",
+      "nine_slice": "screens/04_commander_settings/output/04_commander_settings_nine_slice.json",
+      "lint": "screens/04_commander_settings/output/04_commander_settings_lint.json",
+      "psd": "04_commander_settings_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "showcase_board": "mini_warriors_parchment_showcase.png",
+  "reference": "reference/ref_mini_warriors_parchment.jpg",
+  "verification_sheets": [
+    "mini_warriors_parchment_showcase.png",
+    "qa_019_v1_vs_v2_compare.png",
+    "qa_019_ref_compare.png",
+    "qa_019_3backdrops.png",
+    "mini_warriors_stress_sheet.png",
+    "live_photocraft_case019.png"
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_war_camp_main_hud": 100,
+      "02_armory_warehouse": 100,
+      "03_arena_rank_match": 100,
+      "04_commander_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 6.54,
+    "stress_sheet_min_ratio": 5.2,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 26,
+    "painterly_assets": 20,
+    "psd_files": 4,
+    "psd_layers": 7
+  }
+}

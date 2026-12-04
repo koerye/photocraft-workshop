@@ -109,7 +109,7 @@ pub fn show_canvas(
     // the exact same screen rect with ZERO size jump, ZERO camera shift, and 100% exact picking.
     let logical_px = match input.preview_mode {
         PreviewMode::StressSheet => tex.size_vec2(),
-        PreviewMode::MainCanvas | PreviewMode::SingleLayer(_) => {
+        PreviewMode::MainCanvas | PreviewMode::Playtest | PreviewMode::SingleLayer(_) => {
             if let Some(layout) = input.layout {
                 vec2(layout.canvas_width as f32, layout.canvas_height as f32)
             } else {
@@ -532,6 +532,7 @@ struct HudInfo {
 fn draw_canvas_hud(painter: &egui::Painter, viewport: Rect, info: HudInfo) {
     let mode_tag = match info.mode {
         PreviewMode::MainCanvas => "主界面编辑".to_owned(),
+        PreviewMode::Playtest => "实机体验".to_owned(),
         PreviewMode::StressSheet => "4态与9-Slice压力表".to_owned(),
         PreviewMode::SingleLayer(slot) => format!("独立图层 · {}", slot.label_zh()),
     };
@@ -599,6 +600,7 @@ fn draw_empty_notice(
         None => {
             let loading = match mode {
                 PreviewMode::MainCanvas => "正在后台烘焙商业游戏 UI 预览…",
+                PreviewMode::Playtest => "正在准备实机体验画面…",
                 PreviewMode::StressSheet => "正在后台渲染 4 态与 9-Slice 压力表…",
                 PreviewMode::SingleLayer(_) => "正在后台烘焙 7 层独立 RGBA 图层…",
             };

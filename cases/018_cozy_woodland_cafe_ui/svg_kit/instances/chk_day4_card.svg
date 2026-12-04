@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="174" viewBox="0 0 156 174">
+  <defs>
+    <linearGradient id="srShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8EE4E"/>
+      <stop offset="55%" stop-color="#84D830"/>
+      <stop offset="100%" stop-color="#61B61E"/>
+    </linearGradient>
+    <radialGradient id="srSun" cx="50%" cy="54%" r="58%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="68%" stop-color="#FFF5B8"/>
+      <stop offset="100%" stop-color="#F6F7BF"/>
+    </radialGradient>
+    <linearGradient id="srRib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF95BC"/>
+      <stop offset="100%" stop-color="#E6538A"/>
+    </linearGradient>
+    <clipPath id="srWin"><path d="M 10 49 Q 78 53 146 49 L 146 152 Q 146 164 134 164 L 22 164 Q 10 164 10 152 Z"/></clipPath>
+  </defs>
+  <rect x="4" y="13" width="148" height="161" rx="19" fill="#6F8C46" opacity="0.24"/>
+  <rect x="3" y="10" width="150" height="161" rx="19" fill="url(#srShell)" stroke="#2C6E19" stroke-width="3.2"/>
+  <rect x="14" y="13" width="128" height="5" rx="2.5" fill="#D8FF9C" opacity="0.68"/>
+  <g clip-path="url(#srWin)">
+    <rect x="10" y="46" width="136" height="120" fill="url(#srSun)"/>
+    <polygon points="78,97.44 56.16,44 99.84,44" fill="#FFFFFF" opacity="0.65"/>
+    <polygon points="78,97.44 156,48 156,83.52" fill="#FFFFFF" opacity="0.55"/>
+    <polygon points="78,97.44 0,48 0,83.52" fill="#FFFFFF" opacity="0.55"/>
+    <polygon points="78,97.44 156,125.28 156,174" fill="#FFFFFF" opacity="0.55"/>
+    <polygon points="78,97.44 0,125.28 0,174" fill="#FFFFFF" opacity="0.55"/>
+    <!-- Curved Swooping Berry-Pink Name Ribbon Hugging Lower Window! -->
+    <path d="M 8 136 Q 78 152 148 136 L 148 164 Q 78 172 8 164 Z" fill="url(#srRib)"/>
+    <path d="M 10 137 Q 78 153 146 137" fill="none" stroke="#FFD0E2" stroke-width="1.8" opacity="0.8"/>
+  </g>
+  <circle cx="24" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <circle cx="132" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <circle cx="43.44" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <circle cx="112.56" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <rect x="37.44" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+  <rect x="106.56" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+
+  <text x="78.0" y="40.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" fill="#2B6C18" stroke="#2B6C18" stroke-width="4.6" stroke-linejoin="round" opacity="0.48">第4天</text>
+  <text x="78.0" y="39.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#2B6C18" stroke-width="4.0" stroke-linejoin="round">第4天</text>
+  <text x="78.0" y="157.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" fill="#8A1E4E" stroke="#8A1E4E" stroke-width="4.0" stroke-linejoin="round" opacity="0.48">浣熊加里</text>
+  <text x="78.0" y="156.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="15.0" font-weight="700" paint-order="stroke fill" fill="#FFFDF8" stroke="#8A1E4E" stroke-width="3.4" stroke-linejoin="round">浣熊加里</text>
+</svg>

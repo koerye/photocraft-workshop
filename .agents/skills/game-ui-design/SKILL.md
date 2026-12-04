@@ -113,13 +113,37 @@ Never hand-compute pixel coordinates or pack every widget into equal-weight boxe
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" ui nine-slice --style xianxia_chibi --width 180 --height 140 --out-dir out_panel --stem frame_panel
 ```
 
-### 3. Modular CraftSVG Validation, Render & Layer Split (`resvg 0.48.1`, 192 MiB LRU Cache)
+### 3. Modular CraftSVG Validation, Render, Layer Split & Local `Unlimited-SVG` Vectorization Loop (`resvg 0.48.1`, 192 MiB LRU Cache)
 ```powershell
-& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg validate --in master.svg
+& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg validate --in master.svg [--profile template|asset]
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg render --in master.svg --out preview.png
 & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg split --in master.svg --out-dir out_split
+& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg trace --in atomic_icon.png --out icon.svg --mode icon --qa-out qa_icon.png
+& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg purify --in raw.svg --out clean.svg --mode widget-skin --strip-text
+& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg recolor --in icon.svg --out icon_jade.svg --hue-shift 150
+& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" svg compare --source atomic_icon.png --svg icon.svg --mode icon --qa-out qa_icon.png
 ```
 (Author 5–6 semantic 4–10 KB partial SVGs rather than one monolithic file; `svg split` emits full-canvas RGBA layers, cropped standalone SVGs, `ui_bounds.json`, and `photocraft_recipe.json`.)
+
+#### Mandatory 4-Stage Reference-to-CraftSVG Vectorization & Anti-Drift Loop (When Local `Unlimited-SVG` Server Is Available)
+Never throw a raw full-screen UI screenshot or blurry tiny compound card straight into `Unlimited-SVG`! Always execute this 4-stage closed loop (start local resident server once via `E:\YYeGame\Github\Unlimited-SVG\start_unlimited_svg_server.ps1` on `http://127.0.0.1:10086`):
+1. **Stage A — 视觉辨识与语义拆分 (`Inspect & Decompose`)**:
+   - Open the reference via `read_file` and classify every visual element into ONE of 4 tracks:
+     - **Layout / Typography** → `UISpec` + Craft 4 Primitives + native `FontEngine` + `color_intel` (**NEVER trace Chinese text or HUD digits!**).
+     - **Blank Widget Skins** (buttons, tabs, plaques, toggles, slider knobs, card frames) → `svg trace --mode widget-skin --strip-text` (strips `<g id="background">` AND `<g id="label|text|visible-numbers">` automatically).
+     - **Atomic Stylized Icons & Ornaments** (Q-version/cartoon/outlined items, badges, hanging props, corner blossoms) → `svg trace --mode icon|ornament` (replaces 70–400 KB PNGs with 8–15 KB razor-sharp `1×/2×/4×` semantic-layered CraftSVG with zero white halo!).
+     - **Painterly Backdrops / Full Character Art** → keep as 2× W3C-decontaminated PNG (do NOT force-vectorize).
+2. **Stage B — 高清去字原子重生 (`Clean Atomic Regen`, Mandatory When Source Crop Is Blurry / `< 160px` / Occluded / Compound)**:
+   - If the reference slice is blurry, `< 160px`, overlaid with numbers/text/arrows, or part of a cluttered card, **DO NOT trace the dirty crop directly**.
+   - First use `image-generator` (strictly style-locked to the reference crop!) to regenerate ONE clean, text-free, single-subject sprite (`>= 512px`) centered on solid `#FFFFFF` white with ~12% margin, and verify visual fidelity against the reference via `read_file` BEFORE tracing!
+3. **Stage C — 本地矢量化 + Rust 净化 + 可选 OKLCH 换肤 (`Trace + Purify + Recolor`)**:
+   - Run `craft-studio svg trace --in <clean_atomic.png> --out <out.svg> --mode <icon|ornament|widget-skin> --qa-out <qa.png>`.
+   - Automatically pads transparent sprites on pure `#FFFFFF` white, strips `<g id="background">` & fake traced labels, tight-crops `viewBox` via exact `resvg` rendered alpha bbox, validates against CraftSVG Safe Subset, and optionally shifts palette hues perceptually via `recolor_svg_oklch` (preserving dark ink outlines & white highlights).
+4. **Stage D — 定量像素比对 + 1:1 视觉盲测门禁 (`Compare Gate + Auto-Retry / Fallback`)**:
+   - Inspect BOTH the JSON `fidelity` report (`silhouette_iou`, `mean_oklab_delta_e`, `bg_leak_ratio`, `verdict`) AND the 4-panel `qa.png` (`Source | SVG Dark Checker | SVG Parchment | OKLab ΔE Heatmap`) via `read_file`:
+     - **`pass`** (`IoU >= 0.80`, `ΔE <= 13.5`, `bg_leak <= 5%`, visual check clean) → adopt into `svg_kit/`!
+     - **`retry_clean_regen`** (or visual inspection catches drift) → execute **1 targeted retry** (regenerate a cleaner/larger text-free single-subject PNG via Stage B or adjust `--temperature 0.3`), re-trace, and re-verify.
+     - **`fallback_png`** (still drifts or overly painterly) → deterministically fall back to 2× W3C-decontaminated transparent PNG so visual craft NEVER degrades!
 
 ### 4. Adaptive Reference-Driven Design Engine (`design_engine` — Archived / Maintenance-Mode v3 Prototype)
 > Note: `design_engine/` is archived in maintenance mode (see `design_engine/README.md`). Production v4/v5 pipelines invoke `craft-studio.exe` + `photocraft-cli.exe` directly.
@@ -136,7 +160,15 @@ Runs the 7-stage pipeline: signal normalizer (`brief.normalized.json`) -> OpenCV
 > **CRITICAL ANTI-REGRESSION LAW**: Any future AI conversation MUST reject "white web form + 4 corner stickers" shortcuts. Passing `craft-studio ui compile` with exit code 0 is NEVER equivalent to commercial UI quality!
 
 ### The 6 Unbreakable Anti-Degradation Rules (Instant Reject If Violated)
-1. **ZERO "White Form + Stickers" Shelling**: NEVER reuse a generic white/cream modal box + default CSS/flat pills and merely slap 4 flowers/shells onto the corners. Every modal frame, wooden/stone header plaque, tab, card, list item, progress bar, toggle, slider, button, and icon slot MUST share **ONE unified ink outline weight & hue**, **ONE directional 2.5D bottom lip (`SurfaceEdgeSpec`)**, **ONE scene key-light direction**, and warm tactile surface fills authored via dedicated parametric `CraftSVG` templates (`svg_kit/skins/*.svg`)!
+1. **ZERO "White Form + Stickers" Shelling & Architectural Craft Discipline (v5.1)**: NEVER reuse a generic white/cream modal box + default CSS/flat pills and merely slap 4 flowers/shells onto the corners, AND NEVER wrap every cozy colored card/button/badge in one uniform harsh dark-brown/black outline (`#4A2C1B`) that flattens hierarchy into a "vector wireframe diagram". Every screen MUST satisfy 4 structural laws:
+   - **Chromatic Self-Tinted Outlines** (cozy/storybook/casual genres): tint each colored card/button/close-badge outline to its own deeper saturated chromatic shade (leaf card → deep forest green, gold card → deep caramel amber, pink SSR card → deep berry crimson, coral close badge → deep coral); reserve heavy dark ink strictly for structural outer anchors or hand-inked dark-parchment styles (*Mini Warriors* / comic).
+   - **4-Sided Thick Bezel Framing & Organic Silhouette Breakouts**: wrap game cards in 4-sided thick tactile bezels (not a top color bar + bare 3-sided thin line) with soft curved header seams, subtle tapered/deckled silhouettes, protruding side ribbon ears, arched scalloped title plaques, and embedded corner controls.
+   - **Function-First Visual Semantics Matrix (功能优先语义边界 — NEVER Over-Decorate Functional States!)**: Visual energy MUST follow functional intent, NOT blind "make it flashier" styling:
+     - **Reward Claim / Grand Prize / Active Rank Milestone (`可领取 / 终极大奖 / 当前段位`)**: Here — and ONLY here — deploy warm sunburst rays, outer glow, or celebratory badges to pull urgent player attention.
+     - **Inventory / Grid Selection (`选中态`)**: Use a **clean, crisp high-contrast border rim (`#F0BD42` / `#FFE996`) over a calm dark/neutral well** — ZERO sunburst rays or loud outer halos that cause switching fatigue, blur item details, or collide semantically with item rarity / claimable-reward cues.
+     - **Detail / Inspector Preview Showcase (`详情预览框`)**: Use a **calm matte display recess with subtle brass/wood trim** (distinct from grid selection cursors!) so the item silhouette and adjacent description text read effortlessly.
+     - **Settings / Form Sections (`设置/表单卡片`)**: Keep multi-row reading interiors calm and uniform (NEVER put sunburst rays behind settings copy).
+   - **High-Saturation Juicy Item Slots (`82–88%` Icon Fill Ratio) & Spotlight Backdrop Scrim**: keep reward tiles vibrant and distinct from the card background (e.g., saturated candy-lemon gingham or deeply recessed walnut wells), pack icons plumply to `82–88%` of slot dimensions, and tune modal scrim depth so the focal modal pops cleanly as a lit stage.
 2. **ZERO Engineering / Debug Text Leaks Inside Game UI**: NEVER put LLM provider names, latencies, model IDs, or developer jargon (`DeepSeek 已连接 (701ms)`, `API`, `deepseek-chat`, `FPS`, `Token`, `JSON`, `v7.0`) into player-facing game UI headers, footers, or chat bars. All text must be 100% diegetic in-world copy; developer/AI settings belong tucked behind a subtle themed gear icon or inside a dedicated System Settings tab.
 3. **Role-Driven Adaptive Modal Backdrop Scrim & Zero HUD Collisions**: NEVER blindly slap a dark grey-black `rgba(15,24,34,0.60)` scrim onto sunlit high-key cozy/storybook modals! Match the modal scrim to the screen's `LuminanceKey`:
    - `HighKeySunlit` (cozy/coastal/storybook): soft atmospheric bokeh (`~2.2px` blur) + subtle sunlit cream veil (`rgba(255,248,232,0.14–0.18)`) + localized contact drop shadow right behind the modal frame.

@@ -28,6 +28,7 @@ pub mod spec;
 pub mod style_dna;
 pub mod surface;
 pub mod svg_skin;
+pub mod svg_trace;
 pub mod text;
 pub mod verify;
 
@@ -39,16 +40,17 @@ pub use baker::{
 };
 pub use color::{Color, contrast_ratio};
 pub use color_intel::{
-    APCA_VERSION, ChromaEnergy, ColorGuardrailReport, ColorIntentSpec, ControlStyleKind,
-    ExtractedRoleColor, GamutMapResult, GlyphLegibilityReport, HarmonyPreference, LuminanceKey,
-    MaterialShadowProfile, Oklab, Oklch, PaletteSynthesisReport, PixelRect,
-    ReferenceExtractionReport, ResolvedControlStyle, SemanticColorRole, SemanticRegionSpec,
-    ShadingTrace, SynthesizedPaletteCandidate, apca_lc, chromatic_stroke_for_white_text,
-    detect_inner_screen_rect, evaluate_color_guardrails, extract_palette_from_image,
-    extract_palette_from_path, gamut_map_srgb, inspect_glyph_legibility_from_paths,
-    inspect_glyph_legibility_pixels, luma_srgb, oklab_delta_e,
-    relative_luminance_y, resolve_button_style_v2, resolve_button_style_v2_scaled,
-    resolve_control_style_v2, resolve_progress_fill_v2, rgb_to_oklch, shade_oklch, srgb_to_oklab,
+    APCA_VERSION, ChromaEnergy, ChromaticBezelSpec, ColorGuardrailReport, ColorIntentSpec,
+    ControlStyleKind, ExtractedRoleColor, FunctionalEnergyBudget, FunctionalRole, GamutMapResult,
+    GlyphLegibilityReport, HarmonyPreference, LuminanceKey, MaterialShadowProfile, Oklab, Oklch,
+    PaletteSynthesisReport, PixelRect, ReferenceExtractionReport, ResolvedControlStyle,
+    SemanticColorRole, SemanticRegionSpec, ShadingTrace, SynthesizedPaletteCandidate, apca_lc,
+    chromatic_stroke_for_white_text, derive_chromatic_outline, detect_inner_screen_rect,
+    evaluate_color_guardrails, extract_palette_from_image, extract_palette_from_path,
+    gamut_map_srgb, inspect_glyph_legibility_from_paths, inspect_glyph_legibility_pixels,
+    luma_srgb, oklab_delta_e, relative_luminance_y, resolve_button_style_v2,
+    resolve_button_style_v2_scaled, resolve_control_style_v2, resolve_functional_energy,
+    resolve_progress_fill_v2, rgb_to_oklch, shade_oklch, srgb_to_oklab,
     synthesize_palettes_from_intent, theme_chromatic_dark_ink,
 };
 pub use craft_primitives::{
@@ -104,9 +106,22 @@ pub use style_dna::{
 };
 pub use svg_skin::{
     DEFAULT_SVG_CACHE_MAX_BYTES, MAX_SVG_TEMPLATE_BYTES, SvgIssueSeverity, SvgLayerEntry,
-    SvgRasterCache, SvgSplitManifest, SvgValidationIssue, SvgValidationReport, eval_svg_template,
-    fnv1a_64, palette_svg_tokens, parse_svg_natural_size, parse_svg_viewbox, render_svg_to_rgba,
-    shared_fontdb, split_svg_layers, svg_raster_cache_stats, validate_svg_safe_subset,
+    SvgRasterCache, SvgSplitManifest, SvgValidationIssue, SvgValidationReport,
+    audit_svg_functional_semantics, eval_svg_template, fnv1a_64, palette_svg_tokens,
+    parse_svg_natural_size, parse_svg_viewbox, render_svg_to_rgba, shared_fontdb,
+    split_svg_layers, svg_raster_cache_stats, validate_svg_safe_subset,
+    validate_svg_with_geometry_gate,
+};
+pub use svg_trace::{
+    MAX_TRACED_SVG_ASSET_BYTES, SvgFidelityReport, SvgFidelityVerdict, SvgPurifyOptions,
+    SvgPurifyReport, SvgTraceMode, TraceHttpResponse, UnlimitedSvgHealth,
+    WorkshopEvaluationOutcome, WorkshopPreviewTiles, WorkshopRgbaFrame,
+    compare_svg_against_source, compare_svg_file_against_source, compute_dominant_svg_oklch_hue,
+    compute_theme_hue_shift, crop_rgba_frame, decode_image_bytes_to_rgba,
+    decode_image_path_to_rgba, evaluate_workshop_svg_preview,
+    evaluate_workshop_svg_preview_styled, extract_w3c_transparent_rgba,
+    probe_unlimited_svg_health, purify_traced_svg, read_image_dimensions, recolor_svg_oklch,
+    render_svg_workshop_preview_tiles, trace_image_via_http, trace_rgba_via_http,
 };
 pub use verify::{
     ExportManifest, StressSheetOutcome, UiBoundsManifest, UiComponentBound, export_layered_output,

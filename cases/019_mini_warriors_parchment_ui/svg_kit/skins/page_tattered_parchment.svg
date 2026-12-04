@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="parchFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0DFBA"/>
+      <stop offset="48%" stop-color="#E2C798"/>
+      <stop offset="100%" stop-color="#C9A26D"/>
+    </linearGradient>
+    <radialGradient id="parchRoast" cx="50%" cy="46%" r="68%">
+      <stop offset="56%" stop-color="#8C5D30" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#754920" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4A2A10" stop-opacity="0.52"/>
+    </radialGradient>
+    <clipPath id="parchClip">
+      <path d="M 10 4 L {{w*0.26}} 4 L {{w*0.28}} 13 L {{w*0.30}} 4 L {{w*0.58}} 4 L {{w*0.595}} 9 L {{w*0.61}} 4 L {{w*0.77}} 4 L {{w*0.79}} 11 L {{w*0.81}} 4 L {{w-10}} 4 Q {{w-4}} 4 {{w-4}} 12 L {{w-4}} {{h*0.38}} L {{w-13}} {{h*0.41}} L {{w-4}} {{h*0.44}} L {{w-4}} {{h*0.76}} L {{w-9}} {{h*0.78}} L {{w-4}} {{h*0.80}} L {{w-4}} {{h-12}} Q {{w-4}} {{h-4}} {{w-12}} {{h-4}} L {{w*0.66}} {{h-4}} L {{w*0.64}} {{h-13}} L {{w*0.62}} {{h-4}} L {{w*0.23}} {{h-4}} L {{w*0.21}} {{h-11}} L {{w*0.19}} {{h-4}} L 12 {{h-4}} Q 4 {{h-4}} 4 {{h-12}} L 4 {{h*0.64}} L 13 {{h*0.61}} L 4 {{h*0.58}} L 4 {{h*0.24}} L 9 {{h*0.22}} L 4 {{h*0.20}} L 4 12 Q 4 4 10 4 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Grounded Contact Drop Shadow Underneath Parchment Sheet -->
+  <rect x="6" y="7" width="{{w-10}}" height="{{h-8}}" rx="10" fill="#0E0804" opacity="0.45"/>
+  <g clip-path="url(#parchClip)">
+    <rect x="0" y="0" width="{{w}}" height="{{h}}" fill="url(#parchFace)"/>
+    <!-- Roasted Aged Perimeter Vignette -->
+    <rect x="0" y="0" width="{{w}}" height="{{h}}" fill="url(#parchRoast)"/>
+    <!-- Subtle Aged Foxing / Water-Stain Blotches -->
+    <ellipse cx="{{w*0.14}}" cy="{{h*0.18}}" rx="{{w*0.10}}" ry="{{h*0.09}}" fill="#A67642" opacity="0.14"/>
+    <ellipse cx="{{w*0.86}}" cy="{{h*0.82}}" rx="{{w*0.12}}" ry="{{h*0.10}}" fill="#9C6B38" opacity="0.16"/>
+    <!-- Inner Subtle Manuscript Rule Frame -->
+    <rect x="14" y="14" width="{{w-28}}" height="{{h-28}}" rx="6" fill="none" stroke="#8A5F35" stroke-width="1.5" opacity="0.42"/>
+  </g>
+  <!-- Heavy Crisp Charcoal Hand-Inked Deckled Outline -->
+  <path d="M 10 4 L {{w*0.26}} 4 L {{w*0.28}} 13 L {{w*0.30}} 4 L {{w*0.58}} 4 L {{w*0.595}} 9 L {{w*0.61}} 4 L {{w*0.77}} 4 L {{w*0.79}} 11 L {{w*0.81}} 4 L {{w-10}} 4 Q {{w-4}} 4 {{w-4}} 12 L {{w-4}} {{h*0.38}} L {{w-13}} {{h*0.41}} L {{w-4}} {{h*0.44}} L {{w-4}} {{h*0.76}} L {{w-9}} {{h*0.78}} L {{w-4}} {{h*0.80}} L {{w-4}} {{h-12}} Q {{w-4}} {{h-4}} {{w-12}} {{h-4}} L {{w*0.66}} {{h-4}} L {{w*0.64}} {{h-13}} L {{w*0.62}} {{h-4}} L {{w*0.23}} {{h-4}} L {{w*0.21}} {{h-11}} L {{w*0.19}} {{h-4}} L 12 {{h-4}} Q 4 {{h-4}} 4 {{h-12}} L 4 {{h*0.64}} L 13 {{h*0.61}} L 4 {{h*0.58}} L 4 {{h*0.24}} L 9 {{h*0.22}} L 4 {{h*0.20}} L 4 12 Q 4 4 10 4 Z" fill="none" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

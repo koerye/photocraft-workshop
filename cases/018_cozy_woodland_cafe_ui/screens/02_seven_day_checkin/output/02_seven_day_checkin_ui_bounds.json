@@ -1,0 +1,595 @@
+{
+  "canvas_width": 640,
+  "canvas_height": 1136,
+  "scale": 1.0,
+  "pixel_width": 640,
+  "pixel_height": 1136,
+  "nine_slice": {
+    "source_size": [
+      640,
+      1136
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.046875,
+      0.02640845,
+      0.046875,
+      0.029929578
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "woodland_checkin_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 640.0,
+      "height": 1136.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 640.0,
+      "height": 1136.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_avatar_ring",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 22.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_avatar_ic",
+      "kind": "panel",
+      "x": 26.0,
+      "y": 28.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_earn_pill",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 40.0,
+      "width": 174.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cur_gold",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 36.0,
+      "width": 164.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cur_gold_ic",
+      "kind": "panel",
+      "x": 294.0,
+      "y": 34.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cur_rose",
+      "kind": "panel",
+      "x": 468.0,
+      "y": 36.0,
+      "width": 156.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cur_rose_ic",
+      "kind": "panel",
+      "x": 466.0,
+      "y": 34.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tab_0",
+      "kind": "panel",
+      "x": 82.0,
+      "y": 934.0,
+      "width": 144.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tab_2",
+      "kind": "panel",
+      "x": 412.0,
+      "y": 934.0,
+      "width": 144.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_board",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 192.0,
+      "width": 604.0,
+      "height": 764.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tab_1",
+      "kind": "panel",
+      "x": 239.0,
+      "y": 916.0,
+      "width": 158.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_crown",
+      "kind": "panel",
+      "x": 70.0,
+      "y": 50.0,
+      "width": 500.0,
+      "height": 188.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_header",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 168.0,
+      "width": 424.0,
+      "height": 80.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_btn_close",
+      "kind": "panel",
+      "x": 522.0,
+      "y": 214.0,
+      "width": 48.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_vine_bl",
+      "kind": "panel",
+      "x": 2.0,
+      "y": 796.0,
+      "width": 108.0,
+      "height": 162.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_vine_br",
+      "kind": "panel",
+      "x": 528.0,
+      "y": 822.0,
+      "width": 108.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day1",
+      "kind": "panel",
+      "x": 64.0,
+      "y": 266.0,
+      "width": 156.0,
+      "height": 174.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day1_tile",
+      "kind": "panel",
+      "x": 87.0,
+      "y": 322.0,
+      "width": 110.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day1_ic",
+      "kind": "panel",
+      "x": 97.0,
+      "y": 327.0,
+      "width": 90.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day1_qty",
+      "kind": "panel",
+      "x": 153.0,
+      "y": 400.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day1_check",
+      "kind": "panel",
+      "x": 91.0,
+      "y": 308.0,
+      "width": 116.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day2",
+      "kind": "panel",
+      "x": 240.0,
+      "y": 262.0,
+      "width": 160.0,
+      "height": 180.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day2_tile",
+      "kind": "panel",
+      "x": 263.0,
+      "y": 318.0,
+      "width": 114.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day2_ic",
+      "kind": "panel",
+      "x": 273.0,
+      "y": 323.0,
+      "width": 94.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day2_qty",
+      "kind": "panel",
+      "x": 333.0,
+      "y": 400.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day3",
+      "kind": "panel",
+      "x": 418.0,
+      "y": 266.0,
+      "width": 156.0,
+      "height": 174.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day3_tile",
+      "kind": "panel",
+      "x": 441.0,
+      "y": 322.0,
+      "width": 110.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day3_ic",
+      "kind": "panel",
+      "x": 451.0,
+      "y": 327.0,
+      "width": 90.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day3_qty",
+      "kind": "panel",
+      "x": 507.0,
+      "y": 400.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day4",
+      "kind": "panel",
+      "x": 64.0,
+      "y": 452.0,
+      "width": 156.0,
+      "height": 174.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day4_ic",
+      "kind": "panel",
+      "x": 95.0,
+      "y": 504.0,
+      "width": 94.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day4_sr",
+      "kind": "panel",
+      "x": 56.0,
+      "y": 488.0,
+      "width": 66.0,
+      "height": 38.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day5",
+      "kind": "panel",
+      "x": 241.0,
+      "y": 452.0,
+      "width": 156.0,
+      "height": 174.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day5_tile",
+      "kind": "panel",
+      "x": 264.0,
+      "y": 508.0,
+      "width": 110.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day5_ic",
+      "kind": "panel",
+      "x": 274.0,
+      "y": 513.0,
+      "width": 90.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day5_qty",
+      "kind": "panel",
+      "x": 330.0,
+      "y": 586.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day6",
+      "kind": "panel",
+      "x": 418.0,
+      "y": 452.0,
+      "width": 156.0,
+      "height": 174.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day6_tile",
+      "kind": "panel",
+      "x": 441.0,
+      "y": 508.0,
+      "width": 110.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day6_ic",
+      "kind": "panel",
+      "x": 451.0,
+      "y": 513.0,
+      "width": 90.0,
+      "height": 90.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day6_qty",
+      "kind": "panel",
+      "x": 507.0,
+      "y": 586.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day7",
+      "kind": "panel",
+      "x": 62.0,
+      "y": 640.0,
+      "width": 516.0,
+      "height": 186.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day7_shiba",
+      "kind": "panel",
+      "x": 78.0,
+      "y": 696.0,
+      "width": 114.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_day7_ssr",
+      "kind": "panel",
+      "x": 54.0,
+      "y": 662.0,
+      "width": 94.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r0_tile",
+      "kind": "panel",
+      "x": 206.0,
+      "y": 702.0,
+      "width": 110.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r0_ic",
+      "kind": "panel",
+      "x": 215.0,
+      "y": 708.0,
+      "width": 92.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r0_qty",
+      "kind": "panel",
+      "x": 270.0,
+      "y": 782.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r1_tile",
+      "kind": "panel",
+      "x": 324.0,
+      "y": 702.0,
+      "width": 110.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r1_ic",
+      "kind": "panel",
+      "x": 333.0,
+      "y": 708.0,
+      "width": 92.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r1_qty",
+      "kind": "panel",
+      "x": 388.0,
+      "y": 782.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r2_tile",
+      "kind": "panel",
+      "x": 442.0,
+      "y": 702.0,
+      "width": 110.0,
+      "height": 106.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r2_ic",
+      "kind": "panel",
+      "x": 451.0,
+      "y": 708.0,
+      "width": 92.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_d7_r2_qty",
+      "kind": "panel",
+      "x": 506.0,
+      "y": 782.0,
+      "width": 50.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tip_line1",
+      "kind": "label",
+      "x": 104.0,
+      "y": 842.0,
+      "width": 166.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tip_ssr",
+      "kind": "panel",
+      "x": 262.0,
+      "y": 840.0,
+      "width": 54.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tip_line1b",
+      "kind": "label",
+      "x": 318.0,
+      "y": 842.0,
+      "width": 72.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_tip_line2",
+      "kind": "label",
+      "x": 104.0,
+      "y": 872.0,
+      "width": 286.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_btn_shiba",
+      "kind": "panel",
+      "x": 416.0,
+      "y": 842.0,
+      "width": 146.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cb_mute",
+      "kind": "panel",
+      "x": 204.0,
+      "y": 1020.0,
+      "width": 26.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "chk_cb_txt",
+      "kind": "panel",
+      "x": 236.0,
+      "y": 1018.0,
+      "width": 210.0,
+      "height": 32.0,
+      "interactive": false
+    }
+  ]
+}

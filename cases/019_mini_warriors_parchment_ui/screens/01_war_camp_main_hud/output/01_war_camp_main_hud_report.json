@@ -1,0 +1,20 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "camp_dispatch_txt",
+        "text": "斥候战报：荒原前哨守军已集结 · 推荐战力 18,400",
+        "role": "label_body",
+        "fg": "#2A170B",
+        "bg": "#E2C79B",
+        "ratio": 10.504181,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 10.504181,
+    "all_passed": true,
+    "warnings": []
+  }
+}

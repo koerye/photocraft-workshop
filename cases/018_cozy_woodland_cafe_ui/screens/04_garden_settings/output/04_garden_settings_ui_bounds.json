@@ -1,0 +1,451 @@
+{
+  "canvas_width": 640,
+  "canvas_height": 1136,
+  "scale": 1.0,
+  "pixel_width": 640,
+  "pixel_height": 1136,
+  "nine_slice": {
+    "source_size": [
+      640,
+      1136
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.046875,
+      0.02640845,
+      0.046875,
+      0.029929578
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "woodland_settings_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 640.0,
+      "height": 1136.0,
+      "interactive": false
+    },
+    {
+      "id": "set_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 640.0,
+      "height": 1136.0,
+      "interactive": false
+    },
+    {
+      "id": "set_avatar_ring",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 22.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "set_avatar_ic",
+      "kind": "panel",
+      "x": 26.0,
+      "y": 28.0,
+      "width": 68.0,
+      "height": 68.0,
+      "interactive": false
+    },
+    {
+      "id": "set_earn_pill",
+      "kind": "panel",
+      "x": 106.0,
+      "y": 40.0,
+      "width": 174.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "set_cur_gold",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 36.0,
+      "width": 164.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "set_cur_gold_ic",
+      "kind": "panel",
+      "x": 294.0,
+      "y": 34.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "set_cur_rose",
+      "kind": "panel",
+      "x": 468.0,
+      "y": 36.0,
+      "width": 156.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "set_cur_rose_ic",
+      "kind": "panel",
+      "x": 466.0,
+      "y": 34.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "set_tab_1",
+      "kind": "panel",
+      "x": 240.0,
+      "y": 934.0,
+      "width": 144.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "set_tab_2",
+      "kind": "panel",
+      "x": 412.0,
+      "y": 934.0,
+      "width": 144.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "set_board",
+      "kind": "panel",
+      "x": 18.0,
+      "y": 192.0,
+      "width": 604.0,
+      "height": 764.0,
+      "interactive": false
+    },
+    {
+      "id": "set_tab_0",
+      "kind": "panel",
+      "x": 81.0,
+      "y": 916.0,
+      "width": 158.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "set_crown",
+      "kind": "panel",
+      "x": 70.0,
+      "y": 50.0,
+      "width": 500.0,
+      "height": 188.0,
+      "interactive": false
+    },
+    {
+      "id": "set_header",
+      "kind": "panel",
+      "x": 108.0,
+      "y": 168.0,
+      "width": 424.0,
+      "height": 80.0,
+      "interactive": false
+    },
+    {
+      "id": "set_btn_close",
+      "kind": "panel",
+      "x": 522.0,
+      "y": 214.0,
+      "width": 48.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "set_vine_bl",
+      "kind": "panel",
+      "x": 2.0,
+      "y": 796.0,
+      "width": 108.0,
+      "height": 162.0,
+      "interactive": false
+    },
+    {
+      "id": "set_vine_br",
+      "kind": "panel",
+      "x": 528.0,
+      "y": 822.0,
+      "width": 108.0,
+      "height": 138.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sec_audio",
+      "kind": "panel",
+      "x": 64.0,
+      "y": 260.0,
+      "width": 512.0,
+      "height": 212.0,
+      "interactive": false
+    },
+    {
+      "id": "set_lbl_bgm",
+      "kind": "label",
+      "x": 90.0,
+      "y": 322.0,
+      "width": 108.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl0",
+      "kind": "panel",
+      "x": 208.0,
+      "y": 324.0,
+      "width": 268.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl0_fill",
+      "kind": "panel",
+      "x": 211.0,
+      "y": 327.0,
+      "width": 206.0,
+      "height": 16.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl0_knob",
+      "kind": "panel",
+      "x": 401.0,
+      "y": 319.0,
+      "width": 32.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "set_val_bgm",
+      "kind": "label",
+      "x": 492.0,
+      "y": 322.0,
+      "width": 62.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_lbl_sfx",
+      "kind": "label",
+      "x": 90.0,
+      "y": 374.0,
+      "width": 108.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl1",
+      "kind": "panel",
+      "x": 208.0,
+      "y": 376.0,
+      "width": 268.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl1_fill",
+      "kind": "panel",
+      "x": 211.0,
+      "y": 379.0,
+      "width": 238.0,
+      "height": 16.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sl1_knob",
+      "kind": "panel",
+      "x": 433.0,
+      "y": 371.0,
+      "width": 32.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "set_val_sfx",
+      "kind": "label",
+      "x": 492.0,
+      "y": 374.0,
+      "width": 62.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_lbl_mute",
+      "kind": "label",
+      "x": 90.0,
+      "y": 424.0,
+      "width": 240.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts0",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 420.0,
+      "width": 74.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sec_disp",
+      "kind": "panel",
+      "x": 64.0,
+      "y": 488.0,
+      "width": 512.0,
+      "height": 208.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts1_lbl",
+      "kind": "label",
+      "x": 90.0,
+      "y": 552.0,
+      "width": 310.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts1",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 548.0,
+      "width": 74.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts2_lbl",
+      "kind": "label",
+      "x": 90.0,
+      "y": 602.0,
+      "width": 310.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts2",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 598.0,
+      "width": 74.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts3_lbl",
+      "kind": "label",
+      "x": 90.0,
+      "y": 652.0,
+      "width": 310.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "set_ts3",
+      "kind": "panel",
+      "x": 476.0,
+      "y": 648.0,
+      "width": 74.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "set_sec_acct",
+      "kind": "panel",
+      "x": 64.0,
+      "y": 712.0,
+      "width": 512.0,
+      "height": 186.0,
+      "interactive": false
+    },
+    {
+      "id": "set_acct_av",
+      "kind": "panel",
+      "x": 86.0,
+      "y": 732.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "set_acct_name",
+      "kind": "label",
+      "x": 176.0,
+      "y": 736.0,
+      "width": 340.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "set_acct_id",
+      "kind": "label",
+      "x": 176.0,
+      "y": 770.0,
+      "width": 360.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "set_btn_redeem",
+      "kind": "panel",
+      "x": 86.0,
+      "y": 832.0,
+      "width": 148.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "set_btn_support",
+      "kind": "panel",
+      "x": 246.0,
+      "y": 832.0,
+      "width": 148.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "set_btn_logout",
+      "kind": "panel",
+      "x": 406.0,
+      "y": 832.0,
+      "width": 148.0,
+      "height": 46.0,
+      "interactive": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "shp_feat_title",
+        "text": "SSR 阿柴茶师套装",
+        "role": "label_subtitle",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "shp_feat_desc1",
+        "text": "含 蜂蜜花茶×10 + 金币×800",
+        "role": "label_caption",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "shp_feat_desc2",
+        "text": "限购 1/1 · 享 6 折特惠",
+        "role": "label_caption",
+        "fg": "#B62E68",
+        "bg": "#FFFDF5",
+        "ratio": 5.7604175,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "shp_refresh_txt",
+        "text": "每日 05:00 自动补货 · 倒计时 08:24:15",
+        "role": "label_caption",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.7604175,
+    "all_passed": true,
+    "warnings": []
+  }
+}

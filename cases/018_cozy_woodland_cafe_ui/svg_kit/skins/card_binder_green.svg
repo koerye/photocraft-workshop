@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="gbShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8EE4E"/>
+      <stop offset="55%" stop-color="#84D830"/>
+      <stop offset="100%" stop-color="#61B61E"/>
+    </linearGradient>
+    <linearGradient id="gbInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBFFF0"/>
+      <stop offset="100%" stop-color="#F1F9D8"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm paper drop shadow -->
+  <rect x="4" y="13" width="{{w-8}}" height="{{h-13}}" rx="19" fill="#6F8C46" opacity="0.22"/>
+  <!-- 4-Sided Thick Chromatic Green Bezel Shell (Chromatic #2C6E19 Outline, ZERO Black!) -->
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-13}}" rx="19" fill="url(#gbShell)" stroke="#2C6E19" stroke-width="3.0"/>
+  <!-- Soft Top Rim Highlight inside Green Shell -->
+  <rect x="14" y="13" width="{{w-28}}" height="5" rx="2.5" fill="#D8FF9C" opacity="0.65"/>
+  <!-- Inner Soft Cream-Mint Paper Window (Tucked cleanly inside thick 6.5px 4-sided bezel!) -->
+  <path d="M 10 49 Q {{w*0.5}} 53 {{w-10}} 49 L {{w-10}} {{h-22}} Q {{w-10}} {{h-10}} {{w-22}} {{h-10}} L 22 {{h-10}} Q 10 {{h-10}} 10 {{h-22}} Z" fill="url(#gbInner)"/>
+  <!-- Subtle inner top shadow under curved header lip -->
+  <path d="M 12 49 Q {{w*0.5}} 53 {{w-12}} 49 L {{w-12}} 52 Q {{w*0.5}} 56 12 52 Z" fill="#62AD20" opacity="0.22"/>
+  <!-- Cute tiny header sparkle dots -->
+  <circle cx="24" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <circle cx="{{w-24}}" cy="31" r="2.4" fill="#EAFFBC" opacity="0.8"/>
+  <!-- Punch Holes & Double Binder Rings (Chromatic #2C6E19 Outline) -->
+  <circle cx="{{w*0.24+6}}" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <circle cx="{{w*0.76-6}}" cy="18" r="4.2" fill="#2C6E19" opacity="0.45"/>
+  <rect x="{{w*0.24}}" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+  <rect x="{{w*0.76-12}}" y="2" width="12" height="18" rx="6" fill="#C4F774" stroke="#2C6E19" stroke-width="2.4"/>
+</svg>

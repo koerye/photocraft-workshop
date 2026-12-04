@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="504" viewBox="0 0 392 504">
+  <defs>
+    <linearGradient id="parchFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0DFBA"/>
+      <stop offset="48%" stop-color="#E2C798"/>
+      <stop offset="100%" stop-color="#C9A26D"/>
+    </linearGradient>
+    <radialGradient id="parchRoast" cx="50%" cy="46%" r="68%">
+      <stop offset="56%" stop-color="#8C5D30" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#754920" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4A2A10" stop-opacity="0.52"/>
+    </radialGradient>
+    <clipPath id="parchClip">
+      <path d="M 10 4 L 101.92 4 L 109.76 13 L 117.6 4 L 227.36 4 L 233.24 9 L 239.12 4 L 301.84 4 L 309.68 11 L 317.52 4 L 382 4 Q 388 4 388 12 L 388 191.52 L 379 206.64 L 388 221.76 L 388 383.04 L 383 393.12 L 388 403.2 L 388 492 Q 388 500 380 500 L 258.72 500 L 250.88 491 L 243.04 500 L 90.16 500 L 82.32 493 L 74.48 500 L 12 500 Q 4 500 4 492 L 4 322.56 L 13 307.44 L 4 292.32 L 4 120.96 L 9 110.88 L 4 100.8 L 4 12 Q 4 4 10 4 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Grounded Contact Drop Shadow Underneath Parchment Sheet -->
+  <rect x="6" y="7" width="382" height="496" rx="10" fill="#0E0804" opacity="0.45"/>
+  <g clip-path="url(#parchClip)">
+    <rect x="0" y="0" width="392" height="504" fill="url(#parchFace)"/>
+    <!-- Roasted Aged Perimeter Vignette -->
+    <rect x="0" y="0" width="392" height="504" fill="url(#parchRoast)"/>
+    <!-- Subtle Aged Foxing / Water-Stain Blotches -->
+    <ellipse cx="54.88" cy="90.72" rx="39.2" ry="45.36" fill="#A67642" opacity="0.14"/>
+    <ellipse cx="337.12" cy="413.28" rx="47.04" ry="50.4" fill="#9C6B38" opacity="0.16"/>
+    <!-- Inner Subtle Manuscript Rule Frame -->
+    <rect x="14" y="14" width="364" height="476" rx="6" fill="none" stroke="#8A5F35" stroke-width="1.5" opacity="0.42"/>
+  </g>
+  <!-- Heavy Crisp Charcoal Hand-Inked Deckled Outline -->
+  <path d="M 10 4 L 101.92 4 L 109.76 13 L 117.6 4 L 227.36 4 L 233.24 9 L 239.12 4 L 301.84 4 L 309.68 11 L 317.52 4 L 382 4 Q 388 4 388 12 L 388 191.52 L 379 206.64 L 388 221.76 L 388 383.04 L 383 393.12 L 388 403.2 L 388 492 Q 388 500 380 500 L 258.72 500 L 250.88 491 L 243.04 500 L 90.16 500 L 82.32 493 L 74.48 500 L 12 500 Q 4 500 4 492 L 4 322.56 L 13 307.44 L 4 292.32 L 4 120.96 L 9 110.88 L 4 100.8 L 4 12 Q 4 4 10 4 Z" fill="none" stroke="#1A110B" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

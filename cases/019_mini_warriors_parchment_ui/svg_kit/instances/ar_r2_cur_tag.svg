@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="26" viewBox="0 0 112 26">
+  <defs>
+    <linearGradient id="rrct" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E03B2C"/>
+      <stop offset="100%" stop-color="#8C1610"/>
+    </linearGradient>
+  </defs>
+  <path d="M 3 3 L 109 3 L 102 13 L 109 23 L 3 23 L 10 13 Z" fill="url(#rrct)" stroke="#1A110B" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <text x="56.0" y="18.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13.0" font-weight="700" fill="#2A0804" stroke="#2A0804" stroke-width="3.2" stroke-linejoin="round" opacity="0.48">当前段位</text>
+  <text x="56.0" y="18.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13.0" font-weight="700" paint-order="stroke fill" fill="#FFF6D8" stroke="#2A0804" stroke-width="2.6" stroke-linejoin="round">当前段位</text>
+</svg>

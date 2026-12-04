@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="tba2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE65E"/>
+      <stop offset="76%" stop-color="#F7A71C"/>
+      <stop offset="100%" stop-color="#CE7B0A"/>
+    </linearGradient>
+    <clipPath id="tba2Clip"><rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#tba2Clip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#tba2)"/>
+    <rect x="2" y="{{h-10}}" width="{{w-4}}" height="10" fill="#BA6D08"/>
+    <rect x="10" y="6" width="{{w-20}}" height="8" rx="4" fill="#FFF6B8" opacity="0.78"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16" fill="none" stroke="#854406" stroke-width="3.2"/>
+</svg>

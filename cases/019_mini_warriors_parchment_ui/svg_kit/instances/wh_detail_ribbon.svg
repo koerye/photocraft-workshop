@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="48" viewBox="0 0 342 48">
+  <defs>
+    <linearGradient id="rch2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9362B"/>
+      <stop offset="55%" stop-color="#A62018"/>
+      <stop offset="100%" stop-color="#6B100B"/>
+    </linearGradient>
+  </defs>
+  <path d="M 6 7 L 340 7 L 328 26 L 340 47 L 6 47 L 18 26 Z" fill="#140A06" opacity="0.38"/>
+  <path d="M 4 4 L 338 4 L 326 24 L 338 44 L 4 44 L 16 24 Z" fill="url(#rch2)" stroke="#1A110B" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="20" y1="9" x2="322" y2="9" stroke="#FF9282" stroke-width="1.6" opacity="0.58"/>
+  <line x1="20" y1="39" x2="322" y2="39" stroke="#F0C66B" stroke-width="1.5" opacity="0.6"/>
+
+  <text x="171.0" y="33.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21.0" font-weight="700" fill="#240804" stroke="#240804" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">2级荣耀宝箱</text>
+  <text x="171.0" y="32.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21.0" font-weight="700" paint-order="stroke fill" fill="#FFF4D4" stroke="#240804" stroke-width="3.8" stroke-linejoin="round">2级荣耀宝箱</text>
+</svg>

@@ -1,0 +1,292 @@
+{
+  "name": "mini_warriors_parchment_v1",
+  "description": "Medieval Hand-Inked Parchment Tactics UI Suite (中世纪暗金羊皮纸战棋风 · 16:9 横屏商业套件): heavy charcoal ink outlines (#1A110B), tattered deckled warm parchment sheets (#E2C79B), recessed espresso-wood vaults (#24170F), crimson war ribbons (#A3221A), riveted leather/gold CTAs, and hand-painted medieval chests & rank crests.",
+  "palette": {
+    "bg_primary": "#DFC59A",
+    "bg_secondary": "#C6A474",
+    "surface_elevated": "#362418",
+    "frame_outer": "#483222",
+    "frame_inner": "#E2C79B",
+    "frame_highlight": "#A68059",
+    "accent_primary": "#B3221A",
+    "accent_secondary": "#DDA338",
+    "accent_glow": "#FFE584",
+    "text_primary": "#26170E",
+    "text_secondary": "#4B2E16",
+    "text_disabled": "#6E5238",
+    "shadow_color": "#140C08",
+    "danger": "#B3261F",
+    "success": "#5E9C3C"
+  },
+  "geometry": {
+    "corner_style": "chamfer",
+    "corner_radius": 10.0,
+    "outer_border_width": 6.0,
+    "inner_border_width": 2.4,
+    "inner_inset": 4.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.2,
+    "ink_outline_color": "#1A110B",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.24,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.05,
+    "gradient_bottom_shade": 0.08,
+    "seed": 1901
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 66.0,
+    "bevel_width": 4.5,
+    "bevel_height": 2.2,
+    "bevel_profile": "chisel",
+    "metallic": 0.16,
+    "roughness": 0.54,
+    "specular_strength": 0.3,
+    "rim_light_strength": 0.45,
+    "inner_ao_strength": 0.22,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      5.0
+    ],
+    "drop_shadow_blur": 10.0,
+    "drop_shadow_opacity": 0.42
+  },
+  "typography": {
+    "font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_size": 24.0,
+    "body_size": 15.5,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "scroll_ribbon",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.5,
+    "subpanel_ink_scale": 0.85,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#B89564",
+    "dotted_section_dividers": false,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.14,
+    "target_whitespace_max": 0.85,
+    "visual_budget": {
+      "emphasis": 0.82,
+      "ornament": 0.46,
+      "boundary": 0.55,
+      "density": 0.62,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "split_chiaroscuro",
+    "shadow_material": "parchment_paper"
+  },
+  "asset_kit": {
+    "name": "mini_warriors_parchment_kit_v1",
+    "close_badge": {
+      "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/svg_kit/skins/close_btn_crimson.svg",
+      "anchor": "top_right_outset",
+      "offset": [
+        8.0,
+        -8.0
+      ],
+      "scale": 1.0,
+      "opacity": 1.0
+    },
+    "icon_stamps": {
+      "chest_wood": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/chest_wood.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "chest_iron": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/chest_iron.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "chest_silver": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/chest_silver.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "chest_gold_glory": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/chest_gold_glory.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "gear_warlock_staff": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/gear_warlock_staff.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "gear_paladin_boots": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/gear_paladin_boots.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_bronze": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_bronze.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_silver": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_silver.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_gold": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_gold.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_expert_violet": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_expert_violet.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_master_emerald": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_master_emerald.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "rank_champion_crown": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/rank_champion_crown.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "commander_knight": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/commander_knight.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "emblem_swords_shield": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/emblem_swords_shield.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_gold_coin": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_gold_coin.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_blue_crystal": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_blue_crystal.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_wax_mail": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_wax_mail.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "icon_war_horns": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/019_mini_warriors_parchment_ui/asset_kit/icon_war_horns.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0
+      }
+    }
+  }
+}

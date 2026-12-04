@@ -1,0 +1,110 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "set_lbl_bgm",
+        "text": "背景音乐",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_val_bgm",
+        "text": "78%",
+        "role": "label_body",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_lbl_sfx",
+        "text": "萌宠音效",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_val_sfx",
+        "text": "90%",
+        "role": "label_body",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_lbl_mute",
+        "text": "全局静音模式",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_ts1_lbl",
+        "text": "高帧率流畅画质 (60FPS)",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_ts2_lbl",
+        "text": "离线收益满仓推送提醒",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_ts3_lbl",
+        "text": "柔和护眼省电模式",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "set_acct_name",
+        "text": "店长：小栗子茶屋",
+        "role": "label_subtitle",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "set_acct_id",
+        "text": "编号 ID：804291  ·  云端存档已同步",
+        "role": "label_caption",
+        "fg": "#6E462D",
+        "bg": "#FFFDF5",
+        "ratio": 8.001933,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 8.001933,
+    "all_passed": true,
+    "warnings": []
+  }
+}

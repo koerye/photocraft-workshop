@@ -1,0 +1,388 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "warcamp_arena_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_backdrop",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_frame",
+      "kind": "panel",
+      "x": 68.0,
+      "y": 34.0,
+      "width": 1144.0,
+      "height": 652.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_banner",
+      "kind": "panel",
+      "x": 84.0,
+      "y": 48.0,
+      "width": 232.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_tab_0",
+      "kind": "panel",
+      "x": 334.0,
+      "y": 58.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_tab_1",
+      "kind": "panel",
+      "x": 490.0,
+      "y": 58.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_tab_2",
+      "kind": "panel",
+      "x": 646.0,
+      "y": 58.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_tab_3",
+      "kind": "panel",
+      "x": 802.0,
+      "y": 58.0,
+      "width": 148.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_btn_close",
+      "kind": "panel",
+      "x": 1146.0,
+      "y": 48.0,
+      "width": 52.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_parchment_page",
+      "kind": "panel",
+      "x": 96.0,
+      "y": 114.0,
+      "width": 1088.0,
+      "height": 546.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_cmd_ring",
+      "kind": "panel",
+      "x": 128.0,
+      "y": 134.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_cmd_ic",
+      "kind": "panel",
+      "x": 138.0,
+      "y": 144.0,
+      "width": 76.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_my_rank",
+      "kind": "label",
+      "x": 240.0,
+      "y": 142.0,
+      "width": 340.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_my_rule",
+      "kind": "label",
+      "x": 240.0,
+      "y": 176.0,
+      "width": 460.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_my_rec",
+      "kind": "label",
+      "x": 240.0,
+      "y": 204.0,
+      "width": 380.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_rew_lbl",
+      "kind": "label",
+      "x": 748.0,
+      "y": 144.0,
+      "width": 110.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_rew_ic1",
+      "kind": "panel",
+      "x": 748.0,
+      "y": 172.0,
+      "width": 42.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_rew_v1",
+      "kind": "label",
+      "x": 794.0,
+      "y": 182.0,
+      "width": 56.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_rew_ic2",
+      "kind": "panel",
+      "x": 856.0,
+      "y": 172.0,
+      "width": 42.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_rew_v2",
+      "kind": "label",
+      "x": 902.0,
+      "y": 182.0,
+      "width": 46.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_btn_leaderboard",
+      "kind": "panel",
+      "x": 978.0,
+      "y": 158.0,
+      "width": 168.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r0",
+      "kind": "panel",
+      "x": 126.0,
+      "y": 366.0,
+      "width": 158.0,
+      "height": 184.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r0_ic",
+      "kind": "panel",
+      "x": 151.0,
+      "y": 344.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r1",
+      "kind": "panel",
+      "x": 298.0,
+      "y": 348.0,
+      "width": 158.0,
+      "height": 202.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r1_ic",
+      "kind": "panel",
+      "x": 323.0,
+      "y": 326.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r2",
+      "kind": "panel",
+      "x": 470.0,
+      "y": 326.0,
+      "width": 158.0,
+      "height": 224.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r2_ic",
+      "kind": "panel",
+      "x": 495.0,
+      "y": 304.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r2_cur_tag",
+      "kind": "panel",
+      "x": 493.0,
+      "y": 278.0,
+      "width": 112.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r3",
+      "kind": "panel",
+      "x": 642.0,
+      "y": 310.0,
+      "width": 158.0,
+      "height": 240.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r3_ic",
+      "kind": "panel",
+      "x": 667.0,
+      "y": 288.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r4",
+      "kind": "panel",
+      "x": 814.0,
+      "y": 292.0,
+      "width": 158.0,
+      "height": 258.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r4_ic",
+      "kind": "panel",
+      "x": 839.0,
+      "y": 270.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r5",
+      "kind": "panel",
+      "x": 986.0,
+      "y": 274.0,
+      "width": 158.0,
+      "height": 276.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_r5_ic",
+      "kind": "panel",
+      "x": 1011.0,
+      "y": 252.0,
+      "width": 108.0,
+      "height": 108.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_emblem_l",
+      "kind": "panel",
+      "x": 126.0,
+      "y": 566.0,
+      "width": 72.0,
+      "height": 72.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_chances",
+      "kind": "label",
+      "x": 206.0,
+      "y": 592.0,
+      "width": 240.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_btn_search",
+      "kind": "panel",
+      "x": 498.0,
+      "y": 572.0,
+      "width": 286.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "ar_btn_exchange",
+      "kind": "panel",
+      "x": 966.0,
+      "y": 574.0,
+      "width": 184.0,
+      "height": 58.0,
+      "interactive": false
+    }
+  ]
+}

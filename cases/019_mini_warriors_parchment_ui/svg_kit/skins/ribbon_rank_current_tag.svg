@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="rrct" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E03B2C"/>
+      <stop offset="100%" stop-color="#8C1610"/>
+    </linearGradient>
+  </defs>
+  <path d="M 3 3 L {{w-3}} 3 L {{w-10}} {{h*0.5}} L {{w-3}} {{h-3}} L 3 {{h-3}} L 10 {{h*0.5}} Z" fill="url(#rrct)" stroke="#1A110B" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="104" viewBox="0 0 110 104">
+  <defs>
+    <linearGradient id="gingBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF47A"/>
+      <stop offset="100%" stop-color="#FFE14A"/>
+    </linearGradient>
+    <clipPath id="gingClip"><rect x="2" y="2" width="106" height="100" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#gingClip)">
+    <rect x="2" y="2" width="106" height="100" fill="url(#gingBase)"/>
+    <!-- Vibrant 3x3 Candy Gingham Bands -->
+    <rect x="36.3" y="2" width="37.4" height="100" fill="#FFBE24" opacity="0.42"/>
+    <rect x="2" y="34.32" width="106" height="35.36" fill="#FFBE24" opacity="0.42"/>
+    <!-- Subtle Inner Rim Sheen -->
+    <rect x="6" y="5" width="98" height="6" rx="3" fill="#FFFDF0" opacity="0.72"/>
+  </g>
+  <rect x="2" y="2" width="106" height="100" rx="15" fill="none" stroke="#AE6D0E" stroke-width="2.8"/>
+</svg>

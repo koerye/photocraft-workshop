@@ -1,0 +1,40 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "wh_desc_1",
+        "text": "代表军团战功的荣耀宝箱，打开后会",
+        "role": "label_body",
+        "fg": "#2C1A0E",
+        "bg": "#E2C79B",
+        "ratio": 10.209721,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "wh_desc_2",
+        "text": "获得珍稀紫色装备与大量水晶战利品。",
+        "role": "label_body",
+        "fg": "#2C1A0E",
+        "bg": "#E2C79B",
+        "ratio": 10.209721,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "wh_desc_3",
+        "text": "当前持有：2 个   ·   品质：传说金箱",
+        "role": "label_caption",
+        "fg": "#4B2E16",
+        "bg": "#E2C79B",
+        "ratio": 7.567453,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.567453,
+    "all_passed": true,
+    "warnings": []
+  }
+}

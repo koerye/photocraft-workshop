@@ -5,10 +5,11 @@
 
 use craft_ui_composer::{
     Align, AnchorItem, AnchorPoint, BubbleTail, ButtonVariant, Color, DockPane, Edges,
-    InteractionState, ItemRarity, Justify, LabelRole, LayoutProps, LayoutTree, LuminanceKey,
-    MaterialShadowProfile, PanelStyle, ProgressStyle, SizeSpec, SlotEmblem, SlotFrameStyle,
-    SplitDirection, StrokeGrammar, StyleDNA, TextAlign, TextSpan, TrackClip, TrackClipStyle,
-    UINode, UISpec, evaluate_color_guardrails,
+    FunctionalRole, InteractionState, ItemRarity, Justify, LabelRole, LayoutProps, LayoutTree,
+    LuminanceKey, MaterialShadowProfile, PanelStyle, ProgressStyle, SizeSpec, SlotEmblem,
+    SlotFrameStyle, SplitDirection, StrokeGrammar, StyleDNA, TextAlign, TextSpan, TrackClip,
+    TrackClipStyle, UINode, UISpec, derive_chromatic_outline, evaluate_color_guardrails,
+    resolve_functional_energy,
 };
 use egui::{
     CollapsingHeader, Color32, CornerRadius, Frame, Margin, RichText, ScrollArea, Slider, Stroke,
@@ -1744,6 +1745,100 @@ fn show_style_dna_color_policy_section(ui: &mut egui::Ui, style: &mut StyleDNA) 
                         .color(Color32::from_rgb(0x96, 0xA0, 0xB2)),
                 );
             }
+
+            // Function-First Visual Semantics & Live OKLCH Chromatic Outline Derivation (v5.1)
+            ui.add_space(4.0);
+            CollapsingHeader::new(
+                RichText::new("功能语义边界 & 同色系描边推算 (v5.1)")
+                    .size(11.5)
+                    .color(Color32::from_rgb(0xD8, 0xE2, 0xF0)),
+            )
+            .id_salt("ui_dna_functional_semantics_v51")
+            .default_open(false)
+            .show(ui, |ui| {
+                let lum_key = style
+                    .hierarchy
+                    .luminance_key
+                    .unwrap_or(LuminanceKey::HighKeySunlit);
+                let mat_prof = style
+                    .hierarchy
+                    .shadow_material
+                    .unwrap_or(MaterialShadowProfile::CandyEnamel);
+                let is_high_key = matches!(lum_key, LuminanceKey::HighKeySunlit);
+
+                ui.label(
+                    RichText::new("同色系厚壳描边建议（避免统一深黑线拉平层级）：")
+                        .size(10.5)
+                        .color(Color32::from_rgb(0x9A, 0xA8, 0xBC)),
+                );
+                for (lbl, fill_col) in [
+                    ("主强调", style.palette.accent_primary),
+                    ("辅强调", style.palette.accent_secondary),
+                    ("成功绿", style.palette.success),
+                    ("警示红", style.palette.danger),
+                ] {
+                    let bezel = derive_chromatic_outline(fill_col, mat_prof, is_high_key);
+                    let out_col = Color::from_hex(&bezel.outline_hex).unwrap_or(fill_col);
+                    ui.horizontal(|ui| {
+                        ui.add_sized([42.0, 16.0], egui::Label::new(RichText::new(lbl).size(10.5)));
+                        let (r1, _) = ui.allocate_exact_size(Vec2::new(14.0, 14.0), egui::Sense::hover());
+                        ui.painter().rect_filled(
+                            r1,
+                            CornerRadius::same(3),
+                            Color32::from_rgb(fill_col.r, fill_col.g, fill_col.b),
+                        );
+                        ui.label(RichText::new("→").size(10.5));
+                        let (r2, _) = ui.allocate_exact_size(Vec2::new(14.0, 14.0), egui::Sense::hover());
+                        ui.painter().rect_filled(
+                            r2,
+                            CornerRadius::same(3),
+                            Color32::from_rgb(out_col.r, out_col.g, out_col.b),
+                        );
+                        ui.label(
+                            RichText::new(format!(
+                                "{} ({:.1}:1)",
+                                bezel.outline_hex, bezel.outline_contrast_vs_fill
+                            ))
+                            .monospace()
+                            .size(10.0)
+                            .color(Color32::from_rgb(0xC8, 0xD2, 0xE0)),
+                        );
+                    });
+                }
+
+                ui.add_space(4.0);
+                ui.label(
+                    RichText::new("功能驱动能量规则（先定功能，再给光效）：")
+                        .size(10.5)
+                        .color(Color32::from_rgb(0x9A, 0xA8, 0xBC)),
+                );
+                for role in [
+                    FunctionalRole::UrgentRewardClaim,
+                    FunctionalRole::GridSelectionCursor,
+                    FunctionalRole::DetailInspectShowcase,
+                    FunctionalRole::SettingsFormSection,
+                ] {
+                    let b = resolve_functional_energy(role, lum_key);
+                    let tag = if b.allow_sunburst_rays {
+                        "✦ 允许放射光/聚光"
+                    } else if b.selection_rim_only {
+                        "▢ 仅亮边选框·禁光效"
+                    } else {
+                        "● 静谧内底·禁射线"
+                    };
+                    let col = if b.allow_sunburst_rays {
+                        Color32::from_rgb(0xFF, 0xCF, 0x70)
+                    } else {
+                        Color32::from_rgb(0x88, 0xDF, 0xB0)
+                    };
+                    ui.label(
+                        RichText::new(format!("· {} → {}", role.label_zh(), tag))
+                            .size(10.0)
+                            .color(col),
+                    )
+                    .on_hover_text(b.rationale_zh);
+                }
+            });
         });
     ui.add_space(2.0);
     ch

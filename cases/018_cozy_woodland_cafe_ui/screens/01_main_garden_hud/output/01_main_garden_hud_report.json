@@ -1,0 +1,20 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "hud_status_txt",
+        "text": "阿柴店长值班中 · 森林花茶热销中 · 好评 99%",
+        "role": "label_body",
+        "fg": "#4A2C1B",
+        "bg": "#FFFDF5",
+        "ratio": 12.367909,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 12.367909,
+    "all_passed": true,
+    "warnings": []
+  }
+}

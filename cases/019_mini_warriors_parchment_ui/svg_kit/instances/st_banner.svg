@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="56" viewBox="0 0 232 56">
+  <defs>
+    <linearGradient id="bpt2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0DBB0"/>
+      <stop offset="65%" stop-color="#D4B07C"/>
+      <stop offset="100%" stop-color="#B08652"/>
+    </linearGradient>
+  </defs>
+  <path d="M 8 6 L 230 6 L 216 30 L 230 55 L 8 55 Z" fill="#0D0704" opacity="0.42"/>
+  <path d="M 6 3 L 228 3 L 214 28 L 228 53 L 6 53 Q 2 53 2 48 L 2 8 Q 2 3 6 3 Z" fill="url(#bpt2)" stroke="#1A110B" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="8" y1="8" x2="216" y2="8" stroke="#FFF6DF" stroke-width="1.8" opacity="0.65"/>
+
+  <text x="108.0" y="38.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="26.0" font-weight="700" paint-order="stroke fill" fill="#3A2210" stroke="#F7E5BE" stroke-width="3.2" stroke-linejoin="round">设 置</text>
+</svg>

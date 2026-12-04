@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="74" viewBox="0 0 272 74">
+  <defs>
+    <linearGradient id="cdw2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E130D"/>
+      <stop offset="100%" stop-color="#140C08"/>
+    </linearGradient>
+    <clipPath id="cdwClip"><rect x="2" y="2" width="268" height="70" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#cdwClip)">
+    <rect x="2" y="2" width="268" height="70" fill="url(#cdw2)"/>
+    <!-- Heavy Recessed Top Inner AO Shadow -->
+    <rect x="2" y="2" width="268" height="16" fill="#090503" opacity="0.58"/>
+    <rect x="7" y="7" width="258" height="60" rx="8" fill="none" stroke="#6E4E33" stroke-width="1.6" opacity="0.55"/>
+  </g>
+  <rect x="2" y="2" width="268" height="70" rx="12" fill="none" stroke="#0F0905" stroke-width="3.2"/>
+</svg>

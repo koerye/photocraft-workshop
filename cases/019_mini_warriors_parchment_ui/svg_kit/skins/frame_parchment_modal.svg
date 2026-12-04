@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="mwood2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#533926"/>
+      <stop offset="45%" stop-color="#382417"/>
+      <stop offset="100%" stop-color="#21140C"/>
+    </linearGradient>
+    <clipPath id="mwClip"><rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#mwClip)">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" fill="url(#mwood2)"/>
+    <!-- Subtle Horizontal Timber Plank Grain Lines -->
+    <line x1="12" y1="16" x2="{{w-12}}" y2="16" stroke="#755338" stroke-width="1.6" opacity="0.45"/>
+    <line x1="12" y1="{{h-14}}" x2="{{w-12}}" y2="{{h-14}}" stroke="#140C07" stroke-width="3" opacity="0.6"/>
+    <!-- Inner Recessed Timber Lip Bevel -->
+    <rect x="10" y="10" width="{{w-20}}" height="{{h-20}}" rx="11" fill="none" stroke="#7B593D" stroke-width="2.2" opacity="0.65"/>
+  </g>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="16" fill="none" stroke="#140B07" stroke-width="3.8"/>
+  <!-- Chunky Corner Iron Rivet Studs with Specular Highlights -->
+  <circle cx="20" cy="20" r="5.5" fill="#9E7E5C" stroke="#140B07" stroke-width="2"/>
+  <circle cx="18.5" cy="18.5" r="1.8" fill="#E3C9A3"/>
+  <circle cx="{{w-20}}" cy="20" r="5.5" fill="#9E7E5C" stroke="#140B07" stroke-width="2"/>
+  <circle cx="{{w-21.5}}" cy="18.5" r="1.8" fill="#E3C9A3"/>
+  <circle cx="20" cy="{{h-20}}" r="5.5" fill="#9E7E5C" stroke="#140B07" stroke-width="2"/>
+  <circle cx="18.5" cy="{{h-21.5}}" r="1.8" fill="#E3C9A3"/>
+  <circle cx="{{w-20}}" cy="{{h-20}}" r="5.5" fill="#9E7E5C" stroke="#140B07" stroke-width="2"/>
+  <circle cx="{{w-21.5}}" cy="{{h-21.5}}" r="1.8" fill="#E3C9A3"/>
+</svg>

@@ -19,7 +19,9 @@ mod canvas;
 mod hierarchy;
 mod inspector;
 mod ops;
+pub mod playtest;
 mod style_inspector;
+pub mod svg_workshop;
 mod worker;
 
 use std::collections::{HashSet, VecDeque};
@@ -54,6 +56,14 @@ use self::ops::{
     InspectorTab, LayerSlot, PresetKey, PreviewMode, PsStampTarget, add_widget, delete_widget,
     dropdown_select, duplicate_widget, export_with_notice, import_ps_stamp_into_asset_kit,
     move_widget_down, move_widget_up, send_to_photo_editor,
+};
+use self::playtest::{
+    PlaytestCommand, PlaytestState, bump_all_progress_bars, show_playtest_canvas,
+    show_playtest_console,
+};
+use self::svg_workshop::{
+    SvgWorkshopCommand, SvgWorkshopState, WorkshopAssetPayload, derive_stamp_key,
+    inject_workshop_asset_into_ui, show_svg_workshop_window,
 };
 use self::worker::{BakePayload, BakeQuality, BakeRequest, BakeResult, UiBakeWorker};
 
@@ -91,6 +101,10 @@ pub struct UiStudioState {
     active_brief: Option<UIBrief>,
     case_library: Vec<CaseEntry>,
     cases_scanned: bool,
+    active_case_id: Option<String>,
+    active_screen_id: Option<String>,
+    pub playtest: PlaytestState,
+    pub svg_workshop: SvgWorkshopState,
     style: StyleDNA,
     spec: UISpec,
     selected_path: Vec<usize>,
@@ -163,6 +177,10 @@ impl Default for UiStudioState {
             active_brief: None,
             case_library: Vec::new(),
             cases_scanned: false,
+            active_case_id: None,
+            active_screen_id: None,
+            playtest: PlaytestState::default(),
+            svg_workshop: SvgWorkshopState::default(),
             style,
             spec,
             selected_path: vec![0],
@@ -340,6 +358,141 @@ impl UiStudioState {
         self.cases_scanned = true;
     }
 
+    /// Track which Case Library case & screen are currently loaded (enables multi-screen jump in Playtest).
+    pub fn set_active_case_screen(&mut self, case_id: Option<String>, screen_id: Option<String>) {
+        self.active_case_id = case_id;
+        self.active_screen_id = screen_id;
+    }
+
+    pub fn is_playtest_active(&self) -> bool {
+        matches!(self.preview_mode, PreviewMode::Playtest)
+    }
+
+    /// Enter non-destructive Live Playtest & Usability Lab mode (`实机体验`).
+    pub fn enter_playtest(&mut self) {
+        if !self.initialized {
+            self.apply_preset(self.preset);
+        }
+        if self.layout.is_none() {
+            self.refresh_live_metadata();
+        }
+        if !matches!(self.preview_mode, PreviewMode::Playtest) {
+            self.playtest
+                .enter(&self.spec, self.layout.as_ref(), self.contrast.as_ref());
+            self.preview_mode = PreviewMode::Playtest;
+            self.camera.fit_requested = true;
+        }
+    }
+
+    /// Exit Playtest mode back to MainCanvas, restoring the author's untouched design `UISpec`.
+    pub fn exit_playtest(&mut self) {
+        self.exit_playtest_to(PreviewMode::MainCanvas);
+    }
+
+    /// Exit Playtest mode and restore the author's untouched design `UISpec` into `next_mode`.
+    pub fn exit_playtest_to(&mut self, next_mode: PreviewMode) {
+        if matches!(self.preview_mode, PreviewMode::Playtest) {
+            if let Some(original) = self.playtest.exit_and_restore() {
+                self.spec = original;
+                self.doc_rev = self.doc_rev.saturating_add(1);
+                self.pending_full_upgrade_at = None;
+                self.refresh_live_metadata();
+            }
+            self.preview_mode = next_mode;
+            self.camera.fit_requested = true;
+        } else {
+            self.preview_mode = next_mode;
+        }
+    }
+
+    /// Commit the current Playtest sandbox mutations back into the author's design (with Undo!).
+    pub fn apply_playtest_to_design(&mut self) {
+        if !matches!(self.preview_mode, PreviewMode::Playtest) {
+            return;
+        }
+        if let Some(original) = self.playtest.commit_sandbox_as_design(&mut self.spec) {
+            // Push pre-playtest design to Undo history so Ctrl+Z cleanly reverts!
+            self.push_snapshot(UiUndoSnapshot {
+                style: self.style.clone(),
+                spec: original,
+            });
+        }
+        self.preview_mode = PreviewMode::MainCanvas;
+        self.doc_rev = self.doc_rev.saturating_add(1);
+        self.pending_full_upgrade_at = None;
+        self.camera.fit_requested = true;
+        self.refresh_live_metadata();
+    }
+
+    /// Reset sandbox back to the initial pre-playtest snapshot while staying in Playtest mode.
+    pub fn reset_playtest_sandbox(&mut self) {
+        if let Some(orig) = self.playtest.reset_sandbox() {
+            self.spec = orig;
+            self.doc_rev = self.doc_rev.saturating_add(1);
+            self.pending_full_upgrade_at = None;
+            self.refresh_live_metadata();
+            if let Some(lt) = self.layout.as_ref() {
+                self.playtest
+                    .recompute_audit(&self.spec, lt, self.contrast.as_ref());
+            }
+        }
+    }
+
+    /// Programmatically toggle `×1.45` text stress while in Playtest mode (used by MCP & tests).
+    pub fn set_playtest_text_stress(&mut self, enabled: bool) -> bool {
+        if self.playtest.text_stress_enabled == enabled {
+            return false;
+        }
+        if self.playtest.toggle_text_stress(&mut self.spec) {
+            self.mark_spec_changed(false);
+            if let Some(lt) = self.layout.as_ref() {
+                self.playtest
+                    .recompute_audit(&self.spec, lt, self.contrast.as_ref());
+            }
+            return true;
+        }
+        false
+    }
+
+    /// Programmatically activate an interactive control in Playtest mode (used by MCP & tests).
+    pub fn trigger_playtest_click(&mut self, path: &[usize], sub_index: usize) -> bool {
+        if self.layout.is_none() {
+            self.refresh_live_metadata();
+        }
+        let Some(lt) = self.layout.clone() else {
+            return false;
+        };
+        let mutated = self
+            .playtest
+            .trigger_target_by_path(&mut self.spec, &lt, path, sub_index);
+        if mutated {
+            self.mark_spec_changed(false);
+            if let Some(next_lt) = self.layout.as_ref() {
+                self.playtest
+                    .recompute_audit(&self.spec, next_lt, self.contrast.as_ref());
+            }
+        }
+        mutated
+    }
+
+    /// Refresh Playtest ergonomic audit after changing simulated device profile.
+    pub fn refresh_playtest_audit(&mut self) {
+        if self.layout.is_none() {
+            self.refresh_live_metadata();
+        }
+        if let Some(lt) = self.layout.as_ref() {
+            self.playtest
+                .recompute_audit(&self.spec, lt, self.contrast.as_ref());
+        }
+    }
+
+    fn sync_playtest_if_active(&mut self) {
+        if matches!(self.preview_mode, PreviewMode::Playtest) {
+            self.playtest
+                .rebind_new_screen(&self.spec, self.layout.as_ref(), self.contrast.as_ref());
+        }
+    }
+
     /// Inject an arbitrary external `StyleDNA` (e.g. from disk JSON, Case Library, or live MCP)
     /// without touching Rust presets or recompiling.
     pub fn load_custom_style(&mut self, style: StyleDNA, label: Option<String>) {
@@ -383,6 +536,7 @@ impl UiStudioState {
         self.last_error = None;
         self.initialized = true;
         self.refresh_live_metadata();
+        self.sync_playtest_if_active();
     }
 
     /// Compile an arbitrary semantic `UIBrief` via Route C Design Director (`compose_candidates`)
@@ -415,6 +569,7 @@ impl UiStudioState {
         self.last_error = None;
         self.initialized = true;
         self.refresh_live_metadata();
+        self.sync_playtest_if_active();
     }
 
     /// Synchronously upload a crisp 1.0× composite texture right now (used by MCP & file open so
@@ -477,6 +632,7 @@ impl UiStudioState {
         self.last_error = None;
         self.initialized = true;
         self.refresh_live_metadata();
+        self.sync_playtest_if_active();
     }
 
     /// Switch layout candidate (`0/1/2`) using the active custom `UIBrief` if one is loaded,
@@ -516,6 +672,7 @@ impl UiStudioState {
         self.last_error = None;
         self.initialized = true;
         self.refresh_live_metadata();
+        self.sync_playtest_if_active();
     }
 
     /// Re-solve `LayoutTree`, WCAG `ContrastReport`, `NineSliceMetadata`, and `AestheticLintReport`
@@ -777,7 +934,9 @@ impl UiStudioState {
     /// Dispatch background bakes according to the active `PreviewMode` and pointer drag state.
     fn schedule_bakes(&mut self, ctx: &egui::Context, dragging: bool) {
         match self.preview_mode {
-            PreviewMode::MainCanvas => self.schedule_main_canvas_bake(ctx, dragging),
+            PreviewMode::MainCanvas | PreviewMode::Playtest => {
+                self.schedule_main_canvas_bake(ctx, dragging)
+            }
             PreviewMode::SingleLayer(slot) => self.schedule_single_layer_bake(ctx, slot, dragging),
             PreviewMode::StressSheet => self.schedule_stress_sheet_bake(ctx),
         }
@@ -1098,18 +1257,31 @@ enum ToolbarAction {
     RefreshCases,
     OpenProjectJson,
     SaveProjectJson,
+    OpenSvgWorkshop,
     ImportPsStamp(PsStampTarget),
+    SwitchPreviewMode(PreviewMode),
+    TogglePlaytestConsole,
     FitView,
     ExportBundle,
     SendToPhoto,
     ResetPreset,
 }
 
-fn handle_undo_redo_shortcuts(ctx: &egui::Context) -> ToolbarAction {
+fn handle_undo_redo_shortcuts(ctx: &egui::Context, in_playtest: bool) -> ToolbarAction {
     if ctx.egui_wants_keyboard_input() {
         return ToolbarAction::None;
     }
     ctx.input_mut(|i| {
+        if i.consume_key(egui::Modifiers::NONE, egui::Key::F5) {
+            return ToolbarAction::SwitchPreviewMode(if in_playtest {
+                PreviewMode::MainCanvas
+            } else {
+                PreviewMode::Playtest
+            });
+        }
+        if in_playtest {
+            return ToolbarAction::None;
+        }
         if i.consume_key(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::Z)
             || i.consume_key(egui::Modifiers::COMMAND, egui::Key::Y)
         {
@@ -1141,8 +1313,9 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let (dragging, may_mutate) = input_may_mutate_state(&ctx);
 
     app.ui_studio.begin_frame(&ctx);
+    app.ui_studio.svg_workshop.poll_results(&ctx);
 
-    let key_action = handle_undo_redo_shortcuts(&ctx);
+    let key_action = handle_undo_redo_shortcuts(&ctx, app.ui_studio.is_playtest_active());
     if key_action != ToolbarAction::None {
         dispatch_toolbar_action(app, &ctx, key_action, dragging);
     }
@@ -1162,6 +1335,76 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
         )
         .show(ui, |ui| show_toolbar(ui, &mut app.ui_studio))
         .inner;
+
+    if app.ui_studio.is_playtest_active() {
+        let mut pt_cmd = PlaytestCommand::None;
+        if !app.ui_studio.playtest.console_collapsed {
+            let active_case = app.ui_studio.active_case_id.as_deref().and_then(|cid| {
+                app.ui_studio
+                    .case_library
+                    .iter()
+                    .find(|c| c.id == cid)
+                    .cloned()
+            });
+            let active_scr = app.ui_studio.active_screen_id.clone();
+            let console_cmd = egui::Panel::right("ui_studio_playtest_console")
+                .resizable(true)
+                .default_size(308.0)
+                .min_size(264.0)
+                .max_size((total_w * 0.38).max(320.0))
+                .frame(
+                    Frame::NONE
+                        .fill(playtest::PLAYTEST_PANEL_BG)
+                        .stroke(Stroke::new(1.0, PANEL_BORDER))
+                        .inner_margin(Margin::symmetric(10, 10)),
+                )
+                .show(ui, |ui| {
+                    show_playtest_console(
+                        ui,
+                        &mut app.ui_studio.playtest,
+                        active_case.as_ref(),
+                        active_scr.as_deref(),
+                    )
+                })
+                .inner;
+            if console_cmd != PlaytestCommand::None {
+                pt_cmd = console_cmd;
+            }
+        }
+
+        let pt_canvas_out = egui::CentralPanel::default()
+            .frame(Frame::NONE.fill(Color32::from_rgb(0x11, 0x13, 0x18)))
+            .show(ui, |ui| {
+                let st = &mut app.ui_studio;
+                let is_baking = st.is_baking();
+                show_playtest_canvas(
+                    ui,
+                    &mut st.camera,
+                    &mut st.playtest,
+                    &mut st.spec,
+                    &st.style,
+                    st.layout.as_ref(),
+                    st.contrast.as_ref(),
+                    st.composite_tex.as_ref(),
+                    st.checker_tex.as_ref(),
+                    st.last_bake_ms,
+                    is_baking,
+                )
+            })
+            .inner;
+
+        if pt_canvas_out.spec_mutated {
+            app.ui_studio.mark_spec_changed(pt_canvas_out.dragging_continuous);
+        }
+        if pt_canvas_out.command != PlaytestCommand::None {
+            pt_cmd = pt_canvas_out.command;
+        }
+        dispatch_playtest_command(app, &ctx, pt_cmd);
+        app.ui_studio
+            .schedule_bakes(&ctx, pt_canvas_out.dragging_continuous);
+        dispatch_toolbar_action(app, &ctx, toolbar_action, dragging);
+        return;
+    }
 
     // Pane 1 (Left ~22% W): Widget Hierarchy Tree
     let tree_out = egui::Panel::left("ui_studio_left_hierarchy")
@@ -1254,7 +1497,7 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
             let st = &mut app.ui_studio;
             let is_baking = st.is_baking();
             let active_tex = match st.preview_mode {
-                PreviewMode::MainCanvas => st.composite_tex.as_ref(),
+                PreviewMode::MainCanvas | PreviewMode::Playtest => st.composite_tex.as_ref(),
                 PreviewMode::StressSheet => st.stress_tex.as_ref(),
                 PreviewMode::SingleLayer(slot) => st.layer_textures[slot.index()].as_ref(),
             };
@@ -1294,6 +1537,21 @@ pub fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     }
 
     dispatch_toolbar_action(app, &ctx, toolbar_action, dragging);
+
+    if app.ui_studio.svg_workshop.open {
+        let has_photo = app.session.active().is_some();
+        let style_snapshot = app.ui_studio.style.clone();
+        let sel_node =
+            ops::node_at(&app.ui_studio.spec.root, &app.ui_studio.selected_path).cloned();
+        let ws_cmd = show_svg_workshop_window(
+            &ctx,
+            &mut app.ui_studio.svg_workshop,
+            &style_snapshot,
+            sel_node.as_ref(),
+            has_photo,
+        );
+        dispatch_svg_workshop_command(app, &ctx, ws_cmd);
+    }
 }
 
 fn dispatch_toolbar_action(
@@ -1377,6 +1635,13 @@ fn dispatch_toolbar_action(
                 crate::notices::post(app, "保存 UI 工程失败", vec![err], Tone::Bad, None);
             }
         }
+        ToolbarAction::OpenSvgWorkshop => {
+            if app.ui_studio.is_playtest_active() {
+                app.ui_studio.exit_playtest();
+            }
+            app.ui_studio.svg_workshop.open_workshop(ctx);
+            ctx.request_repaint();
+        }
         ToolbarAction::ImportPsStamp(target) => {
             let snap = app.ui_studio.capture_snapshot();
             if import_ps_stamp_into_asset_kit(app, target) {
@@ -1385,6 +1650,24 @@ fn dispatch_toolbar_action(
                 app.ui_studio.schedule_bakes(ctx, false);
                 ctx.request_repaint();
             }
+        }
+        ToolbarAction::SwitchPreviewMode(mode) => {
+            match mode {
+                PreviewMode::Playtest => {
+                    app.ui_studio.enter_playtest();
+                }
+                other => {
+                    app.ui_studio.exit_playtest_to(other);
+                    app.ui_studio.camera.fit_requested = true;
+                }
+            }
+            app.ui_studio.schedule_bakes(ctx, false);
+            ctx.request_repaint();
+        }
+        ToolbarAction::TogglePlaytestConsole => {
+            app.ui_studio.playtest.console_collapsed = !app.ui_studio.playtest.console_collapsed;
+            app.ui_studio.camera.fit_requested = true;
+            ctx.request_repaint();
         }
         ToolbarAction::FitView => {
             app.ui_studio.camera.fit_requested = true;
@@ -1410,6 +1693,345 @@ fn dispatch_toolbar_action(
                 let spec = app.ui_studio.spec.clone();
                 let stem = export_stem(&app.ui_studio);
                 send_to_photo_editor(app, ctx, &outcome, &style, &spec, &stem);
+            }
+        }
+    }
+}
+
+fn dispatch_playtest_command(
+    app: &mut PhotocraftApp,
+    ctx: &egui::Context,
+    cmd: PlaytestCommand,
+) {
+    match cmd {
+        PlaytestCommand::None => {}
+        PlaytestCommand::ExitToEdit => {
+            app.ui_studio.exit_playtest_to(PreviewMode::MainCanvas);
+            app.ui_studio.schedule_bakes(ctx, false);
+            ctx.request_repaint();
+        }
+        PlaytestCommand::JumpToEditWidget(path) => {
+            app.ui_studio.exit_playtest_to(PreviewMode::MainCanvas);
+            if ops::node_at(&app.ui_studio.spec.root, &path).is_some() {
+                app.ui_studio.selected_path = path;
+                app.ui_studio.inspector_tab = InspectorTab::Widget;
+            }
+            app.ui_studio.schedule_bakes(ctx, false);
+            ctx.request_repaint();
+        }
+        PlaytestCommand::ApplySandboxToDesign => {
+            app.ui_studio.apply_playtest_to_design();
+            app.ui_studio.schedule_bakes(ctx, false);
+            crate::notices::post(
+                app,
+                "已将实机体验状态同步回设计（可 Ctrl+Z 撤销）",
+                Vec::new(),
+                Tone::Neutral,
+                None,
+            );
+            ctx.request_repaint();
+        }
+        PlaytestCommand::ResetSandbox => {
+            app.ui_studio.reset_playtest_sandbox();
+            app.ui_studio.schedule_bakes(ctx, false);
+            ctx.request_repaint();
+        }
+        PlaytestCommand::SwitchCaseScreen { case_id, screen_id } => {
+            if let Err(err) = crate::studio_project::open_case_by_id_or_path(
+                app,
+                Some(ctx),
+                Some(&case_id),
+                None,
+                Some(&screen_id),
+                None,
+            ) {
+                crate::notices::post(app, "切换体验子界面失败", vec![err], Tone::Bad, None);
+            }
+        }
+        PlaytestCommand::ToggleTextStress => {
+            let st = &mut app.ui_studio;
+            if st.playtest.toggle_text_stress(&mut st.spec) {
+                st.mark_spec_changed(false);
+                st.schedule_bakes(ctx, false);
+                ctx.request_repaint();
+            }
+        }
+        PlaytestCommand::SimulateProgressDelta(delta) => {
+            if bump_all_progress_bars(&mut app.ui_studio.spec.root, delta) {
+                app.ui_studio.mark_spec_changed(false);
+                app.ui_studio.schedule_bakes(ctx, false);
+                ctx.request_repaint();
+            }
+        }
+        PlaytestCommand::ToggleProgressWave => {
+            app.ui_studio.playtest.progress_wave_active =
+                !app.ui_studio.playtest.progress_wave_active;
+            ctx.request_repaint();
+        }
+    }
+}
+
+/// Flatten the active PhotoCraft PS document in RAM and load it into the Vector Workshop source box.
+pub fn import_active_ps_canvas_to_workshop(
+    app: &mut PhotocraftApp,
+    ctx: &egui::Context,
+) -> Result<String, String> {
+    let st = app
+        .session
+        .active()
+        .ok_or_else(|| "图像编辑区当前没有打开的文档，请先在「图像与无缝」中绘制或打开图片".to_owned())?;
+    let flat = photocraft_compose::flatten(&st.doc);
+    let w = flat.rect.width();
+    let h = flat.rect.height();
+    if w == 0 || h == 0 || flat.px.len() != (w as usize).saturating_mul(h as usize) {
+        return Err("当前 PS 文档像素为空或尺寸无效".to_owned());
+    }
+    let mut rgba = Vec::with_capacity(flat.px.len().saturating_mul(4));
+    for p in &flat.px {
+        rgba.push((p[0].clamp(0.0, 1.0) * 255.0).round() as u8);
+        rgba.push((p[1].clamp(0.0, 1.0) * 255.0).round() as u8);
+        rgba.push((p[2].clamp(0.0, 1.0) * 255.0).round() as u8);
+        rgba.push((p[3].clamp(0.0, 1.0) * 255.0).round() as u8);
+    }
+    let name = st.doc.name.clone();
+    let frame = craft_ui_composer::WorkshopRgbaFrame {
+        width: w,
+        height: h,
+        rgba,
+    };
+    app.ui_studio
+        .svg_workshop
+        .set_source_frame(ctx, frame, name.clone(), None);
+    Ok(format!("已从 PS 画布抓取「{name}」({w}×{h})"))
+}
+
+/// Undo-safely inject either the current purified/OKLCH-recolored CraftSVG OR W3C-decontaminated
+/// transparent PNG fallback into the live UI Studio design and re-bake immediately.
+pub fn apply_svg_workshop_inject_now(
+    app: &mut PhotocraftApp,
+    ctx: &egui::Context,
+    use_fallback_png: bool,
+) -> Result<String, String> {
+    let snap = app.ui_studio.capture_snapshot();
+    let target = app.ui_studio.svg_workshop.inject_target;
+    let stamp_name = app.ui_studio.svg_workshop.stamp_name.clone();
+    let scale = app.ui_studio.svg_workshop.inject_scale;
+    let selected_path = app.ui_studio.selected_path.clone();
+
+    let msg = if use_fallback_png {
+        let crop = app
+            .ui_studio
+            .svg_workshop
+            .current_crop_frame()
+            .ok_or_else(|| "尚未载入参考图，无法执行 W3C 去边 PNG 回退".to_owned())?;
+        inject_workshop_asset_into_ui(
+            &mut app.ui_studio.style,
+            &mut app.ui_studio.spec.root,
+            &selected_path,
+            target,
+            &stamp_name,
+            scale,
+            WorkshopAssetPayload::Rgba(&crop),
+        )?
+    } else {
+        let svg = app
+            .ui_studio
+            .svg_workshop
+            .display_svg()
+            .ok_or_else(|| "尚未生成或导入 CraftSVG 资产".to_owned())?
+            .to_owned();
+        inject_workshop_asset_into_ui(
+            &mut app.ui_studio.style,
+            &mut app.ui_studio.spec.root,
+            &selected_path,
+            target,
+            &stamp_name,
+            scale,
+            WorkshopAssetPayload::Svg(&svg),
+        )?
+    };
+
+    app.ui_studio.push_snapshot(snap);
+    app.ui_studio.mark_style_changed(false);
+    app.ui_studio.sync_bake_now(ctx);
+    ctx.request_repaint();
+    Ok(msg)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn save_workshop_svg_to_default_dir(stamp_name: &str, svg: &str) -> Result<std::path::PathBuf, String> {
+    let dir = discover_cases_dir()
+        .map(|d| d.join("saved_vectors"))
+        .unwrap_or_else(|| std::path::PathBuf::from("outputs").join("svg_workshop"));
+    std::fs::create_dir_all(&dir).map_err(|e| format!("创建矢量保存目录失败：{e}"))?;
+    let stem = derive_stamp_key(stamp_name);
+    let ts = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let path = dir.join(format!("{stem}_{ts}.svg"));
+    std::fs::write(&path, svg.as_bytes()).map_err(|e| format!("写入 SVG 文件失败：{e}"))?;
+    Ok(path)
+}
+
+fn dispatch_svg_workshop_command(
+    app: &mut PhotocraftApp,
+    ctx: &egui::Context,
+    cmd: SvgWorkshopCommand,
+) {
+    match cmd {
+        SvgWorkshopCommand::None => {}
+        SvgWorkshopCommand::Close => {
+            app.ui_studio.svg_workshop.close_workshop();
+            ctx.request_repaint();
+        }
+        SvgWorkshopCommand::PickSourceImage => {
+            let start_dir = discover_cases_dir();
+            if let Err(err) = app.pick_file_bytes_in_dir(
+                &["png", "jpg", "jpeg", "webp", "bmp"],
+                start_dir,
+                |app, path, bytes| {
+                    let ctx = app.ctx().clone();
+                    app.ui_studio
+                        .svg_workshop
+                        .load_source_bytes(&ctx, Path::new(&path), &bytes)?;
+                    ctx.request_repaint();
+                    Ok(json!({ "source": path }))
+                },
+            ) {
+                app.ui_studio.svg_workshop.last_error = Some(format!("无法打开图片选择器：{err}"));
+            }
+        }
+        SvgWorkshopCommand::ImportPsCanvas => match import_active_ps_canvas_to_workshop(app, ctx) {
+            Ok(msg) => {
+                app.ui_studio.svg_workshop.last_status = Some(msg.clone());
+                app.ui_studio.svg_workshop.last_error = None;
+                app.ui.status = msg.clone();
+                app.ui.status_error = false;
+                crate::notices::post(app, msg, Vec::new(), Tone::Neutral, None);
+                ctx.request_repaint();
+            }
+            Err(err) => {
+                app.ui_studio.svg_workshop.last_error = Some(err.clone());
+                crate::notices::post(app, "从 PS 画布抓取失败", vec![err], Tone::Bad, None);
+            }
+        },
+        SvgWorkshopCommand::PickLocalSvg => {
+            let start_dir = discover_cases_dir();
+            if let Err(err) = app.pick_file_bytes_in_dir(&["svg"], start_dir, |app, path, bytes| {
+                let raw = String::from_utf8(bytes)
+                    .map_err(|e| format!("SVG 文件不是合法 UTF-8：{e}"))?;
+                let ctx = app.ctx().clone();
+                let surface = app.ui_studio.style.palette.surface_elevated;
+                let name = Path::new(&path)
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_else(|| "imported.svg".to_owned());
+                app.ui_studio
+                    .svg_workshop
+                    .load_and_purify_svg_sync(&ctx, raw, Some(&name), surface)?;
+                ctx.request_repaint();
+                Ok(json!({ "svg": path }))
+            }) {
+                app.ui_studio.svg_workshop.last_error = Some(format!("无法打开 SVG 选择器：{err}"));
+            }
+        }
+        SvgWorkshopCommand::ProbeServer => {
+            app.ui_studio.svg_workshop.trigger_health_probe(ctx);
+        }
+        SvgWorkshopCommand::StartLocalServer => {
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                match svg_workshop::spawn_local_unlimited_svg_server() {
+                    Ok(script) => {
+                        let msg = "已拉起本地 Unlimited-SVG 引擎（首次载入约需 8–15 秒，稍后点击「探测状态」）".to_owned();
+                        app.ui_studio.svg_workshop.last_status = Some(msg.clone());
+                        app.ui_studio.svg_workshop.last_error = None;
+                        crate::notices::post(
+                            app,
+                            msg,
+                            vec![format!("启动脚本：{}", script.display())],
+                            Tone::Neutral,
+                            None,
+                        );
+                    }
+                    Err(err) => {
+                        app.ui_studio.svg_workshop.last_error = Some(err.clone());
+                        crate::notices::post(app, "启动本地引擎失败", vec![err], Tone::Bad, None);
+                    }
+                }
+            }
+            #[cfg(target_arch = "wasm32")]
+            {
+                app.ui_studio.svg_workshop.last_error =
+                    Some("Web 端不支持拉起本地 GPU 推理进程".to_owned());
+            }
+        }
+        SvgWorkshopCommand::RunTrace => {
+            let surface = app.ui_studio.style.palette.surface_elevated;
+            app.ui_studio.svg_workshop.submit_trace_job(ctx, surface);
+        }
+        SvgWorkshopCommand::RepurifyLocal => {
+            let surface = app.ui_studio.style.palette.surface_elevated;
+            app.ui_studio.svg_workshop.submit_repurify_job(ctx, surface);
+        }
+        SvgWorkshopCommand::RefreshPreview => {
+            let surface = app.ui_studio.style.palette.surface_elevated;
+            app.ui_studio.svg_workshop.submit_preview_refresh(ctx, surface);
+        }
+        SvgWorkshopCommand::ApplyCraftSvg => match apply_svg_workshop_inject_now(app, ctx, false) {
+            Ok(msg) => {
+                app.ui_studio.svg_workshop.last_status = Some(msg.clone());
+                app.ui_studio.svg_workshop.last_error = None;
+                app.ui.status = msg.clone();
+                app.ui.status_error = false;
+                crate::notices::post(app, msg, Vec::new(), Tone::Neutral, None);
+            }
+            Err(err) => {
+                app.ui_studio.svg_workshop.last_error = Some(err.clone());
+                crate::notices::post(app, "注入 CraftSVG 失败", vec![err], Tone::Bad, None);
+            }
+        },
+        SvgWorkshopCommand::ApplyW3cFallbackPng => {
+            match apply_svg_workshop_inject_now(app, ctx, true) {
+                Ok(msg) => {
+                    app.ui_studio.svg_workshop.last_status = Some(msg.clone());
+                    app.ui_studio.svg_workshop.last_error = None;
+                    app.ui.status = msg.clone();
+                    app.ui.status_error = false;
+                    crate::notices::post(app, msg, Vec::new(), Tone::Neutral, None);
+                }
+                Err(err) => {
+                    app.ui_studio.svg_workshop.last_error = Some(err.clone());
+                    crate::notices::post(app, "W3C 回退注入失败", vec![err], Tone::Bad, None);
+                }
+            }
+        }
+        SvgWorkshopCommand::SaveSvgToDisk => {
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                let Some(svg) = app.ui_studio.svg_workshop.display_svg().map(str::to_owned) else {
+                    return;
+                };
+                let name = app.ui_studio.svg_workshop.stamp_name.clone();
+                match save_workshop_svg_to_default_dir(&name, &svg) {
+                    Ok(path) => {
+                        let msg = format!("已保存净化 CraftSVG：{}", path.display());
+                        app.ui_studio.svg_workshop.last_status = Some(msg.clone());
+                        app.ui_studio.svg_workshop.last_error = None;
+                        app.ui.status = msg.clone();
+                        app.ui.status_error = false;
+                        crate::notices::post(app, "已导出 CraftSVG 文件", vec![msg], Tone::Neutral, None);
+                    }
+                    Err(err) => {
+                        app.ui_studio.svg_workshop.last_error = Some(err.clone());
+                        crate::notices::post(app, "保存 SVG 失败", vec![err], Tone::Bad, None);
+                    }
+                }
+            }
+            #[cfg(target_arch = "wasm32")]
+            {
+                app.ui_studio.svg_workshop.last_error = Some("Web 端暂不支持直接写盘".to_owned());
             }
         }
     }
@@ -1645,12 +2267,44 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
 
             ui.separator();
 
-            let prev_mode = st.preview_mode;
+            let in_playtest = matches!(st.preview_mode, PreviewMode::Playtest);
+            let play_btn_fill = if in_playtest {
+                Color32::from_rgb(0x1E, 0x7A, 0x5A)
+            } else {
+                Color32::from_rgb(0x1E, 0x5B, 0x4A)
+            };
+            let play_btn_label = if in_playtest { "■ 退出体验" } else { "▶ 实机体验" };
+            if ui
+                .add(
+                    egui::Button::new(
+                        RichText::new(play_btn_label)
+                            .strong()
+                            .size(11.5)
+                            .color(Color32::from_rgb(0xE8, 0xFF, 0xF4)),
+                    )
+                    .fill(play_btn_fill)
+                    .stroke(Stroke::new(
+                        if in_playtest { 1.5 } else { 1.0 },
+                        Color32::from_rgb(0x36, 0xC9, 0x8A),
+                    ))
+                    .corner_radius(CornerRadius::same(4))
+                    .min_size(egui::Vec2::new(82.0, 22.0)),
+                )
+                .on_hover_text("进入非破坏实机交互体验与实用性体检模式（快捷键 F5；可真实点击/拖拽/测安全区与热区）")
+                .clicked()
+            {
+                action = ToolbarAction::SwitchPreviewMode(if in_playtest {
+                    PreviewMode::MainCanvas
+                } else {
+                    PreviewMode::Playtest
+                });
+            }
+
             if ui
                 .selectable_label(matches!(st.preview_mode, PreviewMode::MainCanvas), "主界面编辑")
                 .clicked()
             {
-                st.preview_mode = PreviewMode::MainCanvas;
+                action = ToolbarAction::SwitchPreviewMode(PreviewMode::MainCanvas);
             }
             if ui
                 .selectable_label(
@@ -1659,12 +2313,14 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
                 )
                 .clicked()
             {
-                st.preview_mode = PreviewMode::StressSheet;
+                action = ToolbarAction::SwitchPreviewMode(PreviewMode::StressSheet);
             }
 
             let layer_label = match st.preview_mode {
                 PreviewMode::SingleLayer(slot) => format!("7层: {}", slot.label_zh()),
-                PreviewMode::MainCanvas | PreviewMode::StressSheet => "7层独立查看".to_owned(),
+                PreviewMode::MainCanvas | PreviewMode::Playtest | PreviewMode::StressSheet => {
+                    "7层独立查看".to_owned()
+                }
             };
             let layer_btn = ui.add_sized(
                 egui::Vec2::new(142.0, 22.0),
@@ -1676,7 +2332,7 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
                     .selectable_label(matches!(st.preview_mode, PreviewMode::MainCanvas), "合成总览")
                     .clicked()
                 {
-                    st.preview_mode = PreviewMode::MainCanvas;
+                    action = ToolbarAction::SwitchPreviewMode(PreviewMode::MainCanvas);
                     ui.close();
                 }
                 ui.separator();
@@ -1688,15 +2344,11 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
                         )
                         .clicked()
                     {
-                        st.preview_mode = PreviewMode::SingleLayer(slot);
+                        action = ToolbarAction::SwitchPreviewMode(PreviewMode::SingleLayer(slot));
                         ui.close();
                     }
                 }
             });
-
-            if st.preview_mode != prev_mode {
-                st.camera.fit_requested = true;
-            }
 
             ui.separator();
 
@@ -1704,8 +2356,19 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
 
             ui.separator();
 
-            ui.checkbox(&mut st.show_selection_overlay, "选中框");
-            ui.checkbox(&mut st.show_nine_slice_guides, "9-Slice线");
+            if in_playtest {
+                let col_lbl = if st.playtest.console_collapsed {
+                    "展开体检栏"
+                } else {
+                    "纯享全屏"
+                };
+                if ui.button(RichText::new(col_lbl).size(11.5)).clicked() {
+                    action = ToolbarAction::TogglePlaytestConsole;
+                }
+            } else {
+                ui.checkbox(&mut st.show_selection_overlay, "选中框");
+                ui.checkbox(&mut st.show_nine_slice_guides, "9-Slice线");
+            }
             if ui.button("适应视图").clicked() {
                 action = ToolbarAction::FitView;
             }
@@ -1720,6 +2383,27 @@ fn show_toolbar(ui: &mut egui::Ui, st: &mut UiStudioState) -> ToolbarAction {
             {
                 draw_quality_badges(ui, layout, contrast, nine_slice, st.lint.as_ref());
                 ui.separator();
+            }
+
+            if ui
+                .add(
+                    egui::Button::new(
+                        RichText::new("✦ 矢量工坊")
+                            .strong()
+                            .size(11.5)
+                            .color(Color32::from_rgb(0xF3, 0xEC, 0xFF)),
+                    )
+                    .fill(Color32::from_rgb(0x52, 0x3A, 0xA8))
+                    .stroke(Stroke::new(1.0, Color32::from_rgb(0x9A, 0x80, 0xF8)))
+                    .corner_radius(CornerRadius::same(4))
+                    .min_size(egui::Vec2::new(84.0, 22.0)),
+                )
+                .on_hover_text(
+                    "打开图像→CraftSVG 矢量工坊（支持本地 Unlimited-SVG 矢量化、Rust 净化、OKLCH 主题对齐、4 格像素保真门禁与 W3C 去边 PNG 回退）",
+                )
+                .clicked()
+            {
+                action = ToolbarAction::OpenSvgWorkshop;
             }
 
             let stamp_btn = ui.add_sized(

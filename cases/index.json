@@ -2,8 +2,8 @@
   "schema_version": 1,
   "library_name": "PhotoCraft AI Art Case Library (AI 作品案例库)",
   "root_dir": "cases",
-  "next_case_number": 17,
-  "updated_at": "2026-11-27T19:13:00+08:00",
+  "next_case_number": 20,
+  "updated_at": "2026-11-30T17:50:00+08:00",
   "archival_policy": "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_<slug>/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
   "cases": [
     {
@@ -760,6 +760,151 @@
         "seamless_verdict": "seamless",
         "exposed_params_count": 7,
         "psd_layers": 6
+      }
+    },
+    {
+      "id": "017_rustic_terracotta_floor_tiles",
+      "number": 17,
+      "title": "地中海复古手工陶土方砖无缝 PBR 贴图 (Rustic Terracotta 2×2 Clay Floor Tiles)",
+      "category": "pbr_material",
+      "created_at": "2026-11-30T17:50:00+08:00",
+      "dir": "cases/017_rustic_terracotta_floor_tiles",
+      "meta": "cases/017_rustic_terracotta_floor_tiles/case_meta.json",
+      "reference": "cases/017_rustic_terracotta_floor_tiles/reference/ref_rustic_terracotta_tiles.png",
+      "primary_preview": "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
+      "base_color": "cases/017_rustic_terracotta_floor_tiles/base_color.png",
+      "verification_sheets": [
+        "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
+        "cases/017_rustic_terracotta_floor_tiles/reference_vs_generated_compare.png",
+        "cases/017_rustic_terracotta_floor_tiles/seamless_check_sheet.png",
+        "cases/017_rustic_terracotta_floor_tiles/live_photocraft_case017_material.png"
+      ],
+      "editable_sources": [
+        "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_graph.json"
+      ],
+      "engine_packs": [
+        "cases/017_rustic_terracotta_floor_tiles/mask_map.png",
+        "cases/017_rustic_terracotta_floor_tiles/orm.png"
+      ],
+      "layered_psd": "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_6layers.psd",
+      "metrics": {
+        "resolution": [
+          1024,
+          1024
+        ],
+        "engine_version": "craft-matgraph v3",
+        "node_count": 104,
+        "eval_ms_1024": 707.12,
+        "eval_ms_512_cold": 210.4,
+        "hot_normal_eval_ms_512": 0.87,
+        "hot_roughness_eval_ms_512": 1.55,
+        "hot_lime_flecks_eval_ms_512": 10.21,
+        "hot_efflorescence_eval_ms_512": 13.51,
+        "base_color_seam_score": 0.0,
+        "height_seam_score": 0.0,
+        "seamless_verdict": "seamless",
+        "exposed_params_count": 6,
+        "psd_layers": 6
+      }
+    },
+    {
+      "id": "018_cozy_woodland_cafe_ui",
+      "number": 18,
+      "title": "森系手账萌宠经营 UI 四界面商业套件 (Cozy Woodland Cafe 4-Screen Portrait UI Suite)",
+      "category": "game_ui",
+      "created_at": "2026-12-04T16:15:00+08:00",
+      "dir": "cases/018_cozy_woodland_cafe_ui",
+      "meta": "cases/018_cozy_woodland_cafe_ui/case_meta.json",
+      "reference": "cases/018_cozy_woodland_cafe_ui/reference/ref_cozy_woodland_cafe.jpg",
+      "primary_preview": "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
+      "verification_sheets": [
+        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
+        "cases/018_cozy_woodland_cafe_ui/qa_018_v1_vs_v2_compare.png",
+        "cases/018_cozy_woodland_cafe_ui/qa_018_ref_compare.png",
+        "cases/018_cozy_woodland_cafe_ui/qa_018_3backdrops.png",
+        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_stress_sheet.png",
+        "cases/018_cozy_woodland_cafe_ui/live_photocraft_case018.png"
+      ],
+      "editable_sources": [
+        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_style.json",
+        "cases/018_cozy_woodland_cafe_ui/screens/01_main_garden_hud/spec.json",
+        "cases/018_cozy_woodland_cafe_ui/screens/02_seven_day_checkin/spec.json",
+        "cases/018_cozy_woodland_cafe_ui/screens/03_pet_staff_shop/spec.json",
+        "cases/018_cozy_woodland_cafe_ui/screens/04_garden_settings/spec.json"
+      ],
+      "layered_psd": "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
+      "layered_psds": [
+        "cases/018_cozy_woodland_cafe_ui/01_main_garden_hud_7layers.psd",
+        "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
+        "cases/018_cozy_woodland_cafe_ui/03_pet_staff_shop_7layers.psd",
+        "cases/018_cozy_woodland_cafe_ui/04_garden_settings_7layers.psd"
+      ],
+      "metrics": {
+        "screens_scores": {
+          "01_main_garden_hud": 100,
+          "02_seven_day_checkin": 100,
+          "03_pet_staff_shop": 100,
+          "04_garden_settings": 100
+        },
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 5.76,
+        "stress_sheet_min_ratio": 5.28,
+        "sibling_overlaps": 0,
+        "nine_slice_max_corner_diff_px": 0,
+        "svg_skins": 27,
+        "painterly_assets": 16,
+        "psd_files": 4,
+        "psd_layers": 7
+      }
+    },
+    {
+      "id": "019_mini_warriors_parchment_ui",
+      "number": 19,
+      "title": "中世纪暗金羊皮纸战棋 UI 四界面商业套件 (Mini Warriors Parchment Tactics 4-Screen Landscape UI Suite)",
+      "category": "game_ui",
+      "created_at": "2026-12-04T16:15:00+08:00",
+      "dir": "cases/019_mini_warriors_parchment_ui",
+      "meta": "cases/019_mini_warriors_parchment_ui/case_meta.json",
+      "reference": "cases/019_mini_warriors_parchment_ui/reference/ref_mini_warriors_parchment.jpg",
+      "primary_preview": "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
+      "verification_sheets": [
+        "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
+        "cases/019_mini_warriors_parchment_ui/qa_019_v1_vs_v2_compare.png",
+        "cases/019_mini_warriors_parchment_ui/qa_019_ref_compare.png",
+        "cases/019_mini_warriors_parchment_ui/qa_019_3backdrops.png",
+        "cases/019_mini_warriors_parchment_ui/mini_warriors_stress_sheet.png",
+        "cases/019_mini_warriors_parchment_ui/live_photocraft_case019.png"
+      ],
+      "editable_sources": [
+        "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_style.json",
+        "cases/019_mini_warriors_parchment_ui/screens/01_war_camp_main_hud/spec.json",
+        "cases/019_mini_warriors_parchment_ui/screens/02_armory_warehouse/spec.json",
+        "cases/019_mini_warriors_parchment_ui/screens/03_arena_rank_match/spec.json",
+        "cases/019_mini_warriors_parchment_ui/screens/04_commander_settings/spec.json"
+      ],
+      "layered_psd": "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
+      "layered_psds": [
+        "cases/019_mini_warriors_parchment_ui/01_war_camp_main_hud_7layers.psd",
+        "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
+        "cases/019_mini_warriors_parchment_ui/03_arena_rank_match_7layers.psd",
+        "cases/019_mini_warriors_parchment_ui/04_commander_settings_7layers.psd"
+      ],
+      "metrics": {
+        "screens_scores": {
+          "01_war_camp_main_hud": 100,
+          "02_armory_warehouse": 100,
+          "03_arena_rank_match": 100,
+          "04_commander_settings": 100
+        },
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 6.54,
+        "stress_sheet_min_ratio": 5.2,
+        "sibling_overlaps": 0,
+        "nine_slice_max_corner_diff_px": 0,
+        "svg_skins": 26,
+        "painterly_assets": 20,
+        "psd_files": 4,
+        "psd_layers": 7
       }
     }
   ],

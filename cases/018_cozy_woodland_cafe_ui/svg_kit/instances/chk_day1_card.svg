@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="174" viewBox="0 0 156 174">
+  <defs>
+    <linearGradient id="clShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#839E6E"/>
+      <stop offset="100%" stop-color="#5C754A"/>
+    </linearGradient>
+    <linearGradient id="clInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6B593"/>
+      <stop offset="100%" stop-color="#8F9E7D"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="10" width="150" height="161" rx="19" fill="url(#clShell)" stroke="#3B542E" stroke-width="2.8"/>
+  <path d="M 10 49 Q 78 52 146 49 L 146 152 Q 146 164 134 164 L 22 164 Q 10 164 10 152 Z" fill="url(#clInner)"/>
+  <circle cx="43.44" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <circle cx="112.56" cy="18" r="4" fill="#3B542E" opacity="0.45"/>
+  <rect x="37.44" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+  <rect x="106.56" y="2" width="12" height="18" rx="6" fill="#9CB884" stroke="#3B542E" stroke-width="2.2"/>
+
+  <text x="78.0" y="40.4" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" fill="#314A25" stroke="#314A25" stroke-width="4.8" stroke-linejoin="round" opacity="0.48">第1天</text>
+  <text x="78.0" y="39.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" font-weight="700" paint-order="stroke fill" fill="#D0E2BD" stroke="#314A25" stroke-width="4.2" stroke-linejoin="round">第1天</text>
+</svg>

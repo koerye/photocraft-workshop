@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="24" viewBox="0 0 82 24">
+  <defs>
+    <linearGradient id="blb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#755338"/>
+      <stop offset="76%" stop-color="#523723"/>
+      <stop offset="100%" stop-color="#332013"/>
+    </linearGradient>
+    <clipPath id="blb2Clip"><rect x="2" y="2" width="78" height="20" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#blb2Clip)">
+    <rect x="2" y="2" width="78" height="20" fill="url(#blb2)"/>
+    <rect x="2" y="16" width="78" height="8" fill="#26170D"/>
+    <line x1="10" y1="6" x2="72" y2="6" stroke="#A67E5A" stroke-width="1.6" opacity="0.52"/>
+  </g>
+  <rect x="2" y="2" width="78" height="20" rx="10" fill="none" stroke="#140C08" stroke-width="3"/>
+  <circle cx="11" cy="11" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+  <circle cx="71" cy="11" r="2.4" fill="#A6825C" stroke="#1A110B" stroke-width="1.2"/>
+
+  <text x="41.0" y="16.8" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#140C08" stroke="#140C08" stroke-width="3.2" stroke-linejoin="round" opacity="0.48">荣耀宝箱</text>
+  <text x="41.0" y="16.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12.5" font-weight="700" paint-order="stroke fill" fill="#FFF2CE" stroke="#140C08" stroke-width="2.6" stroke-linejoin="round">荣耀宝箱</text>
+</svg>

@@ -9,6 +9,11 @@ use tiny_skia::{Pixmap, Transform};
 use usvg::roxmltree;
 
 use crate::baker::{PhotoCraftLayerEntry, PhotoCraftLayerRecipe};
+use crate::color::Color;
+use crate::color_intel::{
+    FunctionalRole, LuminanceKey, MaterialShadowProfile, derive_chromatic_outline,
+    resolve_functional_energy, rgb_to_oklch,
+};
 use crate::error::{Result, UiComposerError};
 use crate::style_dna::StyleDNA;
 use crate::verify::UiComponentBound;
@@ -1201,6 +1206,207 @@ pub fn validate_svg_with_geometry_gate(svg: &str) -> SvgValidationReport {
     report
 }
 
+/// Audit a CraftSVG skin against Function-First Visual Semantics (`SKILL.md` v5.1):
+///
+/// 1. `SEMANTIC_SUNBURST_MISUSE` (Error): rejects radial sunburst rays (`>= 3` `<polygon>` rays)
+///    or bright celebration radial glows inside roles where `allow_sunburst_rays == false`
+///    (`GridSelectionCursor`, `DetailInspectShowcase`, `SettingsFormSection`, `StandardCard`, `RecededCompleted`).
+/// 2. `UNIFORM_DARK_OUTLINE_COZY` (Warning): flags muddy/achromatic dark-brown/black strokes
+///    (`L < 0.30 && C < 0.055`) on `HighKeySunlit` saturated chromatic cards/buttons (`fill C >= 0.11`)
+///    and recommends the exact OKLCH self-tinted chromatic outline hex via [`derive_chromatic_outline`].
+/// 3. `SINGLE_EDGE_TOP_BAR_ONLY` (Warning): flags flat web-like wireframe cards where a stroked outer
+///    `<rect>` wraps a pale interior `<rect>` with narrow inset (`<= 3.5 px`) instead of a 4-sided thick bezel.
+pub fn audit_svg_functional_semantics(
+    svg: &str,
+    role: FunctionalRole,
+    luminance_key: LuminanceKey,
+) -> SvgValidationReport {
+    let mut report = validate_svg_with_geometry_gate(svg);
+    let budget = resolve_functional_energy(role, luminance_key);
+
+    let eval_owned: Option<String> = if svg.contains("{{") {
+        let empty = BTreeMap::new();
+        eval_svg_template(svg, 200.0, 200.0, &empty).ok()
+    } else {
+        None
+    };
+    let doc_src = eval_owned.as_deref().unwrap_or(svg);
+    let Ok(doc) = roxmltree::Document::parse(doc_src) else {
+        return report;
+    };
+
+    // 1. Detect sunburst polygons & bright celebration radial gradients
+    if !budget.allow_sunburst_rays {
+        let mut polygon_rays = 0usize;
+        let mut bright_radial_glow = false;
+        let mut first_poly_line = 1usize;
+
+        for node in doc.descendants().filter(|n| n.is_element()) {
+            let tag = node.tag_name().name();
+            if tag == "polygon" {
+                // Count translucent or bright wedge polygons (sunburst rays)
+                let fill_hex = node.attribute("fill").unwrap_or_default();
+                let is_bright_or_translucent = node.attribute("opacity").is_some()
+                    || Color::from_hex(fill_hex)
+                        .map(|c| rgb_to_oklch(c).l >= 0.80)
+                        .unwrap_or(false);
+                if is_bright_or_translucent {
+                    if polygon_rays == 0 {
+                        first_poly_line = doc.text_pos_at(node.range().start).row as usize;
+                    }
+                    polygon_rays += 1;
+                }
+            } else if tag == "radialGradient" {
+                let mut has_bright_core = false;
+                for stop in node.children().filter(|c| c.is_element() && c.tag_name().name() == "stop") {
+                    let stop_col = stop.attribute("stop-color").unwrap_or_default();
+                    let stop_op: f32 = stop
+                        .attribute("stop-opacity")
+                        .and_then(|s| s.parse().ok())
+                        .unwrap_or(1.0);
+                    if let Ok(c) = Color::from_hex(stop_col) {
+                        let lch = rgb_to_oklch(c);
+                        if lch.l >= 0.82 && lch.c >= 0.08 && stop_op >= 0.65 {
+                            has_bright_core = true;
+                        }
+                    }
+                }
+                if has_bright_core {
+                    bright_radial_glow = true;
+                }
+            }
+        }
+
+        if polygon_rays >= 3 || bright_radial_glow {
+            let msg = format!(
+                "Role `{}` forbids celebration sunburst rays/bright radial glow ({polygon_rays} rays, bright_radial={bright_radial_glow}). {}",
+                role.slug(),
+                budget.rationale_zh
+            );
+            report.issues.push(SvgValidationIssue {
+                severity: SvgIssueSeverity::Error,
+                code: "SEMANTIC_SUNBURST_MISUSE".to_owned(),
+                line: first_poly_line,
+                message: msg.clone(),
+            });
+            report.warnings.push(msg);
+        }
+    }
+
+    // 2. Detect muddy dark-brown/black uniform strokes on HighKeySunlit saturated cards
+    if budget.use_chromatic_outline {
+        let mut most_chromatic_fill: Option<(Color, f32)> = None;
+        let mut muddy_strokes: Vec<(usize, Color)> = Vec::new();
+
+        for node in doc.descendants().filter(|n| n.is_element()) {
+            let tag = node.tag_name().name();
+            let line = doc.text_pos_at(node.range().start).row as usize;
+            // Collect chromatic surface fills from shapes and gradient stops
+            for attr in ["fill", "stop-color"] {
+                if let Some(raw) = node.attribute(attr)
+                    && let Ok(c) = Color::from_hex(raw)
+                {
+                    let lch = rgb_to_oklch(c);
+                    if lch.l > 0.45
+                        && lch.c >= 0.11
+                        && most_chromatic_fill.is_none_or(|(_, best_c)| lch.c > best_c)
+                    {
+                        most_chromatic_fill = Some((c, lch.c));
+                    }
+                }
+            }
+            if matches!(tag, "rect" | "path" | "circle" | "ellipse")
+                && let Some(raw_st) = node.attribute("stroke")
+                && let Ok(st_col) = Color::from_hex(raw_st)
+            {
+                let sw: f32 = node
+                    .attribute("stroke-width")
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(1.0);
+                let lch = rgb_to_oklch(st_col);
+                if sw >= 2.0 && lch.l < 0.34 && lch.c < 0.055 {
+                    muddy_strokes.push((line, st_col));
+                }
+            }
+        }
+
+        if let (Some((dom_fill, _)), Some((line, bad_stroke))) =
+            (most_chromatic_fill, muddy_strokes.first().copied())
+        {
+            let rec = derive_chromatic_outline(dom_fill, MaterialShadowProfile::CandyEnamel, true);
+            let msg = format!(
+                "HighKeySunlit `{}` card uses dark muddy stroke `{}` around vivid fill `{}`; prefer chromatic self-tinted outline `{}` (contrast {:.2}:1).",
+                role.slug(),
+                bad_stroke.to_hex(),
+                dom_fill.to_hex(),
+                rec.outline_hex,
+                rec.outline_contrast_vs_fill
+            );
+            report.issues.push(SvgValidationIssue {
+                severity: SvgIssueSeverity::Warning,
+                code: "UNIFORM_DARK_OUTLINE_COZY".to_owned(),
+                line,
+                message: msg.clone(),
+            });
+            report.warnings.push(msg);
+        }
+    }
+
+    // 3. Detect thin wireframe card (outer stroked rect + near-white inner rect with inset <= 3.5px)
+    if budget.bezel_thickness_px >= 5.5 {
+        let mut outer_rect: Option<(f32, f32, f32, f32)> = None;
+        for node in doc.descendants().filter(|n| n.is_element() && n.tag_name().name() == "rect") {
+            let x: f32 = node.attribute("x").and_then(|s| s.parse().ok()).unwrap_or(0.0);
+            let y: f32 = node.attribute("y").and_then(|s| s.parse().ok()).unwrap_or(0.0);
+            let w: f32 = node.attribute("width").and_then(|s| s.parse().ok()).unwrap_or(0.0);
+            let h: f32 = node.attribute("height").and_then(|s| s.parse().ok()).unwrap_or(0.0);
+            if w < 100.0 || h < 100.0 {
+                continue;
+            }
+            let has_stroke = node
+                .attribute("stroke")
+                .is_some_and(|s| !s.eq_ignore_ascii_case("none"));
+            if has_stroke && outer_rect.is_none() {
+                outer_rect = Some((x, y, w, h));
+            } else if let Some((ox, oy, ow, oh)) = outer_rect {
+                let inset_l = x - ox;
+                let inset_r = (ox + ow) - (x + w);
+                let inset_b = (oy + oh) - (y + h);
+                let is_pale_fill = node
+                    .attribute("fill")
+                    .and_then(|f| Color::from_hex(f).ok())
+                    .is_some_and(|c| rgb_to_oklch(c).l >= 0.92);
+                if is_pale_fill
+                    && (0.5..=3.5).contains(&inset_l)
+                    && inset_r <= 3.5
+                    && inset_b <= 4.5
+                {
+                    let line = doc.text_pos_at(node.range().start).row as usize;
+                    let msg = format!(
+                        "Card `{}` uses thin single-line side inset ({inset_l:.1}px <= 3.5px); upgrade to 4-sided thick chromatic bezel (>= {:.1}px) for tactile depth.",
+                        role.slug(),
+                        budget.bezel_thickness_px
+                    );
+                    report.issues.push(SvgValidationIssue {
+                        severity: SvgIssueSeverity::Warning,
+                        code: "SINGLE_EDGE_TOP_BAR_ONLY".to_owned(),
+                        line,
+                        message: msg.clone(),
+                    });
+                    report.warnings.push(msg);
+                    break;
+                }
+            }
+        }
+    }
+
+    report.valid = !report
+        .issues
+        .iter()
+        .any(|i| i.severity == SvgIssueSeverity::Error);
+    report
+}
+
 /// Format a numeric SVG template value cleanly to at most 2 decimal places with no trailing zeros.
 fn format_svg_num(v: f32) -> String {
     let rounded = (v * 100.0).round() / 100.0;
@@ -1518,7 +1724,7 @@ fn escape_xml_attr(val: &str) -> String {
     out
 }
 
-fn build_svg_open_tag(
+pub(crate) fn build_svg_open_tag(
     root: roxmltree::Node<'_, '_>,
     override_view_box: Option<[f32; 4]>,
     override_size: Option<(u32, u32)>,
@@ -1581,7 +1787,7 @@ fn build_svg_open_tag(
 }
 
 /// Compute tight non-transparent pixel bounding box `[x, y, w, h]` of an RGBA image.
-fn compute_non_transparent_bbox(img: &RgbaImage) -> [u32; 4] {
+pub(crate) fn compute_non_transparent_bbox(img: &RgbaImage) -> [u32; 4] {
     let (w, h) = img.dimensions();
     let mut min_x = w;
     let mut min_y = h;
@@ -1846,6 +2052,90 @@ mod geometry_gate_tests {
             rep.valid && rep.issues.is_empty(),
             "single-contour clipPath bevel must pass with 0 issues, got: {:?}",
             rep.issues
+        );
+    }
+
+    #[test]
+    fn functional_audit_rejects_sunburst_inside_grid_selection_cursor() {
+        let noisy_selection = r##"<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <radialGradient id="sg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFE680" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3E2510" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="10" fill="#F5BE38" stroke="#1A110B" stroke-width="3"/>
+  <rect x="6" y="6" width="{{w-12}}" height="{{h-12}}" rx="7" fill="url(#sg)"/>
+  <polygon points="{{w*0.5}},{{h*0.5}} 40,0 120,0" fill="#FFF7C2" opacity="0.45"/>
+  <polygon points="{{w*0.5}},{{h*0.5}} {{w}},40 {{w}},120" fill="#FFF7C2" opacity="0.45"/>
+  <polygon points="{{w*0.5}},{{h*0.5}} 40,{{h}} 120,{{h}}" fill="#FFF7C2" opacity="0.45"/>
+</svg>"##;
+        let rep = audit_svg_functional_semantics(
+            noisy_selection,
+            FunctionalRole::GridSelectionCursor,
+            LuminanceKey::SplitChiaroscuro,
+        );
+        assert!(!rep.valid, "sunburst inside GridSelectionCursor must fail");
+        assert!(
+            rep.issues.iter().any(|i| i.code == "SEMANTIC_SUNBURST_MISUSE"),
+            "expected SEMANTIC_SUNBURST_MISUSE, got {:?}",
+            rep.issues
+        );
+
+        // Same sunburst IS valid on an UrgentRewardClaim card!
+        let claim_rep = audit_svg_functional_semantics(
+            noisy_selection,
+            FunctionalRole::UrgentRewardClaim,
+            LuminanceKey::SplitChiaroscuro,
+        );
+        assert!(
+            claim_rep.valid,
+            "sunburst must be permitted on UrgentRewardClaim, got {:?}",
+            claim_rep.issues
+        );
+    }
+
+    #[test]
+    fn functional_audit_accepts_clean_selection_rim_and_flags_cozy_black_wireframe() {
+        let clean_sel = r##"<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <radialGradient id="selWell" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#4A321C"/>
+      <stop offset="100%" stop-color="#22160E"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="10" fill="#F0BD42" stroke="#140C08" stroke-width="3"/>
+  <rect x="6" y="6" width="{{w-12}}" height="{{h-12}}" rx="7" fill="url(#selWell)"/>
+</svg>"##;
+        let sel_rep = audit_svg_functional_semantics(
+            clean_sel,
+            FunctionalRole::GridSelectionCursor,
+            LuminanceKey::SplitChiaroscuro,
+        );
+        assert!(
+            sel_rep.valid && sel_rep.issues.is_empty(),
+            "clean golden selection rim must pass with 0 issues, got {:?}",
+            sel_rep.issues
+        );
+
+        let v1_cozy_wireframe = r##"<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <rect x="3" y="10" width="{{w-6}}" height="{{h-12}}" rx="18" fill="#84D830" stroke="#4A2C1B" stroke-width="3"/>
+  <rect x="6" y="12" width="{{w-12}}" height="{{h-16}}" rx="15" fill="#F6FBE6"/>
+</svg>"##;
+        let cozy_rep = audit_svg_functional_semantics(
+            v1_cozy_wireframe,
+            FunctionalRole::StandardCard,
+            LuminanceKey::HighKeySunlit,
+        );
+        assert!(
+            cozy_rep.issues.iter().any(|i| i.code == "UNIFORM_DARK_OUTLINE_COZY"),
+            "expected UNIFORM_DARK_OUTLINE_COZY warning, got {:?}",
+            cozy_rep.issues
+        );
+        assert!(
+            cozy_rep.issues.iter().any(|i| i.code == "SINGLE_EDGE_TOP_BAR_ONLY"),
+            "expected SINGLE_EDGE_TOP_BAR_ONLY warning, got {:?}",
+            cozy_rep.issues
         );
     }
 }

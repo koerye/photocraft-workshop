@@ -12,8 +12,13 @@ use craft_seamless::{
     offset_half, render_comparison_sheet, render_diagnostic_sheet, render_tiled,
 };
 use craft_ui_composer::svg_skin::{
-    SvgIssueSeverity, render_svg_to_rgba, split_svg_layers, validate_svg_safe_subset,
-    validate_svg_with_geometry_gate,
+    SvgIssueSeverity, audit_svg_functional_semantics, render_svg_to_rgba, split_svg_layers,
+    validate_svg_safe_subset, validate_svg_with_geometry_gate,
+};
+use craft_ui_composer::svg_trace::{
+    SvgFidelityReport, SvgPurifyOptions, SvgPurifyReport, SvgTraceMode,
+    compare_svg_file_against_source, purify_traced_svg, read_image_dimensions, recolor_svg_oklch,
+    trace_image_via_http,
 };
 use serde::Serialize;
 
@@ -57,12 +62,45 @@ enum Domain {
     },
 }
 
+#[derive(Clone, Copy, ValueEnum)]
+enum SvgValidateProfile {
+    /// Strict CraftSVG template gate (includes single-contour double-stroke shell check).
+    Template,
+    /// Static traced icon/ornament safe-subset gate (flags security/resvg errors; keeps double-stroke as warning).
+    Asset,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum SvgTraceModeArg {
+    Icon,
+    Ornament,
+    WidgetSkin,
+}
+
+impl From<SvgTraceModeArg> for SvgTraceMode {
+    fn from(v: SvgTraceModeArg) -> Self {
+        match v {
+            SvgTraceModeArg::Icon => SvgTraceMode::Icon,
+            SvgTraceModeArg::Ornament => SvgTraceMode::Ornament,
+            SvgTraceModeArg::WidgetSkin => SvgTraceMode::WidgetSkin,
+        }
+    }
+}
+
 #[derive(Subcommand)]
 enum SvgCmd {
     /// Validate an SVG file against the CraftSVG safe subset and inspect viewBox & top-level `<g id="...">` groups.
     Validate {
         #[arg(long = "in")]
         input: PathBuf,
+        #[arg(long, value_enum, default_value_t = SvgValidateProfile::Template)]
+        profile: SvgValidateProfile,
+        /// Optional Function-First semantic role gate (forbids sunburst rays on selection/inspect/settings skins & checks chromatic outlines).
+        #[arg(long, value_enum)]
+        role: Option<color_cli::FunctionalRoleArg>,
+        /// Luminance key used alongside `--role` semantic audit.
+        #[arg(long, value_enum, default_value_t = color_cli::LuminanceKeyArg::HighKeySunlit)]
+        luminance_key: color_cli::LuminanceKeyArg,
     },
     /// Rasterize an SVG file to straight-alpha RGBA PNG via `resvg` with shared system fontdb.
     Render {
@@ -83,6 +121,76 @@ enum SvgCmd {
         input: PathBuf,
         #[arg(long)]
         out_dir: PathBuf,
+    },
+    /// Purify a raw traced SVG (strip `<g id="background">`, optionally strip garbled text/labels, tight-crop viewBox via resvg alpha bbox).
+    Purify {
+        #[arg(long = "in")]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, value_enum, default_value_t = SvgTraceModeArg::Icon)]
+        mode: SvgTraceModeArg,
+        #[arg(long)]
+        orig_width: Option<u32>,
+        #[arg(long)]
+        orig_height: Option<u32>,
+        /// Keep background shapes instead of stripping `<g id="background">`.
+        #[arg(long, default_value_t = false)]
+        keep_bg: bool,
+        /// Force stripping `<g id="label|text|visible-numbers">` & `<text>` (always enabled for `widget-skin`).
+        #[arg(long, default_value_t = false)]
+        strip_text: bool,
+        /// Disable exact resvg rendered-alpha tight viewBox cropping.
+        #[arg(long, default_value_t = false)]
+        no_tight_crop: bool,
+    },
+    /// Perceptually recolor chromatic fills & gradients inside an SVG in OKLCH space while preserving dark ink outlines and white highlights.
+    Recolor {
+        #[arg(long = "in")]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Hue rotation in degrees (e.g. `150` shifts warm coral/gold toward jade/cyan).
+        #[arg(long, allow_hyphen_values = true)]
+        hue_shift: f32,
+        #[arg(long, default_value_t = 1.0)]
+        chroma_scale: f32,
+        #[arg(long, default_value_t = 0.0, allow_hyphen_values = true)]
+        lightness_shift: f32,
+    },
+    /// Quantitatively compare a traced CraftSVG (rendered by resvg) against its source PNG (Silhouette IoU, OKLab ΔE, BG-leak, verdict + 4-panel QA sheet).
+    Compare {
+        #[arg(long)]
+        source: PathBuf,
+        #[arg(long)]
+        svg: PathBuf,
+        #[arg(long, value_enum, default_value_t = SvgTraceModeArg::Icon)]
+        mode: SvgTraceModeArg,
+        #[arg(long)]
+        qa_out: Option<PathBuf>,
+    },
+    /// End-to-end vectorization via local Unlimited-SVG server -> Rust purify -> optional OKLCH recolor -> quantitative Compare Gate + visual QA sheet.
+    Trace {
+        #[arg(long = "in")]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, value_enum, default_value_t = SvgTraceModeArg::Icon)]
+        mode: SvgTraceModeArg,
+        #[arg(long)]
+        server: Option<String>,
+        #[arg(long)]
+        qa_out: Option<PathBuf>,
+        #[arg(long)]
+        raw_out: Option<PathBuf>,
+        #[arg(long, default_value_t = false)]
+        strip_text: bool,
+        #[arg(long, default_value_t = 0.0, allow_hyphen_values = true)]
+        hue_shift: f32,
+        #[arg(long, default_value_t = 0.0)]
+        temperature: f32,
+        #[arg(long, default_value_t = 8192)]
+        max_tokens: u32,
     },
 }
 
@@ -224,10 +332,22 @@ fn run(cli: Cli) -> Result<(String, ExitCode), String> {
 
 fn run_svg(cmd: SvgCmd) -> Result<(String, ExitCode), String> {
     match cmd {
-        SvgCmd::Validate { input } => {
+        SvgCmd::Validate {
+            input,
+            profile,
+            role,
+            luminance_key,
+        } => {
             let svg = std::fs::read_to_string(&input)
                 .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
-            let report = validate_svg_with_geometry_gate(&svg);
+            let report = if let Some(role_arg) = role {
+                audit_svg_functional_semantics(&svg, role_arg.into(), luminance_key.into())
+            } else {
+                match profile {
+                    SvgValidateProfile::Template => validate_svg_with_geometry_gate(&svg),
+                    SvgValidateProfile::Asset => validate_svg_safe_subset(&svg),
+                }
+            };
             let code = if report.valid {
                 ExitCode::SUCCESS
             } else {
@@ -304,6 +424,166 @@ fn run_svg(cmd: SvgCmd) -> Result<(String, ExitCode), String> {
                 .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
             let manifest = split_svg_layers(&svg, &out_dir).map_err(|e| e.to_string())?;
             let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())?;
+            Ok((json, ExitCode::SUCCESS))
+        }
+        SvgCmd::Purify {
+            input,
+            out,
+            mode,
+            orig_width,
+            orig_height,
+            keep_bg,
+            strip_text,
+            no_tight_crop,
+        } => {
+            let raw = std::fs::read_to_string(&input)
+                .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
+            let m: SvgTraceMode = mode.into();
+            let mut opts = SvgPurifyOptions::for_mode(m);
+            opts.orig_size = orig_width.zip(orig_height);
+            opts.strip_bg = !keep_bg;
+            opts.strip_text = opts.strip_text || strip_text;
+            opts.tight_crop = !no_tight_crop;
+
+            let (clean, report) = purify_traced_svg(&raw, &opts).map_err(|e| e.to_string())?;
+            ensure_parent_dir(&out)?;
+            std::fs::write(&out, &clean)
+                .map_err(|e| format!("failed to write `{}`: {e}", out.display()))?;
+            let code = if report.safe_subset_valid {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(1)
+            };
+            let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
+            Ok((json, code))
+        }
+        SvgCmd::Recolor {
+            input,
+            out,
+            hue_shift,
+            chroma_scale,
+            lightness_shift,
+        } => {
+            let raw = std::fs::read_to_string(&input)
+                .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
+            let recolored = recolor_svg_oklch(&raw, hue_shift, chroma_scale, lightness_shift);
+            ensure_parent_dir(&out)?;
+            std::fs::write(&out, &recolored)
+                .map_err(|e| format!("failed to write `{}`: {e}", out.display()))?;
+            #[derive(Serialize)]
+            struct RecolorOut {
+                out_svg: String,
+                bytes: usize,
+                hue_shift_deg: f32,
+                chroma_scale: f32,
+                lightness_shift: f32,
+            }
+            let json = serde_json::to_string_pretty(&RecolorOut {
+                out_svg: out.display().to_string(),
+                bytes: recolored.len(),
+                hue_shift_deg: hue_shift,
+                chroma_scale,
+                lightness_shift,
+            })
+            .map_err(|e| e.to_string())?;
+            Ok((json, ExitCode::SUCCESS))
+        }
+        SvgCmd::Compare {
+            source,
+            svg,
+            mode,
+            qa_out,
+        } => {
+            let svg_str = std::fs::read_to_string(&svg)
+                .map_err(|e| format!("failed to read `{}`: {e}", svg.display()))?;
+            let report = compare_svg_file_against_source(
+                &source,
+                &svg_str,
+                mode.into(),
+                qa_out.as_deref(),
+            )
+            .map_err(|e| e.to_string())?;
+            let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
+            Ok((json, ExitCode::SUCCESS))
+        }
+        SvgCmd::Trace {
+            input,
+            out,
+            mode,
+            server,
+            qa_out,
+            raw_out,
+            strip_text,
+            hue_shift,
+            temperature,
+            max_tokens,
+        } => {
+            let m: SvgTraceMode = mode.into();
+            let server_url = server
+                .or_else(|| std::env::var("UNLIMITED_SVG_URL").ok())
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or_else(|| "http://127.0.0.1:10086".to_owned());
+            let orig_dims = read_image_dimensions(&input).map_err(|e| e.to_string())?;
+            let trace_resp = trace_image_via_http(
+                &server_url,
+                &input,
+                m.default_pad_white(),
+                temperature,
+                max_tokens,
+            )
+            .map_err(|e| e.to_string())?;
+
+            if let Some(raw_p) = &raw_out {
+                ensure_parent_dir(raw_p)?;
+                std::fs::write(raw_p, &trace_resp.svg)
+                    .map_err(|e| format!("failed to write `{}`: {e}", raw_p.display()))?;
+            }
+
+            let mut opts = SvgPurifyOptions::for_mode(m);
+            opts.orig_size = Some(orig_dims);
+            opts.strip_text = opts.strip_text || strip_text;
+            let (mut clean_svg, purify_report) =
+                purify_traced_svg(&trace_resp.svg, &opts).map_err(|e| e.to_string())?;
+
+            // Run Compare Gate BEFORE optional theme hue shift so fidelity is measured faithfully against source!
+            let fidelity = compare_svg_file_against_source(
+                &input,
+                &clean_svg,
+                m,
+                qa_out.as_deref(),
+            )
+            .map_err(|e| e.to_string())?;
+
+            if hue_shift.abs() > 0.01 {
+                clean_svg = recolor_svg_oklch(&clean_svg, hue_shift, 1.0, 0.0);
+            }
+
+            ensure_parent_dir(&out)?;
+            std::fs::write(&out, &clean_svg)
+                .map_err(|e| format!("failed to write `{}`: {e}", out.display()))?;
+
+            #[derive(Serialize)]
+            struct SvgTraceOut {
+                out_svg: String,
+                tokens: u32,
+                elapsed_s: f32,
+                tok_per_s: f32,
+                loop_detected: bool,
+                hue_shift_applied: f32,
+                purify: SvgPurifyReport,
+                fidelity: SvgFidelityReport,
+            }
+            let json = serde_json::to_string_pretty(&SvgTraceOut {
+                out_svg: out.display().to_string(),
+                tokens: trace_resp.tokens,
+                elapsed_s: trace_resp.elapsed_s,
+                tok_per_s: trace_resp.tok_per_s,
+                loop_detected: trace_resp.loop_detected,
+                hue_shift_applied: hue_shift,
+                purify: purify_report,
+                fidelity,
+            })
+            .map_err(|e| e.to_string())?;
             Ok((json, ExitCode::SUCCESS))
         }
     }

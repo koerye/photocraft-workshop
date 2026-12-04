@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="196" viewBox="0 0 160 196">
+  <defs>
+    <linearGradient id="ygShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEA61"/>
+      <stop offset="52%" stop-color="#FFC226"/>
+      <stop offset="100%" stop-color="#E59310"/>
+    </linearGradient>
+    <radialGradient id="ygBurst" cx="50%" cy="58%" r="60%">
+      <stop offset="0%" stop-color="#FFFCE0"/>
+      <stop offset="58%" stop-color="#FFEC8A"/>
+      <stop offset="100%" stop-color="#FFD44D"/>
+    </radialGradient>
+    <clipPath id="ygWin"><path d="M 11 49 Q 80 54 149 49 L 149 174 Q 149 186 137 186 L 23 186 Q 11 186 11 174 Z"/></clipPath>
+  </defs>
+  <!-- Radiant Outer Golden Beacon Halo -->
+  <rect x="0" y="7" width="160" height="189" rx="22" fill="#FFD94A" opacity="0.34"/>
+  <!-- 4-Sided Thick Radiant Gold Bezel Shell (Chromatic #8F4A06 Outline!) -->
+  <rect x="3" y="10" width="154" height="183" rx="19" fill="url(#ygShell)" stroke="#8F4A06" stroke-width="3.5"/>
+  <!-- Glossy Top Highlight Bar -->
+  <rect x="14" y="13" width="132" height="5.5" rx="2.75" fill="#FFF7B8" opacity="0.82"/>
+  <!-- Radiant Full-Card Sunburst Interior (Clamped cleanly inside window!) -->
+  <g clip-path="url(#ygWin)">
+    <rect x="10" y="46" width="140" height="142" fill="url(#ygBurst)"/>
+    <polygon points="80,117.6 57.6,44 102.4,44" fill="#FFFDF2" opacity="0.65"/>
+    <polygon points="80,117.6 160,46 160,86.24" fill="#FFFDF2" opacity="0.58"/>
+    <polygon points="80,117.6 160,141.12 160,196" fill="#FFFDF2" opacity="0.60"/>
+    <polygon points="80,117.6 54.4,196 105.6,196" fill="#FFFDF2" opacity="0.65"/>
+    <polygon points="80,117.6 0,141.12 0,196" fill="#FFFDF2" opacity="0.60"/>
+    <polygon points="80,117.6 0,46 0,86.24" fill="#FFFDF2" opacity="0.58"/>
+  </g>
+  <!-- Cute Header Star Sparkles -->
+  <circle cx="22" cy="31" r="2.8" fill="#FFFCE0" opacity="0.9"/>
+  <circle cx="138" cy="31" r="2.8" fill="#FFFCE0" opacity="0.9"/>
+  <!-- Double Golden Binder Rings -->
+  <circle cx="44.4" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <circle cx="115.6" cy="18" r="4.2" fill="#8F4A06" opacity="0.45"/>
+  <rect x="38.4" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.5"/>
+  <rect x="109.6" y="2" width="12" height="18" rx="6" fill="#FFF08A" stroke="#8F4A06" stroke-width="2.5"/>
+
+  <text x="80.0" y="38.2" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="18.5" font-weight="700" fill="#8F4A06" stroke="#8F4A06" stroke-width="4.4" stroke-linejoin="round" opacity="0.48">蜂蜜花茶</text>
+  <text x="80.0" y="37.0" text-anchor="middle" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="18.5" font-weight="700" paint-order="stroke fill" fill="#FFFDF6" stroke="#8F4A06" stroke-width="3.8" stroke-linejoin="round">蜂蜜花茶</text>
+</svg>

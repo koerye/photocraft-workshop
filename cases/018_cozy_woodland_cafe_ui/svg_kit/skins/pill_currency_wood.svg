@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <rect x="2" y="3" width="{{w-4}}" height="{{h-5}}" rx="20" fill="#4B2E1B" opacity="0.88" stroke="#361E10" stroke-width="2.4"/>
+  <rect x="6" y="6" width="{{w-12}}" height="{{h-12}}" rx="16" fill="#68432A" opacity="0.72"/>
+  <circle cx="{{w-19}}" cy="{{h*0.5}}" r="13" fill="#8CD843" stroke="#2C6414" stroke-width="2.2"/>
+  <line x1="{{w-24}}" y1="{{h*0.5}}" x2="{{w-14}}" y2="{{h*0.5}}" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+  <line x1="{{w-19}}" y1="{{h*0.5-5}}" x2="{{w-19}}" y2="{{h*0.5+5}}" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+</svg>
