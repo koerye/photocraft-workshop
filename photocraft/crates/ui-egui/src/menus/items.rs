@@ -432,7 +432,27 @@ fn build(app: &PhotocraftApp) -> Built {
     let i18n = crate::i18n::framework_i18n();
     let words = Words::from_i18n(i18n.clone(), i18n.from_code(lang.code()).unwrap_or_else(|| i18n.system_lang()));
     let themes = crate::prefs_ui::theme_menu(app);
-    put_in_window(&mut bar, with_english(themes.submenu(&words.set::<ThemeLabels>()), &themes.submenu(&Words::english().set::<ThemeLabels>())));
+    let mut shown_themes = themes.submenu(&words.set::<ThemeLabels>());
+    if lang != crate::i18n::Lang::EN {
+        fn translate_items(node: &mut Node, lang: crate::i18n::Lang) {
+            match node {
+                Node::Item(item) => {
+                    let translated = crate::i18n::tr(lang, &item.label);
+                    if translated != item.label {
+                        item.label = translated.to_string();
+                    }
+                }
+                Node::Submenu { children, .. } => {
+                    for child in children {
+                        translate_items(child, lang);
+                    }
+                }
+                _ => {}
+            }
+        }
+        translate_items(&mut shown_themes, lang);
+    }
+    put_in_window(&mut bar, with_english(shown_themes, &themes.submenu(&Words::english().set::<ThemeLabels>())));
     // Production shows Language only in the macOS app menu.
     let pref = &app.session.prefs().interface.language;
     let choice = if pref == "auto" { LanguageChoice::Automatic } else { LanguageChoice::Code(pref.clone()) };

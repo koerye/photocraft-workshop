@@ -14,7 +14,7 @@
 	% of all commits	占全部提交的 %
 	(coming soon)	（即将推出）
 	(No neutral color exists for {mode} mode.)	（{mode}模式不存在中性色。）
-	(none)	(none)
+	(none)	(无)
 	(print to the printer)	（输出到打印机）
 	+ Add variable	+ 添加变量
 	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	设为 0 可关闭此阈值；嵌套超过 100 层的 SVG 组始终会被栅格化。
@@ -204,7 +204,7 @@ cameraRaw	Amount	强度
 	Ask before saving layered tiff	保存含图层的 TIFF 前询问
 	Assign working space	指定工作空间
 	Attempt to Automatically Align Source Images	尝试自动对齐源图像
-	Author	Author
+	Author	作者
 	Auto Add/Delete	自动添加/删除
 	Auto Adjust Opacity	自动调整不透明度
 	Auto Center Preview	自动居中预览
@@ -506,7 +506,7 @@ fontWeight	Bold	粗体
 	Commit warp ({key})	应用变形（{key}）
 	Commit warp (↩)	应用变形（↩）
 	Commits	提交
-	Compare	Compare
+	Compare	对比
 	Concise	简洁
 	Conditional Mode Change…	条件模式转换…
 	Cone (Inverted)	锥形（反转）
@@ -766,7 +766,7 @@ cameraData	Date Taken	拍摄日期
 	Discontiguous	不连续
 	Disks	磁盘
 	Displace…	置换…
-	Display	Display
+	Display	显示
 	Display P3	Display P3
 	Display p3	Display P3
 	Display Text	显示文字
@@ -797,7 +797,7 @@ cameraData	Date Taken	拍摄日期
 	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	不要同时勾选打印设置中的镜像：两次翻转会相互抵消。
 	Don't Import	不导入
 	Don't show again	不再显示
-	Dot	Dot
+	Dot	圆点
 	Dots	点
 	Double click layer mask launches select and mask	双击图层蒙版打开选择并遮住
 	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	拖动方框或单击四个角 · 将角拖到倾斜形状的边缘 · {commit} 确认 · Esc 取消
@@ -1035,7 +1035,7 @@ cameraData	Focal Length (35 mm)	焦距（35 毫米等效）
 	Fuchsia	紫红色
 	Full	完全
 	Full Document	完整文档
-	Full Screen	Full Screen
+	Full Screen	全屏
 	Full Screen Mode With Menu Bar	带菜单栏的全屏模式
 	Full size tip	全尺寸笔尖
 	Full Spherical	完整球面
@@ -1269,7 +1269,7 @@ fontWeight	Italic	斜体
 	Kerning	字偶距
 	Keyboard Shortcuts and Menus	键盘快捷键与菜单
 	Keyboard shortcuts imported	已导入键盘快捷键
-	Keywords	Keywords
+	Keywords	关键字
 	Kind	种类
 	Knockout	挖空
 	Kurtosis	峰度
@@ -1325,7 +1325,7 @@ cameraData	Lens	镜头
 	Letter	Letter 纸
 cameraRaw	Light	光线
 fontWeight	Light	细体
-	Light Intensity	Light Intensity
+	Light Intensity	光照强度
 	Light Red	浅红色
 	Lighten Interface	界面变亮
 	Lighting Effects…	光照效果…
@@ -1343,7 +1343,7 @@ cameraRaw	Lights	亮调
 	Lines +/−	行数 +/−
 	Lines/Centimeter	线/厘米
 	Lines/Inch	线/英寸
-	Link	Link
+	Link	链接
 	Link Layer Mask	链接图层蒙版
 	Link Layers	链接图层
 	Link layers	链接图层
@@ -1557,7 +1557,7 @@ cameraData	Model	型号
 	New Swatch Group…	新建色板组…
 	New Type Layer	新建文字图层
 	New Video Layer from File…	从文件新建视频图层…
-	Next	Next
+	Next	下一个
 	Next Brush	下一个画笔
 	Next Document	下一个文档
 	Next frame	下一帧
@@ -1658,7 +1658,7 @@ cameraData	Model	型号
 	Output Levels:	输出色阶：
 	Output Settings	输出设置
 	Output To	输出到
-	Oval	Oval
+	Oval	椭圆
 	Overlay Color	叠加颜色
 	Overlay Opacity	叠加不透明度
 	Overlay: Rule of Thirds	叠加：三分法
@@ -1810,7 +1810,7 @@ cameraData	Model	型号
 	Pro light gray	专业（浅灰色）
 	Pro Light Gray Theme	专业浅灰主题
 	Pro Light Theme	专业浅色主题
-	Pro Medium	Pro Medium
+	Pro Medium	专业中灰
 	Pro medium	专业（中灰色）
 	Pro Medium Gray	专业中灰
 	Pro Medium Gray Theme	专业中灰主题
@@ -2326,7 +2326,7 @@ curves	Smooth	平滑
 	Structure:	结构：
 	Studio (Dark)	工作室（深色）
 	Studio (Light)	工作室（浅色）
-	Studio Light	Studio Light
+	Studio Light	工作室浅色
 	Studio light	工作室（浅色）
 	Studio Light Theme	工作室浅色主题
 	Studio Theme	工作室主题
@@ -2382,7 +2382,7 @@ curves	Smooth	平滑
 	The fastest and the softest, with color fringing on fine detail.	最快也最柔和，细节处有色边。
 	The frame is locked	框架已锁定
 	The frame is unavailable	框架不可用
-	The GPU compositor is still being prepared	The GPU compositor is still being prepared
+	The GPU compositor is still being prepared	GPU 合成器仍在准备中
 	The GPU compositor wasn't used: {reason}	未使用 GPU 合成器：{reason}
 	The gradient the Gradient tool paints with	渐变工具所使用的渐变
 	The History Brush source was deleted: set a new source in the History panel	历史记录画笔的源已被删除：请在“历史记录”面板中设置新的源
@@ -2397,7 +2397,7 @@ curves	Smooth	平滑
 	There is no color table to save.	没有可保存的色表。
 	There is no crop size or ratio to save	没有可保存的裁剪大小或比例
 	These settings aren't available in PhotoCraft yet.	PhotoCraft 暂不支持这些设置。
-	Thickness	Thickness
+	Thickness	粗细
 	Thin	纤细
 fontWeight	Thin	极细
 	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	此文档的图层需要 {needed}，但只能占用 {budget}：整个文档的重绘使用 CPU
@@ -2482,7 +2482,7 @@ cameraRaw	Tint	色偏
 	Unlink the mask from the layer	取消蒙版与图层的链接
 	Unlock: picking a preset replaces these settings	解锁：选择预设时替换这些设置
 	Unnamed {mode} profile	未命名的 {mode} 配置文件
-	Unsharp Mask	Unsharp Mask
+	Unsharp Mask	USM 锐化
 	Unsharp Mask…	USM 锐化…
 	Untagged {mode}	未标记的 {mode}
 	Untitled	未标题
@@ -3105,3 +3105,395 @@ cameraRaw	Tint	色偏
 	Generate: Wuxia Ink UI (wuxia_ink)	生成：水墨武侠界面 (wuxia_ink)
 	Generate: Vintage Emerald RPG UI (vintage_emerald_rpg)	生成：翡翠复古RPG界面 (vintage_emerald_rpg)
 	Generate: Chibi Cartoon Pop UI (chibi_cartoon_pop)	生成：潮流卡通Q版界面 (chibi_cartoon_pop)
+
+# PhotoCraft complete UI, commands, preferences & themes (zh-hans)
+	AIWorkshop	AI 工坊
+	AIWorkshopExports	AI 工坊导出
+	Actions	动作
+	Activate Document	激活文档
+	Actual Color	实际颜色
+	Add Color Sampler	添加颜色取样器
+	Add Path to Selection	将路径添加到选区
+	Add Recent Document Settings	添加最近文档设置
+	Add a mask	添加蒙版
+	Add to Selection	添加到选区
+	Adjustment Brush	调整画笔
+	Adobe Rgb	Adobe RGB
+	Adwaita (Dark)	Adwaita（深色）
+	Adwaita (Light)	Adwaita（浅色）
+	Agents	智能体
+	Ahd	AHD
+	Align Bottom Edges	底边对齐
+	Align Horizontal Centers	水平居中对齐
+	Align Left Edges	左对齐
+	Align Right Edges	右对齐
+	Align Top Edges	顶边对齐
+	Align Vertical Centers	垂直居中对齐
+	All Formats	所有格式
+	Allow Tool Recording	允许记录工具
+	Appearance mode	外观模式
+	Apply Image	应用图像
+	Apply Layer Comp	应用图层复合
+	Apply Locking	应用锁定
+	Apply Style	应用样式
+	Area Type	区域文字
+	Assign Profile	指定配置文件
+	Auto-Blend Layers	自动混合图层
+	Auto-Select Layer	自动选择图层
+	Automatically check updates	自动检查更新
+	Backspace	退格键
+	Black & White Auto	自动黑白
+	Breeze (Dark)	Breeze（深色）
+	Breeze (Light)	Breeze（浅色）
+	Breeze Dark	Breeze 深色
+	Breeze Light	Breeze 浅色
+	Bring Shape Forward	前移形状
+	Bring Shape To Front	将形状置为顶层
+	Brush N	画笔 N
+	Brush Picker	画笔选取器
+	Brush Smoothing {pct}%	画笔平滑 {pct}%
+	Brush Texture Pattern	画笔纹理图案
+	Brush {n}	画笔 {n}
+	Bundle nudges	合并微调
+	CMYK 16 bit	CMYK 16 位
+	Camera Raw Filter	Camera Raw 滤镜
+	Cancel Background Job	取消后台任务
+	Classic	经典
+	Clear All Actions	清除所有动作
+	Clear Color Samplers	清除颜色取样器
+	Clipping Path	剪贴路径
+	Clipping Path…	剪贴路径…
+	Clone Source Overlay	仿制源叠加
+	Clone Source X Offset	仿制源 X 偏移
+	Clone Source Y Offset	仿制源 Y 偏移
+	Clone Sources	仿制源
+	Cm	厘米
+	Color Picker (Custom Canvas Color)	拾色器（自定画布颜色）
+	Color Range	色彩范围
+	Color Samplers	颜色取样器
+	Conditional	条件
+	Conditional Mode Change	条件模式更改
+	Connect agents	连接智能体
+	Convert Mode	转换模式
+	Convert to Linked	转换为链接对象
+	Convert to Profile	转换为配置文件
+	Copy Complete Stroke	拷贝完整描边
+	Copy Fill	拷贝填充
+	Copy Layers to Document	将图层拷贝到文档
+	Cpu	CPU
+	Create Vector Mask	创建矢量蒙版
+	Curves Mode	曲线模式
+	DPX and Cineon	DPX 与 Cineon
+	Dark theme	深色主题
+	Dashed Lines	虚线
+	Define Custom Shape	定义自定形状
+	Delete Action	删除动作
+	Delete Color Sampler	删除颜色取样器
+	Delete Document Preset	删除文档预设
+	Delete Export Preset	删除导出预设
+	Delete Path	删除路径
+	Delete Pattern	删除图案
+	Delete Snapshot	删除快照
+	Delete State	删除状态
+	Delete Swatch	删除色板
+	Delete Swatch Group	删除色板组
+	Detect Faces	检测人脸
+	Disable Painting Symmetry	停用绘画对称
+	Disable Symmetry Path	停用对称路径
+	Displace	置换
+	Distribute Bottom Edges	按底边分布
+	Distribute Horizontal Centers	按水平中心分布
+	Distribute Horizontally	水平分布
+	Distribute Left Edges	按左边分布
+	Distribute Right Edges	按右边分布
+	Distribute Top Edges	按顶边分布
+	Distribute Vertical Centers	按垂直中心分布
+	Distribute Vertically	垂直分布
+	Do not append copy	不追加“拷贝”
+	Drop Floating Selection	合并浮动选区
+	Duplicate Action	复制动作
+	Duplicate Style	复制样式
+	East Asian	东亚
+	Edit Artboard	编辑画板
+	Edit Gradient Fill	编辑渐变填充
+	Edit Gradient Presets	编辑渐变预设
+	Edit Gradient Stop	编辑渐变色标
+	Edit Layer Mask	编辑图层蒙版
+	Edit Layer Style	编辑图层样式
+	Edit Note	编辑注释
+	Edit Pattern Presets	编辑图案预设
+	Edit Style Presets	编辑样式预设
+	Edit Tool Presets	编辑工具预设
+	Edit Type…	编辑文字…
+	Exif	EXIF
+	Expand/Collapse Effects	展开/折叠效果
+	Expand/Collapse Group	展开/折叠组
+	Export Contents	导出内容
+	Export Patterns…	导出图案…
+	Exported {n} style to {file}	已将 {n} 个样式导出到 {file}
+	Exported {n} styles to {file}	已将 {n} 个样式导出到 {file}
+	Exr	EXR
+	Exr aces cg	EXR ACEScg
+	Favorite themes	收藏的主题
+	Feather Radius (pixels):	羽化半径（像素）：
+	Fibers	纤维
+	Fill Path	填充路径
+	Fill Path…	填充路径…
+	Fill from History	从历史记录填充
+	Fill with Background Color	用背景色填充
+	Fill with Background Color, Preserve Transparency	用背景色填充（保留透明区域）
+	Fill with Foreground Color	用前景色填充
+	Fill with Foreground Color, Preserve Transparency	用前景色填充（保留透明区域）
+	Filter Gallery	滤镜库
+	Fit Image	限制图像
+	Flatness:	平滑度：
+	Float Selection	浮动选区
+	Focus Area	焦点区域
+	Font Library	字体库
+	Free Transform Path	自由变换路径
+	Free Transform preview	自由变换预览
+	Full Size Tip	全尺寸笔尖
+	GPU memory mb	GPU 显存 (MB)
+	Get Action	获取动作
+	Get Document Preset	获取文档预设
+	Get Export Preset	获取导出预设
+	Gpu	GPU
+	Gradient (Live)	渐变（实时）
+	Gradient Fill Settings	渐变填充设置
+	Gradient Presets	渐变预设
+	Grayscale 16 bit	灰度 16 位
+	HSB Color	HSB 颜色
+	HSL Color	HSL 颜色
+	Hit-Test Type	点击测试文字
+	Horizontal:	水平：
+	Hud	HUD
+	If	如果
+	Import Gradients…	导入渐变…
+	Import Patterns…	导入图案…
+	Import Shapes	导入形状
+	Insert Glyph	插入字形
+	Insert Menu Item…	插入菜单项目…
+	Insert Path	插入路径
+	Insert Step	插入步骤
+	Inspect Session	检查会话
+	Installed Profiles	已安装的配置文件
+	Intersect Path with Selection	路径与选区交叉
+	Intersect with Selection	与选区交叉
+	JustifyAll	全部两端对齐
+	JustifyCenter	末行居中对齐
+	JustifyLeft	末行左对齐
+	JustifyRight	末行右对齐
+	LUT 	LUT 
+	Lab 16 bit	Lab 16 位
+	Last folder	上次使用的文件夹
+	Layer Color	图层颜色
+	Layer Style Default	图层样式默认设置
+	Layer Style…	图层样式…
+	Layer XMP Metadata	图层 XMP 元数据
+	Light theme	浅色主题
+	List Actions	列出动作
+	List Background Jobs	列出后台任务
+	List Color Lookup Looks	列出颜色查找外观
+	List Commands	列出命令
+	List Document Presets	列出文档预设
+	List Export Presets	列出导出预设
+	List Fonts	列出字体
+	List Layers	列出图层
+	List Paths	列出路径
+	List Plug-ins	列出插件
+	List Recent Document Settings	列出最近文档设置
+	List Slices	列出切片
+	List User Contours	列出用户等高线
+	List Variables	列出变量
+	Low latency drawing	低延迟绘制
+	Lut 	LUT 
+	Magic Eraser	魔术橡皮擦
+	Magnetic Lasso	磁性套索
+	Make	建立
+	Make Frames from Layers	从图层建立帧
+	Make Layer Style Default	设为图层样式默认设置
+	Make Selection from Path	从路径建立选区
+	Make Selection…	建立选区…
+	Make Symmetry Path	建立对称路径
+	Make Work Path	建立工作路径
+	Make Work Path…	建立工作路径…
+	Match Color	匹配颜色
+	Material preset `{}` must resolve in-process	材质预设“{}”必须在进程内解析
+	Mb	MB
+	Mhc	MHC
+	Mm	毫米
+	Move Action or Step	移动动作或步骤
+	Move Color Sampler	移动颜色取样器
+	Move Document	移动文档
+	Move Swatch	移动色板
+	Move Swatch Group	移动色板组
+	Move to Set	移至组
+	Navigate Type	导航文字
+	New Contour…	新建等高线…
+	New Document from State	从当前状态新建文档
+	New Gradient Fill Layer from Preset	从预设新建渐变填充图层
+	New Gradient Preset	新建渐变预设
+	New Note	新建注释
+	New Pattern Fill Layer from Preset	从预设新建图案填充图层
+	New Pattern Preset	新建图案预设
+	New Selection	新选区
+	New Tool Preset…	新建工具预设…
+	Next Pasteboard Color	下一个粘贴板颜色
+	Next {tool}	下一个 {tool}
+	No colour under the pointer	指针下方无颜色
+	No path is available for this action	此动作没有可用路径
+	No type to format	没有可设置格式的文字
+	Normal Tip	标准笔尖
+	Notification auto hide	自动隐藏通知
+	Notification duration seconds	通知显示时长（秒）
+	Nudge bundle pause ms	微调合并间隔（毫秒）
+	Oil Paint	油画
+	Open in camera raw	在 Camera Raw 中打开
+	PSB Large Document	PSB 大型文档
+	PSD Document	PSD 文档
+	Paint Bucket	油漆桶
+	Paste Complete Stroke	粘贴完整描边
+	Paste Fill	粘贴填充
+	Path Info	路径信息
+	Pattern Fill…	图案填充…
+	Pattern Presets	图案预设
+	Pcraft full composite	PhotoCraft 完整合成
+	Pdf dpi	PDF DPI
+	Pdf first page	PDF 首页
+	Pdf last page	PDF 末页
+	Perspective Crop	透视裁剪
+	PhotoCraftExports	PhotoCraft 导出
+	Photoshop Keyboard Shortcuts (.kys)	Photoshop 键盘快捷键 (.kys)
+	Pinch	挤压
+	Place	置入
+	Play Action	播放动作
+	Polar Coordinates	极坐标
+	Portable Bitmap	便携式位图
+	Post Script	PostScript
+	Post script	PostScript
+	Previous Pasteboard Color	上一个粘贴板颜色
+	Printed to {path}	已打印到 {path}
+	Printer Page	打印机页面
+	Printers	打印机
+	Pro Photo	ProPhoto
+	Proof Color	校样颜色
+	Psd	PSD
+	RAW images	RAW 图像
+	RGB 16 bit	RGB 16 位
+	Radiance HDR	Radiance HDR
+	Read Composite Pixel	读取合成像素
+	Record Action	记录动作
+	Record Again	再次记录
+	Relink to File	重新链接到文件
+	Reload Plug-ins	重新加载插件
+	Remove Background	移除背景
+	Remove Plug-in	移除插件
+	Rename Action	重命名动作
+	Rename Document Preset	重命名文档预设
+	Rename Export Preset	重命名导出预设
+	Rename Pattern	重命名图案
+	Rename Snapshot	重命名快照
+	Rename Swatch Group…	重命名色板组…
+	Rename Swatch…	重命名色板…
+	Replace Color	替换颜色
+	Replace Contents	替换内容
+	Reset Actions…	复位动作…
+	Reset Tool Presets	复位工具预设
+	Restore Default Gradients	恢复默认渐变
+	Restore Default Styles	恢复默认样式
+	Rotate Brush Tip	旋转画笔笔尖
+	Run Plug-in	运行插件
+	SECTOR A	区域 A
+	Same Folder	同一文件夹
+	Sample Color	取样颜色
+	Save Document Preset	存储文档预设
+	Save Export Preset	存储导出预设
+	Scale Effects	缩放效果
+	Scale Horizontal:	水平缩放：
+	Scale Vertical:	垂直缩放：
+	Select Clone Source	选择仿制源
+	Select Custom Color…	选择自定颜色…
+	Select Gradient	选择渐变
+	Select History State	选择历史记录状态
+	Select Inverse	反向选择
+	Select Layers in Marquee	在选框中选择图层
+	Select Pattern	选择图案
+	Select Snapshot	选择快照
+	Select Tool Preset	选择工具预设
+	Select and Mask	选择并遮住
+	Selection Change	选区更改
+	Selection mode	选择模式
+	Send Shape Backward	后移形状
+	Send Shape To Back	将形状置为底层
+	Sent to the printer ({spooler})	已发送至打印机 ({spooler})
+	Sessions Only	仅会话
+	Set Action Color	设置动作颜色
+	Set Actions History	设置动作历史记录
+	Set Clone Source	设置仿制源
+	Set History Brush Source	设置历史记录画笔源
+	Set Painting Symmetry	设置绘画对称
+	Set Type Style	设置文字样式
+	Shadows/Highlights	阴影/高光
+	Shape Blur	形状模糊
+	Shape Layer Info	形状图层信息
+	Shear	切变
+	Show/Hide Effects	显示/隐藏效果
+	Size limit mb	大小限制 (MB)
+	Smart Sharpen	智能锐化
+	Soft (Dark)	柔和（深色）
+	Soft (Light)	柔和（浅色）
+	Soft Dark	柔和深色
+	Solarized (Dark)	Solarized（深色）
+	Solarized Dark	Solarized 深色
+	Source: {} : {}	源：{} : {}
+	Stack Mode: None	堆栈模式：无
+	Step	步骤
+	Stroke Path	描边路径
+	Style Presets	样式预设
+	Subtract Path from Selection	从选区中减去路径
+	Subtract from Selection	从选区减去
+	Supported Files	支持的文件
+	Swatch Exchange	色板交换
+	Tablet input	数位板输入
+	Targa	Targa
+	Temporary	临时
+	Temporary Eraser	临时橡皮擦
+	Temporary Hand	临时抓手
+	Temporary Zoom In	临时放大
+	Temporary Zoom Out	临时缩小
+	Text File	文本文件
+	Toggle Action Steps	切换动作步骤
+	Toggle Layer Mask Overlay	切换图层蒙版叠加
+	Toggle Step Dialog	切换步骤对话框
+	Tool:	工具：
+	Tools	工具
+	Total Ink	总油墨量
+	Traditional	传统
+	Transform Path	变换路径
+	Transform path outline	变换路径轮廓
+	Trap	陷印
+	Type Caret	文字光标
+	Type Layer Info	文字图层信息
+	Type Mask	文字蒙版
+	UI 	界面 
+	UI preset `{}` must resolve in-process	UI 预设“{}”必须在进程内解析
+	Ui 	界面 
+	Undo Actions Library Change	撤销动作库更改
+	Unknown UI preset `{other}`	未知 UI 预设“{other}”
+	Unknown material preset `{}`	未知材质预设“{}”
+	Unlink Layers	取消链接图层
+	Use Swatch	使用色板
+	Vector Mask Info	矢量蒙版信息
+	Vertical:	垂直：
+	View Layer Mask	查看图层蒙版
+	Warp Grid	变形网格
+	Web Color	Web 颜色
+	Webp lossless	WebP 无损
+	Webp quality	WebP 品质
+	Win Tab	WinTab
+	Win tab	WinTab
+	Windows Ink	Windows Ink
+	Windows Ink (default)	Windows Ink（默认）
+	Windows ink	Windows Ink
+	World Ready	全球语言
+	ZigZag	水波

@@ -1449,3 +1449,2101 @@
 @id	settingsNotices.saved	首选项已保存
 @id	settingsNotices.cantSaveTitle	无法保存首选项
 @id	settingsNotices.resetTitle	部分首选项已重置
+
+# craft-libs UI components & framework strings (complete zh-hans)
+@id	aboutDialog.headBinaryAdded	新增资源
+@id	aboutDialog.headLineDelta	净增行
+@id	aboutDialog.headLinesAdded	新增行
+@id	aboutDialog.headLinesDeleted	删除行
+@id	aboutDialog.linesRange	+{added} / −{deleted}
+@id	aboutDialog.minus	−{count}
+@id	aboutDialog.plus	+{count}
+@id	aboutDialog.summary	@{login}：{prs}、{commits}、+{added} / −{deleted} 行（净增 {delta}）、+{binAdded} / −{binDeleted} 个二进制资源、{first} – {last}
+@id	aboutDialog.title	关于 {app}
+@id	aboutDialog.underOne	<{percent}
+@id	actions.append	追加
+@id	actions.clearAllQuestion	确定要清除所有动作吗？
+@id	actions.clearAllTitle	清除所有动作
+@id	actions.dialog	播放时显示对话框：{row}
+@id	actions.empty	录制一系列编辑操作，然后在任意文档上播放。
+@id	actions.include	在播放中包含：{row}
+@id	actions.newSet	创建新组
+@id	actions.partialSteps	{enabled}/{steps}
+@id	actions.recording	正在录制
+@id	actions.recordingSuffix	{name}，正在录制
+@id	actions.replaceQuestion	确定要用来自 {file} 的 {count} 个动作替换所有动作吗？
+@id	actions.replaceTitle	替换动作
+@id	actions.resetQuestion	替换当前动作吗？
+@id	actions.resetTitle	复位动作
+@id	actions.shortcutSteps	{shortcut} · {steps}
+@id	addBeside.above	在上方添加
+@id	addBeside.addConnected	添加已连接的形状
+@id	addBeside.below	在下方添加
+@id	addBeside.group	在旁添加
+@id	addBeside.left	在左侧添加
+@id	addBeside.right	在右侧添加
+@id	adjust.cmyk	CMYK
+@id	adjust.cooling80	冷却滤镜 (80)
+@id	adjust.cooling82	冷却滤镜 (82)
+@id	adjust.coolingLbb	冷却滤镜 (LBB)
+@id	adjust.cyanRed	青色 · 红色
+@id	adjust.deepBlue	深蓝
+@id	adjust.deepEmerald	深翡翠绿
+@id	adjust.deepRed	深红
+@id	adjust.deepYellow	深黄
+@id	adjust.filterColor	滤镜颜色
+@id	adjust.fullEnd	完全受影响范围终点
+@id	adjust.fullStart	完全受影响范围起点
+@id	adjust.labA	a
+@id	adjust.labB	b
+@id	adjust.magentaGreen	洋红 · 绿色
+@id	adjust.outputChannel	输出通道
+@id	adjust.plus	+{n}
+@id	adjust.rangeEnd	范围终点
+@id	adjust.rangeReadout	{a} / {b}  ·  {c} \\ {d}
+@id	adjust.rangeStart	范围起点
+@id	adjust.relativeAbsolute	相对 / 绝对
+@id	adjust.sepia	深褐色
+@id	adjust.spectrumAfter	色相光谱（调整后）
+@id	adjust.spectrumBefore	色相光谱（调整前）
+@id	adjust.tone	色调
+@id	adjust.totalOver	{value}，超过 100%
+@id	adjust.underwater	水下
+@id	adjust.warming81	加温滤镜 (81)
+@id	adjust.warming85	加温滤镜 (85)
+@id	adjust.warmingLba	加温滤镜 (LBA)
+@id	adjust.yellowBlue	黄色 · 蓝色
+@id	agents.allowAgentControl	允许智能体控制
+@id	agents.ask	询问是否打开 {app}
+@id	agents.controlPort	控制端口
+@id	agents.headless	无窗口后台运行
+@id	agents.intro	当 ArtCraft 启动器 › 设置 › AI 智能体 › 允许 AI 智能体使用 Craft 应用处于开启状态时，Claude 等 AI 应用可在此窗口中打开、编辑和保存文档。仅本机上的程序可连接。
+@id	agents.launch	打开 {app}
+@id	agents.listen	无法在 127.0.0.1:{port} 上监听：{error}
+@id	agents.listening	智能体可通过 127.0.0.1:{port} 连接。
+@id	agents.managed	由启动选项 (--control) 管理。
+@id	agents.noSettingsFolder	智能体无法连接：{app} 没有设置文件夹（无主目录）。
+@id	agents.notAllowed	智能体无法连接：首选项文件中的“允许智能体控制”已关闭。
+@id	agents.off	已关闭：请在“ArtCraft 启动器 › 设置 › AI 智能体”中开启 AI 智能体。
+@id	agents.portHint	设为 0 将自动选择可用端口；AI 应用会自动查找
+@id	agents.portOutOfRange	智能体无法连接：控制端口 {port} 超出 0 至 65535 范围。
+@id	agents.publish	无法发布智能体连接：{error}
+@id	agents.readRoot	智能体可从中打开文件的文件夹
+@id	agents.tokenFile	智能体无法连接：无法写入令牌文件：{error}
+@id	agents.whenClosed	当 {app} 关闭时
+@id	agents.writeRoot	智能体可保存到的文件夹
+@id	altText.altText	替代文字
+@id	altText.decorative	标记为装饰性
+@id	altText.mixed	多个描述
+@id	annotate.editCreate	添加注释
+@id	annotate.editDelete	删除注释
+@id	annotate.editErase	擦除墨迹
+@id	annotate.editMove	移动注释
+@id	annotate.editOpen	打开注释
+@id	annotate.editReshape	重塑注释形状
+@id	annotate.editResize	调整注释大小
+@id	annotate.editSelect	选择注释
+@id	annotate.formHeight	高度（磅）
+@id	annotate.formTitle	新建注释
+@id	annotate.formWidth	宽度（磅）
+@id	annotate.formX	X（磅）
+@id	annotate.formY	Y（磅）
+@id	annotate.highlightGroup	突出显示
+@id	annotate.kindAttach	附件
+@id	annotate.kindCallout	标注
+@id	annotate.kindCaret	插入文本
+@id	annotate.kindCloud	云形
+@id	annotate.kindHighlight	突出显示
+@id	annotate.kindInk	绘图
+@id	annotate.kindNote	附注
+@id	annotate.kindReplaceText	替换文本
+@id	annotate.kindSquiggly	波浪线
+@id	annotate.kindTextBox	文本框
+@id	annotate.paletteGrey	灰色
+@id	annotate.paletteLightBlue	浅蓝色
+@id	annotate.toolbar	注释工具
+@id	annotate.width	线宽
+@id	artboard.commands	画板命令
+@id	artboardTool.board	画板 {index}，宽 {width} × 高 {height}，位于 {x}, {y}
+@id	artboardTool.handleAt	{x}, {y}
+@id	artboardTool.handleBottom	底部手柄
+@id	artboardTool.handleBottomLeft	左下角手柄
+@id	artboardTool.handleBottomRight	右下角手柄
+@id	artboardTool.handleLeft	左侧手柄
+@id	artboardTool.handleRight	右侧手柄
+@id	artboardTool.handleTop	顶部手柄
+@id	artboardTool.handleTopLeft	左上角手柄
+@id	artboardTool.handleTopRight	右上角手柄
+@id	artboardTool.moveBoard	移动画板
+@id	artboardTool.newBoard	新建画板
+@id	artboardTool.resizeBoard	调整画板大小
+@id	bezier.anchor	第 {i}/{n} 个锚点
+@id	bezier.inHandle	入点控制柄
+@id	bezier.outHandle	出点控制柄
+@id	blendIf.blackHigh	黑场上限
+@id	blendIf.blackLow	黑场下限
+@id	blendIf.handle	{handle}，{layer}
+@id	blendIf.readout	{black}    {white}
+@id	blendIf.splitLevels	{low} / {high}
+@id	blendIf.whiteHigh	白场上限
+@id	blendIf.whiteLow	白场下限
+@id	blendRows.background	“背景”图层没有混合模式、不透明度或填充
+@id	blendRows.lockAllIncluded	已包含在“全部锁定”中
+@id	blendRows.lockTransparencyIncluded	已包含在“锁定图像像素”中
+@id	blendRows.noLayer	未选择图层
+@id	blurPins.pinPart	图钉 {n}，模糊 {amount}
+@id	blurPins.pinPartAngle	图钉 {n}，模糊角度 {amount}
+@id	blurPins.pins	模糊图钉
+@id	brushPresets.menuDelete	删除画笔…
+@id	brushPresets.noCurrent	未选择画笔预设
+@id	brushPresets.presetSize	{name}，{size}
+@id	brushPresets.searchBar	显示搜索栏
+@id	brushPresets.settings	画笔设置…
+@id	brushPresets.tip	笔尖角度和圆度
+@id	brushSettings.lock	锁定：{name}
+@id	brushSettings.sections	画笔设置分组
+@id	brushSettings.tipAngle	笔尖角度和圆度
+@id	brushSettings.tipAngleValue	{angle}，{roundness}
+@id	canvasScrollbars.down	向下滚动
+@id	canvasScrollbars.horizontal	水平滚动条
+@id	canvasScrollbars.left	向左滚动
+@id	canvasScrollbars.right	向右滚动
+@id	canvasScrollbars.up	向上滚动
+@id	canvasScrollbars.vertical	垂直滚动条
+@id	cellGrid.columnHeader	第 {name} 列
+@id	cellGrid.moveCells	移动单元格
+@id	cellGrid.resizeColumn	调整列宽
+@id	cellGrid.resizeRow	调整行高
+@id	cellGrid.rowHeader	第 {n} 行
+@id	cellGrid.select	选择单元格
+@id	channelsPanel.menuConvertToAlpha	转换为 Alpha 通道
+@id	channelsPanel.menuExitQuickMask	退出快速蒙版
+@id	channelsPanel.menuIndicatesMasked	色彩指示被蒙版区域
+@id	channelsPanel.menuIndicatesSelected	色彩指示所选区域
+@id	channelsPanel.menuPercent	{value}%
+@id	channelsPanel.menuQuickMaskOptions	快速蒙版选项…
+@id	channelsPanel.menuRename	重命名通道…
+@id	channelsPanel.visibility	{row} 可见性
+@id	character.axes	可变字体轴
+@id	character.family	字体系列
+@id	character.kerningHint	字偶距：度量、视觉或 1/1000 em 数值（在光标处按 Alt+←/→）
+@id	chat.hint	说点什么
+@id	chat.name	光标聊天
+@id	chipField.hidden	更多标签
+@id	chipField.partial	{name}（部分选区）
+@id	chipField.remove	移除“{name}”
+@id	choice.ratingUnrated	未评级
+@id	choice.swatchMixed	混合
+@id	colorChoice.selectCustom	选择自定颜色…
+@id	colorDisc.marker	颜色 {n}
+@id	colorDisc.value	色相 {hue} 度，饱和度 {saturation}%
+@id	colorPicker.colorModel	颜色模式：{model}
+@id	colorPicker.fieldShows	色域显示
+@id	colorPicker.gridLabel	{label}：
+@id	colorPicker.hex	十六进制颜色
+@id	colorPicker.newColor	新颜色
+@id	colorPicker.restore	恢复当前颜色
+@id	colorPicker.sampleScreen	从屏幕取样颜色
+@id	colorPickerDialog.backgroundTitle	拾色器（背景色）
+@id	colorPickerDialog.foregroundTitle	拾色器（前景色）
+@id	colorPickerDialog.greys	灰阶
+@id	colorPickerDialog.standardColors	标准色
+@id	colorRange.fuzziness	颜色容差
+@id	colorRange.highlightsFrom	高光起点
+@id	colorRange.manySamples	{n} 个取样
+@id	colorRange.midtonesFrom	中间调起点
+@id	colorRange.midtonesTo	中间调终点
+@id	colorRange.name	色彩范围
+@id	colorRange.oneSample	{n} 个取样
+@id	colorRange.sampleTools	取样工具
+@id	colorRange.selectionPreview	选区预览
+@id	colorRange.shadowsUpTo	阴影上限
+@id	colorRange.skinTones	肤色
+@id	colorReadout.hex	十六进制颜色
+@id	colorSampler.limit	已达到颜色取样器上限：每个文档最多 {max} 个取样点
+@id	colorWheel.saturationBrightness	饱和度与亮度
+@id	columnBar.column	第 {letter} 栏
+@id	columnBar.divider	第 {n} 栏宽度
+@id	columnBar.percent	{value}%
+@id	columns.columnN	第 {n} 栏：
+@id	columns.equalWidth	栏宽相等
+@id	columns.lineBetween	分隔线
+@id	columns.more	更多栏…
+@id	columns.number	栏数：
+@id	columns.numberRange	栏数必须是 {min} 到 {max} 之间的整数
+@id	columns.one	一栏
+@id	columns.selectedText	所选文字
+@id	columns.spacingRange	间距必须介于 {min} 和 {max} 之间
+@id	columns.thisPointForward	插入点之后
+@id	columns.thisSection	本节
+@id	columns.three	三栏
+@id	columns.two	两栏
+@id	columns.wholeDocument	整篇文档
+@id	columns.widthAndSpacing	宽度和间距
+@id	comments.accepted	已接受
+@id	comments.cancelled	已取消
+@id	comments.cardName	{author}：{text}
+@id	comments.checked	已勾选
+@id	comments.collapseAll	折叠所有页面
+@id	comments.completed	已完成
+@id	comments.copyText	复制文本
+@id	comments.empty	尚无注释。
+@id	comments.expandAll	展开所有页面
+@id	comments.filter	筛选注释
+@id	comments.filterCheck	对勾
+@id	comments.mark	添加勾选标记
+@id	comments.marked	已标记
+@id	comments.noColor	无颜色
+@id	comments.noMatch	没有匹配的注释。
+@id	comments.page	第 {label} 页
+@id	comments.post	发布
+@id	comments.rejected	已拒绝
+@id	comments.reopen	重新打开
+@id	comments.reply	添加回复
+@id	comments.resolve	解决
+@id	comments.search	搜索注释
+@id	comments.setStatus	设置状态
+@id	comments.showAll	全部显示
+@id	comments.sortBy	排序方式：{sort}
+@id	comments.title	注释 {n}
+@id	comments.unchecked	未勾选
+@id	comments.unknownAuthor	未知作者
+@id	comments.unmark	删除勾选标记
+@id	common.pathSeparator	 › 
+@id	compareTile.picked	已留用
+@id	compareTile.rejected	已排除
+@id	compareTile.renderFailed	渲染失败
+@id	compareTile.rendering	正在渲染…
+@id	compareTile.tileName	{label}：{name}{details}
+@id	conditions.addGroup	+ 规则组
+@id	conditions.addRule	+ 规则
+@id	conditions.addRuleTip	添加规则（按住 ⌥ 单击：添加规则组）
+@id	conditions.all	全部
+@id	conditions.and	且
+@id	conditions.any	任一
+@id	conditions.boolRule	已设置
+@id	conditions.joinAnd	与
+@id	conditions.joinOr	或
+@id	conditions.match	匹配
+@id	conditions.none	无
+@id	conditions.ofRules	以下规则：
+@id	conditions.operator	运算符
+@id	conditions.removeGroup	移除此规则组
+@id	conditions.removeRule	移除此规则
+@id	conditions.unit	单位
+@id	connectorBar.curved	曲线
+@id	connectorBar.elbow	肘形
+@id	connectorBar.end	终点
+@id	connectorBar.lineStyle	描边样式
+@id	connectorBar.routing	连接符类型
+@id	connectorBar.start	起点
+@id	connectorBar.straight	直线
+@id	connectorBar.weight	描边粗细 {weight}
+@id	connectorTool.bend	第 {index}/{count} 个折点
+@id	connectorTool.draw	绘制连接符
+@id	connectorTool.endAttached	终点，已吸附至 {target}
+@id	connectorTool.endFree	终点，自由
+@id	connectorTool.group	连接符
+@id	connectorTool.startAttached	起点，已吸附至 {target}
+@id	connectorTool.startFree	起点，自由
+@id	contour.presets	等高线预设
+@id	cornerWidgets.corner	第 {i}/{n} 个圆角
+@id	cornerWidgets.readout	R:
+@id	cornerWidgets.value	半径 {radius}
+@id	createShape.badPosition	形状位置超出范围
+@id	createShape.badSize	{field} 必须介于 1 到 {max} 像素之间
+@id	createShape.roundedRectangle	创建圆角矩形
+@id	createShape.star	创建星形
+@id	createShape.starRatio	星形比例
+@id	crop.cropTo	裁剪至…
+@id	crop.perspectiveBottomLeftCorner	左下角
+@id	crop.perspectiveBottomRightCorner	右下角
+@id	crop.perspectiveCropTo	透视裁剪至…
+@id	crop.perspectiveGroup	透视裁剪
+@id	crop.perspectiveTopLeftCorner	左上角
+@id	crop.perspectiveTopRightCorner	右上角
+@id	crop.perspectiveWhole	整个透视裁剪框
+@id	cropBar.pixelsPerCentimeter	像素/厘米
+@id	cropBar.pixelsPerInch	像素/英寸
+@id	cropBar.ppi	ppi
+@id	cropBar.presets	裁剪比例
+@id	cropBar.ratio16x9	16 : 9
+@id	cropBar.ratio2x3	2 : 3 (4 : 6)
+@id	cropBar.ratio4x5	4 : 5 (8 : 10)
+@id	cropBar.ratio5x7	5 : 7
+@id	cropBar.ratioSquare	1 : 1（方形）
+@id	cropBar.resolutionUnit	分辨率单位
+@id	cropOverlay.bottomEdge	裁剪边，下
+@id	cropOverlay.bottomLeft	裁剪角点，左下
+@id	cropOverlay.bottomRight	裁剪角点，右下
+@id	cropOverlay.height	高：
+@id	cropOverlay.leftEdge	裁剪边，左
+@id	cropOverlay.rightEdge	裁剪边，右
+@id	cropOverlay.topEdge	裁剪边，上
+@id	cropOverlay.topLeft	裁剪角点，左上
+@id	cropOverlay.topRight	裁剪角点，右上
+@id	cropOverlay.whole	整个画面
+@id	curve.cornerValue	输入 {x}，输出 {y}，角点
+@id	curve.drawn	手绘
+@id	curve.graphDrawn	{channel}，手绘
+@id	curve.graphValue	{channel}，{points}
+@id	curve.percent	{n}%
+@id	curve.percentUnit	%
+@id	curve.point	第 {i} 个控制点，共 {n} 个
+@id	curve.pointValue	输入 {x}，输出 {y}
+@id	cylinderWarp.bend	弯曲
+@id	cylinderWarp.bottom	底边
+@id	cylinderWarp.bottomLeft	左下角
+@id	cylinderWarp.topRight	右上角
+@id	cylinderWarp.wrap	环绕
+@id	datePicker.day	日
+@id	datePicker.month	月
+@id	datePicker.pick	选择日期
+@id	datePicker.precision	选择粒度
+@id	datePicker.today	今天
+@id	datePicker.year	年
+@id	deleteWorkspaceDialog.current	无法删除当前工作区。
+@id	edgePicker.all	所有框线
+@id	edgePicker.between	段落之间
+@id	edgePicker.bottom	下框线
+@id	edgePicker.inside	内部框线
+@id	edgePicker.insideHorizontal	内部横框线
+@id	edgePicker.insideVertical	内部竖框线
+@id	edgePicker.left	左框线
+@id	edgePicker.none	无框线
+@id	edgePicker.outside	外侧框线
+@id	edgePicker.right	右框线
+@id	edgePicker.top	上框线
+@id	errorTag.options	错误检查选项
+@id	eventLog.details	{level} · {source} · {time}
+@id	eventLog.none	无事件。
+@id	eventLog.repeated	{message}  (×{count})
+@id	eventLog.rowName	{message}，{level}，{age}
+@id	export.addSize	添加尺寸
+@id	export.bits	位/像素
+@id	export.constrain	约束比例
+@id	export.dimensions	{width} × {height} 像素
+@id	export.estimate	≈ {size}
+@id	export.estimating	…
+@id	export.folderNeeded	同时导出多个尺寸需要选择文件夹，当前版本不支持写入文件夹；请逐个导出尺寸
+@id	export.newPresetName	导出预设
+@id	export.noEstimate	—
+@id	export.pixelRange	导出尺寸必须在 1–300,000 像素之间
+@id	export.previewLine	{format}  {estimate}
+@id	export.removeSize	移除尺寸 {n}
+@id	export.scaleAll	全部缩放
+@id	export.scaleRange	缩放比例必须在 1–1000% 之间
+@id	export.sizeN	尺寸 {n}
+@id	export.suffix	后缀
+@id	export.suffixN	后缀 {n}
+@id	eyedropper.average	{n} × {n} 平均
+@id	fieldList.areasHint	使用字段菜单在各区域之间移动字段：
+@id	fieldList.calculated	计算字段…
+@id	fieldList.choose	选择要添加到报表的字段：
+@id	fieldList.compact	以压缩形式显示
+@id	fieldList.dropHere	将字段拖到此处
+@id	fieldList.filters	筛选器
+@id	fieldList.groupMonths	按月分组
+@id	fieldList.groupQuarters	按季度分组
+@id	fieldList.groupYears	按年分组
+@id	fieldList.layout	报表布局
+@id	fieldList.moveTo	移动到“{area}”
+@id	fieldList.outline	以大纲形式显示
+@id	fieldList.remove	删除字段
+@id	fieldList.samplesSeparator	、
+@id	fieldList.showAsNormal	无计算
+@id	fieldList.showAsPercentOfGrandTotal	总计的百分比
+@id	fieldList.showAsRank	显示为排名
+@id	fieldList.showAsRunningTotal	累计总计
+@id	fieldList.sortAscending	升序
+@id	fieldList.sortDescending	降序
+@id	fieldList.summarizeAverage	汇总方式：平均值
+@id	fieldList.summarizeCount	汇总方式：计数
+@id	fieldList.summarizeMax	汇总方式：最大值
+@id	fieldList.summarizeMin	汇总方式：最小值
+@id	fieldList.summarizeSum	汇总方式：求和
+@id	fieldList.tabular	以表格形式显示
+@id	fieldList.title	数据透视表字段
+@id	fieldList.values	值
+@id	fieldList.valuesField	Σ 值
+@id	fileListPicker.chooseFolder	选择要加载的文件夹
+@id	fileService.unavailable	无法打开文件对话框：{cause}。请安装 xdg-desktop-portal 及其后端（xdg-desktop-portal-gtk、-kde 或 -gnome）和 libdbus，或安装 zenity。在此期间，您可将文件拖放到窗口中或粘贴已复制的图像。
+@id	fill.fillArea	填充区域
+@id	fill.growBy	按
+@id	filterButton.filter	{column}（显示全部）
+@id	filterButton.filtered	{column}：已应用筛选
+@id	filterGallery.effectLayers	效果图层
+@id	filterGallery.filters	滤镜
+@id	filterGallery.name	滤镜库
+@id	filterGallery.previewMs	预览 {n} ms
+@id	filterGallery.visibilityOf	{row} 可见性
+@id	find.anyCharacter	任意字符
+@id	find.anyDigit	任意数字
+@id	find.anyLetter	任意字母
+@id	find.anyRun	任意数量字符
+@id	find.anySingleCharacter	任意单个字符
+@id	find.caretCharacter	脱字号
+@id	find.caseSensitive	区分大小写
+@id	find.clearHighlight	清除突出显示
+@id	find.clipboardContents	剪贴板内容
+@id	find.columnBreak	分栏符
+@id	find.count	{c} / {n}{more}
+@id	find.endnoteMark	尾注标记
+@id	find.errorTooLong	“查找内容”文本超过 {max} 个字符
+@id	find.findExpression	查找到的表达式
+@id	find.findText	查找文本
+@id	find.findWhat	查找内容：
+@id	find.footnoteMark	脚注标记
+@id	find.foundText	查找到的文本
+@id	find.goTo	定位
+@id	find.goToTab	定位
+@id	find.goToWhat	定位目标：
+@id	find.highlightAll	全部突出显示
+@id	find.ignorePunctuation	忽略标点符号
+@id	find.ignoreSpace	忽略空白字符
+@id	find.lineBreak	手动换行符
+@id	find.matchCase	区分大小写
+@id	find.matchPrefix	匹配前缀
+@id	find.matchSuffix	匹配后缀
+@id	find.noMatches	无匹配
+@id	find.nonbreakingHyphen	不间断连字符
+@id	find.notFound	{app} 找不到“{text}”。
+@id	find.optionalHyphen	可选连字符
+@id	find.options	查找选项
+@id	find.pageBreak	手动分页符
+@id	find.paragraphMark	段落标记
+@id	find.regex	正则表达式
+@id	find.regexBadEscape	\\ 后必须跟一个可转义的字符
+@id	find.regexBadFlag	不支持此标志
+@id	find.regexBadGroupName	分组名称必须为单词，且只能使用一次
+@id	find.regexBadRepetition	重复计数应为单个数字、数字加逗号，或第一个不大于第二个的两个数字
+@id	find.regexInvalid	这不是有效的正则表达式
+@id	find.regexNothingToRepeat	重复符号（*、+、? 或计数）前没有任何内容
+@id	find.regexReversedRange	[ ] 字符类的范围必须递增，例如 [a-z]
+@id	find.regexTooBig	表达式过大
+@id	find.regexUnclosedClass	左方括号 [ 缺少匹配的右方括号 ]
+@id	find.regexUnclosedGroup	左括号 ( 缺少匹配的右括号 )
+@id	find.regexUnopenedGroup	右括号 ) 前面缺少左括号 (
+@id	find.regexUnsupported	不支持反向引用和环视
+@id	find.replaceAll	全部替换
+@id	find.replaceMore	替换…
+@id	find.replaceWith	替换为：
+@id	find.replaced	全部完成，共替换了 {n} 处。
+@id	find.searchOptions	搜索选项
+@id	find.searching	正在搜索… {s}/{p}
+@id	find.sectionBreak	分节符
+@id	find.specialItem	{name}  {code}
+@id	find.tabCharacter	制表符字符
+@id	find.useWildcards	使用通配符
+@id	find.whiteSpace	空白
+@id	find.wholeWords	全字匹配
+@id	find.wholeWordsOnly	仅全字匹配
+@id	find.wildcardBackReference	反向引用（\\1）仅可用于“替换为”，不能用于“查找内容”
+@id	find.wildcardBadCount	{count} 不是有效的计数
+@id	find.wildcardCountTooLarge	计数上限为 {max}
+@id	find.wildcardEmptyClass	[ ] 内至少需要一个字符
+@id	find.wildcardRefused	无法搜索此通配符模式
+@id	find.wildcardReversedRange	[{from}-{to}] 不是升序范围
+@id	find.wildcardUnclosedBrace	左大括号缺少匹配的右大括号
+@id	find.wildcardUnclosedBracket	左中括号缺少匹配的右中括号
+@id	find.wordEnd	单词结尾
+@id	find.wordStart	单词开头
+@id	findings.counts	{errors}，{warnings}
+@id	findings.noErrors	无错误
+@id	findingsList.noFindings	无发现项
+@id	fontDetails.couldntDownload	无法下载
+@id	fontDetails.couldntInstall	无法安装
+@id	fontDetails.couldntRemove	无法移除
+@id	fontDetails.designedBy	设计师：{designer}
+@id	fontDetails.designer	设计师
+@id	fontDetails.downloadSize	下载大小
+@id	fontDetails.downloadSizeLine	下载大小 {size}
+@id	fontDetails.downloading	正在下载
+@id	fontDetails.install	安装
+@id	fontDetails.installAll	全部安装
+@id	fontDetails.installStyle	安装 {style}
+@id	fontDetails.installed	已安装
+@id	fontDetails.installedOnSystem	已安装在此系统上
+@id	fontDetails.installing	正在安装
+@id	fontDetails.languages	支持语言 · {n}
+@id	fontDetails.languagesMore	{list} 及另外 {n} 种
+@id	fontDetails.licence	许可证
+@id	fontDetails.noStyles	无字重样式
+@id	fontDetails.notCurated	未经审核
+@id	fontDetails.notCuratedNote	此字体家族来自你添加的来源（{url}）。Craft 不审核其中的字体及其许可证。
+@id	fontDetails.previewNote	预览仅在本次会话中下载此字体（{size}），不会将其安装。
+@id	fontDetails.progress	{what} {percent}
+@id	fontDetails.progressUnknown	{what}…
+@id	fontDetails.removeAll	全部移除
+@id	fontDetails.removeStyle	移除 {style}
+@id	fontDetails.removing	正在移除
+@id	fontDetails.retry	重试
+@id	fontDetails.systemFontsNote	系统字体需通过系统自带的字体工具移除。
+@id	fontDetails.systemFontsRemoval	需通过系统自带的字体工具移除
+@id	fontPicker.allFonts	所有字体
+@id	fontPicker.classes	按分类筛选
+@id	fontPicker.favorite	收藏 {row}
+@id	fontPicker.favorites	显示收藏的字体
+@id	fontPicker.formatTrueType	TrueType
+@id	fontPicker.formatVariable	可变字体
+@id	fontPicker.hideStyles	隐藏样式
+@id	fontPicker.noMatch	无匹配的字体
+@id	fontPicker.previewOf	字体预览：{family}
+@id	fontPicker.recentlyUsed	最近使用的字体
+@id	fontPicker.served	未安装
+@id	fontPicker.showStyles	显示样式
+@id	fontPicker.similar	显示相似字体
+@id	fontPicker.variable	显示可变字体
+@id	fontSources.addASource	添加来源
+@id	fontSources.addWarning	你添加的来源未经审核：请仅添加你信任的索引。每次使用前仍会根据索引校验字体。
+@id	fontSources.added	已添加。允许下载后将立即开始下载。
+@id	fontSources.allowToUpdate	允许下载以更新
+@id	fontSources.changed	自添加后已更改
+@id	fontSources.changedNote	此地址的索引与最初下载时不同。从该来源安装字体前请先核实。
+@id	fontSources.couldntAdd	无法添加来源：{error}
+@id	fontSources.couldntRemove	无法移除来源：{error}
+@id	fontSources.downloading	正在下载字体来源…
+@id	fontSources.indexAddress	索引地址
+@id	fontSources.notCurated	未经审核
+@id	fontSources.removeSource	移除 {source}
+@id	fontSources.title	字体来源
+@id	fontSources.update	更新来源
+@id	fontsBrowse.allCategories	所有类别
+@id	fontsBrowse.allFonts	所有字体
+@id	fontsBrowse.allSources	所有来源
+@id	fontsBrowse.allowDownloads	允许下载
+@id	fontsBrowse.alphabet	字母表
+@id	fontsBrowse.anyLanguage	任意语言
+@id	fontsBrowse.anyScript	任何文字
+@id	fontsBrowse.cards	字体家族
+@id	fontsBrowse.clearFilters	清除筛选
+@id	fontsBrowse.clearSearch	清除搜索和筛选
+@id	fontsBrowse.downloading	正在下载
+@id	fontsBrowse.downloads	下载
+@id	fontsBrowse.downloadsHint	仅在您安装或预览字体时，从对应字体来源下载。
+@id	fontsBrowse.downloadsOff	下载已关闭
+@id	fontsBrowse.downloadsOffText	未安装的字体在预览后会显示示例。在你允许之前，不会下载任何内容。
+@id	fontsBrowse.failedDownload	无法下载
+@id	fontsBrowse.failedInstall	无法安装
+@id	fontsBrowse.failedRemove	无法移除
+@id	fontsBrowse.filters	筛选器
+@id	fontsBrowse.findLanguage	查找语言
+@id	fontsBrowse.indexesUnreadable	无法读取字体索引：{error}
+@id	fontsBrowse.install	安装
+@id	fontsBrowse.installFamily	安装 {family}
+@id	fontsBrowse.installed	已安装
+@id	fontsBrowse.installedEmpty	从“浏览”安装的字体会显示在这里，供所有 Craft 应用使用。
+@id	fontsBrowse.installedNote	所有 Craft 应用都使用字体库中的字体。系统字体需通过系统自带的字体工具添加和移除。
+@id	fontsBrowse.installing	正在安装
+@id	fontsBrowse.languagePlaceholder	英文名称或对应语言名称
+@id	fontsBrowse.looking	正在查找已安装的字体…
+@id	fontsBrowse.noInstalled	没有匹配的已安装字体
+@id	fontsBrowse.noMatch	没有匹配的字体
+@id	fontsBrowse.noMatchHint	请尝试其他名称，或减少筛选条件。
+@id	fontsBrowse.notCurated	未经审核
+@id	fontsBrowse.notCuratedTip	此字体家族来自你添加的来源，Craft 不对其做审核。
+@id	fontsBrowse.notInstalled	未安装
+@id	fontsBrowse.previewFamily	预览 {family}
+@id	fontsBrowse.progress	{what} {percent}%
+@id	fontsBrowse.removeFamily	移除 {family}
+@id	fontsBrowse.removing	正在移除
+@id	fontsBrowse.retry	重试
+@id	fontsBrowse.sampleText	示例文本
+@id	fontsBrowse.searchCatalogue	按名称搜索字体
+@id	fontsBrowse.searchInstalled	搜索已安装字体
+@id	fontsBrowse.sentence	例句
+@id	fontsBrowse.sourceError	{source}：{error}
+@id	fontsBrowse.tabInstalled	已安装
+@id	fontsBrowse.tryAgain	重试
+@id	fontsBrowse.tryName	请尝试其他名称。
+@id	fontsBrowse.working	{what}…
+@id	fontsPanel.consentNote	在您关闭此选项前，下载将保持允许状态。
+@id	fontsPanel.consentText	Craft 字体管理器将从 {source} 下载 {family}（{size}），并在使用前校验每个文件。
+@id	fontsPanel.consentTextHost	Craft 字体管理器将从您添加的来源 {source} 的服务器 {host} 下载 {family}（{size}），并在使用前校验每个文件。
+@id	fontsPanel.consentTitle	从 {source} 下载吗？
+@id	fontsPanel.fontStore	字体商店
+@id	fontsPanel.handwriting	手写体
+@id	fontsPanel.sansSerif	无衬线体
+@id	fontsPanel.settingFailed	无法保存下载设置：{error}
+@id	formatOptions.baseline	基线（“标准”）
+@id	formatOptions.bc1	BC1 / DXT1
+@id	formatOptions.bc2	BC2 / DXT3
+@id	formatOptions.bc3	BC3 / DXT5
+@id	fullWindowTitle.subject	{name}（{subject}）
+@id	fullWindowTitle.zoomOnly	{name}（{zoom}）
+@id	fullWindowTitle.zoomed	{name}（{subject}，{zoom}）
+@id	gallery.down	下一行
+@id	gallery.up	上一行
+@id	glyphs.categoryAlternates	所选内容的替换字形
+@id	glyphs.categoryCurrency	货币
+@id	glyphs.categoryCyrillic	西里尔文
+@id	glyphs.categoryGreek	希腊文
+@id	glyphs.categoryLatin	拉丁文
+@id	glyphs.categoryLetterlike	似字母符号
+@id	glyphs.categoryMathSymbols	数学符号
+@id	glyphs.categoryNumbers	数字
+@id	glyphs.categoryScripts	上标和下标
+@id	glyphs.cell	{char}，U+{code}
+@id	glyphs.noText	编辑文字以插入字形
+@id	glyphs.selected	U+{code}  ·  {count}
+@id	gradient.colorOpacityValue	{location}，{hex}，不透明度 {opacity}
+@id	gradient.colorPopover	色标颜色
+@id	gradient.colorStop	第 {i}/{n} 个色标
+@id	gradient.colorValue	{location}，{hex}
+@id	gradient.deleteStop	删除色标
+@id	gradient.end	终点
+@id	gradient.line	渐变线
+@id	gradient.midpoint	中点 {i}
+@id	gradient.opacityMidpoint	不透明度中点 {i}
+@id	gradient.opacityStop	第 {i}/{n} 个不透明度色标
+@id	gradient.opacityValue	{location}，不透明度 {opacity}
+@id	gradient.pointValue	{x}, {y}
+@id	gradient.splitValue	{colors}，{opacities}
+@id	gradient.start	起点
+@id	gradient.stopFields	所选色标
+@id	gradientFill.fill	渐变填充
+@id	gradientMap.addStopHint	单击渐变条下方可添加色标。
+@id	graphEditor.autoBezier	将所选关键帧转换为自动贝塞尔
+@id	graphEditor.autoZoom	自动缩放图表高度
+@id	graphEditor.easyEase	缓动 (F9)
+@id	graphEditor.easyEaseIn	缓入 (Shift+F9)
+@id	graphEditor.easyEaseOut	缓出 (Ctrl+Shift+F9)
+@id	graphEditor.fitAll	使所有图表适合视图
+@id	graphEditor.fitSelection	使选区适合视图
+@id	graphEditor.handleIn	入点手柄
+@id	graphEditor.handleOut	出点手柄
+@id	graphEditor.hold	将所选关键帧转换为定格
+@id	graphEditor.linear	将所选关键帧转换为线性
+@id	graphEditor.separate	单独尺寸
+@id	graphEditor.showReference	显示参考图表
+@id	graphEditor.showSelected	显示选定属性（否则显示所有动画属性）
+@id	graphEditor.speedGraph	编辑速度图表
+@id	graphEditor.valueGraph	编辑值图表
+@id	guideColor.pickerTitle	拾色器（参考线）
+@id	guideLayoutDialog.doesNotFit	列或行及其大小和装订线必须位于边距之内。
+@id	guideLayoutDialog.marginsTooLarge	边距必须在目标区域内留出空间。
+@id	guideLayoutDialog.noArtboards	请选择画板或画板内的图层。
+@id	guideLayoutDialog.nothing	请启用列、行或边距。
+@id	guideLayoutDialog.title	新建参考线版面
+@id	guideLayoutDialog.tooMany	该版面将生成过多参考线。
+@id	harmony.cool	冷色
+@id	harmony.harmony	协调色
+@id	harmony.muted	柔和
+@id	harmony.rule	规则
+@id	harmony.ruleAnalogous	类似色
+@id	harmony.ruleAnalogous2	类似色 2
+@id	harmony.ruleComplementary	互补
+@id	harmony.ruleComplementary2	互补 2
+@id	harmony.ruleCompound	复合
+@id	harmony.ruleCompound2	复合 2
+@id	harmony.ruleHighContrast	高对比度
+@id	harmony.ruleHighContrast2	高对比度 2
+@id	harmony.ruleHighContrast3	高对比度 3
+@id	harmony.ruleLeftComplement	左互补
+@id	harmony.ruleMonochromatic	单色
+@id	harmony.rulePentagram	五色组
+@id	harmony.ruleRightComplement	右互补
+@id	harmony.ruleShades	暗调
+@id	harmony.ruleSplitComplementary	分割互补
+@id	harmony.ruleTetrad	四色组
+@id	harmony.ruleTetrad2	四色组 2
+@id	harmony.ruleTetrad3	四色组 3
+@id	harmony.ruleTriad	三色组
+@id	harmony.ruleTriad2	三色组 2
+@id	harmony.ruleTriad3	三色组 3
+@id	harmony.setBase	将基色设为当前颜色
+@id	harmony.shades	暗调
+@id	harmony.tints	淡色
+@id	harmony.variations	变化
+@id	harmony.vivid	鲜艳
+@id	harmony.warm	暖色
+@id	headerFooterZones.addFooter	添加页脚
+@id	headerFooterZones.addHeader	添加页眉
+@id	headerFooterZones.evenPageHeader	偶数页页眉
+@id	headerFooterZones.firstPageHeader	首页页眉
+@id	headerFooterZones.footer	页脚
+@id	headerFooterZones.header	页眉
+@id	headerFooterZones.oddPageHeader	奇数页页眉
+@id	help.about	关于 {app}
+@id	help.helpCenter	{app} 帮助
+@id	histogram.cachedData	缓存数据
+@id	histogram.selectionEnd	选区终点
+@id	histogram.selectionStart	选区起点
+@id	history.deleteTip	删除当前状态
+@id	history.empty	无历史记录
+@id	history.newDocument	从当前状态创建新文档
+@id	history.newSnapshot	创建新快照
+@id	history.source	历史记录画笔源
+@id	history.sourceCell	将 {row} 设为历史记录画笔源
+@id	hyperlink.address	地址：
+@id	hyperlink.editTitle	编辑超链接
+@id	hyperlink.email	电子邮件地址
+@id	hyperlink.emailAddress	电子邮件地址：
+@id	hyperlink.highlightClick	突出显示点击
+@id	hyperlink.linkTo	链接到：
+@id	hyperlink.place	本文档中的位置
+@id	hyperlink.remove	取消链接
+@id	hyperlink.screenTip	屏幕提示：
+@id	hyperlink.selectPlace	在本文档中选择位置：
+@id	hyperlink.subject	主题：
+@id	hyperlink.textToDisplay	要显示的文字：
+@id	hyperlink.title	插入超链接
+@id	hyperlink.topOfDocument	文档顶端
+@id	hyperlink.webPage	现有文件或网页
+@id	iconPicker.noMatch	没有与搜索匹配的图标。
+@id	iconPicker.search	搜索图标
+@id	importOffer.found	{app} 在此计算机上的其他图像编辑器中发现了你的键盘快捷键预设“{set}”，其中有 {n} 个快捷键与 {app} 不同。是否导入？
+@id	info.angle	A
+@id	info.b	B
+@id	info.c	C
+@id	info.document	文档：{width} × {height}
+@id	info.g	G
+@id	info.k	K
+@id	info.length	L
+@id	info.length1	L1
+@id	info.length2	L2
+@id	info.m	M
+@id	info.r	R
+@id	join.hint	加入码或邀请链接
+@id	join.joining	正在加入…
+@id	join.name	加入码或邀请链接
+@id	join.retry	重试
+@id	kbd.end	End
+@id	kbd.escape	Esc
+@id	kbd.pageDown	Page Down
+@id	kbd.pageUp	Page Up
+@id	kbd.space	空格
+@id	keyboardShortcuts.aCommandCanHaveAtMost	一个命令最多可设置 {n} 个快捷键
+@id	keyboardShortcuts.aSetWithThisNameExists	已存在同名预设
+@id	keyboardShortcuts.addAShortcutToLabel	为 {label} 添加快捷键
+@id	keyboardShortcuts.allCommands	所有命令
+@id	keyboardShortcuts.alsoUsedByLabel	同时被 {label} 使用
+@id	keyboardShortcuts.approximated	已近似匹配
+@id	keyboardShortcuts.assignChordToLabel	将 {chord} 分配给 {label}
+@id	keyboardShortcuts.assignToSelected	分配给所选项
+@id	keyboardShortcuts.basedOn	基于：
+@id	keyboardShortcuts.builtInSetsCannotBeChanged	无法更改内置预设
+@id	keyboardShortcuts.cancelImport	取消导入
+@id	keyboardShortcuts.capsLock	Caps Lock
+@id	keyboardShortcuts.categories	类别：
+@id	keyboardShortcuts.changed	已更改
+@id	keyboardShortcuts.chooseACommandMore	选择命令…
+@id	keyboardShortcuts.chordDefault	{chord}（默认）
+@id	keyboardShortcuts.chordIsReservedByTheSystem	{chord} 为系统保留按键
+@id	keyboardShortcuts.chordIsUsedByLabel	{chord} 已被 {label} 使用
+@id	keyboardShortcuts.chordLabel	{chord}：{label}
+@id	keyboardShortcuts.chordPressAgainForADouble	{chord}（再按一次设为双击快捷键）
+@id	keyboardShortcuts.chordScope	{chord}（{scope}）
+@id	keyboardShortcuts.chordWasRemovedFromLabel	已从 {label} 移除 {chord}
+@id	keyboardShortcuts.clickAKeyToSeeIts	单击按键以查看其快捷键
+@id	keyboardShortcuts.commandForItem	{item} 对应的命令
+@id	keyboardShortcuts.commands	命令
+@id	keyboardShortcuts.conflicts	冲突
+@id	keyboardShortcuts.context	上下文：
+@id	keyboardShortcuts.control	Control
+@id	keyboardShortcuts.copyReport	复制报告
+@id	keyboardShortcuts.currentShortcuts	当前快捷键：
+@id	keyboardShortcuts.currentShortcutsHeading	当前快捷键
+@id	keyboardShortcuts.currentlyAssignedTo	当前已分配给：
+@id	keyboardShortcuts.cycles	（循环切换）
+@id	keyboardShortcuts.defaultChord	默认：{chord}
+@id	keyboardShortcuts.deleteTheSetSet	要删除预设“{set}”吗？
+@id	keyboardShortcuts.detailPaneSize	详情窗格大小
+@id	keyboardShortcuts.emptyShortcut	空快捷键
+@id	keyboardShortcuts.fixedKeys	固定按键
+@id	keyboardShortcuts.goToConflict	转到冲突项
+@id	keyboardShortcuts.importAsNewSet	导入为新预设
+@id	keyboardShortcuts.importSet	导入“{set}”
+@id	keyboardShortcuts.importedAsSet	已导入为“{set}”
+@id	keyboardShortcuts.inAContextThatIsNot	位于未导入的上下文中
+@id	keyboardShortcuts.keepBoth	保留两者
+@id	keyboardShortcuts.keyKey	按键：{key}
+@id	keyboardShortcuts.keyListedMoreThanOnce	{key}：重复列出
+@id	keyboardShortcuts.keyNoCommandHasThisName	{key}：没有此名称的命令
+@id	keyboardShortcuts.keyPartOfTheEntryWas	{key}：部分条目已丢弃
+@id	keyboardShortcuts.keySequencesAreNotSupported	不支持按键序列
+@id	keyboardShortcuts.keyTextIsNotAShortcut	{key}：“{text}”不是有效快捷键（{error}）
+@id	keyboardShortcuts.keyTextIsReservedByThe	{key}：{text} 为系统保留按键
+@id	keyboardShortcuts.keyTheScopeInTextIs	{key}：“{text}”中的作用域未知
+@id	keyboardShortcuts.keyboard	键盘
+@id	keyboardShortcuts.keyboardShortcutsJson	键盘快捷键 (JSON)
+@id	keyboardShortcuts.keyboardUs	键盘：美式
+@id	keyboardShortcuts.keyboardUsMacos	键盘：美式 (macOS)
+@id	keyboardShortcuts.labelChanged	{label}（已更改）
+@id	keyboardShortcuts.labelChord	{label}：{chord}
+@id	keyboardShortcuts.labelChordNowUsedByHolder	{label}：{chord}（现由 {holder} 使用）
+@id	keyboardShortcuts.labelCycles	{label}（循环切换）
+@id	keyboardShortcuts.labelKeepsItsShortcutsMatchedBy	{label} 保留其快捷键（按面板菜单名称匹配）
+@id	keyboardShortcuts.labelPressKeys	{label}：请按键
+@id	keyboardShortcuts.labelScope	{label}（{scope}）
+@id	keyboardShortcuts.labelScopeBothWork	{label}（{scope}，两者均有效）
+@id	keyboardShortcuts.lineN	第 {n} 行
+@id	keyboardShortcuts.matchedWithoutChange	完全匹配，无需更改
+@id	keyboardShortcuts.menuMenu	{menu} 菜单
+@id	keyboardShortcuts.modified	（已修改）
+@id	keyboardShortcuts.modifierKeyGivenTwice	修饰键 {key} 重复
+@id	keyboardShortcuts.modifierOn	已按下修饰键
+@id	keyboardShortcuts.moreThanOneCommandFits	匹配多个命令
+@id	keyboardShortcuts.newShortcut	新快捷键：
+@id	keyboardShortcuts.newShortcutChord	新快捷键：{chord}
+@id	keyboardShortcuts.noCommandHasThisName	没有此名称的命令
+@id	keyboardShortcuts.notAssigned	未分配
+@id	keyboardShortcuts.notChanged	未更改
+@id	keyboardShortcuts.notMatched	未匹配
+@id	keyboardShortcuts.notUsedByAnyCommand	未被任何命令使用
+@id	keyboardShortcuts.nothingUsesThisKey	此按键未绑定任何命令
+@id	keyboardShortcuts.nowUsedByCommand	现由 {command} 使用
+@id	keyboardShortcuts.nowUsedByLabel	现由 {label} 使用
+@id	keyboardShortcuts.numericKeypadKeyReadAsMain	小键盘按键已按主键盘按键读取
+@id	keyboardShortcuts.onlyACommandOfTheOther	仅另一类型的命令匹配（工具或菜单命令）
+@id	keyboardShortcuts.option	Option
+@id	keyboardShortcuts.panelOrContext	面板或上下文
+@id	keyboardShortcuts.panelPanel	{panel} 面板
+@id	keyboardShortcuts.pressKeys	请按键
+@id	keyboardShortcuts.removeChordFromLabel	从 {label} 移除 {chord}
+@id	keyboardShortcuts.reservedByTheSystem	系统保留
+@id	keyboardShortcuts.resetAll	全部重置
+@id	keyboardShortcuts.resetAllMore	全部重置…
+@id	keyboardShortcuts.restoreEveryDefaultShortcutInThis	要恢复此预设中的所有默认快捷键吗？
+@id	keyboardShortcuts.restoreTheDefaultForLabel	恢复 {label} 的默认快捷键
+@id	keyboardShortcuts.revertSet	还原预设
+@id	keyboardShortcuts.saveChangesToSet	要保存对“{set}”的更改吗？
+@id	keyboardShortcuts.search	搜索：
+@id	keyboardShortcuts.searchByKey	按按键搜索
+@id	keyboardShortcuts.selectACommandFirst	请先选择一个命令
+@id	keyboardShortcuts.selectACommandToSeeAnd	选择一个命令以查看和更改其快捷键
+@id	keyboardShortcuts.setName	预设名称：
+@id	keyboardShortcuts.sharesAShortcut	与其他命令共用快捷键
+@id	keyboardShortcuts.skipped	已跳过
+@id	keyboardShortcuts.suggestionsN	建议 ({n})
+@id	keyboardShortcuts.super	Super
+@id	keyboardShortcuts.takeIt	替换使用
+@id	keyboardShortcuts.takenByALaterEntry	已被后续条目占用
+@id	keyboardShortcuts.takenByLabel	已被 {label} 占用
+@id	keyboardShortcuts.takenFromOtherCommands	从其他命令接管
+@id	keyboardShortcuts.theFileIsLargerThanA	文件大小超出键盘快捷键预设的上限。
+@id	keyboardShortcuts.theFileIsNotAPhotoshop	该文件不是 Photoshop 键盘快捷键预设：{message}
+@id	keyboardShortcuts.theFileIsTooLarge	文件过大
+@id	keyboardShortcuts.theNameIsEmptyTooLong	名称为空、过长或包含控制字符
+@id	keyboardShortcuts.theScopeIsUnknown	作用域未知
+@id	keyboardShortcuts.theScopeNameIsNotValid	作用域名称无效
+@id	keyboardShortcuts.theScopeScopeIsUnknown	作用域 {scope} 未知
+@id	keyboardShortcuts.theSetWasNotFound	未找到该预设
+@id	keyboardShortcuts.theSetsShortcutsCouldNotBe	无法添加该预设的快捷键
+@id	keyboardShortcuts.theShortcutHasNoKey	该快捷键不包含按键
+@id	keyboardShortcuts.theShortcutIsTooLong	快捷键过长
+@id	keyboardShortcuts.theShortcutsCouldNotBeRemoved	无法移除这些快捷键
+@id	keyboardShortcuts.thereAreTooManySets	预设数量过多
+@id	keyboardShortcuts.thisCommandIsUnknown	未知命令
+@id	keyboardShortcuts.thisFileIsFromANewer	此文件来自较新版本（格式 {n}）
+@id	keyboardShortcuts.thisIsNotACraftKeymap	这不是 craft-keymap 文件
+@id	keyboardShortcuts.thisIsNotAShortcutSet	这不是快捷键预设文件
+@id	keyboardShortcuts.thisSavedTextIsNotA	此保存的文本不是快捷键，未被使用。
+@id	keyboardShortcuts.titleN	{title} ({n})
+@id	keyboardShortcuts.titleSet	{title}：{set}
+@id	keyboardShortcuts.tooManyShortcutsAreAssigned	已分配的快捷键过多
+@id	keyboardShortcuts.unknownKeyKey	未知按键 {key}
+@id	keyboardShortcuts.unknownModifierKey	未知修饰键 {key}
+@id	keyboardShortcuts.unreadable	无法读取
+@id	keyboardShortcuts.unsupportedModifierKey	不支持的修饰键 {key}
+@id	keyboardShortcuts.willChange	将更改
+@id	keyboardShortcuts.win	Win
+@id	keyboardShortcuts.withShortcut	已有快捷键
+@id	keyframes.addRemove	添加/移除关键帧
+@id	keyframes.next	转到下一个关键帧
+@id	keyframes.previous	转到上一个关键帧
+@id	keyframes.toggleAnimation	切换动画
+@id	layerComps.appearanceCell	{row} 的外观
+@id	layerComps.applyCell	应用 {row}
+@id	layerComps.positionCell	{row} 的位置
+@id	layerComps.rowMenu	图层复合
+@id	layerComps.visibilityCell	{row} 的可见性
+@id	layerStyle.addInstance	再添加一个{effect}
+@id	layerStyle.advancedBlending	高级混合
+@id	layerStyle.blendClippedLayersAsGroup	将剪贴图层混合成组
+@id	layerStyle.blendInteriorEffectsAsGroup	将内部效果混合成组
+@id	layerStyle.choiceSofter	较柔和
+@id	layerStyle.generalBlending	常规混合
+@id	layerStyle.instanceName	{effect} {number}
+@id	layerStyle.invalidValue	{field} 的值无法在此页面显示，已按原样保留。
+@id	layerStyle.knockoutDeep	深
+@id	layerStyle.knockoutShallow	浅
+@id	layerStyle.layerMaskHidesEffects	图层蒙版隐藏效果
+@id	layerStyle.removeInstance	移除此{effect}
+@id	layerStyle.thisLayer	本图层
+@id	layerStyle.transparencyShapesLayer	透明形状图层
+@id	layerStyle.underlyingLayer	下一图层
+@id	layerStyle.vectorMaskHidesEffects	矢量蒙版隐藏效果
+@id	layersOptionsDialog.addCopy	为复制的图层和组添加“副本”
+@id	layersOptionsDialog.sample	示例缩览图
+@id	layersPanel.addMask	添加蒙版
+@id	layersPanel.collapseEffects	折叠 {layer} 的效果
+@id	layersPanel.disabledMask	已停用的蒙版
+@id	layersPanel.effectOf	{layer} 的效果
+@id	layersPanel.expandEffects	展开 {layer} 的效果
+@id	layersPanel.filterMaskTargeted	已选定滤镜蒙版
+@id	layersPanel.frameContentTargeted	已选定图框内容
+@id	layersPanel.frameShapeTargeted	已选定图框
+@id	layersPanel.hidden	已隐藏
+@id	layersPanel.kindFrame	图框
+@id	layersPanel.kindImage	图像
+@id	layersPanel.kindObject	对象
+@id	layersPanel.kindPath	路径
+@id	layersPanel.labelColorMenu	标签颜色
+@id	layersPanel.layerMaskTargeted	已选定图层蒙版
+@id	layersPanel.linkMask	链接 {layer} 的{mask}
+@id	layersPanel.lockCell	锁定 {row}
+@id	layersPanel.pixelsTargeted	已选定像素
+@id	layersPanel.smartFilterOf	{layer} 的智能滤镜
+@id	layersPanel.unlinkMask	取消链接 {layer} 的{mask}
+@id	layersPanel.unlock	解锁 {row}
+@id	layersPanel.vectorMaskTargeted	已选定矢量蒙版
+@id	layersPanel.visibility	{row} 可见性
+@id	levels.inBlack	输入黑场
+@id	levels.inWhite	输入白场
+@id	levels.input	输入色阶
+@id	levels.outBlack	输出黑场
+@id	levels.outWhite	输出白场
+@id	levels.output	输出色阶
+@id	linkList.embedded	已嵌入
+@id	linkList.empty	无链接
+@id	linkList.findMissing	查找缺失链接…
+@id	linkList.goTo	转到链接
+@id	linkList.info	链接信息
+@id	linkList.menu	链接菜单
+@id	linkList.page	第 {n} 页
+@id	linkList.refused	未跟踪：{reason}
+@id	linkList.refusedDevice	路径指向设备而非文件
+@id	linkList.refusedInvalid	路径无效
+@id	linkList.refusedNetwork	路径位于另一台计算机上
+@id	linkList.refusedUrl	该链接不是文件路径
+@id	linkList.relink	重新链接…
+@id	linkList.relinkFolder	重新链接到文件夹…
+@id	linkList.reveal	在文件管理器中显示
+@id	linkList.showEmbedded	显示已嵌入项
+@id	linkList.showMissing	显示缺失项
+@id	linkList.showModified	显示已修改项
+@id	linkList.sortKind	按类型排序
+@id	linkList.sortName	按名称排序
+@id	linkList.sortStatus	按状态排序
+@id	linkList.unreadable	无法读取
+@id	linkList.update	更新链接
+@id	linkedFields.fieldName	{group} {n}
+@id	linkedFields.sameValues	使所有设置相同
+@id	liquify.name	液化
+@id	listManager.run	运行
+@id	listRow.clipped	已剪贴至下方图层
+@id	listRow.collapse	折叠 {row}
+@id	listRow.collapseTip	折叠（按住 Alt 单击：所有组）
+@id	listRow.expand	展开 {row}
+@id	listRow.expandTip	展开（按住 Alt 单击：所有组）
+@id	listRow.more	更多（{row}）
+@id	lut.builtinBleachBypass	漂白效果
+@id	lut.builtinCool	冷色滤镜
+@id	lut.builtinCrossProcess	负冲效果
+@id	lut.builtinDayForNight	日景转夜景
+@id	lut.builtinMonoContrast	单色高对比度
+@id	lut.builtinTealOrange	青橙色调
+@id	lut.builtinWarm	暖色滤镜
+@id	lut.custom	{name} ({size}³)
+@id	marginHandles.bottom	下边距
+@id	marginHandles.footer	页脚边距
+@id	marginHandles.header	页眉边距
+@id	marginHandles.left	左边距
+@id	marginHandles.right	右边距
+@id	marginHandles.top	上边距
+@id	markerDialog.color	标记颜色：
+@id	markerDialog.comment	注释：
+@id	markerDialog.duration	持续时间：
+@id	markerDialog.time	时间：
+@id	markerDialog.title	标记
+@id	markerStrip.bin	标记箱
+@id	markerStrip.binHint	标记箱：将标记拖动到时间标尺
+@id	marquee.bounds	{width} × {height}，位置 {x}, {y}
+@id	marquee.shapePolyline	开放路径
+@id	marquee.shapeSegments	轮廓边缘
+@id	mediaBin.empty	此素材箱为空
+@id	mediaBin.freeformView	自由视图
+@id	mediaBin.iconView	图标视图
+@id	mediaBin.new	新建素材箱
+@id	mediaBin.noMatches	没有符合搜索条件的项目
+@id	mediaBin.path	素材箱路径
+@id	mediaBin.root	项目
+@id	mediaBin.selectedOf	已选择 {selected}/{total} 项
+@id	mediaBin.sortIcons	排列图标
+@id	mediaBin.up	向上一级
+@id	mediaBin.userOrder	用户顺序
+@id	menu.barMore	…
+@id	metadata.filter	筛选字段
+@id	metadata.noMatch	没有匹配的字段
+@id	metadata.none	未找到元数据
+@id	metadata.showField	显示 {row}
+@id	missingFonts.addFont	如果您有该字体文件，可通过此列表末尾的“添加字体…”进行添加。
+@id	missingFonts.default	默认字体
+@id	missingFonts.dontReplace	不替换
+@id	missingFonts.fontStatus	{font}：{status}
+@id	missingFonts.installed	已安装
+@id	missingFonts.installedStyle	{status}（{style}）
+@id	missingFonts.missingFont	{font}（{status}）
+@id	missingFonts.replace	替换字体
+@id	missingFonts.replaceWith	替换为
+@id	missingFonts.shownAs	此计算机未安装“{family}”，因此其文字以 {face} 显示。换行和页数可能与创建该文档的设备有所不同。
+@id	missingFonts.title	缺少字体
+@id	missingFonts.usedFonts	文档字体
+@id	missingFonts.warning	未安装字体“{family}”；文字可能会使用回退字体渲染
+@id	namedPresetRow.builtIn	{name}（内置）
+@id	namedPresetRow.more	管理预设
+@id	namedPresetRow.nameInvalid	无法使用此名称。
+@id	namedPresetRow.nameTaken	已存在同名的预设。
+@id	namedPresetRow.saveAsNew	另存为新预设…
+@id	navigateBar.direction	缩放方向
+@id	navigator.horizontal	可见区域水平位置
+@id	navigator.vertical	可见区域垂直位置
+@id	navigatorOptionsDialog.pickerTitle	拾色器（代理颜色）
+@id	navigatorOptionsDialog.title	导航器面板选项
+@id	newDocument.cards	空白文档预设
+@id	newDocument.defaultSize	默认 {app} 大小
+@id	newDocument.defaultSizePlain	默认大小
+@id	newDocument.depth1	1 位
+@id	newDocument.heightUnit	高度单位
+@id	newDocument.pixelAspectDvcproHd1080	DVCPRO HD 1080 (1.5)
+@id	newDocument.pixelAspectSquare	方形像素
+@id	newDocument.presetDetails	预设详细信息
+@id	newDocument.presetsHeading	空白文档预设（{n}）
+@id	newDocument.recentDetail	{title} · {size} · {mode} · {background}
+@id	newDocument.resolutionUnit	分辨率单位
+@id	newDocument.savePreset	保存预设
+@id	newDocument.savePresetTitle	保存文档预设
+@id	newDocument.savedDetail	{size} · {mode}，{depth}
+@id	newDocument.savedList	已保存的预设
+@id	newDocument.savedName	已保存 {n}
+@id	newDocument.sizeLine	{width} × {height} {unit} @ {resolution}
+@id	newDocument.tabs	预设类别
+@id	newDocument.tooMany	最多可保存 256 个文档预设
+@id	newDocument.widthUnit	宽度单位
+@id	newDocument.working	工作
+@id	newDocument.workingProfile	工作配置文件：{name}
+@id	newDocumentPreset.a3	A3
+@id	newDocumentPreset.a4	A4
+@id	newDocumentPreset.a5	A5
+@id	newDocumentPreset.b3	B3
+@id	newDocumentPreset.b4	B4
+@id	newDocumentPreset.dci4k	DCI 4K
+@id	newDocumentPreset.hdtv1080p	HDTV 1080p
+@id	newDocumentPreset.hdtv720p	HDTV 720p
+@id	newDocumentPreset.imac24	iMac 24"
+@id	newDocumentPreset.ipadPro13	iPad Pro 13"
+@id	newDocumentPreset.iphone16	iPhone 16
+@id	newDocumentPreset.iphone16ProMax	iPhone 16 Pro Max
+@id	newDocumentPreset.macbookPro16	MacBook Pro 16"
+@id	newDocumentPreset.uhd4k	UHD 4K
+@id	newDocumentPreset.uhd8k	UHD 8K
+@id	newWorkspaceDialog.builtIn	内置工作区已使用此名称。
+@id	newWorkspaceDialog.captureNote	面板位置始终保存在工作区中。
+@id	newWorkspaceDialog.replaces	已保存的工作区使用了此名称。点击“确定”将替换它。
+@id	notes.placeholder	点击添加备注
+@id	notice.more	…以及另外 {n} 项
+@id	outline.collapseColumns	隐藏明细，第 {first}–{last} 列
+@id	outline.collapseRows	隐藏明细，第 {first}–{last} 行
+@id	outline.expandColumns	显示明细，第 {first}–{last} 列
+@id	outline.expandRows	显示明细，第 {first}–{last} 行
+@id	outline.level	{n} 级
+@id	outputPath.browse	选择文件…
+@id	outputPath.editTemplate	按住 Alt 单击可编辑模板
+@id	outputPath.templates	模板
+@id	pageList.delete	删除画板
+@id	pageList.duplicate	复制画板
+@id	pageList.locking	锁定 {row}
+@id	pageList.new	新建画板
+@id	pageList.options	画板选项
+@id	pageList.visibility	{row} 可见性
+@id	pagePreview.pageOf	第 {p} 页，共 {n} 页
+@id	pagePreview.unavailable	预览不可用
+@id	pageRangeField.notAPage	“{page}”不是页码或标签
+@id	pageRangeField.outOfRange	第 {n} 页超出范围 (1–{count})
+@id	pageRangeField.selectPages	选择页面
+@id	pageRangeField.tooLong	页数过多
+@id	pageRangeOptions.allInRange	范围内的所有页面
+@id	pageRangeOptions.pageRange	页面范围
+@id	pageRangeOptions.pagesFrom	页面范围从
+@id	pageRangeOptions.to	到
+@id	pageRulers.margins	{name} 页边距
+@id	pageRulers.rowBorder	表格行边框
+@id	pageRulers.vertical	{name} 垂直
+@id	pageSetupDialog.alignJustified	两端对齐
+@id	pageSetupDialog.charsPerLine	每行字符数
+@id	pageSetupDialog.customMargins	自定义页边距…
+@id	pageSetupDialog.customSize	自定义大小
+@id	pageSetupDialog.differentFirst	首页不同
+@id	pageSetupDialog.differentOddEven	奇偶页不同
+@id	pageSetupDialog.documentSetup	文档设置
+@id	pageSetupDialog.facingPages	对页
+@id	pageSetupDialog.grid	文档网格
+@id	pageSetupDialog.gridLines	仅行
+@id	pageSetupDialog.gridLinesAndChars	行和字符
+@id	pageSetupDialog.gridNone	无网格
+@id	pageSetupDialog.gridSnapToChars	文字贴合字符网格
+@id	pageSetupDialog.headersAndFooters	页眉和页脚
+@id	pageSetupDialog.leftToRight	从左向右
+@id	pageSetupDialog.linesPerPage	每页行数
+@id	pageSetupDialog.marginsDontFit	页边距放不进此大小的页面；请先减小页边距。
+@id	pageSetupDialog.mirrorMargins	对称页边距
+@id	pageSetupDialog.morePaperSizes	更多纸张大小…
+@id	pageSetupDialog.numberOfPages	页数
+@id	pageSetupDialog.paperA0	A0
+@id	pageSetupDialog.paperA1	A1
+@id	pageSetupDialog.paperA2	A2
+@id	pageSetupDialog.paperA3	A3
+@id	pageSetupDialog.paperA4	A4
+@id	pageSetupDialog.paperA5	A5
+@id	pageSetupDialog.paperA6	A6
+@id	pageSetupDialog.paperB4Jis	B4 (JIS)
+@id	pageSetupDialog.paperB5	B5
+@id	pageSetupDialog.paperB5Jis	B5 (JIS)
+@id	pageSetupDialog.paperDimensions	{width} × {height}
+@id	pageSetupDialog.paperEnvelope10	10 号信封
+@id	pageSetupDialog.paperExecutive	Executive
+@id	pageSetupDialog.paperLegalHalf	半张法律专用纸
+@id	pageSetupDialog.paperLetterHalf	半张信纸
+@id	pageSetupDialog.paperSize	纸张大小
+@id	pageSetupDialog.paperStatement	Statement
+@id	pageSetupDialog.paperUsBusinessCard	美国名片
+@id	pageSetupDialog.presetMirrored	对称
+@id	pageSetupDialog.presetModerate	适中
+@id	pageSetupDialog.presetNarrow	窄
+@id	pageSetupDialog.presetOffice2003	Office 2003 默认设置
+@id	pageSetupDialog.presetWide	宽
+@id	pageSetupDialog.rightToLeft	从右向左
+@id	pageSetupDialog.sectionDirection	节方向
+@id	pageSetupDialog.title	页面设置
+@id	pageSetupDialog.uniformPreset	{name}  四周 {size}
+@id	pageSetupDialog.verticalAlignment	垂直对齐方式
+@id	pageThumbnails.animated	包含动画
+@id	pageThumbnails.newPage	新建幻灯片
+@id	pageThumbnails.page	第 {label} 页
+@id	pageThumbnails.size	缩略图大小
+@id	pageView.edit	更改视图
+@id	pageView.pageOf	第 {page} 页，共 {count} 页
+@id	pageView.pasteboard	粘贴板
+@id	pageView.scrollBars	滚动条
+@id	pageView.text	页面文本
+@id	paint.colorPicker	拾色器…
+@id	paint.patternNamed	图案：{name}
+@id	paint.picture	图片
+@id	paint.pictureNamed	图片：{name}
+@id	paintBar.autoEraseTip	在前景色上绘制背景色
+@id	paintBar.combination1	干燥
+@id	paintBar.combination10	非常潮湿
+@id	paintBar.combination11	非常潮湿，轻混合
+@id	paintBar.combination12	非常潮湿，重混合
+@id	paintBar.combination2	干燥，少画笔载入
+@id	paintBar.combination3	干燥，多画笔载入
+@id	paintBar.combination4	湿润
+@id	paintBar.combination5	湿润，轻混合
+@id	paintBar.combination6	湿润，重混合
+@id	paintBar.combination8	潮湿，轻混合
+@id	paintBar.combination9	潮湿，重混合
+@id	paintBar.eraseToHistory	抹到历史记录
+@id	paintBar.loadSwatch	当前画笔载入
+@id	paintBar.pressureOpacity	由压力控制不透明度
+@id	paintBar.pressureSize	由压力控制大小
+@id	paintBar.smoothingOptions	平滑选项
+@id	paintList.detachStyle	分离样式
+@id	paintList.detachVariable	分离变量
+@id	paintList.edit	编辑颜色
+@id	paintList.invalid	无效颜色
+@id	paintList.remove	移除 {name}
+@id	paintList.selectUsers	选择包含 {name} 的图层
+@id	paintList.styles	颜色样式
+@id	paragraph.bottom	底对齐文本
+@id	paragraph.justifyNeedsBox	两端对齐需要文本框；点文字不支持两端对齐
+@id	paragraph.middle	垂直居中对齐文本
+@id	paragraph.top	顶对齐文本
+@id	paragraphDialog.afterText	文本之后
+@id	paragraphDialog.at	设置值
+@id	paragraphDialog.atLeast	最小值
+@id	paragraphDialog.autoSpaceDe	在亚洲文字与西文之间添加间距
+@id	paragraphDialog.autoSpaceDn	在亚洲文字与数字之间添加间距
+@id	paragraphDialog.beforeText	文本之前
+@id	paragraphDialog.by	度量值
+@id	paragraphDialog.characterSpacing	字符间距
+@id	paragraphDialog.contextualSpacing	相同样式的段落间不添加间距
+@id	paragraphDialog.distributed	分散对齐
+@id	paragraphDialog.dontHyphenate	不断字
+@id	paragraphDialog.double	双倍行距
+@id	paragraphDialog.exactly	固定值
+@id	paragraphDialog.exceptions	格式例外
+@id	paragraphDialog.firstLine	首行
+@id	paragraphDialog.hanging	悬挂
+@id	paragraphDialog.indentation	缩进
+@id	paragraphDialog.justifyLow	低端对齐
+@id	paragraphDialog.keepLinesTogether	段中不分页
+@id	paragraphDialog.keepWithNext	与下段同页
+@id	paragraphDialog.kinsoku	应用亚洲文字的断行规则（禁则）
+@id	paragraphDialog.leftToRight	从左向右
+@id	paragraphDialog.lineBreaking	断行
+@id	paragraphDialog.mirrorIndents	对称缩进
+@id	paragraphDialog.multiple	多倍行距
+@id	paragraphDialog.oneAndHalf	1.5 倍行距
+@id	paragraphDialog.outOfRange	{field} 必须介于 {min} 和 {max} 之间
+@id	paragraphDialog.overflowPunct	允许标点溢出边界
+@id	paragraphDialog.pageBreakBefore	段前分页
+@id	paragraphDialog.rightToLeft	从右向左
+@id	paragraphDialog.sample	示例文字
+@id	paragraphDialog.single	单倍行距
+@id	paragraphDialog.spaceAfter	段后
+@id	paragraphDialog.spaceBefore	段前
+@id	paragraphDialog.suppressLineNumbers	取消行号
+@id	paragraphDialog.tabAsian	亚洲版式
+@id	paragraphDialog.tabBreaks	换行和分页
+@id	paragraphDialog.tabIndents	缩进和间距
+@id	paragraphDialog.tabs	制表位…
+@id	paragraphDialog.topLinePunct	压缩行首标点
+@id	paragraphDialog.widowControl	孤行控制
+@id	paragraphDialog.wordWrap	允许西文在单词中间换行
+@id	param.angleField	{name}（度）
+@id	param.gridCell	{name} 第 {row} 行，第 {column} 列
+@id	param.pointX	{name} X
+@id	param.pointY	{name} Y
+@id	param.unit	单位
+@id	passwordDialog.clearHint	将两个字段留空即可移除密码。
+@id	passwordDialog.hide	隐藏密码
+@id	passwordDialog.openMessage	“{name}”已受保护。请输入密码以打开。
+@id	passwordDialog.openTitle	需要密码
+@id	passwordDialog.permissionsMessage	“{name}”存在安全限制。请输入权限密码以解除限制。
+@id	passwordDialog.permissionsTitle	权限密码
+@id	passwordDialog.retype	重新输入密码
+@id	passwordDialog.setTitle	设置密码
+@id	passwordDialog.show	显示密码
+@id	passwordDialog.strength	强度：{strength}
+@id	passwordDialog.strengthMeter	密码强度
+@id	passwordDialog.type	输入密码
+@id	passwordDialog.weak	弱
+@id	passwordDialog.wrong	该密码不正确。
+@id	pathOptions.rubberBand	橡皮带
+@id	pathOptions.title	路径选项
+@id	pathText.end	文字终点
+@id	pathText.start	文字起点
+@id	paths.deletePath	删除当前路径
+@id	paths.list	路径列表
+@id	paths.menuDelete	删除路径
+@id	paths.menuDuplicate	复制路径…
+@id	paths.menuFill	填充路径…
+@id	paths.menuMakeSelection	建立选区…
+@id	paths.menuSave	存储路径…
+@id	patternFill.title	图案填充
+@id	pdfExportDialog.above	以上
+@id	pdfExportDialog.allMarks	所有打印机标记
+@id	pdfExportDialog.allProfiles	包含所有配置文件
+@id	pdfExportDialog.allowCopy	启用复制文字、图像与其他内容
+@id	pdfExportDialog.allowReader	启用屏幕阅读器的文字访问
+@id	pdfExportDialog.bleeds	出血
+@id	pdfExportDialog.changesAllowed	允许的更改
+@id	pdfExportDialog.changesAny	除提取页面外的任何操作
+@id	pdfExportDialog.changesComments	注释、填写表单域和签名
+@id	pdfExportDialog.changesForms	填写表单域和签名
+@id	pdfExportDialog.changesPages	插入、删除和旋转页面
+@id	pdfExportDialog.checkDestinationRgb	目标：{standard} 文件为 CMYK，而“{name}”是 RGB 配置文件
+@id	pdfExportDialog.checkDestinationUnknown	目标：找不到名为“{name}”的 RGB 或 CMYK 配置文件
+@id	pdfExportDialog.checkIntentGray	输出意图配置文件：“{name}”是灰度配置文件，无法用作 {standard} 输出意图
+@id	pdfExportDialog.checkIntentRgb	输出意图配置文件：{standard} 文件以 CMYK 打印，而“{name}”是 RGB 配置文件
+@id	pdfExportDialog.checkIntentUnknown	输出意图配置文件：找不到名为“{name}”的配置文件：{standard} 输出意图需嵌入配置文件，或指定已注册的印刷条件（条件识别码和注册机构）
+@id	pdfExportDialog.checkIntentUnknownX4	输出意图配置文件：找不到名为“{name}”的配置文件，且 {standard} 输出意图会嵌入其配置文件
+@id	pdfExportDialog.checkLowPrinting	{version} 无法将打印限制为低分辨率：请选择 PDF 1.4 或更高版本，或允许高分辨率打印
+@id	pdfExportDialog.checkPasswordLegacy	{version} 密码最多可包含 {limit} 个 ASCII 字符（PDF 1.7 及更高版本支持任意字符）
+@id	pdfExportDialog.checkPasswordLong	密码最多可包含 {limit} 个字节
+@id	pdfExportDialog.checkPasswordsEqual	打开密码和权限密码不能相同
+@id	pdfExportDialog.checkRange	{field} 必须为 {range}（当前为 {value}）
+@id	pdfExportDialog.checkStandardEditing	{standard} 文件无法携带编辑数据：请关闭“保留编辑能力”
+@id	pdfExportDialog.checkStandardLayers	{standard} 文件不能包含 PDF 图层：请关闭“创建 PDF 图层”
+@id	pdfExportDialog.checkStandardPassword	{standard} 文件无法设置密码保护：请移除密码或选择“无标准”
+@id	pdfExportDialog.checkStandardVersion	{standard} 文件不能为 {version}
+@id	pdfExportDialog.cmykInEffect	生效的 CMYK 配置文件
+@id	pdfExportDialog.colorBars	色彩条
+@id	pdfExportDialog.colorConversion	颜色转换
+@id	pdfExportDialog.colorImages	彩色图像
+@id	pdfExportDialog.compressText	压缩文字与线条图
+@id	pdfExportDialog.conditionIdentifier	条件识别码
+@id	pdfExportDialog.convertDestination	转换为目标配置文件
+@id	pdfExportDialog.convertPreserve	转换为目标配置文件（保留数字）
+@id	pdfExportDialog.createLayers	从图层和子图层创建 PDF 图层
+@id	pdfExportDialog.destinationProfile	包含目标配置文件
+@id	pdfExportDialog.difference	{setting}：{value}
+@id	pdfExportDialog.documentProfile	文档配置文件
+@id	pdfExportDialog.downsampling	降采样
+@id	pdfExportDialog.encryption	加密
+@id	pdfExportDialog.encryptionNote	加密：{name}（由兼容性设置）
+@id	pdfExportDialog.fastWebView	优化快速 Web 查看
+@id	pdfExportDialog.flattenLow	低分辨率
+@id	pdfExportDialog.flattenMedium	中分辨率
+@id	pdfExportDialog.flattenerPreset	拼合预设
+@id	pdfExportDialog.grayImages	灰度图像
+@id	pdfExportDialog.includeNonPrinting	包含非打印图层
+@id	pdfExportDialog.intentProfile	输出意图配置文件
+@id	pdfExportDialog.markType	打印机标记类型
+@id	pdfExportDialog.markWeight	裁切标记粗细
+@id	pdfExportDialog.marks	标记
+@id	pdfExportDialog.monoImages	单色图像
+@id	pdfExportDialog.newPresetName	新建 PDF 预设
+@id	pdfExportDialog.noConversion	不转换
+@id	pdfExportDialog.noDownsampling	不降采样
+@id	pdfExportDialog.noProfiles	不包含配置文件
+@id	pdfExportDialog.noWarnings	无。
+@id	pdfExportDialog.noteCmykOnly	PDF/X-1a 文件为 CMYK：所有颜色都会转换为目标配置文件（留空则使用输出意图的 CMYK 配置文件），且不带标记。
+@id	pdfExportDialog.noteFlatten	PDF 1.3 文件不支持透明度：预设会将其拼合。
+@id	pdfExportDialog.notePdfaIntent	PDF/A 文件自带输出意图。
+@id	pdfExportDialog.noteStandardPassword	PDF 标准的文件无法设置密码保护。
+@id	pdfExportDialog.noteTagged	此标准的文件会使用 ICC 配置文件标记颜色。
+@id	pdfExportDialog.ofCharacters	使用的字符数
+@id	pdfExportDialog.openPassword	打开密码
+@id	pdfExportDialog.openPasswordHeading	文档打开密码
+@id	pdfExportDialog.outlineText	将文字转换为轮廓
+@id	pdfExportDialog.outputCondition	输出条件
+@id	pdfExportDialog.outputIntent	输出意图
+@id	pdfExportDialog.overprintFlattener	叠印和透明度拼合器
+@id	pdfExportDialog.pageInformation	页面信息
+@id	pdfExportDialog.pathSeparator	 › 
+@id	pdfExportDialog.permissions	权限
+@id	pdfExportDialog.permissionsPassword	权限密码
+@id	pdfExportDialog.plaintextMetadata	启用纯文本元数据
+@id	pdfExportDialog.preserveEditing	保留编辑能力
+@id	pdfExportDialog.presetDefault	{app} 默认
+@id	pdfExportDialog.presetHighQuality	高质量打印
+@id	pdfExportDialog.presetModified	{name}（已修改）
+@id	pdfExportDialog.presetPress	印刷质量
+@id	pdfExportDialog.presetSmallest	最小文件大小
+@id	pdfExportDialog.printingAllowed	允许打印
+@id	pdfExportDialog.printingLow	低分辨率（150 ppi）
+@id	pdfExportDialog.profileInclusion	配置文件包含策略
+@id	pdfExportDialog.rangeBackwards	范围 `{range}`：`{part}` 顺序颠倒
+@id	pdfExportDialog.rangeEmpty	范围 `{range}` 为空
+@id	pdfExportDialog.rangeHint	1-3, 5
+@id	pdfExportDialog.rangeNoNumber	范围 `{range}`：`{part}` 未指定数字
+@id	pdfExportDialog.rangeNotANumber	范围 `{range}`：`{part}` 不是 1 到 {count} 之间的数字
+@id	pdfExportDialog.registrationMarks	套准标记
+@id	pdfExportDialog.registryName	注册机构名称
+@id	pdfExportDialog.requireOpenPassword	打开文档时需要密码
+@id	pdfExportDialog.restrictPermissions	限制打印、编辑及其他操作
+@id	pdfExportDialog.roman	西式
+@id	pdfExportDialog.runLength	游程编码
+@id	pdfExportDialog.save	存储 PDF
+@id	pdfExportDialog.sectionMarks	标记和出血
+@id	pdfExportDialog.sections	类别
+@id	pdfExportDialog.subsample	子采样
+@id	pdfExportDialog.subsetBelow	字体子集化阈值
+@id	pdfExportDialog.summaryChanges	与预设的差异
+@id	pdfExportDialog.summaryMatches	所有选项均与 {preset} 一致。
+@id	pdfExportDialog.taggedProfiles	包含已标记的源配置文件
+@id	pdfExportDialog.thumbnails	嵌入页面缩略图
+@id	pdfExportDialog.title	存储 PDF
+@id	pdfExportDialog.to	至
+@id	pdfExportDialog.trapped	标示为已陷印
+@id	pdfExportDialog.trimMarks	裁切标记
+@id	pdfExportDialog.useDocumentBleed	使用文档的出血设置
+@id	pdfExportDialog.viewAfterSaving	存储后查看 PDF
+@id	pdfExportDialog.warnConditionNeedsIntent	输出意图需要配置文件或条件识别码：将省略输出条件和注册机构
+@id	pdfExportDialog.warnFontSubset	字体将按所用字符的子集嵌入：低于 100% 的子集化阈值不生效
+@id	pdfExportDialog.warnIntentNotEmbedded	找不到名为“{name}”的配置文件：输出意图仅引用其名称而不嵌入
+@id	pdfExportDialog.warnLayersVersion	PDF 图层需要 PDF 1.5 或更高版本：所有图层将作为普通页面内容输出
+@id	pdfExportDialog.warnPdfaIntent	PDF/A 文件自带输出意图：将省略输出意图和陷印（Trapped）条目
+@id	pdfExportDialog.warnPermissionsPassword	权限需要设置密码：若无密码则不会应用权限
+@id	pdfExportDialog.warnPlaintextVersion	{version} 加密也会覆盖元数据：纯文本元数据需要 PDF 1.5 或更高版本
+@id	pdfExportDialog.warnWeakKey	{version} 使用 40 位密钥加密，数分钟即可被暴力破解：请选择 PDF 1.6 或更高版本以获得更强保护
+@id	pen.anchor	第 {i}/{n} 个锚点
+@id	pen.description	开放路径。按 Enter 或 Escape 结束绘制；使用“直接选择”工具配合方向键可移动其锚点。
+@id	pen.group	正在绘制的路径
+@id	perspectiveBar.cancel	取消透视变形
+@id	perspectiveBar.commit	应用透视变形
+@id	perspectiveBar.name	透视变形选项
+@id	perspectiveWarp.corner	平面 {plane}，角点 {corner}
+@id	perspectiveWarp.linked	已链接
+@id	perspectiveWarp.position	{x}, {y}
+@id	pictureFill.bottomLeft	左下角
+@id	pictureFill.bottomRight	右下角
+@id	pictureFill.insert	插入…
+@id	pictureFill.mirror	镜像类型
+@id	pictureFill.offsetBottom	下偏移
+@id	pictureFill.offsetLeft	左偏移
+@id	pictureFill.offsetRight	右偏移
+@id	pictureFill.offsetTop	上偏移
+@id	pictureFill.offsetX	水平偏移
+@id	pictureFill.offsetY	垂直偏移
+@id	pictureFill.rotate	随形状旋转
+@id	pictureFill.scaleX	水平缩放
+@id	pictureFill.scaleY	垂直缩放
+@id	pictureFill.source	图片来源
+@id	pictureFill.tile	将图片平铺为纹理
+@id	pictureFill.topLeft	左上角
+@id	pictureFill.topRight	右上角
+@id	pinWarp.pin	图钉 {n} / {count}
+@id	pinWarp.position	{x}, {y}
+@id	pinWarp.turn	旋转 {degrees}°
+@id	pinWarpBar.cancel	取消操控变形
+@id	pinWarpBar.commit	应用操控变形
+@id	pinWarpBar.expansion	扩展
+@id	pinWarpBar.name	操控变形选项
+@id	pinWarpBar.pinDepth	图钉深度
+@id	placesTree.clearRecent	清除最近使用的文件夹
+@id	placesTree.desktop	桌面
+@id	placesTree.downloads	下载
+@id	placesTree.keep	保留在位置中
+@id	placesTree.loading	正在加载…
+@id	placesTree.movies	影片
+@id	placesTree.music	音乐
+@id	placesTree.network	网络
+@id	placesTree.pictures	图片
+@id	placesTree.places	位置
+@id	placesTree.recent	最近使用的文件夹
+@id	placesTree.remove	从位置中移除
+@id	placesTree.revealMac	在访达中显示
+@id	placesTree.revealOther	在文件管理器中显示
+@id	placesTree.volumes	宗卷
+@id	pointPicker.namedAxisX	{name} X
+@id	pointPicker.namedAxisY	{name} Y
+@id	pointPicker.value	{x}, {y}
+@id	presence.follow	跟随 {name}
+@id	presence.followViewer	{action}（{viewer}）
+@id	presence.following	正在跟随 {name} · 按 {key} 停止
+@id	presence.more	+{n}
+@id	presence.nobody	暂无其他成员
+@id	presence.notLive	未处于实时会话中
+@id	presence.people	此文件中的成员
+@id	presence.remove	从会话中移除 {name}
+@id	presence.spotlight	聚焦于我
+@id	presence.stopFollowing	停止跟随
+@id	presence.stopKey	Esc
+@id	presence.stopSpotlight	取消聚焦
+@id	presence.viewer	可查看
+@id	presence.you	{name}（你）
+@id	presetBrowser.empty	无预设
+@id	presetBrowser.gridView	网格视图
+@id	presetBrowser.menu	预设菜单
+@id	presetBrowser.noMatch	没有匹配的预设
+@id	presetBrowser.thumbSize	缩略图大小
+@id	presetFiles.loaded	已加载 {file}
+@id	presetFiles.readFailed	无法读取 {file}：{reason}
+@id	presetFiles.reasonDenied	拒绝访问
+@id	presetFiles.reasonNotFound	未找到文件
+@id	presetFiles.reasonOther	文件系统报告错误
+@id	presetFiles.reasonUnsupported	此处不支持该操作
+@id	presetFiles.saved	已保存 {file}
+@id	presetFiles.writeFailed	无法保存 {file}：{reason}
+@id	presetFooter.name	预设操作
+@id	presetPicker.mixed	混合
+@id	preview.rendering	正在渲染预览
+@id	printDialog.imageBox	图像框
+@id	printDialog.title	打印设置
+@id	printPanel.duplex	双面打印
+@id	printPanel.longEdge	长边翻转
+@id	printPanel.oneSided	单面
+@id	printPanel.printerDefault	打印机默认
+@id	printPanel.selectPrinter	选择打印机
+@id	printPanel.shortEdge	短边翻转
+@id	printPanel.title	打印设置
+@id	profile.cmyk	CMYK
+@id	profile.mismatchMessage	文档“{name}”包含的嵌入颜色配置文件与当前 {mode} 工作空间不匹配。
+@id	profile.missingMessage	文档“{name}”没有嵌入的 {mode} 配置文件。
+@id	profile.missingTitle	缺少配置文件
+@id	profile.monitorCannotLink	“{profile}”无法用作显示器配置文件：{reason}
+@id	profile.monitorNotRgb	“{profile}”是 {space} 配置文件，而非 RGB 配置文件。
+@id	profile.monitorUnreadable	无法读取显示器配置文件：{reason}
+@id	profile.rememberTip	可在“编辑 › 颜色设置”中勾选“不匹配时询问”以重新开启此提示。
+@id	rangeSlider.range	{from} 至 {to}
+@id	rawDevelop.bandAquas	浅绿色
+@id	rawDevelop.bandOranges	橙色
+@id	rawDevelop.bandPurples	紫色
+@id	rawDevelop.before	调整前
+@id	rawDevelop.calibrationHue	{primary}原色色相
+@id	rawDevelop.calibrationSat	{primary}原色饱和度
+@id	rawDevelop.clipping	修剪
+@id	rawDevelop.curveHighlightSplit	高光分割
+@id	rawDevelop.curveMidtoneSplit	中间调分割
+@id	rawDevelop.curveShadowSplit	阴影分割
+@id	rawDevelop.demosaicAhd	AHD
+@id	rawDevelop.demosaicMhc	MHC
+@id	rawDevelop.dock	停靠
+@id	rawDevelop.edited	已编辑
+@id	rawDevelop.filmstrip	Raw 文件
+@id	rawDevelop.float	浮动
+@id	rawDevelop.grainRoughness	颗粒粗糙度
+@id	rawDevelop.grainSize	颗粒大小
+@id	rawDevelop.loadStep	载入设置
+@id	rawDevelop.noiseColor	颜色降噪
+@id	rawDevelop.previewMs	预览 {n} ms
+@id	rawDevelop.previewMsBackend	预览 {n} ms，{backend}
+@id	rawDevelop.samplerReadout	#{n}  R {r}  G {g}  B {b}
+@id	rawDevelop.samplerReadoutLab	#{n}  L {l}  a {a}  b {b}
+@id	rawDevelop.shadowTint	阴影色调
+@id	rawDevelop.vignetteHighlights	晕影高光
+@id	readingView.next	下一屏
+@id	readingView.position	{n} / {m}
+@id	readingView.previous	上一屏
+@id	referencePoint.bottomLeft	左下
+@id	referencePoint.bottomRight	右下
+@id	referencePoint.topLeft	左上
+@id	referencePoint.topRight	右上
+@id	relinkDialog.candidates	候选项
+@id	relinkDialog.differentFile	不同文件
+@id	relinkDialog.exactNames	仅精确匹配名称
+@id	relinkDialog.extensionDiffers	扩展名不同（.{found} 与 .{wanted}）
+@id	relinkDialog.filePath	文件路径
+@id	relinkDialog.fingerprintDiffers	不是同一文件：内容不同
+@id	relinkDialog.linkAnyway	仍然链接
+@id	relinkDialog.locate	定位…
+@id	relinkDialog.match	匹配文件属性
+@id	relinkDialog.matchExtension	文件扩展名
+@id	relinkDialog.matchSameFile	同一文件
+@id	relinkDialog.matches	匹配
+@id	relinkDialog.message	查找缺失的文件，或使其保持脱机。
+@id	relinkDialog.nameDiffers	文件名不同（{found} 与 {wanted}）
+@id	relinkDialog.noPreview	无预览
+@id	relinkDialog.notFound	未找到候选项
+@id	relinkDialog.offline	保持脱机
+@id	relinkDialog.offlineAll	全部保持脱机
+@id	relinkDialog.others	自动重新链接其他文件
+@id	relinkDialog.owner	剪辑名称
+@id	relinkDialog.sameFile	同一文件
+@id	relinkDialog.searchDone	搜索完成
+@id	relinkDialog.searchIn	搜索位置：
+@id	relinkDialog.searchStarted	正在搜索…
+@id	relinkDialog.sizeDiffers	不是同一文件：当前为 {found} 字节，原文件为 {wanted} 字节
+@id	relinkDialog.title	链接媒体
+@id	relinkDialog.unreadable	无法读取文件：{reason}
+@id	renderQueue.cancelled	已取消
+@id	renderQueue.clearFinished	清除已完成
+@id	renderQueue.empty	通过“发送到队列”将导出发送到此，然后启动队列。
+@id	renderQueue.encoding	编码 {n}%
+@id	renderQueue.failed	失败：{e}
+@id	renderQueue.retry	重试
+@id	renderQueue.start	启动队列
+@id	renderQueue.timeLeft	剩余 {time}
+@id	renderQueue.title	目标
+@id	reportDialog.line	{tone}：{text}
+@id	reportDialog.note	附注
+@id	reportDialog.success	成功
+@id	revisions.accept	接受
+@id	revisions.byPosition	不是此演示文稿的副本：幻灯片按位置匹配。
+@id	revisions.changed	已更改
+@id	revisions.comparedWith	与 {name} 比较
+@id	revisions.detailLine	• {detail}
+@id	revisions.endReview	结束审阅
+@id	revisions.inserted	插入
+@id	revisions.noneLeft	已无剩余差异。
+@id	revisions.reject	拒绝
+@id	ribbon.contextMenu	功能区菜单
+@id	ribbon.launcher	{title} 设置
+@id	ribbon.scrollLeft	向左滚动
+@id	ribbon.scrollRight	向右滚动
+@id	rulerBar.angleName	A
+@id	rulerBar.l1Name	L1
+@id	rulerBar.l2Name	L2
+@id	rulerTool.end	终点
+@id	rulerTool.protractor	量角器点
+@id	rulerTool.start	起点
+@id	rulerTool.value	长度 {length}，角度 {angle}°
+@id	saveForWeb.colorCount	  ·  {count} 种颜色
+@id	saveForWeb.download	{seconds} 秒 @ 56.6 Kbps
+@id	saveForWeb.encodedCaption	{format}  {size}
+@id	saveForWeb.fourUp	四联
+@id	saveForWeb.frame	{frame} / {total}
+@id	saveForWeb.matteHex	杂边颜色
+@id	saveForWeb.optimizedVariant	{name} {number}
+@id	saveForWeb.originalCaption	{name}  ·  {width} × {height} 像素
+@id	saveForWeb.panHint	拖动平移 · 按住 {modifier} 滚动缩放 · 双击适合屏幕
+@id	saveForWeb.paneName	{pane}：{first}，{second}
+@id	saveForWeb.panePending	编码
+@id	saveForWeb.proxy	  ·  代理预览
+@id	saveForWeb.selectedSlices	选定切片
+@id	saveForWeb.sizeUnit	单位
+@id	saveForWeb.title	存储为 Web 所用格式（旧版）
+@id	saveForWeb.twoUp	双联
+@id	saveForWeb.unnamed	[未命名]
+@id	scopes.count	计数：
+@id	scopes.histogramValue	{channel} 通道，{source}
+@id	scopes.level	色阶：
+@id	scopes.percentile	百分位：
+@id	scopes.readoutLab	L {l}  a {a}  b {b}
+@id	scopes.readoutRgb	R {r}  G {g}  B {b}
+@id	scopes.refreshHint	单击以使用未缓存的数据刷新直方图
+@id	scopes.source	源：
+@id	scopes.toneZones	色调分区
+@id	scopes.uncachedRefresh	无缓存刷新
+@id	scopes.vectorscope	矢量示波器
+@id	scopes.vectorscopeValue	峰值饱和度 {saturation}%，平均色相 {hue} 度
+@id	scopes.zoneTooltip	{zone}  {value}
+@id	screenPicker.denied	未获屏幕录制权限。请在系统设置中允许此应用录制屏幕。
+@id	screenPicker.failed	屏幕采集失败：{reason}
+@id	screenPicker.invalidCapture	屏幕采集无效。
+@id	screenPicker.notRgbProfile	屏幕配置文件必须描述 RGB 像素。
+@id	screenPicker.nothingCaptured	未捕获到任何屏幕内容。
+@id	screenPicker.textureLimit	此显示器分辨率超出显卡可显示范围。
+@id	screenPicker.unsupported	此环境不支持屏幕采集。
+@id	screenPicker.windowTitle	{app} — 屏幕拾色器
+@id	sections.reorderableMoved	{title} 已移至第 {position}/{count} 位
+@id	select.height	高：
+@id	select.moveSelection	移动选区
+@id	select.outline	选区轮廓
+@id	select.size	{w} × {h}
+@id	selectMask.name	选择与蒙版
+@id	selectMask.outputNewDocumentWithMask	带有图层蒙版的新建文档
+@id	selectMask.outputNewLayerWithMask	带有图层蒙版的新建图层
+@id	selectionOp.addToSelection	添加到选区
+@id	selectionOp.intersectWithSelection	与选区交叉
+@id	selectionOp.subtractFromSelection	从选区减去
+@id	selectionOverlay.bounds	{width} × {height}，位于 {x}, {y}
+@id	selectionOverlay.preview	选区预览
+@id	selectionOverlay.withMode	{value}，{mode}
+@id	settingsDocument.invalid	无法应用这些设置：{error}
+@id	settingsNotices.appFallback	该应用
+@id	settingsNotices.cantSaveBody	{app} 会持续重试；在保存成功之前，关闭应用时偏好设置更改将会丢失。
+@id	settingsNotices.movedAside	偏好设置已重置；无法读取的文件已保留为 {path}。
+@id	settingsNotices.readOnly	偏好设置将不会被保存：{reason}
+@id	settingsNotices.resetBody	偏好设置文件中包含 {app} 无法读取的值（{paths}）。这些设置已恢复为默认值，其余偏好设置已正常加载。
+@id	settingsNotices.saveFailed	无法保存偏好设置：{error}。正在重试…
+@id	shape.arrowConcavity	凹度
+@id	shape.arrowEnd	终点
+@id	shape.arrowStart	起点
+@id	shape.arrowheads	箭头
+@id	shape.fixedHeight	固定大小 高
+@id	shape.fixedWidth	固定大小 宽
+@id	shape.ratioHeight	按比例 高
+@id	shape.ratioWidth	按比例 宽
+@id	shape.setAsDefault	设为默认
+@id	shape.setAsDefaultTip	对新箭头使用这些设置
+@id	shape.shapeOptions	设置其他形状和路径选项
+@id	shape.strokeStyle	描边样式
+@id	shape.strokeWidth	描边宽度
+@id	shape.unconstrained	无约束
+@id	shapeDragTool.custom	自定形状
+@id	shapeDragTool.draw	绘制形状
+@id	shapeDragTool.size	{width} × {height}
+@id	shapePreset.curvedArrowConnector	曲线箭头连接符
+@id	shapePreset.curvedConnector	曲线连接符
+@id	shapePreset.elbowArrowConnector	肘形箭头连接符
+@id	shapePreset.elbowConnector	肘形连接符
+@id	shapePreset.straightArrowConnector	直线箭头连接符
+@id	shapePreset.straightConnector	直线连接符
+@id	shapePreset.textBox	文本框
+@id	signature.browseTitle	选择图像
+@id	signature.change	更改{what}
+@id	signature.create	创建{what}
+@id	signature.imageFailed	无法读取该图像。
+@id	signature.imageHint	选择 PNG 或 JPEG 图像（最大 4 MiB）。透明度会保留。
+@id	signature.imageTooLarge	图像过大：最大支持 4 MiB 且不超过 8192 × 8192 像素。
+@id	signature.initials	姓名首字母
+@id	signature.scanTab	扫描
+@id	signature.signature	签名
+@id	signature.typeHint	输入文本
+@id	sizing.anchor	定位
+@id	sizing.dimensionsValue	{width} × {height}
+@id	sizing.extension	画布扩展颜色
+@id	sizing.heightUnit	高度单位
+@id	sizing.resampleMethod	重采样方法
+@id	sizing.resampleOff	开启“重新采样”以更改像素数量。
+@id	sizing.resolutionUnit	分辨率单位
+@id	sizing.scaleStyles	缩放样式
+@id	sizing.tooLarge	每边必须在 1 到 {max} 像素之间。
+@id	sizing.widthUnit	宽度单位
+@id	slice.alt	Alt 标记
+@id	slice.backgroundColor	切片背景色
+@id	slice.backgroundKind	背景类型
+@id	slice.commands	切片命令
+@id	slice.count	个切片，均匀分布
+@id	slice.divideBy	划分依据
+@id	slice.divideTitle	划分切片
+@id	slice.horizontally	水平划分为
+@id	slice.htmlText	HTML 文本
+@id	slice.kind	切片类型
+@id	slice.message	信息文本
+@id	slice.noImage	无图像
+@id	slice.size	像素/切片
+@id	slice.url	URL
+@id	slice.vertically	垂直划分为
+@id	sliceTool.auto	自动切片
+@id	sliceTool.handleBottom	底部手柄
+@id	sliceTool.handleBottomLeft	左下角手柄
+@id	sliceTool.handleBottomRight	右下角手柄
+@id	sliceTool.handleLeft	左侧手柄
+@id	sliceTool.handleRight	右侧手柄
+@id	sliceTool.handleTop	顶部手柄
+@id	sliceTool.handleTopLeft	左上角手柄
+@id	sliceTool.handleTopRight	右上角手柄
+@id	sliceTool.layer	基于图层的切片
+@id	sliceTool.moveSlice	移动切片
+@id	sliceTool.newSlice	新建切片
+@id	sliceTool.resizeSlice	调整切片大小
+@id	sliceTool.slice	切片 {number}，{origin}，宽 {width} × 高 {height}，位于 {x}, {y}
+@id	sliceTool.user	用户切片
+@id	slicer.clear	清除筛选
+@id	splitViews.resize	调整视图大小
+@id	splitViews.view	视图 {n}
+@id	stats.average	平均值：{v}
+@id	stats.clickToCopy	点击复制
+@id	stats.count	计数：{v}
+@id	stats.maximum	最大值：{v}
+@id	stats.minimum	最小值：{v}
+@id	stats.numericalCount	数值计数：{v}
+@id	stats.numericalCountItem	数值计数
+@id	stats.sum	求和：{v}
+@id	stats.sumItem	求和
+@id	strokeEditor.dashAlign	对齐虚线
+@id	strokeEditor.dashCorners	使虚线与边角和路径端点对齐
+@id	strokeEditor.dashDocument	以文档单位表示的虚线 / 间隙长度
+@id	strokeEditor.dashExact	保留精确的虚线和间隙长度
+@id	strokeEditor.dashNumber	虚线 {n}
+@id	strokeEditor.gapNumber	间隙 {n}
+@id	styleOptions.include	包含 {attribute}
+@id	styleOptions.name	样式名称
+@id	swatches.bookColor	色库颜色
+@id	swatches.exportFailed	无法导出色板：{reason}
+@id	swatches.groupsFlattened	该格式不支持组；色板已写入为单个列表。
+@id	swatches.importFailed	无法导入色板：{reason}
+@id	swatches.noticeExport	已导出色板（部分内容已调整）
+@id	swatches.noticeImport	已导入色板（部分内容已调整）
+@id	swatches.swatchN	色板 {n}
+@id	symmetry.group	对称
+@id	symmetry.rotationHandle	旋转手柄
+@id	table.resetColumns	重置列
+@id	tableProperties.alternatingFills	隔行交替填充
+@id	tableProperties.atLeast	最小值
+@id	tableProperties.cellText	单元格文本
+@id	tableProperties.columnWidth	列宽
+@id	tableProperties.deleteColumn	删除列
+@id	tableProperties.deleteRow	删除行
+@id	tableProperties.distributeRows	平均分布各行
+@id	tableProperties.distributeRowsTip	将所选行设为相同的固定高度；单元格文本可能会溢出。
+@id	tableProperties.exactly	固定值
+@id	tableProperties.footerRows	表尾行
+@id	tableProperties.headerRows	表头行
+@id	tableProperties.insertColumn	插入列
+@id	tableProperties.insertRow	插入行
+@id	tableProperties.repeatHeader	重复标题行
+@id	tableProperties.rightToLeft	从右到左
+@id	tableProperties.rowHeightMode	行高
+@id	tableProperties.unmerge	取消合并
+@id	tableSizePicker.size	{rows} × {columns}
+@id	tabs.decimal	小数点对齐
+@id	tabs.defaultStops	默认制表位：
+@id	tabs.leader	前导符
+@id	tabs.leaderOption	{n} {fill}
+@id	tabs.position	制表位位置：
+@id	tabs.toBeCleared	要清除的制表位：
+@id	textField.rangeEnd	{n} {unit}
+@id	textField.rangeInteger	需要介于 {low} 和 {high} 之间的整数。已插入最接近的值。
+@id	textField.rangeNumber	需要介于 {low} 和 {high} 之间的数字。已插入最接近的值。
+@id	textField.rangeValue	需要介于 {low} 和 {high} 之间的值。已插入最接近的值。
+@id	textField.slider	滑块
+@id	textRuler.barTab	竖线制表符
+@id	textRuler.centerTab	居中对齐制表符
+@id	textRuler.decimalTab	小数点对齐制表符
+@id	textRuler.firstLineIndent	首行缩进
+@id	textRuler.hangingIndent	悬挂缩进
+@id	textRuler.leftIndent	左缩进
+@id	textRuler.leftTab	左对齐制表符
+@id	textRuler.rightIndent	右缩进
+@id	textRuler.rightTab	右对齐制表符
+@id	textRuler.stop	位于 {position} 的{kind}
+@id	textRuler.tabSelector	制表符选择器：{kind}
+@id	textRuler.tableColumn	表格列宽
+@id	textStyles.overriddenName	{name}+
+@id	textStyles.overriddenSpoken	{name}，已覆盖
+@id	textures.missing	文件缺失
+@id	textures.panicked	无法生成图像
+@id	textures.unreadable	无法读取图像
+@id	theme.system	跟随系统
+@id	theme.toggle	下一个模式
+@id	thread.cluster	{n} 条注释
+@id	thread.copyLink	复制链接
+@id	thread.deleteThread	删除主题
+@id	thread.markUnread	标为未读
+@id	thread.pin	{author} 的注释
+@id	thread.pinText	{author} 的注释：{words}
+@id	thread.post	发布
+@id	thread.react	添加表情回应
+@id	thread.reopen	重新打开
+@id	thread.resolve	解决
+@id	thumbRow.high	{name} 高值
+@id	thumbRow.low	{name} 低值
+@id	tileGrid.thumbnailSliderLarger	较大缩略图
+@id	tileGrid.thumbnailSliderSmaller	较小缩略图
+@id	tileGrid.tileFailed	预览失败
+@id	tileGrid.tileLabel	{label} 标签
+@id	tileGrid.tileName	{name}，{details}
+@id	tileGrid.tileOfflineWith	{offline}：{message}
+@id	tileGrid.tilePicked	已留用
+@id	tileGrid.tileRating	{name} 的评级
+@id	tileGrid.tileRejected	已拒绝
+@id	tileGrid.tileSelect	选择 {name}
+@id	tileGrid.tileUnreadable	不可读
+@id	timeDisplay.audioSamples	音频采样
+@id	timeDisplay.feet16	英尺 + 帧 16mm
+@id	timeDisplay.feet35	英尺 + 帧 35mm
+@id	timeDisplay.frames	帧
+@id	timeDisplay.seconds	秒
+@id	timecodeField.empty	请输入时间。
+@id	timecodeField.notATime	“{input}”不是有效时间。
+@id	timecodePanel.active	活动监视器
+@id	timecodePanel.addRow	添加时间码行
+@id	timecodePanel.caption	{kind} · {source}
+@id	timecodePanel.inOutDuration	入点/出点时长
+@id	timecodePanel.mediaTime	媒体时间
+@id	timecodePanel.menu	行选项
+@id	timecodePanel.program	节目
+@id	timecodePanel.remaining	剩余
+@id	timecodePanel.removeRow	删除行
+@id	timecodePanel.sequenceDisplay	序列显示
+@id	timecodePanel.spoken	{caption}：{value}
+@id	timeline.addMarker	添加标记（M）
+@id	timeline.divider	拖动以调整视频和音频轨道的空间分配
+@id	timeline.empty	将媒体拖到此处以创建序列。
+@id	timeline.headerWidth	拖动以更改轨道标头的宽度
+@id	timeline.labelCaribbean	加勒比
+@id	timeline.labelCerulean	蔚蓝
+@id	timeline.labelForest	森林绿
+@id	timeline.labelIris	鸢尾紫
+@id	timeline.labelLavender	薰衣草
+@id	timeline.labelMango	芒果色
+@id	timeline.labelRose	玫瑰红
+@id	timeline.labelTan	棕褐
+@id	timeline.labelTeal	蓝绿
+@id	timeline.linkedSelection	关联选择
+@id	timeline.lock	切换轨道锁定
+@id	timeline.movePlayhead	移动播放头
+@id	timeline.mute	静音轨道
+@id	timeline.output	切换轨道输出
+@id	timeline.overview	概览
+@id	timeline.scrollTime	时间滚动条
+@id	timeline.settings	时间轴显示设置
+@id	timeline.snap	在时间轴中吸附（S）
+@id	timeline.solo	独奏轨道
+@id	timeline.syncLock	切换同步锁定
+@id	timeline.target	切换轨道目标
+@id	timeline.trackColor	轨道颜色
+@id	timeline.trackExpand	切换 {track} 的高度
+@id	timeline.trackHeight	拖动以更改 {track} 的高度
+@id	timeline.trackHeightTop	拖动上边缘以更改 {track} 的高度
+@id	timeline.tracks	视频和音频轨道
+@id	timelineRuler.audioTag	A
+@id	timelineRuler.splitAudioIn	拆分 A 入点
+@id	timelineRuler.splitAudioOut	拆分 A 出点
+@id	timelineRuler.splitVideoIn	拆分 V 入点
+@id	timelineRuler.splitVideoOut	拆分 V 出点
+@id	timelineRuler.videoTag	V
+@id	timelineRuler.workArea	工作区域
+@id	timelineRuler.workAreaEnd	工作区域终点
+@id	timelineRuler.workAreaStart	工作区域起点
+@id	toggleCell.lock	锁定 {row}
+@id	toggleCell.visibility	可见性 {row}
+@id	tour.back	上一步
+@id	tour.count	{n} / {total}
+@id	tour.skip	跳过导览
+@id	transform.bottomEdge	下边
+@id	transform.bottomLeftCorner	左下角
+@id	transform.bottomRightCorner	右下角
+@id	transform.leftEdge	左边
+@id	transform.pivot	参考点
+@id	transform.readoutDx	ΔX:
+@id	transform.readoutDy	ΔY:
+@id	transform.readoutHeight	H:
+@id	transform.referencePointName	参考点
+@id	transform.relativePosition	为参考点使用相对定位
+@id	transform.rightEdge	右边
+@id	transform.skewHName	水平斜切
+@id	transform.skewVGlyph	V
+@id	transform.skewVName	垂直斜切
+@id	transform.topEdge	上边
+@id	transform.topLeftCorner	左上角
+@id	transform.topRightCorner	右上角
+@id	transform.whole	整个定界框
+@id	transform.xName	X 位置
+@id	transform.yName	Y 位置
+@id	transformBar.cancelWarp	取消变形
+@id	transformBar.commitWarp	提交变形
+@id	transformBar.resetWarp	复位变形
+@id	transformBar.showReferencePoint	显示参考点
+@id	transport.addMarker	添加标记（M）
+@id	transport.backQuarter	后退 0.25 秒
+@id	transport.buttonEditor	按钮编辑器
+@id	transport.exportFrame	导出静帧
+@id	transport.extract	提取（'）
+@id	transport.forwardQuarter	前进 0.25 秒
+@id	transport.goToIn	转到入点（Shift+I）
+@id	transport.goToOut	转到出点（Shift+O）
+@id	transport.insert	插入（,）
+@id	transport.lift	提升（;）
+@id	transport.loop	循环
+@id	transport.markIn	标记入点（I）
+@id	transport.markOut	标记出点（O）
+@id	transport.mediaControls	媒体控件
+@id	transport.overwrite	覆盖（.）
+@id	transport.playPauseMedia	播放或暂停媒体
+@id	transport.playStop	播放/停止切换（空格）
+@id	transport.seek	定位
+@id	transport.stepBack	后退 1 帧（左方向键）
+@id	transport.stepForward	前进 1 帧（右方向键）
+@id	typeBar.panels	切换字符和段落面板
+@id	typeBar.size	设置字体大小
+@id	typeBar.style	设置字体样式
+@id	typeOptions.orientation	文字方向
+@id	undoList.list	撤消历史记录
+@id	units.centimetres	{n} 厘米
+@id	units.columns	{n} 栏
+@id	units.degrees	{n}°
+@id	units.inches	{n} 英寸
+@id	units.linesPerCentimetre	{n} 线/厘米
+@id	units.linesPerInch	{n} 线/英寸
+@id	units.millimetres	{n} 毫米
+@id	units.minutes	{n} 分钟
+@id	units.percent	{n}%
+@id	units.picas	{n} 派卡
+@id	units.pixels	{n} 像素
+@id	units.pixelsPerCentimetre	{n} 像素/厘米
+@id	units.pixelsPerInch	{n} 像素/英寸
+@id	units.points	{n} 磅
+@id	units.seconds	{n} 秒
+@id	units.times	{n}×
+@id	updateDialog.availableMessage	{app} {version} 已发布。当前版本为 {running}。
+@id	updateDialog.availableTitle	有可用更新
+@id	updateDialog.byDeveloper	开发者：{developer}
+@id	updateDialog.cannotAutoUpdate	此安装类型无法自动更新，请手动下载。
+@id	updateDialog.checkAgain	重新检查
+@id	updateDialog.checkNow	立即检查
+@id	updateDialog.checking	正在检查更新…
+@id	updateDialog.failed	检查更新失败。
+@id	updateDialog.installFailed	无法安装更新：{reason}
+@id	updateDialog.installing	正在安装…
+@id	updateDialog.managed	{app} {running} 跟随启动器中所选的版本，因此不会自行更新。
+@id	updateDialog.notChecked	尚未检查更新。
+@id	updateDialog.readyAfterExit	更新已就绪。关闭 {app} 即可安装。
+@id	updateDialog.readyInstalled	更新已安装。关闭 {app} 以完成更新，应用将自动重启。
+@id	updateDialog.releaseNotes	发行说明
+@id	updateDialog.releasesListed	所有发行版本均列于
+@id	updateDialog.restartToUpdate	重启以更新
+@id	updateDialog.saveAndUpdate	保存并更新
+@id	updateDialog.saving	正在保存您的作品…
+@id	updateDialog.upToDate	{app} {running} 已是最新版本。
+@id	updateDialog.updateAndRestart	更新并重启
+@id	updateDialog.updated	{app} 已更新至 {version}。
+@id	updateDialog.versionLine	v{running} - {version}
+@id	updateDialog.whatsNew	新功能
+@id	vanishingPoint.bottomLeft	左下角
+@id	vanishingPoint.bottomRight	右下角
+@id	vanishingPoint.cornerPart	平面 {n}，{corner}
+@id	vanishingPoint.editPlanesStep	编辑平面
+@id	vanishingPoint.invalid	此平面的透视无效
+@id	vanishingPoint.name	消失点
+@id	vanishingPoint.newPlane	新建平面
+@id	vanishingPoint.newPlaneCorner	角点 {n}
+@id	vanishingPoint.options	消失点选项
+@id	vanishingPoint.parts	平面角点
+@id	vanishingPoint.pasteStep	移动粘贴内容
+@id	vanishingPoint.pasteWidthStep	粘贴宽度
+@id	vanishingPoint.planes	平面
+@id	vanishingPoint.questionable	此平面的透视可能有误
+@id	vanishingPoint.sourceStep	设置仿制源
+@id	vanishingPoint.topLeft	左上角
+@id	vanishingPoint.topRight	右上角
+@id	versions.archive	归档
+@id	versions.branchArchived	已归档
+@id	versions.branchDetail	{state} · {date}
+@id	versions.branchMore	更多（{branch}）
+@id	versions.branchName	分支名称
+@id	versions.branches	分支
+@id	versions.current	当前版本
+@id	versions.deleteConfirm	确定删除“{title}”？此操作无法撤销。
+@id	versions.detail	{date} · {author}
+@id	versions.editDescription	编辑描述
+@id	versions.goBack	返回当前版本
+@id	versions.newBranch	创建分支
+@id	versions.noBranches	暂无分支。分支是文件的副本，可用于尝试更改，然后审阅并合并。
+@id	versions.noVersions	尚无已保存的版本。保存版本可标记一个工作节点，便于日后恢复。
+@id	versions.previewing	正在查看 {title}
+@id	versions.restore	恢复此版本
+@id	versions.reviewMerge	审阅并合并
+@id	versions.save	保存版本
+@id	versions.title	版本历史记录
+@id	vote.all	所有对象
+@id	vote.end	结束投票
+@id	vote.hint	点击对象即可投票；点击自己的徽章可收回投票
+@id	vote.left	剩余 {n} 票
+@id	vote.on	投票对象
+@id	vote.perPerson	每人票数
+@id	vote.results	结果
+@id	vote.session	投票会话
+@id	vote.start	开始投票
+@id	vote.stickies	便签
+@id	warp.anchor	第 {row} 行，第 {column} 列
+@id	warp.handleDown	第 {row} 行，第 {column} 列，下方手柄
+@id	warp.handleLeft	第 {row} 行，第 {column} 列，左侧手柄
+@id	warp.handleRight	第 {row} 行，第 {column} 列，右侧手柄
+@id	warp.handleUp	第 {row} 行，第 {column} 列，上方手柄
+@id	warpFields.bend	弯曲
+@id	warpFields.horizontal	水平扭曲
+@id	warpFields.orientation	更改变形方向
+@id	warpFields.vertical	垂直扭曲
+@id	warpFields.verticalCaption	V
+@id	watermark.insetX	水平内边距
+@id	watermark.insetY	垂直内边距
+@id	watermark.text	水印文本
+@id	wideAngle.addConstraint	添加约束…
+@id	wideAngle.constraintLines	约束线
+@id	wideAngle.constraintPart	约束 {n}，{orientation}
+@id	wideAngle.deleteConstraint	删除约束 {n}
+@id	wideAngle.end	终点
+@id	wideAngle.name	自适应广角
+@id	wideAngle.orientationOf	约束 {n} 的方向
+@id	wideAngle.start	起点
+@plural	+{n} more|+{n} more	+{n} 项
+@plural	Accept All ({n})|Accept All ({n})	全部接受 ({n})
+@plural	Constraints ({n})|Constraints ({n})	约束 ({n})
+@plural	Reject All ({n})|Reject All ({n})	全部拒绝 ({n})
+@plural	Searching… {n} file|Searching… {n} files	正在搜索… {n} 个文件
+@plural	Show {n} hidden place|Show {n} hidden places	显示 {n} 个隐藏位置
+@plural	Undo {n} Action|Undo {n} Actions	撤消 {n} 项操作
+@plural	at most {n} Refine Edge Brush stroke: undo some, or reset|at most {n} Refine Edge Brush strokes: undo some, or reset	最多 {n} 次调整边缘画笔描边：请撤销部分操作，或重置
+@plural	at most {n} edit: undo some, or reset|at most {n} edits: undo some, or reset	最多 {n} 次编辑：请撤销部分操作，或重置
+@plural	at most {n} lasso edit: undo some, or reset the fill area|at most {n} lasso edits: undo some, or reset the fill area	最多 {n} 次套索编辑：请撤销部分操作，或重置填充区域
+@plural	at most {n} point in all Refine Edge Brush strokes: undo some, or reset|at most {n} points in all Refine Edge Brush strokes: undo some, or reset	所有调整边缘画笔描边中最多包含 {n} 个点：请撤销部分操作，或重置
+@plural	at most {n} point in all edits: undo some, or reset|at most {n} points in all edits: undo some, or reset	所有编辑中最多包含 {n} 个点：请撤销部分操作，或重置
+@plural	at most {n} point in all sampling strokes and lasso edits: undo some, or reset|at most {n} points in all sampling strokes and lasso edits: undo some, or reset	所有取样描边和套索编辑中最多包含 {n} 个点：请撤销部分操作，或重置
+@plural	at most {n} sampling stroke: undo some, or reset the sampling area|at most {n} sampling strokes: undo some, or reset the sampling area	最多 {n} 条取样描边：请撤销部分操作，或重置取样区域
+@plural	{n} PR|{n} PRs	{n} 个 PR
+@plural	{n} autosave version|{n} autosave versions	{n} 个自动保存版本
+@plural	{n} color in a model that cannot be read was skipped.|{n} colors in a model that cannot be read were skipped.	已跳过 {n} 个无法读取色彩模式的颜色。
+@plural	{n} color past the 256 the format holds was left out.|{n} colors past the 256 the format holds were left out.	超出该格式 256 色上限的 {n} 个颜色已被略过。
+@plural	{n} color stop|{n} color stops	{n} 个色标
+@plural	{n} color was converted to RGB.|{n} colors were converted to RGB.	已将 {n} 个颜色转换为 RGB。
+@plural	{n} color was kept transparent.|{n} colors were kept transparent.	已保留 {n} 个透明颜色。
+@plural	{n} color-book color was left out.|{n} color-book colors were left out.	已略过 {n} 个色库颜色。
+@plural	{n} color-book color was read as black.|{n} color-book colors were read as black.	{n} 个色库颜色被读取为黑色。
+@plural	{n} command changed|{n} commands changed	{n} 个命令已更改
+@plural	{n} command will change|{n} commands will change	{n} 个命令将更改
+@plural	{n} entry cut at a limit|{n} entries cut at a limit	{n} 个条目因达到上限而被截断
+@plural	{n} entry was ignored: too many commands|{n} entries were ignored: too many commands	{n} 个条目已忽略：命令过多
+@plural	{n} error|{n} errors	{n} 个错误
+@plural	{n} family|{n} families	{n} 个字体系列
+@plural	{n} font source couldn't be loaded|{n} font sources couldn't be loaded	{n} 个字体来源无法加载
+@plural	{n} font used in this document is not installed.|{n} fonts used in this document are not installed.	此文档中使用的 {n} 种字体未安装。
+@plural	{n} glyph|{n} glyphs	{n} 个字形
+@plural	{n} item could not be read|{n} items could not be read	{n} 项无法读取
+@plural	{n} item not matched|{n} items not matched	{n} 项未匹配
+@plural	{n} item without a shortcut|{n} items without a shortcut	{n} 项没有快捷键
+@plural	{n} key read approximately|{n} keys read approximately	{n} 个按键为近似读取
+@plural	{n} message|{n} messages	{n} 条消息
+@plural	{n} name was cut to the length the format holds.|{n} names were cut to the length the format holds.	已将 {n} 个名称截断至该格式允许的长度。
+@plural	{n} note|{n} notes	{n} 条附注
+@plural	{n} opacity stop|{n} opacity stops	{n} 个不透明度色标
+@plural	{n} page|{n} pages	{n} 页
+@plural	{n} point|{n} points	{n} 个控制点
+@plural	{n} reply|{n} replies	{n} 条回复
+@plural	{n} result|{n} results	{n} 个结果
+@plural	{n} saved shortcut could not be used|{n} saved shortcuts could not be used	{n} 个已保存的快捷键无法使用
+@plural	{n} shortcut also works in another scope|{n} shortcuts also work in another scope	{n} 个快捷键在其他作用域中也有效
+@plural	{n} shortcut is assigned more than once|{n} shortcuts are assigned more than once	{n} 个快捷键被多次分配
+@plural	{n} spot or global color was written as a process color.|{n} spot or global colors were written as process colors.	已将 {n} 个专色或全局色写入为印刷色。
+@plural	{n} star|{n} stars	{n} 星
+@plural	{n} stop|{n} stops	{n} 个色标
+@plural	{n} style installed|{n} styles installed	已安装 {n} 种样式
+@plural	{n} style|{n} styles	{n} 种样式
+@plural	{n} s|{n} s	{n} 秒
+@plural	{n} warning|{n} warnings	{n} 个警告

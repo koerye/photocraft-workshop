@@ -470,3 +470,33 @@ fn language_cache_separates_catalogs_and_keys() {
     with_language(second, || assert_eq!(cache.get_or_build(1, || t("All").to_owned()), "second"));
     with_language(first, || assert_eq!(cache.get_or_build(1, || "unexpected rebuild".to_owned()), "first"));
 }
+
+#[test]
+fn zh_hans_complete_catalog_and_framework_commands() {
+    if !needs_catalogs() {
+        return;
+    }
+    let (zh_only, problems) = I18n::new(CRAFT_I18N, &["zh-hans"]);
+    let zh_problems = zh_only.check_all();
+    assert!(problems.is_empty(), "zh-hans load problems: {problems:#?}");
+    assert!(zh_problems.is_empty(), "zh-hans catalog rows skipped: {zh_problems:#?}");
+
+    let zh = lang("zh-hans");
+    let fw = framework_i18n();
+    let fw_zh = fw.from_code("zh-hans").expect("zh-hans in framework_i18n");
+    assert_ne!(fw.tid(fw_zh, "keyboardShortcuts.cycles", "(cycles)"), "(cycles)");
+    assert_ne!(fw.tid(fw_zh, "keyboardShortcuts.labelCycles", "{label} (cycles)"), "{label} (cycles)");
+    assert!(fw.tid(fw_zh, "keyboardShortcuts.labelCycles", "{label} (cycles)").contains("{label}"));
+
+    for (id, en) in [
+        ("tool.move", "Move Tool"),
+        ("tool.marqueeRect", "Rectangular Marquee Tool"),
+        ("select.subject", "Select Subject"),
+        ("layer.removeBackground", "Remove Background"),
+        ("tool.nextMove", "Next Move Tool"),
+        ("brush.smoothing.50", "Brush Smoothing 50%"),
+    ] {
+        let out = crate::app::framework::command_label(zh, id, en);
+        assert_ne!(out, en, "command {id:?} ({en:?}) stayed English");
+    }
+}

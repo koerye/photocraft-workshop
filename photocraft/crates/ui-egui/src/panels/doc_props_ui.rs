@@ -174,7 +174,7 @@ pub fn properties(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
                 ToggleButton::command(CommandRef::new(id)).show(ui);
             }
         });
-        let units: Vec<Entry<String>> = UNITS.iter().map(|(k, label)| Entry::new((*k).to_string(), *label)).collect();
+        let units: Vec<Entry<String>> = UNITS.iter().map(|(k, label)| Entry::new((*k).to_string(), tl!(*label).to_string())).collect();
         let picked = Select::new(tl!("Units"), Bind::given(ruler.clone()), &units).show(ui);
         if let Some(unit) = picked.events.committed().cloned() {
             run.push(("prefs.set".into(), json!({"path": "unitsAndRulers.rulers", "value": unit})));

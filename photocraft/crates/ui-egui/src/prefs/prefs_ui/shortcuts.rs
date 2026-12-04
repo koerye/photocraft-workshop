@@ -162,7 +162,7 @@ pub(crate) fn queue_import(app: &mut PhotocraftApp, text: String) {
 /// The dialog's options: Photoshop's Shortcuts For areas, the conflict bar, `.kys` files in and
 /// out, and the summary.
 fn options() -> Options {
-    let kys = Format::new(KYS_FORMAT, "Photoshop Keyboard Shortcuts (.kys)", &["kys", "psp"]);
+    let kys = Format::new(KYS_FORMAT, tl!("Photoshop Keyboard Shortcuts (.kys)"), &["kys", "psp"]);
     Options::default().with(|o| {
         o.title = Some(tl!("Keyboard Shortcuts and Menus").to_string());
         o.areas = Area::photoshop();

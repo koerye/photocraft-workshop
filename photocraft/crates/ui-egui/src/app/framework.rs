@@ -103,6 +103,7 @@ pub struct Framework {
     catalog_rows: Vec<craft::keymap::CommandDef>,
     catalog_actions: Vec<String>,
     catalog_rows_rev: Option<u64>,
+    catalog_lang: &'static str,
     catalog_generation: u64,
     /// How many times the rows and the overrides were built, for the count trials.
     #[cfg(test)]
@@ -251,10 +252,49 @@ impl Default for Framework {
     }
 }
 
+pub(crate) fn command_label(lang: i18n::Lang, id: &str, english: &str) -> String {
+    if lang == i18n::Lang::EN {
+        return english.to_owned();
+    }
+    if let Some(rest) = english.strip_prefix("Next ") {
+        let tool = i18n::tr(lang, rest);
+        if tool != rest {
+            return i18n::fmt(i18n::tr(lang, "Next {tool}"), &[("tool", tool)]);
+        }
+    }
+    if let Some(pct) = english.strip_prefix("Brush Smoothing ").and_then(|s| s.strip_suffix('%')) {
+        return i18n::fmt(i18n::tr(lang, "Brush Smoothing {pct}%"), &[("pct", pct)]);
+    }
+    let by_id = i18n::tr_id(lang, id, english);
+    if by_id != english {
+        return by_id.to_owned();
+    }
+    if !english.ends_with('…') {
+        let with_ellipsis = format!("{english}…");
+        let by_ellipsis = i18n::tr(lang, &with_ellipsis);
+        if by_ellipsis != with_ellipsis {
+            return by_ellipsis.trim_end_matches('…').to_owned();
+        }
+    }
+    english.to_owned()
+}
+
+struct LocalizedCommands {
+    lang: i18n::Lang,
+}
+
+impl craft::host::Commands for LocalizedCommands {
+    fn label(&self, id: &str, english: &str) -> String {
+        command_label(self.lang, id, english)
+    }
+}
+
 fn build_host(sections: &Arc<PrefSections>, lang: &str, files: Option<&Arc<dyn Files>>) -> Host {
     let i18n = i18n::framework_i18n();
+    let app_lang = i18n::Lang::from_code(lang).unwrap_or(i18n::Lang::EN);
     let mut builder = Host::builder(AppInfo { id: "photocraft", name: "PhotoCraft", version: env!("CARGO_PKG_VERSION") })
         .i18n(Arc::clone(i18n))
+        .commands(Arc::new(LocalizedCommands { lang: app_lang }))
         .settings(Arc::clone(sections) as Arc<dyn SectionStore>)
         .jobs(craft::host::default_jobs());
     if let Some(files) = files {
@@ -292,6 +332,7 @@ impl Framework {
             catalog_rows: Vec::new(),
             catalog_actions: Vec::new(),
             catalog_rows_rev: None,
+            catalog_lang: lang,
             catalog_generation: 0,
             #[cfg(test)]
             catalog_builds: 0,
@@ -507,17 +548,18 @@ impl Framework {
 
     /// The catalog's rows when they were built at actions list revision `actions_rev`, else `None`.
     pub(crate) fn catalog_rows_at(&self, actions_rev: u64) -> Option<&[craft::keymap::CommandDef]> {
-        (self.catalog_rows_rev == Some(actions_rev)).then_some(self.catalog_rows.as_slice())
+        (self.catalog_rows_rev == Some(actions_rev) && self.catalog_lang == i18n::current().code()).then_some(self.catalog_rows.as_slice())
     }
 
     /// Takes `rows`, built from the action names `actions` at actions list revision `actions_rev`, as the catalog's
     /// rows: a new catalog generation.
-    fn set_catalog(&mut self, actions_rev: u64, actions: Vec<String>, rows: Vec<craft::keymap::CommandDef>) {
+    fn set_catalog(&mut self, actions_rev: u64, lang: &'static str, actions: Vec<String>, rows: Vec<craft::keymap::CommandDef>) {
         self.catalog_generation += 1;
         self.catalog = crate::shortcut_dispatch::catalog(rows.clone(), self.catalog_generation);
         self.catalog_rows = rows;
         self.catalog_actions = actions;
         self.catalog_rows_rev = Some(actions_rev);
+        self.catalog_lang = lang;
         #[cfg(test)]
         {
             self.catalog_builds += 1;
@@ -683,19 +725,27 @@ impl PhotocraftApp {
     /// runs them), the commands the canvas ran (`record_view_commands`, in `logic`) and whether a
     /// component refused its input.
     pub(crate) fn framework_before_input(&mut self, ctx: &egui::Context) {
-        // The catalog's rows change only with the action names; the bindings with the rows and the
+        // The catalog's rows change only with the action names or UI language; the bindings with the rows and the
         // shortcut preferences.
         let list = &self.session.actions.list;
         let actions_rev = list.revision();
-        if self.framework.catalog_rows_rev != Some(actions_rev) {
-            let same = self.framework.catalog_rows_rev.is_some()
+        let current_lang = i18n::current();
+        let lang_changed = self.framework.catalog_lang != current_lang.code();
+        if self.framework.catalog_rows_rev != Some(actions_rev) || lang_changed {
+            let same = !lang_changed
+                && self.framework.catalog_rows_rev.is_some()
                 && self.framework.catalog_actions.iter().map(String::as_str).eq(list.actions().iter().map(|action| action.name.as_str()));
             if same {
                 self.framework.catalog_rows_rev = Some(actions_rev);
             } else {
                 let actions = list.actions().iter().map(|action| action.name.clone()).collect();
-                let rows = crate::shortcut_dispatch::command_rows(self);
-                self.framework.set_catalog(actions_rev, actions, rows);
+                let mut rows = crate::shortcut_dispatch::command_rows(self);
+                if current_lang != i18n::Lang::EN {
+                    for row in &mut rows {
+                        row.label = command_label(current_lang, &row.command.id, &row.label);
+                    }
+                }
+                self.framework.set_catalog(actions_rev, current_lang.code(), actions, rows);
             }
         }
         let overrides_key = (self.session.prefs.catalog_rev(), self.framework.catalog_generation);
