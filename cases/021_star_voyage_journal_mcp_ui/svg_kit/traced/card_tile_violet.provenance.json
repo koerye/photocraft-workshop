@@ -1,0 +1,16 @@
+{
+  "source": "ref_star_voyage_journal.png",
+  "crop": [
+    0.515,
+    0.335,
+    0.705,
+    0.46
+  ],
+  "silhouette_iou": 0.987,
+  "mean_delta_e": 12.06,
+  "cut_edges": [],
+  "completed": true,
+  "operations": [
+    "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+  ]
+}

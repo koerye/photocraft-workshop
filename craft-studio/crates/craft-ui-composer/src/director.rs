@@ -895,7 +895,7 @@ fn build_footer_bar(brief: &UIBrief) -> UINode {
         } else {
             148.0
         };
-        buttons.push(UINode::Button {
+        buttons.push(UINode::Button { skin: None,
             id: format!("footer_btn_{idx}"),
             label: act.label.clone(),
             variant,
@@ -1015,7 +1015,7 @@ fn build_candidate(brief: &UIBrief, style: &StyleDNA, variant: usize) -> LayoutC
 }
 
 fn make_item_slot(idx: usize, item: &ItemBrief, size: f32) -> UINode {
-    UINode::IconSlot {
+    UINode::IconSlot { skin: None,
         id: format!("item_slot_{idx}"),
         rarity: item.rarity,
         badge: item.count.clone(),

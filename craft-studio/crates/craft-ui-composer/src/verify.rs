@@ -543,6 +543,8 @@ pub fn export_layered_output(
     struct ReportPayload<'a> {
         layout_warnings: &'a [String],
         contrast: &'a ContrastReport,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        render_audit: Option<&'a crate::render_audit::RenderAudit>,
     }
 
     let ui_bounds_json = out_dir.join(format!("{stem}_ui_bounds.json"));
@@ -566,6 +568,7 @@ pub fn export_layered_output(
     let payload = ReportPayload {
         layout_warnings: &outcome.layout.warnings,
         contrast: &outcome.contrast,
+        render_audit: outcome.render_audit.as_ref(),
     };
     std::fs::write(&report_json, serde_json::to_string_pretty(&payload)?)?;
 
@@ -819,7 +822,7 @@ fn build_widget_strip_spec(style: &StyleDNA) -> UISpec {
                         ..LayoutProps::default()
                     },
                     children: vec![
-                        UINode::IconSlot {
+                        UINode::IconSlot { skin: None,
                             id: "r_common".to_owned(),
                             rarity: ItemRarity::Common,
                             badge: Some(s0.0.to_owned()),
@@ -837,7 +840,7 @@ fn build_widget_strip_spec(style: &StyleDNA) -> UISpec {
                                 ..LayoutProps::default()
                             },
                         },
-                        UINode::IconSlot {
+                        UINode::IconSlot { skin: None,
                             id: "r_rare".to_owned(),
                             rarity: ItemRarity::Rare,
                             badge: Some(s1.0.to_owned()),
@@ -855,7 +858,7 @@ fn build_widget_strip_spec(style: &StyleDNA) -> UISpec {
                                 ..LayoutProps::default()
                             },
                         },
-                        UINode::IconSlot {
+                        UINode::IconSlot { skin: None,
                             id: "r_epic".to_owned(),
                             rarity: ItemRarity::Epic,
                             badge: Some(s2.0.to_owned()),
@@ -873,7 +876,7 @@ fn build_widget_strip_spec(style: &StyleDNA) -> UISpec {
                                 ..LayoutProps::default()
                             },
                         },
-                        UINode::IconSlot {
+                        UINode::IconSlot { skin: None,
                             id: "r_legend".to_owned(),
                             rarity: ItemRarity::Legendary,
                             badge: Some(s3.0.to_owned()),

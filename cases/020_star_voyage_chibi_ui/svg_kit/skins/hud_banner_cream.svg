@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="hbc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF6"/><stop offset="100%" stop-color="#FFE9BE"/></linearGradient></defs>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-6}}" rx="{{h*0.3}}" fill="url(#hbc)" stroke="#F2B324" stroke-width="4"/>
+  <rect x="12" y="12" width="{{w-24}}" height="{{h-24}}" rx="{{h*0.24}}" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+</svg>

@@ -16,11 +16,11 @@
 1. **零重编译原则（Zero-Recompile Policy）**：任何新增的游戏 UI 主题、界面、材质图或无缝贴图均为**纯数据 JSON/SVG/PNG**，直接通过 `cases/` 热扫或 MCP 实时注入；**严禁**为新创作内容向 Rust 源码硬编码预设或重编 `photocraft.exe`。
 2. **严禁误杀 MCP 宿主进程**：重启桌面端时仅可结束 `photocraft.exe`，**绝对不要** `Stop-Process` 杀掉 `photocraft-cli.exe`（它是当前正在运行的 stdio MCP Server 宿主）。
 3. **强制视觉验收闭环**：所有生成或修改的成图（UI 合成图、候选对比板、素材三底图 QA、PBR 3D 球预览、无缝平铺图、实机 MCP 截屏）都必须用图像读取工具亲自目检，绝不将“命令退出码 0”等同于画面合格。
-4. **游戏 UI 商业审美防退化铁律（严禁“白框套花边”与调试文案泄露）**：
-   - **禁止**复用通用白底表单框再四角贴 4 张花/贝壳应付了事——每个弹窗木/石框架、标题牌、页签、卡片、进度条、按钮与槽位必须共享**同一套描边粗细/墨色、同一 2.5D 下厚边（`SurfaceEdgeSpec`）与同一主光方向**，通过独立参数化 CraftSVG 皮肤绘制；
-   - **禁止**在玩家界面出现 `DeepSeek 已连接 (701ms)`、`API`、`deepseek-chat`、`FPS`、`Token` 等工程/模型调试文本（全部改用世界观内文案，设置入口藏于统一风格的齿轮微标或系统设置页）；
-   - **强制**弹窗配暗幕遮罩（Backdrop Scrim）与前景饰件零 HUD 穿帮；对话/叙事类面板禁止出现 60% 惨白大留白（须采用立绘/好感+左话题栏+右气泡信笺等商业布局）；
-   - **硬门禁**：`overall_score >= 95`（旗舰屏 `100/100`）、`wcag_all_passed == true`（禁止亮霓虹底压白字糊字）、`0` 重叠、至少 1 轮与参考图 1:1 并排目检精修，低于标准禁止交付。
+4. **游戏 UI 商业审美防退化铁律（严禁“白框套花边”与调试文案泄露）**：流程、交付门禁与已裁定的政策**只在** `.agents/skills/game-ui-design/SKILL.md` 里定义一次（§2 门禁、§3 政策），本手册与它冲突时以 SKILL 为准。要点：
+   - **禁止**复用通用白底表单框再四角贴 4 张花/贝壳应付了事——每个弹窗木/石框架、标题牌、页签、卡片、进度条、按钮与槽位必须共享**同一描边粗细、同一 2.5D 下厚边（`SurfaceEdgeSpec`）与同一主光方向**，通过参数化 CraftSVG 皮肤绘制；描边**颜色**随风格：治愈/绘本/休闲类用各控件自身的深色同色系描边，漫画/水墨/手绘羊皮纸类用统一深墨；
+   - **禁止**在玩家界面出现 `DeepSeek 已连接 (701ms)`、`API`、`deepseek-chat`、版本号、FPS/延迟计数器等工程/模型调试文本（lint 自动检查 `DEBUG_TEXT_LEAK` / `VERSION_TEXT`；设置页里“高帧率 60FPS”这类选项文案不算）；
+   - **强制**弹窗配暗幕遮罩，遮罩按 `luminance_key` 选择（高调明亮场景用浅色奶油薄纱 + 景深，严禁灰黑暗幕），前景饰件零 HUD 穿帮；对话/叙事类面板禁止出现 60% 惨白大留白（lint 自动检查 `RENDER_BARREN_EXPANSE`）；
+   - **硬门禁**：见 SKILL §2——`overall_score >= 95`（旗舰屏 `100`）、名义**与实际渲染像素** WCAG 均通过（`RENDER_WCAG_FAIL` 为零）、`0` 重叠、空白浅色平涂 `<= 0.12`、至少 1 轮与参考图 1:1 并排目检精修，低于标准禁止交付。
 5. **手绘素材三底图零白边铁律**：所有从白底生成的精灵/图标/饰件必须经过外边界漫水填充 + W3C 白底去污染 + EDT 最近实心色拉取，并在 **纯白 `#FFFFFF` / 深黑 `#12141E` / 实际界面底色** 三底图上目检零白边、零误穿孔后方可入库。
 6. **案例库强制归档**：每完成一个独立游戏 UI / PBR 材质 / 无缝纹理作品，必须按递增编号归档至 `cases/NNN_<slug>/` 并登记至 `cases/index.json` 与 `cases/README.md`。
 7. **Windows PowerShell 5.1 规范**：命令串联使用 `;`（勿用 `&&`）；多行 Python 逻辑写入独立 `.py` 脚本文件再执行（避免 `-c` 转义与引号错乱）；严禁提交 `.photocraft_mcp.token` 或密钥至任何仓库。
@@ -343,7 +343,7 @@ python -m design_engine run --brief request.json --out-dir out_run `
 1. **参考 StyleDNA 解构**：先锁定 5 个维度——描边语法（粗墨线 vs 无黑描边阶梯立体色块）、主光方向与 3D 厚边厚度、材质基底（木纹/破口羊皮纸/砂岩）、高饱和点缀色 triad、文字立体阴影与 WCAG 对比度。
 2. **构建参数化 CraftSVG 皮肤库**：在 `cases/NNN_<slug>/svg_kit/skins/` 编写各控件模板（面板、标题牌、主次 CTA、滑块、开关、格位、标签页等），跑 `craft-studio svg validate` 确保 `100% PASS`。
 3. **批量生成同源手绘素材 + W3C 去白边三底 QA**：按功能组（饰件/图标/场景底图）生成纯白 `#FFFFFF` 底精灵图；外边界漫水填充（保护内部纯白高光与牙齿/珍珠，同时穿透封闭镂空孔洞如奖杯把手）+ W3C 去白边 + EDT 拉实心色；生成 `qa_*_3backdrops.png`（白/深黑/界面底色）并目检零白边。
-4. **编写 `StyleDNA` 与各屏 `UISpec` 并原生编译**：运行 `craft-studio ui compile`、`ui lint`、`ui nine-slice`、`ui stress`；硬门禁必须满足 `overall_score >= 95`（旗舰屏 `100/100`）、`overlaps == 0`、`wcag_all_passed == true`、`9-Slice 0px`。
+4. **编写 `StyleDNA` 与各屏 `UISpec` 并原生编译**：运行 `craft-studio ui compile`（同时写出 `{stem}_lint.json`）、`ui lint`（默认按 1× 烘焙并做像素级审计）、`ui nine-slice`、`ui stress`；硬门禁见 `game-ui-design/SKILL.md` §2。
 5. **全分辨率目检 + 1 轮精修**：用 `read_file` 逐屏检查 1:1 渲染图（重点查冠饰裁切、进度条厚度、文字居中、角标遮挡、数字字重），一次性修完重编。
 6. **装配真 7 层 `.psd` + 归档 `cases/` + 实时 MCP 上屏**：用 `photocraft-cli run` 装配 `.psd`，写入 `case_meta.json` 并追加登记到 `cases/index.json` 与 `cases/README.md`，最后调 `studio_case_open` + `ui_screenshot` 实机目检。
 
@@ -369,7 +369,7 @@ python -m design_engine run --brief request.json --out-dir out_run `
 
 | 领域 | 强制硬门禁（未全部通过不得宣称完成） |
 |---|---|
-| **游戏 UI** | `craft-studio ui lint`：`overall_score >= 95`（旗舰屏 **`100`**）、`sibling_overlaps == 0`、`wcag_all_passed == true`（`>= 4.5:1`）、`nine_slice max_corner_channel_diff == 0`；零白框套花边、零调试文本泄露、弹窗暗幕防 HUD 穿帮；三底图 QA 零白边；与参考图 1:1 目检迭代 ≥1 轮 + 真 7 层 `.psd` + Godot/Unity 切图包 + 实机 MCP 截屏 |
+| **游戏 UI** | `craft-studio ui lint` / MCP `ui_studio_load`：按 `game-ui-design/SKILL.md` §2 全部通过（`overall_score >= 95`、名义与渲染像素 WCAG、`sibling_overlaps == 0`、空白浅色平涂 `<= 0.12`、无调试/版本文案、`nine_slice max_corner_channel_diff == 0`）；零白框套花边、零调试文本泄露、弹窗暗幕防 HUD 穿帮；三底图 QA 零白边；与参考图 1:1 目检迭代 ≥1 轮 + 真 7 层 `.psd` + Godot/Unity 切图包 + 实机 MCP 截屏 |
 | **PBR 材质** | `seam_score == 0.0` (`seamless`)；6 通道齐全 + Unity `mask_map.png` + UE/Godot `orm.png`；3D GGX 预览表目检通过；多层通道 `.psd` |
 | **Rust / Python 工程变更** | `craft-studio`：`cargo clippy --workspace --all-targets -- -D warnings` 0 警告 + `cargo test --workspace` 全绿；`photocraft`：`cargo xtask layers` + `cargo xtask panel-commands` + `cargo xtask i18n-report`（100%）+ 对应 `--lib` 单测全绿；`design_engine`：`python -m unittest discover -s design_engine -v` 全绿；案例库：`python tools/validate_cases.py` 0 错误 |
 

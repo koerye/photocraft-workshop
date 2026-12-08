@@ -988,7 +988,6 @@ impl PhotocraftMcp {
     )]
     async fn doc_place(&self, Parameters(p): Parameters<PlaceParams>) -> Result<CallToolResult, McpError> {
         let opts = place_options(&p);
-        // Bridge mode runs the app on this machine, which reads the path itself like any command.
         let mut bridge_params = opts.clone();
         if let Some(o) = bridge_params.as_object_mut() {
             o.insert("path".into(), Value::String(p.path.clone()));
@@ -997,7 +996,17 @@ impl PhotocraftMcp {
         if let Some(r) = self.headless_op(move |h| h.place(index, &path, &opts)).await {
             return to_result(r);
         }
-        self.run_command("file.placeEmbedded".into(), bridge_params, true).await
+        // The app refuses `file.placeEmbedded` (an ambient path) to automation; `app.place` reads the
+        // file through the app's read-root capability instead.
+        let Some(b) = self.bridge_client() else {
+            return Ok(no_backend());
+        };
+        if index.is_some() {
+            return Ok(CallToolResult::error(vec![Content::text(
+                "in bridge mode doc_place places into the active document; select it first (doc_select)",
+            )]));
+        }
+        to_result(b.call("app.place", bridge_params).await)
     }
 
     #[tool(

@@ -1,0 +1,658 @@
+{
+  "canvas_width": 720,
+  "canvas_height": 1480,
+  "backdrop_color": "#2A2E5E",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "column",
+    "id": "screen",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 150.0,
+        "right": 22.0,
+        "bottom": 40.0,
+        "left": 22.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "center",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0,
+      "semantic_id": null,
+      "data_binding": null
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "set_modal",
+        "title": "星系设置",
+        "panel_style": "elevated",
+        "nine_slice": false,
+        "close_button": null,
+        "skin": {
+          "left_cap": null,
+          "center_tile": null,
+          "right_cap": null,
+          "nine_slice_bg": null,
+          "ornaments": [],
+          "bg_override": "#ECEBFD",
+          "border_override": null,
+          "svg_template": "<svg xmlns='http://www.w3.org/2000/svg' width='{{w}}' height='{{h}}' viewBox='0 0 {{w}} {{h}}'><defs><linearGradient id='bz' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#B8AFFF'/><stop offset='1' stop-color='#8C81EE'/></linearGradient><linearGradient id='pg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#F5F4FF'/><stop offset='1' stop-color='#E7E5FC'/></linearGradient></defs><rect x='4' y='12' width='{{w-8}}' height='{{h-14}}' rx='38' fill='#5A4FC6' stroke='#3B3392' stroke-width='5'/><rect x='4' y='4' width='{{w-8}}' height='{{h-18}}' rx='38' fill='url(#bz)' stroke='#3B3392' stroke-width='5'/><rect x='30' y='11' width='{{w-60}}' height='9' rx='4.5' fill='#FFFFFF' opacity='0.45'/><rect x='24' y='26' width='{{w-48}}' height='{{h-64}}' rx='26' fill='url(#pg)' stroke='#6A5FD8' stroke-width='3'/><g fill='#CDCFF6' stroke='#B2B4EC' stroke-width='2'><circle cx='{{w*0.09}}' cy='52' r='8'/><circle cx='{{w*0.16}}' cy='52' r='8'/><circle cx='{{w*0.23}}' cy='52' r='8'/><circle cx='{{w*0.77}}' cy='52' r='8'/><circle cx='{{w*0.84}}' cy='52' r='8'/><circle cx='{{w*0.91}}' cy='52' r='8'/></g></svg>",
+          "svg_template_path": null,
+          "contour": null,
+          "surface_edge": null,
+          "sandwich_dock": null,
+          "surface_role": null
+        },
+        "bubble_tail": "none",
+        "layout": {
+          "width": "fill",
+          "height": "auto",
+          "padding": {
+            "top": 26.0,
+            "right": 40.0,
+            "bottom": 46.0,
+            "left": 40.0
+          },
+          "gap": 14.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0,
+          "semantic_id": null,
+          "data_binding": null
+        },
+        "children": [
+          {
+            "type": "tab_bar",
+            "id": "set_tabs",
+            "tabs": [
+              "声音",
+              "画面",
+              "操作",
+              "账号"
+            ],
+            "active_index": 0,
+            "notification_dots": [
+              3
+            ],
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 54.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 0.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            }
+          },
+          {
+            "type": "panel",
+            "id": "sec_sound",
+            "title": null,
+            "panel_style": "section_card",
+            "nine_slice": false,
+            "close_button": null,
+            "skin": null,
+            "bubble_tail": "none",
+            "layout": {
+              "width": "fill",
+              "height": "auto",
+              "padding": {
+                "top": 14.0,
+                "right": 18.0,
+                "bottom": 16.0,
+                "left": 18.0
+              },
+              "gap": 8.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            },
+            "children": [
+              {
+                "type": "divider",
+                "id": "dv_sound",
+                "title": "声音与音效",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 30.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "slider",
+                "id": "sl_bgm",
+                "label": "背景音乐",
+                "value": 0.8,
+                "value_text": "80%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 64.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "slider",
+                "id": "sl_sfx",
+                "label": "游戏音效",
+                "value": 0.9,
+                "value_text": "90%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 64.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "slider",
+                "id": "sl_voice",
+                "label": "伙伴语音",
+                "value": 0.45,
+                "value_text": "45%",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 64.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "id": "sec_gfx",
+            "title": null,
+            "panel_style": "section_card",
+            "nine_slice": false,
+            "close_button": null,
+            "skin": null,
+            "bubble_tail": "none",
+            "layout": {
+              "width": "fill",
+              "height": "auto",
+              "padding": {
+                "top": 14.0,
+                "right": 18.0,
+                "bottom": 16.0,
+                "left": 18.0
+              },
+              "gap": 10.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            },
+            "children": [
+              {
+                "type": "divider",
+                "id": "dv_gfx",
+                "title": "画面与操作",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 30.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "tab_bar",
+                "id": "gfx_quality",
+                "tabs": [
+                  "流畅",
+                  "精致",
+                  "超清"
+                ],
+                "active_index": 1,
+                "notification_dots": [],
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 50.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "tg_power",
+                "label": "省电模式",
+                "description": "画面静止时自动降低帧率",
+                "checked": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 82.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "tg_haptic",
+                "label": "震动反馈",
+                "description": "采集、点击与战斗时轻微振动",
+                "checked": true,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 82.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "toggle_switch",
+                "id": "tg_auto",
+                "label": "自动战斗",
+                "description": "关卡内自动释放技能与走位",
+                "checked": true,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 82.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "id": "sec_account",
+            "title": null,
+            "panel_style": "section_card",
+            "nine_slice": false,
+            "close_button": null,
+            "skin": null,
+            "bubble_tail": "none",
+            "layout": {
+              "width": "fill",
+              "height": "auto",
+              "padding": {
+                "top": 14.0,
+                "right": 18.0,
+                "bottom": 16.0,
+                "left": 18.0
+              },
+              "gap": 10.0,
+              "align": "stretch",
+              "justify": "start",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            },
+            "children": [
+              {
+                "type": "divider",
+                "id": "dv_account",
+                "title": "账号与支持",
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 30.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "list_item",
+                "id": "li_code",
+                "title": "兑换码",
+                "subtitle": "输入礼包码领取星旅奖励",
+                "badge_text": null,
+                "action_label": "去兑换",
+                "selected": false,
+                "accent": null,
+                "emblem": "star",
+                "stamp_key": null,
+                "pill_style": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 76.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "list_item",
+                "id": "li_bind",
+                "title": "账号绑定",
+                "subtitle": "已绑定手机 138****6620",
+                "badge_text": "已绑定",
+                "action_label": null,
+                "selected": false,
+                "accent": null,
+                "emblem": "shield",
+                "stamp_key": null,
+                "pill_style": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 76.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "list_item",
+                "id": "li_help",
+                "title": "客服中心",
+                "subtitle": "遇到问题？星小助随时帮你",
+                "badge_text": null,
+                "action_label": "联系",
+                "selected": false,
+                "accent": null,
+                "emblem": "crystal",
+                "stamp_key": null,
+                "pill_style": false,
+                "layout": {
+                  "width": "fill",
+                  "height": {
+                    "fixed": 76.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "set_actions",
+            "skin": null,
+            "layout": {
+              "width": "fill",
+              "height": {
+                "fixed": 86.0
+              },
+              "padding": {
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "gap": 16.0,
+              "align": "end",
+              "justify": "end",
+              "weight": 1.0,
+              "min_width": 0.0,
+              "min_height": 0.0,
+              "semantic_id": null,
+              "data_binding": null
+            },
+            "children": [
+              {
+                "type": "button",
+                "id": "btn_reset",
+                "label": "恢复默认",
+                "variant": "ghost",
+                "state": "normal",
+                "widget_state": null,
+                "contour": null,
+                "surface_edge": null,
+                "text_align": null,
+                "layout": {
+                  "width": {
+                    "fixed": 180.0
+                  },
+                  "height": {
+                    "fixed": 64.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              },
+              {
+                "type": "button",
+                "id": "btn_save",
+                "label": "保存设置",
+                "variant": "primary",
+                "state": "normal",
+                "widget_state": null,
+                "contour": null,
+                "surface_edge": null,
+                "text_align": null,
+                "layout": {
+                  "width": {
+                    "fixed": 230.0
+                  },
+                  "height": {
+                    "fixed": 68.0
+                  },
+                  "padding": {
+                    "top": 0.0,
+                    "right": 0.0,
+                    "bottom": 0.0,
+                    "left": 0.0
+                  },
+                  "gap": 0.0,
+                  "align": "stretch",
+                  "justify": "start",
+                  "weight": 1.0,
+                  "min_width": 0.0,
+                  "min_height": 0.0,
+                  "semantic_id": null,
+                  "data_binding": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

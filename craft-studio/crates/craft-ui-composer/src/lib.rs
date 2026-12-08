@@ -10,6 +10,9 @@
 //!    and exact Unity/Godot/Unreal 9-slice metadata.
 //! 4. Visually inspect via [`render_component_stress_sheet`] and [`render_dialog_showcase`].
 
+/// Re-export of the RGBA raster type used across the public API.
+pub use image::RgbaImage as RgbaImageBuf;
+
 pub mod asset_kit;
 pub mod baker;
 pub mod color;
@@ -23,6 +26,7 @@ pub mod linter;
 pub mod nineslice;
 pub mod node_skin;
 pub mod presets;
+pub mod render_audit;
 pub mod sdf;
 pub mod spec;
 pub mod style_dna;
@@ -32,10 +36,10 @@ pub mod svg_trace;
 pub mod text;
 pub mod verify;
 
-pub use asset_kit::{AssetAnchor, AssetKit, SpriteStampSpec, composite_stamp_into_layer};
+pub use asset_kit::{AssetAnchor, AssetKit, SpriteStampSpec, TraceProvenance, composite_stamp_into_layer};
 pub use baker::{
     FastUiPreview, LayerBuffer, PhotoCraftLayerEntry, PhotoCraftLayerRecipe, RenderOutcome,
-    RenderedLayers, bake_button_standalone, bake_panel_standalone, compile_ui, compile_ui_fast,
+    RenderedLayers, TextMark, bake_button_standalone, bake_panel_standalone, compile_ui, compile_ui_fast,
     compile_ui_scaled,
 };
 pub use color::{Color, contrast_ratio};
@@ -77,10 +81,11 @@ pub use layout::{
 };
 pub use linter::{
     AestheticIssue, AestheticLintReport, BenchmarkScreenEntry, CandidateComparisonOutcome,
-    EvaluatedCandidate, FiveScreenBenchmarkOutcome, LintSeverity, evaluate_aesthetics,
-    evaluate_aesthetics_with_telemetry, render_candidate_comparison_sheet,
-    render_five_screen_benchmark,
+    EvaluatedCandidate, FiveScreenBenchmarkOutcome, LintSeverity, apply_render_audit,
+    evaluate_aesthetics, evaluate_aesthetics_with_telemetry, evaluate_rendered_aesthetics,
+    render_candidate_comparison_sheet, render_five_screen_benchmark,
 };
+pub use render_audit::{RenderAudit, RenderedTextCheck};
 pub use nineslice::{
     GodotPatchMargin, NineSliceBorder, NineSliceMetadata, compute_nine_slice_border,
     compute_nine_slice_metadata, compute_nine_slice_metadata_scaled, render_nine_slice,
@@ -116,7 +121,8 @@ pub use svg_trace::{
     MAX_TRACED_SVG_ASSET_BYTES, SvgFidelityReport, SvgFidelityVerdict, SvgPurifyOptions,
     SvgPurifyReport, SvgTraceMode, TraceHttpResponse, UnlimitedSvgHealth,
     WorkshopEvaluationOutcome, WorkshopPreviewTiles, WorkshopRgbaFrame,
-    compare_svg_against_source, compare_svg_file_against_source, compute_dominant_svg_oklch_hue,
+    compare_svg_against_source, compare_svg_file_against_source, detect_cut_edges, mirror_complete_svg,
+    propose_reference_elements, strip_svg_groups, ElementProposal, compute_dominant_svg_oklch_hue,
     compute_theme_hue_shift, crop_rgba_frame, decode_image_bytes_to_rgba,
     decode_image_path_to_rgba, evaluate_workshop_svg_preview,
     evaluate_workshop_svg_preview_styled, extract_w3c_transparent_rgba,
@@ -990,7 +996,7 @@ mod tests {
                                                 color_override: None,
                                                 layout: LayoutProps::default(),
                                             },
-                                            UINode::Button {
+                                            UINode::Button { skin: None,
                                                 id: "btn_add_track".to_owned(),
                                                 label: "+ Add Track".to_owned(),
                                                 variant: ButtonVariant::Primary,
@@ -1330,7 +1336,7 @@ mod tests {
                 },
                 children: new_emblems
                     .iter()
-                    .map(|&(emblem, slug, label, rarity)| UINode::IconSlot {
+                    .map(|&(emblem, slug, label, rarity)| UINode::IconSlot { skin: None,
                         id: format!("slot_{slug}"),
                         rarity,
                         badge: Some(slug.to_uppercase()),
@@ -1531,7 +1537,7 @@ mod tests {
                                         ..LayoutProps::default()
                                     },
                                     children: vec![
-                                        UINode::IconSlot {
+                                        UINode::IconSlot { skin: None,
                                             id: "sk_q".to_owned(),
                                             rarity: ItemRarity::Common,
                                             badge: Some("Q".to_owned()),
@@ -1549,7 +1555,7 @@ mod tests {
                                                 ..LayoutProps::default()
                                             },
                                         },
-                                        UINode::IconSlot {
+                                        UINode::IconSlot { skin: None,
                                             id: "sk_e".to_owned(),
                                             rarity: ItemRarity::Rare,
                                             badge: Some("E".to_owned()),
@@ -1567,7 +1573,7 @@ mod tests {
                                                 ..LayoutProps::default()
                                             },
                                         },
-                                        UINode::IconSlot {
+                                        UINode::IconSlot { skin: None,
                                             id: "sk_x".to_owned(),
                                             rarity: ItemRarity::Legendary,
                                             badge: Some("X".to_owned()),
@@ -1797,7 +1803,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button {
+                            UINode::Button { skin: None,
                                 id: "nav_general".to_owned(),
                                 label: "General".to_owned(),
                                 variant: ButtonVariant::Secondary,
@@ -1812,7 +1818,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::Button {
+                            UINode::Button { skin: None,
                                 id: "nav_audio".to_owned(),
                                 label: "Audio".to_owned(),
                                 variant: ButtonVariant::Ghost,
@@ -1827,7 +1833,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::Button {
+                            UINode::Button { skin: None,
                                 id: "nav_centered".to_owned(),
                                 label: "Apply".to_owned(),
                                 variant: ButtonVariant::Primary,
@@ -2122,7 +2128,7 @@ mod tests {
                     padding: Edges::symmetric(14.0, 24.0),
                     ..LayoutProps::default()
                 },
-                children: vec![UINode::IconSlot {
+                children: vec![UINode::IconSlot { skin: None,
                     id: "svg_slot".to_owned(),
                     rarity: ItemRarity::Common,
                     badge: None,
@@ -2224,7 +2230,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::IconSlot {
+                            UINode::IconSlot { skin: None,
                                 id: "slot_clean_normal".to_owned(),
                                 rarity: ItemRarity::Common,
                                 badge: None,
@@ -2242,7 +2248,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::IconSlot {
+                            UINode::IconSlot { skin: None,
                                 id: "slot_clean_legend".to_owned(),
                                 rarity: ItemRarity::Legendary,
                                 badge: None,
@@ -2260,7 +2266,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::IconSlot {
+                            UINode::IconSlot { skin: None,
                                 id: "slot_borderless".to_owned(),
                                 rarity: ItemRarity::Common,
                                 badge: None,
@@ -2278,7 +2284,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::IconSlot {
+                            UINode::IconSlot { skin: None,
                                 id: "slot_arch_alert".to_owned(),
                                 rarity: ItemRarity::Common,
                                 badge: None,
@@ -2523,7 +2529,7 @@ mod tests {
             canvas_height: 80,
             backdrop_color: Some(Color::rgb(240, 235, 224)),
             backdrop_vignette: false,
-            root: UINode::Button {
+            root: UINode::Button { skin: None,
                 id: "b3".to_owned(),
                 label: "OK".to_owned(),
                 variant: ButtonVariant::Primary,
@@ -2737,7 +2743,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 children: vec![
-                    UINode::Button {
+                    UINode::Button { skin: None,
                         id: "fixed_a".to_owned(),
                         label: "A".to_owned(),
                         variant: ButtonVariant::Primary,
@@ -2753,7 +2759,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button {
+                    UINode::Button { skin: None,
                         id: "fixed_b".to_owned(),
                         label: "B".to_owned(),
                         variant: ButtonVariant::Secondary,
@@ -2769,7 +2775,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button {
+                    UINode::Button { skin: None,
                         id: "fill_c".to_owned(),
                         label: "C".to_owned(),
                         variant: ButtonVariant::Ghost,

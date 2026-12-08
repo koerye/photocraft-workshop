@@ -1,927 +1,1015 @@
 {
-  "schema_version": 1,
-  "library_name": "PhotoCraft AI Art Case Library (AI 作品案例库)",
-  "root_dir": "cases",
-  "next_case_number": 20,
-  "updated_at": "2026-11-30T17:50:00+08:00",
-  "archival_policy": "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_<slug>/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
-  "cases": [
-    {
-      "id": "001_tropical_island_ui",
-      "number": 1,
-      "title": "热带海岛 Q 版游戏 UI 套件 (Tropical Island Chibi UI Kit)",
-      "category": "game_ui",
-      "created_at": "2026-11-24T12:55:55+08:00",
-      "dir": "cases/001_tropical_island_ui",
-      "meta": "cases/001_tropical_island_ui/case_meta.json",
-      "reference": "cases/001_tropical_island_ui/reference/ref_island_ui.jpg",
-      "primary_preview": "cases/001_tropical_island_ui/tropical_island_ui_showcase.png",
-      "verification_sheets": [
-        "cases/001_tropical_island_ui/candidates_island_festival/island_festival_candidates_compare.png",
-        "cases/001_tropical_island_ui/tropical_island_stress_sheet.png",
-        "cases/001_tropical_island_ui/asset_kit/asset_kit_contact_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/001_tropical_island_ui/tropical_island_chibi_style.json",
-        "cases/001_tropical_island_ui/brief_island_festival.json",
-        "cases/001_tropical_island_ui/screens/01_confirm_dialog/spec.json",
-        "cases/001_tropical_island_ui/screens/02_reward_popup/spec.json",
-        "cases/001_tropical_island_ui/screens/03_event_notice/spec.json"
-      ],
-      "layered_psd": "cases/001_tropical_island_ui/tropical_island_event_7layers.psd",
-      "metrics": {
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.23,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "candidates_scores": [
-          100,
-          100,
-          100
-        ],
-        "screens_scores": {
-          "01_confirm_dialog": 94,
-          "02_reward_popup": 94,
-          "03_event_notice": 100
-        },
-        "asset_kit_stamps": 8,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "002_stylized_flagstone_path",
-      "number": 2,
-      "title": "手绘风格石板路无缝 PBR 贴图 (Stylized Hand-Painted Flagstone Path)",
-      "category": "pbr_material",
-      "created_at": "2026-11-24T13:02:57+08:00",
-      "dir": "cases/002_stylized_flagstone_path",
-      "meta": "cases/002_stylized_flagstone_path/case_meta.json",
-      "reference": "cases/002_stylized_flagstone_path/reference/ref_flagstone_path.jpg",
-      "primary_preview": "cases/002_stylized_flagstone_path/pbr_preview_sheet.png",
-      "base_color": "cases/002_stylized_flagstone_path/base_color.png",
-      "verification_sheets": [
-        "cases/002_stylized_flagstone_path/pbr_preview_sheet.png",
-        "cases/002_stylized_flagstone_path/seamless_check_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/002_stylized_flagstone_path/stylized_flagstone_path_graph.json"
-      ],
-      "engine_packs": [
-        "cases/002_stylized_flagstone_path/mask_map.png",
-        "cases/002_stylized_flagstone_path/orm.png"
-      ],
-      "layered_psd": "cases/002_stylized_flagstone_path/stylized_flagstone_path_channels.psd",
-      "metrics": {
-        "resolution": [
-          1024,
-          1024
-        ],
-        "node_count": 198,
-        "eval_ms_1024": 1881.35,
-        "base_color_seam_score": 0.0,
-        "height_seam_score": 0.0,
-        "seamless_verdict": "seamless",
-        "albedo_coverage_pct": {
-          "stone_faces": 54.39,
-          "ink_outlines_and_crevices": 9.24,
-          "packed_dirt": 30.6,
-          "moss_grass": 6.95
-        },
-        "psd_layers": 6
-      }
-    },
-    {
-      "id": "003_comic_xianxia_hud",
-      "number": 3,
-      "title": "沙雕修仙漫画风横版战斗 HUD 与交互套件 (Comic-Ink Xianxia Action-RPG HUD)",
-      "category": "game_ui",
-      "created_at": "2026-11-24T17:08:00+08:00",
-      "dir": "cases/003_comic_xianxia_hud",
-      "meta": "cases/003_comic_xianxia_hud/case_meta.json",
-      "reference": "cases/003_comic_xianxia_hud/reference/ref_comic_xianxia_hud.jpg",
-      "primary_preview": "cases/003_comic_xianxia_hud/comic_xianxia_hud_composite.png",
-      "verification_sheets": [
-        "cases/003_comic_xianxia_hud/hud_reference_compare.png",
-        "cases/003_comic_xianxia_hud/candidates_comic_hud/comic_xianxia_pop_character_candidates_compare.png",
-        "cases/003_comic_xianxia_hud/comic_xianxia_stress_sheet.png",
-        "cases/003_comic_xianxia_hud/asset_kit/asset_kit_contact_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/003_comic_xianxia_hud/comic_xianxia_pop_style.json",
-        "cases/003_comic_xianxia_hud/brief_comic_xianxia_hud.json",
-        "cases/003_comic_xianxia_hud/screens/01_combat_hud/spec.json",
-        "cases/003_comic_xianxia_hud/screens/02_skill_loadout/spec.json",
-        "cases/003_comic_xianxia_hud/hud_ui_bounds.json"
-      ],
-      "layered_psd": "cases/003_comic_xianxia_hud/comic_xianxia_hud_10layers.psd",
-      "metrics": {
-        "hud_canvas": [
-          1600,
-          900
-        ],
-        "hud_psd_layers": 10,
-        "hud_widget_bounds": 29,
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.13,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "candidates_scores": [
-          100,
-          100,
-          94
-        ],
-        "screens_scores": {
-          "01_combat_hud": 100,
-          "02_skill_loadout": 100
-        },
-        "asset_kit_stamps": 17
-      }
-    },
-    {
-      "id": "004_cozy_island_life_ui",
-      "number": 4,
-      "title": "晴日海岛物语 UI 主题全套套件 (Cozy Sunlit Island Life UI Theme)",
-      "category": "game_ui",
-      "created_at": "2026-11-25T11:18:00+08:00",
-      "dir": "cases/004_cozy_island_life_ui",
-      "meta": "cases/004_cozy_island_life_ui/case_meta.json",
-      "reference": "cases/004_cozy_island_life_ui/reference/ref_island_in_game_scene.jpg",
-      "primary_preview": "cases/004_cozy_island_life_ui/cozy_island_theme_showcase.png",
-      "verification_sheets": [
-        "cases/004_cozy_island_life_ui/hud_v1_vs_v4_svg_compare.png",
-        "cases/004_cozy_island_life_ui/hud_reference_compare.png",
-        "cases/004_cozy_island_life_ui/candidates_island_handbook/cozy_island_life_quest_log_candidates_compare.png",
-        "cases/004_cozy_island_life_ui/cozy_island_stress_sheet.png",
-        "cases/004_cozy_island_life_ui/asset_kit/asset_kit_contact_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/004_cozy_island_life_ui/cozy_island_life_style.json",
-        "cases/004_cozy_island_life_ui/brief_island_handbook.json",
-        "cases/004_cozy_island_life_ui/screens/01_cozy_island_hud/spec.json",
-        "cases/004_cozy_island_life_ui/screens/02_island_backpack/spec.json",
-        "cases/004_cozy_island_life_ui/screens/03_island_handbook/spec.json",
-        "cases/004_cozy_island_life_ui/screens/04_homestead_wardrobe/spec.json",
-        "cases/004_cozy_island_life_ui/screens/05_island_settings/spec.json",
-        "cases/004_cozy_island_life_ui/hud_ui_bounds.json"
-      ],
-      "layered_psd": "cases/004_cozy_island_life_ui/cozy_island_hud_7layers.psd",
-      "metrics": {
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 4.84,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "candidates_scores": [
-          100,
-          100,
-          100
-        ],
-        "screens_scores": {
-          "01_cozy_island_hud": 100,
-          "02_island_backpack": 100,
-          "03_island_handbook": 100,
-          "04_homestead_wardrobe": 100,
-          "05_island_settings": 100
-        },
-        "asset_kit_stamps": 23,
-        "hud_psd_layers": 7,
-        "backpack_psd_layers": 7
-      }
-    },
-    {
-      "id": "005_tiki_sandstone_island_ui",
-      "number": 5,
-      "title": "热带砂岩海岛探险 UI 六界面商业套件 (Tiki-Sandstone Island Adventure 6-Screen Commercial UI Kit)",
-      "category": "game_ui",
-      "created_at": "2026-11-25T17:28:00+08:00",
-      "updated_at": "2026-11-25T18:20:00+08:00",
-      "dir": "cases/005_tiki_sandstone_island_ui",
-      "meta": "cases/005_tiki_sandstone_island_ui/case_meta.json",
-      "reference": "cases/005_tiki_sandstone_island_ui/reference/user_reference_sandstone_ui.jpg",
-      "primary_preview": "cases/005_tiki_sandstone_island_ui/tiki_island_6screens_showcase.png",
-      "verification_sheets": [
-        "cases/005_tiki_sandstone_island_ui/tiki_island_6screens_showcase.png",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_3screens_showcase.png",
-        "cases/005_tiki_sandstone_island_ui/qa_all16_sprites_3backdrops.png",
-        "cases/005_tiki_sandstone_island_ui/qa_bonus4_sprites_3backdrops.png",
-        "cases/005_tiki_sandstone_island_ui/tiki_sandstone_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/005_tiki_sandstone_island_ui/tiki_sandstone_island_style.json",
-        "cases/005_tiki_sandstone_island_ui/screens/01_island_main_hud/spec.json",
-        "cases/005_tiki_sandstone_island_ui/screens/02_island_backpack/spec.json",
-        "cases/005_tiki_sandstone_island_ui/screens/03_island_settings/spec.json",
-        "cases/005_tiki_sandstone_island_ui/screens/04_island_shop/spec.json",
-        "cases/005_tiki_sandstone_island_ui/screens/05_daily_reward/spec.json",
-        "cases/005_tiki_sandstone_island_ui/screens/06_level_victory/spec.json"
-      ],
-      "layered_psd": "cases/005_tiki_sandstone_island_ui/tiki_island_hud_7layers.psd",
-      "layered_psds": [
-        "cases/005_tiki_sandstone_island_ui/tiki_island_hud_7layers.psd",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_backpack_7layers.psd",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_settings_7layers.psd",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_shop_7layers.psd",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_reward_7layers.psd",
-        "cases/005_tiki_sandstone_island_ui/tiki_island_victory_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_island_main_hud": 100,
-          "02_island_backpack": 100,
-          "03_island_settings": 100,
-          "04_island_shop": 100,
-          "05_daily_reward": 100,
-          "06_level_victory": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 7.65,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "svg_skins": 46,
-        "painterly_assets": 20,
-        "psd_files": 6,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "006_peach_island_full_ui",
-      "number": 6,
-      "title": "桃花岛全套治愈海岛 UI 套件 (Peach Island Full Cozy Island UI Kit · V7.0)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T09:55:00+08:00",
-      "dir": "cases/006_peach_island_full_ui",
-      "meta": "cases/006_peach_island_full_ui/case_meta.json",
-      "reference": "cases/006_peach_island_full_ui/reference/user_ref_peach_island_ui.png",
-      "primary_preview": "cases/006_peach_island_full_ui/peach_island_ui_6screens_showcase.png",
-      "verification_sheets": [
-        "cases/006_peach_island_full_ui/peach_island_ui_6screens_showcase.png",
-        "cases/006_peach_island_full_ui/qa_godot_pack_3backdrops.png",
-        "cases/006_peach_island_full_ui/peach_island_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/006_peach_island_full_ui/peach_island_cozy_style.json",
-        "cases/006_peach_island_full_ui/screens/01_peach_island_hud/spec.json",
-        "cases/006_peach_island_full_ui/screens/02_peach_island_title/spec.json",
-        "cases/006_peach_island_full_ui/screens/03_peach_island_backpack/spec.json",
-        "cases/006_peach_island_full_ui/screens/04_peach_island_journal/spec.json",
-        "cases/006_peach_island_full_ui/screens/05_peach_island_cooking_diy/spec.json",
-        "cases/006_peach_island_full_ui/screens/06_peach_island_settings/spec.json"
-      ],
-      "layered_psd": "cases/006_peach_island_full_ui/01_peach_island_hud_7layers.psd",
-      "layered_psds": [
-        "cases/006_peach_island_full_ui/01_peach_island_hud_7layers.psd",
-        "cases/006_peach_island_full_ui/02_peach_island_title_7layers.psd",
-        "cases/006_peach_island_full_ui/03_peach_island_backpack_7layers.psd",
-        "cases/006_peach_island_full_ui/04_peach_island_journal_7layers.psd",
-        "cases/006_peach_island_full_ui/05_peach_island_cooking_diy_7layers.psd",
-        "cases/006_peach_island_full_ui/06_peach_island_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_peach_island_hud": 100,
-          "02_peach_island_title": 100,
-          "03_peach_island_backpack": 100,
-          "04_peach_island_journal": 100,
-          "05_peach_island_cooking_diy": 100,
-          "06_peach_island_settings": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 4.93,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "svg_skins": 42,
-        "psd_files": 6,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "007_stylized_desert_sandstone_tiles",
-      "number": 7,
-      "note": "Historical dual-007 numbering shared with 007_peach_blossom_lagoon_ui; folder name preserved to avoid breaking external references.",
-      "title": "沙漠风蚀手绘砂岩方砖无缝 PBR 材质 (v2 四原语版 / Stylized Desert Sandstone Tiles)",
-      "category": "pbr_material",
-      "created_at": "2026-11-26T11:15:00+08:00",
-      "dir": "cases/007_stylized_desert_sandstone_tiles",
-      "meta": "cases/007_stylized_desert_sandstone_tiles/case_meta.json",
-      "reference": "cases/007_stylized_desert_sandstone_tiles/reference/reference_desert_sandstone.jpg",
-      "primary_preview": "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
-      "base_color": "cases/007_stylized_desert_sandstone_tiles/base_color.png",
-      "verification_sheets": [
-        "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
-        "cases/007_stylized_desert_sandstone_tiles/reference_vs_generated_compare.png",
-        "cases/007_stylized_desert_sandstone_tiles/seamless_check_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_graph.json"
-      ],
-      "engine_packs": [
-        "cases/007_stylized_desert_sandstone_tiles/mask_map.png",
-        "cases/007_stylized_desert_sandstone_tiles/orm.png"
-      ],
-      "layered_psd": "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_6layers.psd",
-      "metrics": {
-        "resolution": [
-          1024,
-          1024
-        ],
-        "engine_version": "craft-matgraph v2",
-        "node_count": 75,
-        "eval_ms_1024": 888.07,
-        "base_color_seam_score_shifted": 0.0,
-        "height_seam_score_shifted": 0.0,
-        "torus_shift_restore_psnr_db": 103.57,
-        "seamless_verdict": "seamless",
-        "psd_layers": 6
-      }
-    },
-    {
-      "id": "007_peach_blossom_lagoon_ui",
-      "number": 7,
-      "note": "Historical dual-007 numbering shared with 007_stylized_desert_sandstone_tiles; folder name preserved to avoid breaking external references.",
-      "title": "桃花岛「桃源碧海 · 绘本手账风」全套原创 UI 重设计 (V7.1)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T10:35:00+08:00",
-      "dir": "cases/007_peach_blossom_lagoon_ui",
-      "meta": "cases/007_peach_blossom_lagoon_ui/case_meta.json",
-      "reference": "cases/007_peach_blossom_lagoon_ui/reference/user_ref_storybook_ui.jpg",
-      "primary_preview": "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_showcase.png",
-      "verification_sheets": [
-        "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_showcase.png",
-        "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_style.json",
-        "cases/007_peach_blossom_lagoon_ui/screens/01_peach_lagoon_journal/spec.json",
-        "cases/007_peach_blossom_lagoon_ui/screens/02_peach_lagoon_hud/spec.json",
-        "cases/007_peach_blossom_lagoon_ui/screens/03_peach_lagoon_backpack/spec.json",
-        "cases/007_peach_blossom_lagoon_ui/screens/04_peach_lagoon_settings/spec.json"
-      ],
-      "layered_psd": "cases/007_peach_blossom_lagoon_ui/01_peach_lagoon_journal_7layers.psd",
-      "layered_psds": [
-        "cases/007_peach_blossom_lagoon_ui/01_peach_lagoon_journal_7layers.psd",
-        "cases/007_peach_blossom_lagoon_ui/02_peach_lagoon_hud_7layers.psd",
-        "cases/007_peach_blossom_lagoon_ui/03_peach_lagoon_backpack_7layers.psd",
-        "cases/007_peach_blossom_lagoon_ui/04_peach_lagoon_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_peach_lagoon_journal": 72,
-          "02_peach_lagoon_hud": 100,
-          "03_peach_lagoon_backpack": 100,
-          "04_peach_lagoon_settings": 100
-        },
-        "wcag_all_passed": false,
-        "wcag_min_ratio": 4.44,
-        "nine_slice_max_corner_diff_px": 0,
-        "sibling_overlaps": 0,
-        "svg_skins": 49,
-        "psd_files": 4,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "008_peach_blossom_island_v5_ui",
-      "number": 8,
-      "title": "桃花岛「手绘母版 × 雕花和纸」Skill v5 全套 UI (Peach Blossom Island V5 Master Kit)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T11:12:00+08:00",
-      "dir": "cases/008_peach_blossom_island_v5_ui",
-      "meta": "cases/008_peach_blossom_island_v5_ui/case_meta.json",
-      "primary_preview": "cases/008_peach_blossom_island_v5_ui/peach_island_v5_showcase.png",
-      "verification_sheets": [
-        "cases/008_peach_blossom_island_v5_ui/peach_island_v5_showcase.png",
-        "cases/008_peach_blossom_island_v5_ui/qa_all20_sprites_3backdrops.png",
-        "cases/008_peach_blossom_island_v5_ui/peach_island_v5_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/008_peach_blossom_island_v5_ui/peach_blossom_island_v5_style.json",
-        "cases/008_peach_blossom_island_v5_ui/screens/01_peach_island_hud/spec.json",
-        "cases/008_peach_blossom_island_v5_ui/screens/02_peach_island_title/spec.json",
-        "cases/008_peach_blossom_island_v5_ui/screens/03_peach_island_journal/spec.json",
-        "cases/008_peach_blossom_island_v5_ui/screens/04_peach_island_backpack/spec.json",
-        "cases/008_peach_blossom_island_v5_ui/screens/05_peach_island_settings/spec.json"
-      ],
-      "layered_psd": "cases/008_peach_blossom_island_v5_ui/01_peach_island_hud_7layers.psd",
-      "layered_psds": [
-        "cases/008_peach_blossom_island_v5_ui/01_peach_island_hud_7layers.psd",
-        "cases/008_peach_blossom_island_v5_ui/02_peach_island_title_7layers.psd",
-        "cases/008_peach_blossom_island_v5_ui/03_peach_island_journal_7layers.psd",
-        "cases/008_peach_blossom_island_v5_ui/04_peach_island_backpack_7layers.psd",
-        "cases/008_peach_blossom_island_v5_ui/05_peach_island_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_peach_island_hud": 100,
-          "02_peach_island_title": 100,
-          "03_peach_island_journal": 100,
-          "04_peach_island_backpack": 100,
-          "05_peach_island_settings": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 4.66,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "painterly_assets": 20,
-        "svg_skins": 42,
-        "psd_files": 5,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "009_peach_island_storybook_ui",
-      "number": 9,
-      "title": "晴日手账 · 桃源海岛绘本 UI 双屏商业套件 (Peach Island Storybook 2-Screen Commercial UI Kit)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T13:12:00+08:00",
-      "dir": "cases/009_peach_island_storybook_ui",
-      "meta": "cases/009_peach_island_storybook_ui/case_meta.json",
-      "reference": "cases/009_peach_island_storybook_ui/reference/ref_01_sunny_island_journal.jpg",
-      "primary_preview": "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
-      "verification_sheets": [
-        "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
-        "cases/009_peach_island_storybook_ui/case009_storybook_2screens_showcase.png",
-        "cases/009_peach_island_storybook_ui/qa_storybook_sprites_3backdrops.png",
-        "cases/009_peach_island_storybook_ui/peach_island_storybook_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/009_peach_island_storybook_ui/peach_island_storybook_style.json",
-        "cases/009_peach_island_storybook_ui/screens/01_sunny_island_journal/spec.json",
-        "cases/009_peach_island_storybook_ui/screens/02_xiaotao_heart_chat/spec.json"
-      ],
-      "godot_pack": "cases/009_peach_island_storybook_ui/godot_pack",
-      "layered_psd": "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
-      "layered_psds": [
-        "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
-        "cases/009_peach_island_storybook_ui/02_xiaotao_heart_chat_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_sunny_island_journal": 100,
-          "02_xiaotao_heart_chat": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 4.81,
-        "screen_wcag_min_ratios": {
-          "01_sunny_island_journal": 6.08,
-          "02_xiaotao_heart_chat": 6.77,
-          "stress_sheet": 4.81
-        },
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "painterly_assets": 22,
-        "svg_skins": 32,
-        "godot_nine_slice_skins": 29,
-        "psd_files": 2,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "010_peach_blossom_haven_ui",
-      "number": 10,
-      "title": "桃花岛 · 晴日手账清新描边绘本 UI (Peach Blossom Haven Flagship UI)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T15:05:00+08:00",
-      "dir": "cases/010_peach_blossom_haven_ui",
-      "meta": "cases/010_peach_blossom_haven_ui/case_meta.json",
-      "reference": "cases/010_peach_blossom_haven_ui/reference/ref_peach_island_3d_scene.png",
-      "primary_preview": "cases/010_peach_blossom_haven_ui/screens/01_peach_island_sanctuary_journal/peach_island_sanctuary_journal_composite.png",
-      "verification_sheets": [
-        "cases/010_peach_blossom_haven_ui/qa_all12_sprites_3backdrops.png",
-        "cases/010_peach_blossom_haven_ui/peach_blossom_haven_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/010_peach_blossom_haven_ui/peach_blossom_haven_style.json",
-        "cases/010_peach_blossom_haven_ui/screens/01_peach_island_sanctuary_journal/spec.json"
-      ],
-      "layered_psd": "cases/010_peach_blossom_haven_ui/01_peach_island_sanctuary_journal_7layers.psd",
-      "metrics": {
-        "screens_scores": {
-          "01_peach_island_sanctuary_journal": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.75,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "painterly_assets": 12,
-        "svg_skins": 24,
-        "psd_layers": 7,
-        "lint_score": 100
-      },
-      "style_dna": "peach_blossom_haven_style.json",
-      "updated_at": "2026-11-26T16:15:00+08:00"
-    },
-    {
-      "id": "011_peach_island_sunlit_full_ui",
-      "number": 11,
-      "title": "桃花岛 · 晴日清新描边全界面商业套件 (Peach Island Sunlit Full-Game 6-Screen UI Kit)",
-      "category": "game_ui",
-      "created_at": "2026-11-26T18:30:00+08:00",
-      "dir": "cases/011_peach_island_sunlit_full_ui",
-      "meta": "cases/011_peach_island_sunlit_full_ui/case_meta.json",
-      "reference": "cases/011_peach_island_sunlit_full_ui/reference/ref_01_sunny_island_journal.jpg",
-      "primary_preview": "cases/011_peach_island_sunlit_full_ui/case011_6screens_showcase.png",
-      "verification_sheets": [
-        "cases/011_peach_island_sunlit_full_ui/case011_6screens_showcase.png",
-        "cases/011_peach_island_sunlit_full_ui/peach_island_sunlit_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/011_peach_island_sunlit_full_ui/peach_island_sunlit_style.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/01_sunny_island_journal/spec.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/02_xiaotao_heart_chat/spec.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/03_island_backpack/spec.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/04_cooking_workshop/spec.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/05_island_settings/spec.json",
-        "cases/011_peach_island_sunlit_full_ui/screens/06_island_title_hud/spec.json"
-      ],
-      "godot_pack": "cases/011_peach_island_sunlit_full_ui/godot_pack",
-      "layered_psd": "cases/011_peach_island_sunlit_full_ui/01_sunny_island_journal_7layers.psd",
-      "layered_psds": [
-        "cases/011_peach_island_sunlit_full_ui/01_sunny_island_journal_7layers.psd",
-        "cases/011_peach_island_sunlit_full_ui/02_xiaotao_heart_chat_7layers.psd",
-        "cases/011_peach_island_sunlit_full_ui/03_island_backpack_7layers.psd",
-        "cases/011_peach_island_sunlit_full_ui/04_cooking_workshop_7layers.psd",
-        "cases/011_peach_island_sunlit_full_ui/05_island_settings_7layers.psd",
-        "cases/011_peach_island_sunlit_full_ui/06_island_title_hud_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_sunny_island_journal": 100,
-          "02_xiaotao_heart_chat": 100,
-          "03_island_backpack": 100,
-          "04_cooking_workshop": 100,
-          "05_island_settings": 100,
-          "06_island_title_hud": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.1,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 48,
-        "godot_skins": 45,
-        "psd_files": 6,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "012_peach_island_breeze_journal_cut1",
-      "number": 12,
-      "title": "桃花岛 · 晴风手账 切口 1 商业 UI 套件 (Breeze Journal V1.2 Cut-1)",
-      "category": "game_ui",
-      "created_at": "2026-11-27T10:36:00+08:00",
-      "dir": "cases/012_peach_island_breeze_journal_cut1",
-      "meta": "cases/012_peach_island_breeze_journal_cut1/case_meta.json",
-      "primary_preview": "cases/012_peach_island_breeze_journal_cut1/screens/02_woven_satchel_backpack/woven_satchel_backpack_composite.png",
-      "verification_sheets": [
-        "cases/012_peach_island_breeze_journal_cut1/v12_cut1_d3d12_showcase.png",
-        "cases/012_peach_island_breeze_journal_cut1/live_photocraft_case012_satchel.png",
-        "cases/012_peach_island_breeze_journal_cut1/breeze_v12_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/012_peach_island_breeze_journal_cut1/peach_island_breeze_style.json",
-        "cases/012_peach_island_breeze_journal_cut1/screens/01_breeze_hud_dual_mode/spec.json",
-        "cases/012_peach_island_breeze_journal_cut1/screens/02_woven_satchel_backpack/spec.json",
-        "cases/012_peach_island_breeze_journal_cut1/screens/03_decoupled_companion_cottage/spec.json"
-      ],
-      "godot_pack": "cases/012_peach_island_breeze_journal_cut1/godot_pack",
-      "layered_psd": "cases/012_peach_island_breeze_journal_cut1/01_breeze_hud_dual_mode_7layers.psd",
-      "layered_psds": [
-        "cases/012_peach_island_breeze_journal_cut1/01_breeze_hud_dual_mode_7layers.psd",
-        "cases/012_peach_island_breeze_journal_cut1/02_woven_satchel_backpack_7layers.psd",
-        "cases/012_peach_island_breeze_journal_cut1/03_decoupled_companion_cottage_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_breeze_hud_dual_mode": 100,
-          "02_woven_satchel_backpack": 100,
-          "03_decoupled_companion_cottage": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.55,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 35,
-        "godot_skins": 35,
-        "psd_files": 3,
-        "psd_layers": 7
-      }
-    },
-    {
-      "number": 13,
-      "id": "013_peach_island_breeze_journal_cut2",
-      "title": "桃花岛 · 晴风手账 切口 2 商业 UI 套件 (Breeze Journal V1.2 Cut-2)",
-      "category": "game_ui",
-      "dir": "cases/013_peach_island_breeze_journal_cut2",
-      "meta": "cases/013_peach_island_breeze_journal_cut2/case_meta.json",
-      "case_meta": "cases/013_peach_island_breeze_journal_cut2/case_meta.json",
-      "primary_preview": "cases/013_peach_island_breeze_journal_cut2/screens/01_breeze_journal_spread/breeze_journal_spread_composite.png",
-      "layered_psd": "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
-      "layered_psds": [
-        "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
-        "cases/013_peach_island_breeze_journal_cut2/02_breeze_cooking_and_ritual_7layers.psd",
-        "cases/013_peach_island_breeze_journal_cut2/03_breeze_chat_context_7layers.psd"
-      ],
-      "psd_files": [
-        "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
-        "cases/013_peach_island_breeze_journal_cut2/02_breeze_cooking_and_ritual_7layers.psd",
-        "cases/013_peach_island_breeze_journal_cut2/03_breeze_chat_context_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_breeze_journal_spread": 96,
-          "02_breeze_cooking_and_ritual": 96,
-          "03_breeze_chat_context": 96
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 7.82,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 28,
-        "godot_skins_added": 27,
-        "psd_files": 3,
-        "psd_layers": 7
-      }
-    },
-    {
-      "number": 14,
-      "id": "014_peach_island_breeze_journal_cut3",
-      "title": "桃花岛 · 晴风手账 切口 3 商业 UI 套件 (Breeze Journal V1.2 Cut-3)",
-      "category": "game_ui",
-      "dir": "cases/014_peach_island_breeze_journal_cut3",
-      "meta": "cases/014_peach_island_breeze_journal_cut3/case_meta.json",
-      "case_meta": "cases/014_peach_island_breeze_journal_cut3/case_meta.json",
-      "primary_preview": "cases/014_peach_island_breeze_journal_cut3/screens/01_breeze_open_title/breeze_open_title_composite.png",
-      "psd_files": [
-        "cases/014_peach_island_breeze_journal_cut3/01_breeze_open_title_7layers.psd",
-        "cases/014_peach_island_breeze_journal_cut3/02_breeze_plain_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_breeze_open_title": 96,
-          "02_breeze_plain_settings": 96
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 7.82,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 16,
-        "godot_skins_added": 14,
-        "psd_files": 2,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "015_meadow_critter_cartoon_ui",
-      "number": 15,
-      "title": "萌趣草地手账 · 小动物森系 Q 版绘本 UI 三界面套件 v2 (Single-Contour Scheme 1)",
-      "category": "game_ui",
-      "created_at": "2026-11-27T17:10:00+08:00",
-      "updated_at": "2026-11-27T17:56:00+08:00",
-      "dir": "cases/015_meadow_critter_cartoon_ui",
-      "meta": "cases/015_meadow_critter_cartoon_ui/case_meta.json",
-      "reference": "cases/015_meadow_critter_cartoon_ui/reference/ref_meadow_critter_ui.png",
-      "primary_preview": "cases/015_meadow_critter_cartoon_ui/meadow_critter_3screens_showcase.png",
-      "verification_sheets": [
-        "cases/015_meadow_critter_cartoon_ui/meadow_critter_3screens_showcase.png",
-        "cases/015_meadow_critter_cartoon_ui/qa_v2_single_contour_4x_audit.png",
-        "cases/015_meadow_critter_cartoon_ui/qa_all27_sprites_3backdrops.png",
-        "cases/015_meadow_critter_cartoon_ui/meadow_critter_stress_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/015_meadow_critter_cartoon_ui/meadow_critter_cartoon_style.json",
-        "cases/015_meadow_critter_cartoon_ui/screens/01_meadow_main_hud/spec.json",
-        "cases/015_meadow_critter_cartoon_ui/screens/02_meadow_backpack/spec.json",
-        "cases/015_meadow_critter_cartoon_ui/screens/03_meadow_settings/spec.json"
-      ],
-      "godot_pack": "cases/015_meadow_critter_cartoon_ui/godot_pack",
-      "layered_psd": "cases/015_meadow_critter_cartoon_ui/01_meadow_main_hud_7layers.psd",
-      "layered_psds": [
-        "cases/015_meadow_critter_cartoon_ui/01_meadow_main_hud_7layers.psd",
-        "cases/015_meadow_critter_cartoon_ui/02_meadow_backpack_7layers.psd",
-        "cases/015_meadow_critter_cartoon_ui/03_meadow_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_meadow_main_hud": 100,
-          "02_meadow_backpack": 100,
-          "03_meadow_settings": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 7.81,
-        "stress_sheet_wcag_min_ratio": 4.59,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "double_stroke_collapse_errors": 0,
-        "role_depth_misuses": 0,
-        "border_density_warnings": 0,
-        "painterly_assets": 29,
-        "svg_skins": 41,
-        "godot_nine_slice_skins": 33,
-        "psd_files": 3,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "016_stylized_sculpted_cliff_rock",
-      "number": 16,
-      "title": "风格化雕刻崖壁岩石无缝 PBR 贴图 v2 (Pure-A PlanarVoronoiStrata / Stylized Sculpted Cliff Rock Wall)",
-      "category": "pbr_material",
-      "created_at": "2026-11-30T10:30:00+08:00",
-      "dir": "cases/016_stylized_sculpted_cliff_rock",
-      "meta": "cases/016_stylized_sculpted_cliff_rock/case_meta.json",
-      "reference": "cases/016_stylized_sculpted_cliff_rock/reference/ref_stylized_cliff_rock.jpg",
-      "primary_preview": "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
-      "base_color": "cases/016_stylized_sculpted_cliff_rock/base_color.png",
-      "verification_sheets": [
-        "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
-        "cases/016_stylized_sculpted_cliff_rock/reference_vs_generated_compare.png",
-        "cases/016_stylized_sculpted_cliff_rock/seamless_check_sheet.png"
-      ],
-      "editable_sources": [
-        "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_graph.json"
-      ],
-      "engine_packs": [
-        "cases/016_stylized_sculpted_cliff_rock/mask_map.png",
-        "cases/016_stylized_sculpted_cliff_rock/orm.png"
-      ],
-      "layered_psd": "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_6layers.psd",
-      "metrics": {
-        "resolution": [
-          1024,
-          1024
-        ],
-        "engine_version": "craft-matgraph v3 (Pure-A)",
-        "node_count": 101,
-        "eval_ms_1024": 1456.02,
-        "eval_ms_512_cold": 358.35,
-        "hot_normal_eval_ms_512": 0.89,
-        "hot_roughness_eval_ms_512": 1.57,
-        "hot_warm_sand_eval_ms_512": 11.97,
-        "base_color_seam_score": 0.0047,
-        "height_seam_score": 0.00842,
-        "seamless_verdict": "seamless",
-        "exposed_params_count": 7,
-        "psd_layers": 6
-      }
-    },
-    {
-      "id": "017_rustic_terracotta_floor_tiles",
-      "number": 17,
-      "title": "地中海复古手工陶土方砖无缝 PBR 贴图 (Rustic Terracotta 2×2 Clay Floor Tiles)",
-      "category": "pbr_material",
-      "created_at": "2026-11-30T17:50:00+08:00",
-      "dir": "cases/017_rustic_terracotta_floor_tiles",
-      "meta": "cases/017_rustic_terracotta_floor_tiles/case_meta.json",
-      "reference": "cases/017_rustic_terracotta_floor_tiles/reference/ref_rustic_terracotta_tiles.png",
-      "primary_preview": "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
-      "base_color": "cases/017_rustic_terracotta_floor_tiles/base_color.png",
-      "verification_sheets": [
-        "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
-        "cases/017_rustic_terracotta_floor_tiles/reference_vs_generated_compare.png",
-        "cases/017_rustic_terracotta_floor_tiles/seamless_check_sheet.png",
-        "cases/017_rustic_terracotta_floor_tiles/live_photocraft_case017_material.png"
-      ],
-      "editable_sources": [
-        "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_graph.json"
-      ],
-      "engine_packs": [
-        "cases/017_rustic_terracotta_floor_tiles/mask_map.png",
-        "cases/017_rustic_terracotta_floor_tiles/orm.png"
-      ],
-      "layered_psd": "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_6layers.psd",
-      "metrics": {
-        "resolution": [
-          1024,
-          1024
-        ],
-        "engine_version": "craft-matgraph v3",
-        "node_count": 104,
-        "eval_ms_1024": 707.12,
-        "eval_ms_512_cold": 210.4,
-        "hot_normal_eval_ms_512": 0.87,
-        "hot_roughness_eval_ms_512": 1.55,
-        "hot_lime_flecks_eval_ms_512": 10.21,
-        "hot_efflorescence_eval_ms_512": 13.51,
-        "base_color_seam_score": 0.0,
-        "height_seam_score": 0.0,
-        "seamless_verdict": "seamless",
-        "exposed_params_count": 6,
-        "psd_layers": 6
-      }
-    },
-    {
-      "id": "018_cozy_woodland_cafe_ui",
-      "number": 18,
-      "title": "森系手账萌宠经营 UI 四界面商业套件 (Cozy Woodland Cafe 4-Screen Portrait UI Suite)",
-      "category": "game_ui",
-      "created_at": "2026-12-04T16:15:00+08:00",
-      "dir": "cases/018_cozy_woodland_cafe_ui",
-      "meta": "cases/018_cozy_woodland_cafe_ui/case_meta.json",
-      "reference": "cases/018_cozy_woodland_cafe_ui/reference/ref_cozy_woodland_cafe.jpg",
-      "primary_preview": "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
-      "verification_sheets": [
-        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
-        "cases/018_cozy_woodland_cafe_ui/qa_018_v1_vs_v2_compare.png",
-        "cases/018_cozy_woodland_cafe_ui/qa_018_ref_compare.png",
-        "cases/018_cozy_woodland_cafe_ui/qa_018_3backdrops.png",
-        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_stress_sheet.png",
-        "cases/018_cozy_woodland_cafe_ui/live_photocraft_case018.png"
-      ],
-      "editable_sources": [
-        "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_style.json",
-        "cases/018_cozy_woodland_cafe_ui/screens/01_main_garden_hud/spec.json",
-        "cases/018_cozy_woodland_cafe_ui/screens/02_seven_day_checkin/spec.json",
-        "cases/018_cozy_woodland_cafe_ui/screens/03_pet_staff_shop/spec.json",
-        "cases/018_cozy_woodland_cafe_ui/screens/04_garden_settings/spec.json"
-      ],
-      "layered_psd": "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
-      "layered_psds": [
-        "cases/018_cozy_woodland_cafe_ui/01_main_garden_hud_7layers.psd",
-        "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
-        "cases/018_cozy_woodland_cafe_ui/03_pet_staff_shop_7layers.psd",
-        "cases/018_cozy_woodland_cafe_ui/04_garden_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_main_garden_hud": 100,
-          "02_seven_day_checkin": 100,
-          "03_pet_staff_shop": 100,
-          "04_garden_settings": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 5.76,
-        "stress_sheet_min_ratio": 5.28,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 27,
-        "painterly_assets": 16,
-        "psd_files": 4,
-        "psd_layers": 7
-      }
-    },
-    {
-      "id": "019_mini_warriors_parchment_ui",
-      "number": 19,
-      "title": "中世纪暗金羊皮纸战棋 UI 四界面商业套件 (Mini Warriors Parchment Tactics 4-Screen Landscape UI Suite)",
-      "category": "game_ui",
-      "created_at": "2026-12-04T16:15:00+08:00",
-      "dir": "cases/019_mini_warriors_parchment_ui",
-      "meta": "cases/019_mini_warriors_parchment_ui/case_meta.json",
-      "reference": "cases/019_mini_warriors_parchment_ui/reference/ref_mini_warriors_parchment.jpg",
-      "primary_preview": "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
-      "verification_sheets": [
-        "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
-        "cases/019_mini_warriors_parchment_ui/qa_019_v1_vs_v2_compare.png",
-        "cases/019_mini_warriors_parchment_ui/qa_019_ref_compare.png",
-        "cases/019_mini_warriors_parchment_ui/qa_019_3backdrops.png",
-        "cases/019_mini_warriors_parchment_ui/mini_warriors_stress_sheet.png",
-        "cases/019_mini_warriors_parchment_ui/live_photocraft_case019.png"
-      ],
-      "editable_sources": [
-        "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_style.json",
-        "cases/019_mini_warriors_parchment_ui/screens/01_war_camp_main_hud/spec.json",
-        "cases/019_mini_warriors_parchment_ui/screens/02_armory_warehouse/spec.json",
-        "cases/019_mini_warriors_parchment_ui/screens/03_arena_rank_match/spec.json",
-        "cases/019_mini_warriors_parchment_ui/screens/04_commander_settings/spec.json"
-      ],
-      "layered_psd": "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
-      "layered_psds": [
-        "cases/019_mini_warriors_parchment_ui/01_war_camp_main_hud_7layers.psd",
-        "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
-        "cases/019_mini_warriors_parchment_ui/03_arena_rank_match_7layers.psd",
-        "cases/019_mini_warriors_parchment_ui/04_commander_settings_7layers.psd"
-      ],
-      "metrics": {
-        "screens_scores": {
-          "01_war_camp_main_hud": 100,
-          "02_armory_warehouse": 100,
-          "03_arena_rank_match": 100,
-          "04_commander_settings": 100
-        },
-        "wcag_all_passed": true,
-        "wcag_min_ratio": 6.54,
-        "stress_sheet_min_ratio": 5.2,
-        "sibling_overlaps": 0,
-        "nine_slice_max_corner_diff_px": 0,
-        "svg_skins": 26,
-        "painterly_assets": 20,
-        "psd_files": 4,
-        "psd_layers": 7
-      }
-    }
-  ],
-  "historical_baseline_cases": [
-    {
-      "id": "baseline_ui_v2_benchmark",
-      "title": "Route C 仙侠 Q 版 5 界面基准 + 4 套校准风格对比",
-      "category": "game_ui",
-      "dir": "outputs/ui_v2_benchmark",
-      "primary_preview": "outputs/ui_v2_benchmark/xianxia_chibi/xianxia_chibi_five_screen_benchmark.png"
-    },
-    {
-      "id": "baseline_stylized_brick_pbr",
-      "title": "手绘青灰 3x3 砖块 1024x1024 无缝 PBR",
-      "category": "pbr_material",
-      "dir": "outputs/stylized_brick_pbr",
-      "primary_preview": "outputs/stylized_brick_pbr/stylized_brick_pbr_sheet.png"
-    }
-  ]
+    "schema_version":  1,
+    "library_name":  "PhotoCraft AI Art Case Library (AI 作品案例库)",
+    "root_dir":  "cases",
+    "next_case_number":  22,
+    "updated_at":  "2026-12-08T12:30:00+08:00",
+    "archival_policy":  "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_\u003cslug\u003e/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
+    "cases":  [
+                  {
+                      "id":  "001_tropical_island_ui",
+                      "number":  1,
+                      "title":  "热带海岛 Q 版游戏 UI 套件 (Tropical Island Chibi UI Kit)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-24T12:55:55+08:00",
+                      "dir":  "cases/001_tropical_island_ui",
+                      "meta":  "cases/001_tropical_island_ui/case_meta.json",
+                      "reference":  "cases/001_tropical_island_ui/reference/ref_island_ui.jpg",
+                      "primary_preview":  "cases/001_tropical_island_ui/tropical_island_ui_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/001_tropical_island_ui/candidates_island_festival/island_festival_candidates_compare.png",
+                                                  "cases/001_tropical_island_ui/tropical_island_stress_sheet.png",
+                                                  "cases/001_tropical_island_ui/asset_kit/asset_kit_contact_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/001_tropical_island_ui/tropical_island_chibi_style.json",
+                                               "cases/001_tropical_island_ui/brief_island_festival.json",
+                                               "cases/001_tropical_island_ui/screens/01_confirm_dialog/spec.json",
+                                               "cases/001_tropical_island_ui/screens/02_reward_popup/spec.json",
+                                               "cases/001_tropical_island_ui/screens/03_event_notice/spec.json"
+                                           ],
+                      "layered_psd":  "cases/001_tropical_island_ui/tropical_island_event_7layers.psd",
+                      "metrics":  {
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.23,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "candidates_scores":  [
+                                                                100,
+                                                                100,
+                                                                100
+                                                            ],
+                                      "screens_scores":  {
+                                                             "01_confirm_dialog":  94,
+                                                             "02_reward_popup":  94,
+                                                             "03_event_notice":  100
+                                                         },
+                                      "asset_kit_stamps":  8,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "002_stylized_flagstone_path",
+                      "number":  2,
+                      "title":  "手绘风格石板路无缝 PBR 贴图 (Stylized Hand-Painted Flagstone Path)",
+                      "category":  "pbr_material",
+                      "created_at":  "2026-11-24T13:02:57+08:00",
+                      "dir":  "cases/002_stylized_flagstone_path",
+                      "meta":  "cases/002_stylized_flagstone_path/case_meta.json",
+                      "reference":  "cases/002_stylized_flagstone_path/reference/ref_flagstone_path.jpg",
+                      "primary_preview":  "cases/002_stylized_flagstone_path/pbr_preview_sheet.png",
+                      "base_color":  "cases/002_stylized_flagstone_path/base_color.png",
+                      "verification_sheets":  [
+                                                  "cases/002_stylized_flagstone_path/pbr_preview_sheet.png",
+                                                  "cases/002_stylized_flagstone_path/seamless_check_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/002_stylized_flagstone_path/stylized_flagstone_path_graph.json"
+                                           ],
+                      "engine_packs":  [
+                                           "cases/002_stylized_flagstone_path/mask_map.png",
+                                           "cases/002_stylized_flagstone_path/orm.png"
+                                       ],
+                      "layered_psd":  "cases/002_stylized_flagstone_path/stylized_flagstone_path_channels.psd",
+                      "metrics":  {
+                                      "resolution":  [
+                                                         1024,
+                                                         1024
+                                                     ],
+                                      "node_count":  198,
+                                      "eval_ms_1024":  1881.35,
+                                      "base_color_seam_score":  0,
+                                      "height_seam_score":  0,
+                                      "seamless_verdict":  "seamless",
+                                      "albedo_coverage_pct":  {
+                                                                  "stone_faces":  54.39,
+                                                                  "ink_outlines_and_crevices":  9.24,
+                                                                  "packed_dirt":  30.6,
+                                                                  "moss_grass":  6.95
+                                                              },
+                                      "psd_layers":  6
+                                  }
+                  },
+                  {
+                      "id":  "003_comic_xianxia_hud",
+                      "number":  3,
+                      "title":  "沙雕修仙漫画风横版战斗 HUD 与交互套件 (Comic-Ink Xianxia Action-RPG HUD)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-24T17:08:00+08:00",
+                      "dir":  "cases/003_comic_xianxia_hud",
+                      "meta":  "cases/003_comic_xianxia_hud/case_meta.json",
+                      "reference":  "cases/003_comic_xianxia_hud/reference/ref_comic_xianxia_hud.jpg",
+                      "primary_preview":  "cases/003_comic_xianxia_hud/comic_xianxia_hud_composite.png",
+                      "verification_sheets":  [
+                                                  "cases/003_comic_xianxia_hud/hud_reference_compare.png",
+                                                  "cases/003_comic_xianxia_hud/candidates_comic_hud/comic_xianxia_pop_character_candidates_compare.png",
+                                                  "cases/003_comic_xianxia_hud/comic_xianxia_stress_sheet.png",
+                                                  "cases/003_comic_xianxia_hud/asset_kit/asset_kit_contact_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/003_comic_xianxia_hud/comic_xianxia_pop_style.json",
+                                               "cases/003_comic_xianxia_hud/brief_comic_xianxia_hud.json",
+                                               "cases/003_comic_xianxia_hud/screens/01_combat_hud/spec.json",
+                                               "cases/003_comic_xianxia_hud/screens/02_skill_loadout/spec.json",
+                                               "cases/003_comic_xianxia_hud/hud_ui_bounds.json"
+                                           ],
+                      "layered_psd":  "cases/003_comic_xianxia_hud/comic_xianxia_hud_10layers.psd",
+                      "metrics":  {
+                                      "hud_canvas":  [
+                                                         1600,
+                                                         900
+                                                     ],
+                                      "hud_psd_layers":  10,
+                                      "hud_widget_bounds":  29,
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.13,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "candidates_scores":  [
+                                                                100,
+                                                                100,
+                                                                94
+                                                            ],
+                                      "screens_scores":  {
+                                                             "01_combat_hud":  100,
+                                                             "02_skill_loadout":  100
+                                                         },
+                                      "asset_kit_stamps":  17
+                                  }
+                  },
+                  {
+                      "id":  "004_cozy_island_life_ui",
+                      "number":  4,
+                      "title":  "晴日海岛物语 UI 主题全套套件 (Cozy Sunlit Island Life UI Theme)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-25T11:18:00+08:00",
+                      "dir":  "cases/004_cozy_island_life_ui",
+                      "meta":  "cases/004_cozy_island_life_ui/case_meta.json",
+                      "reference":  "cases/004_cozy_island_life_ui/reference/ref_island_in_game_scene.jpg",
+                      "primary_preview":  "cases/004_cozy_island_life_ui/cozy_island_theme_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/004_cozy_island_life_ui/hud_v1_vs_v4_svg_compare.png",
+                                                  "cases/004_cozy_island_life_ui/hud_reference_compare.png",
+                                                  "cases/004_cozy_island_life_ui/candidates_island_handbook/cozy_island_life_quest_log_candidates_compare.png",
+                                                  "cases/004_cozy_island_life_ui/cozy_island_stress_sheet.png",
+                                                  "cases/004_cozy_island_life_ui/asset_kit/asset_kit_contact_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/004_cozy_island_life_ui/cozy_island_life_style.json",
+                                               "cases/004_cozy_island_life_ui/brief_island_handbook.json",
+                                               "cases/004_cozy_island_life_ui/screens/01_cozy_island_hud/spec.json",
+                                               "cases/004_cozy_island_life_ui/screens/02_island_backpack/spec.json",
+                                               "cases/004_cozy_island_life_ui/screens/03_island_handbook/spec.json",
+                                               "cases/004_cozy_island_life_ui/screens/04_homestead_wardrobe/spec.json",
+                                               "cases/004_cozy_island_life_ui/screens/05_island_settings/spec.json",
+                                               "cases/004_cozy_island_life_ui/hud_ui_bounds.json"
+                                           ],
+                      "layered_psd":  "cases/004_cozy_island_life_ui/cozy_island_hud_7layers.psd",
+                      "metrics":  {
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  4.84,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "candidates_scores":  [
+                                                                100,
+                                                                100,
+                                                                100
+                                                            ],
+                                      "screens_scores":  {
+                                                             "01_cozy_island_hud":  100,
+                                                             "02_island_backpack":  100,
+                                                             "03_island_handbook":  100,
+                                                             "04_homestead_wardrobe":  100,
+                                                             "05_island_settings":  100
+                                                         },
+                                      "asset_kit_stamps":  23,
+                                      "hud_psd_layers":  7,
+                                      "backpack_psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "005_tiki_sandstone_island_ui",
+                      "number":  5,
+                      "title":  "热带砂岩海岛探险 UI 六界面商业套件 (Tiki-Sandstone Island Adventure 6-Screen Commercial UI Kit)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-25T17:28:00+08:00",
+                      "updated_at":  "2026-11-25T18:20:00+08:00",
+                      "dir":  "cases/005_tiki_sandstone_island_ui",
+                      "meta":  "cases/005_tiki_sandstone_island_ui/case_meta.json",
+                      "reference":  "cases/005_tiki_sandstone_island_ui/reference/user_reference_sandstone_ui.jpg",
+                      "primary_preview":  "cases/005_tiki_sandstone_island_ui/tiki_island_6screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/005_tiki_sandstone_island_ui/tiki_island_6screens_showcase.png",
+                                                  "cases/005_tiki_sandstone_island_ui/tiki_island_3screens_showcase.png",
+                                                  "cases/005_tiki_sandstone_island_ui/qa_all16_sprites_3backdrops.png",
+                                                  "cases/005_tiki_sandstone_island_ui/qa_bonus4_sprites_3backdrops.png",
+                                                  "cases/005_tiki_sandstone_island_ui/tiki_sandstone_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/005_tiki_sandstone_island_ui/tiki_sandstone_island_style.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/01_island_main_hud/spec.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/02_island_backpack/spec.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/03_island_settings/spec.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/04_island_shop/spec.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/05_daily_reward/spec.json",
+                                               "cases/005_tiki_sandstone_island_ui/screens/06_level_victory/spec.json"
+                                           ],
+                      "layered_psd":  "cases/005_tiki_sandstone_island_ui/tiki_island_hud_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_hud_7layers.psd",
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_backpack_7layers.psd",
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_settings_7layers.psd",
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_shop_7layers.psd",
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_reward_7layers.psd",
+                                           "cases/005_tiki_sandstone_island_ui/tiki_island_victory_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_island_main_hud":  100,
+                                                             "02_island_backpack":  100,
+                                                             "03_island_settings":  100,
+                                                             "04_island_shop":  100,
+                                                             "05_daily_reward":  100,
+                                                             "06_level_victory":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  7.65,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "svg_skins":  46,
+                                      "painterly_assets":  20,
+                                      "psd_files":  6,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "006_peach_island_full_ui",
+                      "number":  6,
+                      "title":  "桃花岛全套治愈海岛 UI 套件 (Peach Island Full Cozy Island UI Kit · V7.0)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T09:55:00+08:00",
+                      "dir":  "cases/006_peach_island_full_ui",
+                      "meta":  "cases/006_peach_island_full_ui/case_meta.json",
+                      "reference":  "cases/006_peach_island_full_ui/reference/user_ref_peach_island_ui.png",
+                      "primary_preview":  "cases/006_peach_island_full_ui/peach_island_ui_6screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/006_peach_island_full_ui/peach_island_ui_6screens_showcase.png",
+                                                  "cases/006_peach_island_full_ui/qa_godot_pack_3backdrops.png",
+                                                  "cases/006_peach_island_full_ui/peach_island_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/006_peach_island_full_ui/peach_island_cozy_style.json",
+                                               "cases/006_peach_island_full_ui/screens/01_peach_island_hud/spec.json",
+                                               "cases/006_peach_island_full_ui/screens/02_peach_island_title/spec.json",
+                                               "cases/006_peach_island_full_ui/screens/03_peach_island_backpack/spec.json",
+                                               "cases/006_peach_island_full_ui/screens/04_peach_island_journal/spec.json",
+                                               "cases/006_peach_island_full_ui/screens/05_peach_island_cooking_diy/spec.json",
+                                               "cases/006_peach_island_full_ui/screens/06_peach_island_settings/spec.json"
+                                           ],
+                      "layered_psd":  "cases/006_peach_island_full_ui/01_peach_island_hud_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/006_peach_island_full_ui/01_peach_island_hud_7layers.psd",
+                                           "cases/006_peach_island_full_ui/02_peach_island_title_7layers.psd",
+                                           "cases/006_peach_island_full_ui/03_peach_island_backpack_7layers.psd",
+                                           "cases/006_peach_island_full_ui/04_peach_island_journal_7layers.psd",
+                                           "cases/006_peach_island_full_ui/05_peach_island_cooking_diy_7layers.psd",
+                                           "cases/006_peach_island_full_ui/06_peach_island_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_peach_island_hud":  100,
+                                                             "02_peach_island_title":  100,
+                                                             "03_peach_island_backpack":  100,
+                                                             "04_peach_island_journal":  100,
+                                                             "05_peach_island_cooking_diy":  100,
+                                                             "06_peach_island_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  4.93,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "svg_skins":  42,
+                                      "psd_files":  6,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "007_stylized_desert_sandstone_tiles",
+                      "number":  7,
+                      "note":  "Historical dual-007 numbering shared with 007_peach_blossom_lagoon_ui; folder name preserved to avoid breaking external references.",
+                      "title":  "沙漠风蚀手绘砂岩方砖无缝 PBR 材质 (v2 四原语版 / Stylized Desert Sandstone Tiles)",
+                      "category":  "pbr_material",
+                      "created_at":  "2026-11-26T11:15:00+08:00",
+                      "dir":  "cases/007_stylized_desert_sandstone_tiles",
+                      "meta":  "cases/007_stylized_desert_sandstone_tiles/case_meta.json",
+                      "reference":  "cases/007_stylized_desert_sandstone_tiles/reference/reference_desert_sandstone.jpg",
+                      "primary_preview":  "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
+                      "base_color":  "cases/007_stylized_desert_sandstone_tiles/base_color.png",
+                      "verification_sheets":  [
+                                                  "cases/007_stylized_desert_sandstone_tiles/pbr_preview_sheet.png",
+                                                  "cases/007_stylized_desert_sandstone_tiles/reference_vs_generated_compare.png",
+                                                  "cases/007_stylized_desert_sandstone_tiles/seamless_check_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_graph.json"
+                                           ],
+                      "engine_packs":  [
+                                           "cases/007_stylized_desert_sandstone_tiles/mask_map.png",
+                                           "cases/007_stylized_desert_sandstone_tiles/orm.png"
+                                       ],
+                      "layered_psd":  "cases/007_stylized_desert_sandstone_tiles/stylized_desert_sandstone_tiles_6layers.psd",
+                      "metrics":  {
+                                      "resolution":  [
+                                                         1024,
+                                                         1024
+                                                     ],
+                                      "engine_version":  "craft-matgraph v2",
+                                      "node_count":  75,
+                                      "eval_ms_1024":  888.07,
+                                      "base_color_seam_score_shifted":  0,
+                                      "height_seam_score_shifted":  0,
+                                      "torus_shift_restore_psnr_db":  103.57,
+                                      "seamless_verdict":  "seamless",
+                                      "psd_layers":  6
+                                  }
+                  },
+                  {
+                      "id":  "007_peach_blossom_lagoon_ui",
+                      "number":  7,
+                      "note":  "Historical dual-007 numbering shared with 007_stylized_desert_sandstone_tiles; folder name preserved to avoid breaking external references.",
+                      "title":  "桃花岛「桃源碧海 · 绘本手账风」全套原创 UI 重设计 (V7.1)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T10:35:00+08:00",
+                      "dir":  "cases/007_peach_blossom_lagoon_ui",
+                      "meta":  "cases/007_peach_blossom_lagoon_ui/case_meta.json",
+                      "reference":  "cases/007_peach_blossom_lagoon_ui/reference/user_ref_storybook_ui.jpg",
+                      "primary_preview":  "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_showcase.png",
+                                                  "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/007_peach_blossom_lagoon_ui/peach_blossom_lagoon_style.json",
+                                               "cases/007_peach_blossom_lagoon_ui/screens/01_peach_lagoon_journal/spec.json",
+                                               "cases/007_peach_blossom_lagoon_ui/screens/02_peach_lagoon_hud/spec.json",
+                                               "cases/007_peach_blossom_lagoon_ui/screens/03_peach_lagoon_backpack/spec.json",
+                                               "cases/007_peach_blossom_lagoon_ui/screens/04_peach_lagoon_settings/spec.json"
+                                           ],
+                      "layered_psd":  "cases/007_peach_blossom_lagoon_ui/01_peach_lagoon_journal_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/007_peach_blossom_lagoon_ui/01_peach_lagoon_journal_7layers.psd",
+                                           "cases/007_peach_blossom_lagoon_ui/02_peach_lagoon_hud_7layers.psd",
+                                           "cases/007_peach_blossom_lagoon_ui/03_peach_lagoon_backpack_7layers.psd",
+                                           "cases/007_peach_blossom_lagoon_ui/04_peach_lagoon_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_peach_lagoon_journal":  72,
+                                                             "02_peach_lagoon_hud":  100,
+                                                             "03_peach_lagoon_backpack":  100,
+                                                             "04_peach_lagoon_settings":  100
+                                                         },
+                                      "wcag_all_passed":  false,
+                                      "wcag_min_ratio":  4.44,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "sibling_overlaps":  0,
+                                      "svg_skins":  49,
+                                      "psd_files":  4,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "008_peach_blossom_island_v5_ui",
+                      "number":  8,
+                      "title":  "桃花岛「手绘母版 × 雕花和纸」Skill v5 全套 UI (Peach Blossom Island V5 Master Kit)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T11:12:00+08:00",
+                      "dir":  "cases/008_peach_blossom_island_v5_ui",
+                      "meta":  "cases/008_peach_blossom_island_v5_ui/case_meta.json",
+                      "primary_preview":  "cases/008_peach_blossom_island_v5_ui/peach_island_v5_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/008_peach_blossom_island_v5_ui/peach_island_v5_showcase.png",
+                                                  "cases/008_peach_blossom_island_v5_ui/qa_all20_sprites_3backdrops.png",
+                                                  "cases/008_peach_blossom_island_v5_ui/peach_island_v5_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/008_peach_blossom_island_v5_ui/peach_blossom_island_v5_style.json",
+                                               "cases/008_peach_blossom_island_v5_ui/screens/01_peach_island_hud/spec.json",
+                                               "cases/008_peach_blossom_island_v5_ui/screens/02_peach_island_title/spec.json",
+                                               "cases/008_peach_blossom_island_v5_ui/screens/03_peach_island_journal/spec.json",
+                                               "cases/008_peach_blossom_island_v5_ui/screens/04_peach_island_backpack/spec.json",
+                                               "cases/008_peach_blossom_island_v5_ui/screens/05_peach_island_settings/spec.json"
+                                           ],
+                      "layered_psd":  "cases/008_peach_blossom_island_v5_ui/01_peach_island_hud_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/008_peach_blossom_island_v5_ui/01_peach_island_hud_7layers.psd",
+                                           "cases/008_peach_blossom_island_v5_ui/02_peach_island_title_7layers.psd",
+                                           "cases/008_peach_blossom_island_v5_ui/03_peach_island_journal_7layers.psd",
+                                           "cases/008_peach_blossom_island_v5_ui/04_peach_island_backpack_7layers.psd",
+                                           "cases/008_peach_blossom_island_v5_ui/05_peach_island_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_peach_island_hud":  100,
+                                                             "02_peach_island_title":  100,
+                                                             "03_peach_island_journal":  100,
+                                                             "04_peach_island_backpack":  100,
+                                                             "05_peach_island_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  4.66,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "painterly_assets":  20,
+                                      "svg_skins":  42,
+                                      "psd_files":  5,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "009_peach_island_storybook_ui",
+                      "number":  9,
+                      "title":  "晴日手账 · 桃源海岛绘本 UI 双屏商业套件 (Peach Island Storybook 2-Screen Commercial UI Kit)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T13:12:00+08:00",
+                      "dir":  "cases/009_peach_island_storybook_ui",
+                      "meta":  "cases/009_peach_island_storybook_ui/case_meta.json",
+                      "reference":  "cases/009_peach_island_storybook_ui/reference/ref_01_sunny_island_journal.jpg",
+                      "primary_preview":  "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
+                      "verification_sheets":  [
+                                                  "cases/009_peach_island_storybook_ui/case009_before_vs_after_compare.png",
+                                                  "cases/009_peach_island_storybook_ui/case009_storybook_2screens_showcase.png",
+                                                  "cases/009_peach_island_storybook_ui/qa_storybook_sprites_3backdrops.png",
+                                                  "cases/009_peach_island_storybook_ui/peach_island_storybook_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/009_peach_island_storybook_ui/peach_island_storybook_style.json",
+                                               "cases/009_peach_island_storybook_ui/screens/01_sunny_island_journal/spec.json",
+                                               "cases/009_peach_island_storybook_ui/screens/02_xiaotao_heart_chat/spec.json"
+                                           ],
+                      "godot_pack":  "cases/009_peach_island_storybook_ui/godot_pack",
+                      "layered_psd":  "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/009_peach_island_storybook_ui/01_sunny_island_journal_7layers.psd",
+                                           "cases/009_peach_island_storybook_ui/02_xiaotao_heart_chat_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_sunny_island_journal":  100,
+                                                             "02_xiaotao_heart_chat":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  4.81,
+                                      "screen_wcag_min_ratios":  {
+                                                                     "01_sunny_island_journal":  6.08,
+                                                                     "02_xiaotao_heart_chat":  6.77,
+                                                                     "stress_sheet":  4.81
+                                                                 },
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "painterly_assets":  22,
+                                      "svg_skins":  32,
+                                      "godot_nine_slice_skins":  29,
+                                      "psd_files":  2,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "010_peach_blossom_haven_ui",
+                      "number":  10,
+                      "title":  "桃花岛 · 晴日手账清新描边绘本 UI (Peach Blossom Haven Flagship UI)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T15:05:00+08:00",
+                      "dir":  "cases/010_peach_blossom_haven_ui",
+                      "meta":  "cases/010_peach_blossom_haven_ui/case_meta.json",
+                      "reference":  "cases/010_peach_blossom_haven_ui/reference/ref_peach_island_3d_scene.png",
+                      "primary_preview":  "cases/010_peach_blossom_haven_ui/screens/01_peach_island_sanctuary_journal/peach_island_sanctuary_journal_composite.png",
+                      "verification_sheets":  [
+                                                  "cases/010_peach_blossom_haven_ui/qa_all12_sprites_3backdrops.png",
+                                                  "cases/010_peach_blossom_haven_ui/peach_blossom_haven_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/010_peach_blossom_haven_ui/peach_blossom_haven_style.json",
+                                               "cases/010_peach_blossom_haven_ui/screens/01_peach_island_sanctuary_journal/spec.json"
+                                           ],
+                      "layered_psd":  "cases/010_peach_blossom_haven_ui/01_peach_island_sanctuary_journal_7layers.psd",
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_peach_island_sanctuary_journal":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.75,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "painterly_assets":  12,
+                                      "svg_skins":  24,
+                                      "psd_layers":  7,
+                                      "lint_score":  100
+                                  },
+                      "style_dna":  "peach_blossom_haven_style.json",
+                      "updated_at":  "2026-11-26T16:15:00+08:00"
+                  },
+                  {
+                      "id":  "011_peach_island_sunlit_full_ui",
+                      "number":  11,
+                      "title":  "桃花岛 · 晴日清新描边全界面商业套件 (Peach Island Sunlit Full-Game 6-Screen UI Kit)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-26T18:30:00+08:00",
+                      "dir":  "cases/011_peach_island_sunlit_full_ui",
+                      "meta":  "cases/011_peach_island_sunlit_full_ui/case_meta.json",
+                      "reference":  "cases/011_peach_island_sunlit_full_ui/reference/ref_01_sunny_island_journal.jpg",
+                      "primary_preview":  "cases/011_peach_island_sunlit_full_ui/case011_6screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/011_peach_island_sunlit_full_ui/case011_6screens_showcase.png",
+                                                  "cases/011_peach_island_sunlit_full_ui/peach_island_sunlit_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/011_peach_island_sunlit_full_ui/peach_island_sunlit_style.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/01_sunny_island_journal/spec.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/02_xiaotao_heart_chat/spec.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/03_island_backpack/spec.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/04_cooking_workshop/spec.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/05_island_settings/spec.json",
+                                               "cases/011_peach_island_sunlit_full_ui/screens/06_island_title_hud/spec.json"
+                                           ],
+                      "godot_pack":  "cases/011_peach_island_sunlit_full_ui/godot_pack",
+                      "layered_psd":  "cases/011_peach_island_sunlit_full_ui/01_sunny_island_journal_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/011_peach_island_sunlit_full_ui/01_sunny_island_journal_7layers.psd",
+                                           "cases/011_peach_island_sunlit_full_ui/02_xiaotao_heart_chat_7layers.psd",
+                                           "cases/011_peach_island_sunlit_full_ui/03_island_backpack_7layers.psd",
+                                           "cases/011_peach_island_sunlit_full_ui/04_cooking_workshop_7layers.psd",
+                                           "cases/011_peach_island_sunlit_full_ui/05_island_settings_7layers.psd",
+                                           "cases/011_peach_island_sunlit_full_ui/06_island_title_hud_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_sunny_island_journal":  100,
+                                                             "02_xiaotao_heart_chat":  100,
+                                                             "03_island_backpack":  100,
+                                                             "04_cooking_workshop":  100,
+                                                             "05_island_settings":  100,
+                                                             "06_island_title_hud":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.1,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  48,
+                                      "godot_skins":  45,
+                                      "psd_files":  6,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "012_peach_island_breeze_journal_cut1",
+                      "number":  12,
+                      "title":  "桃花岛 · 晴风手账 切口 1 商业 UI 套件 (Breeze Journal V1.2 Cut-1)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-27T10:36:00+08:00",
+                      "dir":  "cases/012_peach_island_breeze_journal_cut1",
+                      "meta":  "cases/012_peach_island_breeze_journal_cut1/case_meta.json",
+                      "primary_preview":  "cases/012_peach_island_breeze_journal_cut1/screens/02_woven_satchel_backpack/woven_satchel_backpack_composite.png",
+                      "verification_sheets":  [
+                                                  "cases/012_peach_island_breeze_journal_cut1/v12_cut1_d3d12_showcase.png",
+                                                  "cases/012_peach_island_breeze_journal_cut1/live_photocraft_case012_satchel.png",
+                                                  "cases/012_peach_island_breeze_journal_cut1/breeze_v12_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/012_peach_island_breeze_journal_cut1/peach_island_breeze_style.json",
+                                               "cases/012_peach_island_breeze_journal_cut1/screens/01_breeze_hud_dual_mode/spec.json",
+                                               "cases/012_peach_island_breeze_journal_cut1/screens/02_woven_satchel_backpack/spec.json",
+                                               "cases/012_peach_island_breeze_journal_cut1/screens/03_decoupled_companion_cottage/spec.json"
+                                           ],
+                      "godot_pack":  "cases/012_peach_island_breeze_journal_cut1/godot_pack",
+                      "layered_psd":  "cases/012_peach_island_breeze_journal_cut1/01_breeze_hud_dual_mode_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/012_peach_island_breeze_journal_cut1/01_breeze_hud_dual_mode_7layers.psd",
+                                           "cases/012_peach_island_breeze_journal_cut1/02_woven_satchel_backpack_7layers.psd",
+                                           "cases/012_peach_island_breeze_journal_cut1/03_decoupled_companion_cottage_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_breeze_hud_dual_mode":  100,
+                                                             "02_woven_satchel_backpack":  100,
+                                                             "03_decoupled_companion_cottage":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.55,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  35,
+                                      "godot_skins":  35,
+                                      "psd_files":  3,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "number":  13,
+                      "id":  "013_peach_island_breeze_journal_cut2",
+                      "title":  "桃花岛 · 晴风手账 切口 2 商业 UI 套件 (Breeze Journal V1.2 Cut-2)",
+                      "category":  "game_ui",
+                      "dir":  "cases/013_peach_island_breeze_journal_cut2",
+                      "meta":  "cases/013_peach_island_breeze_journal_cut2/case_meta.json",
+                      "case_meta":  "cases/013_peach_island_breeze_journal_cut2/case_meta.json",
+                      "primary_preview":  "cases/013_peach_island_breeze_journal_cut2/screens/01_breeze_journal_spread/breeze_journal_spread_composite.png",
+                      "layered_psd":  "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
+                                           "cases/013_peach_island_breeze_journal_cut2/02_breeze_cooking_and_ritual_7layers.psd",
+                                           "cases/013_peach_island_breeze_journal_cut2/03_breeze_chat_context_7layers.psd"
+                                       ],
+                      "psd_files":  [
+                                        "cases/013_peach_island_breeze_journal_cut2/01_breeze_journal_spread_7layers.psd",
+                                        "cases/013_peach_island_breeze_journal_cut2/02_breeze_cooking_and_ritual_7layers.psd",
+                                        "cases/013_peach_island_breeze_journal_cut2/03_breeze_chat_context_7layers.psd"
+                                    ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_breeze_journal_spread":  96,
+                                                             "02_breeze_cooking_and_ritual":  96,
+                                                             "03_breeze_chat_context":  96
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  7.82,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  28,
+                                      "godot_skins_added":  27,
+                                      "psd_files":  3,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "number":  14,
+                      "id":  "014_peach_island_breeze_journal_cut3",
+                      "title":  "桃花岛 · 晴风手账 切口 3 商业 UI 套件 (Breeze Journal V1.2 Cut-3)",
+                      "category":  "game_ui",
+                      "dir":  "cases/014_peach_island_breeze_journal_cut3",
+                      "meta":  "cases/014_peach_island_breeze_journal_cut3/case_meta.json",
+                      "case_meta":  "cases/014_peach_island_breeze_journal_cut3/case_meta.json",
+                      "primary_preview":  "cases/014_peach_island_breeze_journal_cut3/screens/01_breeze_open_title/breeze_open_title_composite.png",
+                      "psd_files":  [
+                                        "cases/014_peach_island_breeze_journal_cut3/01_breeze_open_title_7layers.psd",
+                                        "cases/014_peach_island_breeze_journal_cut3/02_breeze_plain_settings_7layers.psd"
+                                    ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_breeze_open_title":  96,
+                                                             "02_breeze_plain_settings":  96
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  7.82,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  16,
+                                      "godot_skins_added":  14,
+                                      "psd_files":  2,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "015_meadow_critter_cartoon_ui",
+                      "number":  15,
+                      "title":  "萌趣草地手账 · 小动物森系 Q 版绘本 UI 三界面套件 v2 (Single-Contour Scheme 1)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-11-27T17:10:00+08:00",
+                      "updated_at":  "2026-11-27T17:56:00+08:00",
+                      "dir":  "cases/015_meadow_critter_cartoon_ui",
+                      "meta":  "cases/015_meadow_critter_cartoon_ui/case_meta.json",
+                      "reference":  "cases/015_meadow_critter_cartoon_ui/reference/ref_meadow_critter_ui.png",
+                      "primary_preview":  "cases/015_meadow_critter_cartoon_ui/meadow_critter_3screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/015_meadow_critter_cartoon_ui/meadow_critter_3screens_showcase.png",
+                                                  "cases/015_meadow_critter_cartoon_ui/qa_v2_single_contour_4x_audit.png",
+                                                  "cases/015_meadow_critter_cartoon_ui/qa_all27_sprites_3backdrops.png",
+                                                  "cases/015_meadow_critter_cartoon_ui/meadow_critter_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/015_meadow_critter_cartoon_ui/meadow_critter_cartoon_style.json",
+                                               "cases/015_meadow_critter_cartoon_ui/screens/01_meadow_main_hud/spec.json",
+                                               "cases/015_meadow_critter_cartoon_ui/screens/02_meadow_backpack/spec.json",
+                                               "cases/015_meadow_critter_cartoon_ui/screens/03_meadow_settings/spec.json"
+                                           ],
+                      "godot_pack":  "cases/015_meadow_critter_cartoon_ui/godot_pack",
+                      "layered_psd":  "cases/015_meadow_critter_cartoon_ui/01_meadow_main_hud_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/015_meadow_critter_cartoon_ui/01_meadow_main_hud_7layers.psd",
+                                           "cases/015_meadow_critter_cartoon_ui/02_meadow_backpack_7layers.psd",
+                                           "cases/015_meadow_critter_cartoon_ui/03_meadow_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_meadow_main_hud":  100,
+                                                             "02_meadow_backpack":  100,
+                                                             "03_meadow_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  7.81,
+                                      "stress_sheet_wcag_min_ratio":  4.59,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "double_stroke_collapse_errors":  0,
+                                      "role_depth_misuses":  0,
+                                      "border_density_warnings":  0,
+                                      "painterly_assets":  29,
+                                      "svg_skins":  41,
+                                      "godot_nine_slice_skins":  33,
+                                      "psd_files":  3,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "016_stylized_sculpted_cliff_rock",
+                      "number":  16,
+                      "title":  "风格化雕刻崖壁岩石无缝 PBR 贴图 v2 (Pure-A PlanarVoronoiStrata / Stylized Sculpted Cliff Rock Wall)",
+                      "category":  "pbr_material",
+                      "created_at":  "2026-11-30T10:30:00+08:00",
+                      "dir":  "cases/016_stylized_sculpted_cliff_rock",
+                      "meta":  "cases/016_stylized_sculpted_cliff_rock/case_meta.json",
+                      "reference":  "cases/016_stylized_sculpted_cliff_rock/reference/ref_stylized_cliff_rock.jpg",
+                      "primary_preview":  "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
+                      "base_color":  "cases/016_stylized_sculpted_cliff_rock/base_color.png",
+                      "verification_sheets":  [
+                                                  "cases/016_stylized_sculpted_cliff_rock/pbr_preview_sheet.png",
+                                                  "cases/016_stylized_sculpted_cliff_rock/reference_vs_generated_compare.png",
+                                                  "cases/016_stylized_sculpted_cliff_rock/seamless_check_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_graph.json"
+                                           ],
+                      "engine_packs":  [
+                                           "cases/016_stylized_sculpted_cliff_rock/mask_map.png",
+                                           "cases/016_stylized_sculpted_cliff_rock/orm.png"
+                                       ],
+                      "layered_psd":  "cases/016_stylized_sculpted_cliff_rock/stylized_sculpted_cliff_rock_6layers.psd",
+                      "metrics":  {
+                                      "resolution":  [
+                                                         1024,
+                                                         1024
+                                                     ],
+                                      "engine_version":  "craft-matgraph v3 (Pure-A)",
+                                      "node_count":  101,
+                                      "eval_ms_1024":  1456.02,
+                                      "eval_ms_512_cold":  358.35,
+                                      "hot_normal_eval_ms_512":  0.89,
+                                      "hot_roughness_eval_ms_512":  1.57,
+                                      "hot_warm_sand_eval_ms_512":  11.97,
+                                      "base_color_seam_score":  0.0047,
+                                      "height_seam_score":  0.00842,
+                                      "seamless_verdict":  "seamless",
+                                      "exposed_params_count":  7,
+                                      "psd_layers":  6
+                                  }
+                  },
+                  {
+                      "id":  "017_rustic_terracotta_floor_tiles",
+                      "number":  17,
+                      "title":  "地中海复古手工陶土方砖无缝 PBR 贴图 (Rustic Terracotta 2×2 Clay Floor Tiles)",
+                      "category":  "pbr_material",
+                      "created_at":  "2026-11-30T17:50:00+08:00",
+                      "dir":  "cases/017_rustic_terracotta_floor_tiles",
+                      "meta":  "cases/017_rustic_terracotta_floor_tiles/case_meta.json",
+                      "reference":  "cases/017_rustic_terracotta_floor_tiles/reference/ref_rustic_terracotta_tiles.png",
+                      "primary_preview":  "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
+                      "base_color":  "cases/017_rustic_terracotta_floor_tiles/base_color.png",
+                      "verification_sheets":  [
+                                                  "cases/017_rustic_terracotta_floor_tiles/pbr_preview_sheet.png",
+                                                  "cases/017_rustic_terracotta_floor_tiles/reference_vs_generated_compare.png",
+                                                  "cases/017_rustic_terracotta_floor_tiles/seamless_check_sheet.png",
+                                                  "cases/017_rustic_terracotta_floor_tiles/live_photocraft_case017_material.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_graph.json"
+                                           ],
+                      "engine_packs":  [
+                                           "cases/017_rustic_terracotta_floor_tiles/mask_map.png",
+                                           "cases/017_rustic_terracotta_floor_tiles/orm.png"
+                                       ],
+                      "layered_psd":  "cases/017_rustic_terracotta_floor_tiles/rustic_terracotta_floor_tiles_6layers.psd",
+                      "metrics":  {
+                                      "resolution":  [
+                                                         1024,
+                                                         1024
+                                                     ],
+                                      "engine_version":  "craft-matgraph v3",
+                                      "node_count":  104,
+                                      "eval_ms_1024":  707.12,
+                                      "eval_ms_512_cold":  210.4,
+                                      "hot_normal_eval_ms_512":  0.87,
+                                      "hot_roughness_eval_ms_512":  1.55,
+                                      "hot_lime_flecks_eval_ms_512":  10.21,
+                                      "hot_efflorescence_eval_ms_512":  13.51,
+                                      "base_color_seam_score":  0,
+                                      "height_seam_score":  0,
+                                      "seamless_verdict":  "seamless",
+                                      "exposed_params_count":  6,
+                                      "psd_layers":  6
+                                  }
+                  },
+                  {
+                      "id":  "018_cozy_woodland_cafe_ui",
+                      "number":  18,
+                      "title":  "森系手账萌宠经营 UI 四界面商业套件 (Cozy Woodland Cafe 4-Screen Portrait UI Suite)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-12-04T16:15:00+08:00",
+                      "dir":  "cases/018_cozy_woodland_cafe_ui",
+                      "meta":  "cases/018_cozy_woodland_cafe_ui/case_meta.json",
+                      "reference":  "cases/018_cozy_woodland_cafe_ui/reference/ref_cozy_woodland_cafe.jpg",
+                      "primary_preview":  "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_showcase.png",
+                                                  "cases/018_cozy_woodland_cafe_ui/qa_018_v1_vs_v2_compare.png",
+                                                  "cases/018_cozy_woodland_cafe_ui/qa_018_ref_compare.png",
+                                                  "cases/018_cozy_woodland_cafe_ui/qa_018_3backdrops.png",
+                                                  "cases/018_cozy_woodland_cafe_ui/cozy_woodland_stress_sheet.png",
+                                                  "cases/018_cozy_woodland_cafe_ui/live_photocraft_case018.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/018_cozy_woodland_cafe_ui/cozy_woodland_cafe_style.json",
+                                               "cases/018_cozy_woodland_cafe_ui/screens/01_main_garden_hud/spec.json",
+                                               "cases/018_cozy_woodland_cafe_ui/screens/02_seven_day_checkin/spec.json",
+                                               "cases/018_cozy_woodland_cafe_ui/screens/03_pet_staff_shop/spec.json",
+                                               "cases/018_cozy_woodland_cafe_ui/screens/04_garden_settings/spec.json"
+                                           ],
+                      "layered_psd":  "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/018_cozy_woodland_cafe_ui/01_main_garden_hud_7layers.psd",
+                                           "cases/018_cozy_woodland_cafe_ui/02_seven_day_checkin_7layers.psd",
+                                           "cases/018_cozy_woodland_cafe_ui/03_pet_staff_shop_7layers.psd",
+                                           "cases/018_cozy_woodland_cafe_ui/04_garden_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_main_garden_hud":  100,
+                                                             "02_seven_day_checkin":  100,
+                                                             "03_pet_staff_shop":  100,
+                                                             "04_garden_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  5.76,
+                                      "stress_sheet_min_ratio":  5.28,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  27,
+                                      "painterly_assets":  16,
+                                      "psd_files":  4,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "019_mini_warriors_parchment_ui",
+                      "number":  19,
+                      "title":  "中世纪暗金羊皮纸战棋 UI 四界面商业套件 (Mini Warriors Parchment Tactics 4-Screen Landscape UI Suite)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-12-04T16:15:00+08:00",
+                      "dir":  "cases/019_mini_warriors_parchment_ui",
+                      "meta":  "cases/019_mini_warriors_parchment_ui/case_meta.json",
+                      "reference":  "cases/019_mini_warriors_parchment_ui/reference/ref_mini_warriors_parchment.jpg",
+                      "primary_preview":  "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_showcase.png",
+                                                  "cases/019_mini_warriors_parchment_ui/qa_019_v1_vs_v2_compare.png",
+                                                  "cases/019_mini_warriors_parchment_ui/qa_019_ref_compare.png",
+                                                  "cases/019_mini_warriors_parchment_ui/qa_019_3backdrops.png",
+                                                  "cases/019_mini_warriors_parchment_ui/mini_warriors_stress_sheet.png",
+                                                  "cases/019_mini_warriors_parchment_ui/live_photocraft_case019.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/019_mini_warriors_parchment_ui/mini_warriors_parchment_style.json",
+                                               "cases/019_mini_warriors_parchment_ui/screens/01_war_camp_main_hud/spec.json",
+                                               "cases/019_mini_warriors_parchment_ui/screens/02_armory_warehouse/spec.json",
+                                               "cases/019_mini_warriors_parchment_ui/screens/03_arena_rank_match/spec.json",
+                                               "cases/019_mini_warriors_parchment_ui/screens/04_commander_settings/spec.json"
+                                           ],
+                      "layered_psd":  "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
+                      "layered_psds":  [
+                                           "cases/019_mini_warriors_parchment_ui/01_war_camp_main_hud_7layers.psd",
+                                           "cases/019_mini_warriors_parchment_ui/02_armory_warehouse_7layers.psd",
+                                           "cases/019_mini_warriors_parchment_ui/03_arena_rank_match_7layers.psd",
+                                           "cases/019_mini_warriors_parchment_ui/04_commander_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_war_camp_main_hud":  100,
+                                                             "02_armory_warehouse":  100,
+                                                             "03_arena_rank_match":  100,
+                                                             "04_commander_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  6.54,
+                                      "stress_sheet_min_ratio":  5.2,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  26,
+                                      "painterly_assets":  20,
+                                      "psd_files":  4,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "020_star_voyage_chibi_ui",
+                      "number":  20,
+                      "title":  "星游星系 Q 版休闲手账 UI 三界面拓展套件 (Star Voyage Chibi Pop 3-Screen UI Suite)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-12-07T16:05:00+08:00",
+                      "dir":  "cases/020_star_voyage_chibi_ui",
+                      "meta":  "cases/020_star_voyage_chibi_ui/case_meta.json",
+                      "reference":  "cases/020_star_voyage_chibi_ui/reference/ref_star_voyage_log.png",
+                      "primary_preview":  "cases/020_star_voyage_chibi_ui/star_voyage_3screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/020_star_voyage_chibi_ui/qa_020_ref_vs_generated.png",
+                                                  "cases/020_star_voyage_chibi_ui/qa_icons_3backdrops.png",
+                                                  "cases/020_star_voyage_chibi_ui/star_voyage_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/020_star_voyage_chibi_ui/star_voyage_chibi_style.json",
+                                               "cases/020_star_voyage_chibi_ui/screens/01_home/spec.json",
+                                               "cases/020_star_voyage_chibi_ui/screens/02_bag/spec.json",
+                                               "cases/020_star_voyage_chibi_ui/screens/03_settings/spec.json"
+                                           ],
+                      "layered_psds":  [
+                                           "cases/020_star_voyage_chibi_ui/screens/01_home/01_home_7layers.psd",
+                                           "cases/020_star_voyage_chibi_ui/screens/02_bag/02_bag_7layers.psd",
+                                           "cases/020_star_voyage_chibi_ui/screens/03_settings/03_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_home":  100,
+                                                             "02_bag":  100,
+                                                             "03_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "wcag_min_ratio":  4.83,
+                                      "stress_sheet_min_ratio":  4.66,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  45,
+                                      "vector_icons":  32,
+                                      "psd_files":  3,
+                                      "psd_layers":  7
+                                  }
+                  },
+                  {
+                      "id":  "021_star_voyage_journal_mcp_ui",
+                      "number":  21,
+                      "title":  "星游日志 Q 版三界面 · 全程 PhotoCraft MCP 实测 (Star Voyage Journal 3-Screen UI, MCP-only)",
+                      "category":  "game_ui",
+                      "created_at":  "2026-12-08T12:30:00+08:00",
+                      "dir":  "cases/021_star_voyage_journal_mcp_ui",
+                      "meta":  "cases/021_star_voyage_journal_mcp_ui/case_meta.json",
+                      "reference":  "cases/021_star_voyage_journal_mcp_ui/reference/ref_star_voyage_journal.png",
+                      "primary_preview":  "cases/021_star_voyage_journal_mcp_ui/star_voyage_journal_3screens_showcase.png",
+                      "verification_sheets":  [
+                                                  "cases/021_star_voyage_journal_mcp_ui/star_voyage_journal_3screens_showcase.png",
+                                                  "cases/021_star_voyage_journal_mcp_ui/star_voyage_journal_stress_sheet.png"
+                                              ],
+                      "editable_sources":  [
+                                               "cases/021_star_voyage_journal_mcp_ui/star_voyage_journal_style.json",
+                                               "cases/021_star_voyage_journal_mcp_ui/screens/01_home/spec.json",
+                                               "cases/021_star_voyage_journal_mcp_ui/screens/02_bag/spec.json",
+                                               "cases/021_star_voyage_journal_mcp_ui/screens/03_settings/spec.json"
+                                           ],
+                      "layered_psds":  [
+                                           "cases/021_star_voyage_journal_mcp_ui/screens/01_home/01_home_7layers.psd",
+                                           "cases/021_star_voyage_journal_mcp_ui/screens/02_bag/02_bag_7layers.psd",
+                                           "cases/021_star_voyage_journal_mcp_ui/screens/03_settings/03_settings_7layers.psd"
+                                       ],
+                      "metrics":  {
+                                      "screens_scores":  {
+                                                             "01_home":  100,
+                                                             "02_bag":  100,
+                                                             "03_settings":  100
+                                                         },
+                                      "wcag_all_passed":  true,
+                                      "rendered_wcag_min_ratio":  4.62,
+                                      "barren_area_max":  0.02,
+                                      "text_collisions":  0,
+                                      "sibling_overlaps":  0,
+                                      "nine_slice_max_corner_diff_px":  0,
+                                      "svg_skins":  1,
+                                      "psd_files":  3,
+                                      "psd_layers":  7,
+                                      "production":  "mcp_only",
+                                      "traced_artworks":  4,
+                                      "untraced_ornaments":  0
+                                  }
+                  }
+              ],
+    "historical_baseline_cases":  [
+                                      {
+                                          "id":  "baseline_ui_v2_benchmark",
+                                          "title":  "Route C 仙侠 Q 版 5 界面基准 + 4 套校准风格对比",
+                                          "category":  "game_ui",
+                                          "dir":  "outputs/ui_v2_benchmark",
+                                          "primary_preview":  "outputs/ui_v2_benchmark/xianxia_chibi/xianxia_chibi_five_screen_benchmark.png"
+                                      },
+                                      {
+                                          "id":  "baseline_stylized_brick_pbr",
+                                          "title":  "手绘青灰 3x3 砖块 1024x1024 无缝 PBR",
+                                          "category":  "pbr_material",
+                                          "dir":  "outputs/stylized_brick_pbr",
+                                          "primary_preview":  "outputs/stylized_brick_pbr/stylized_brick_pbr_sheet.png"
+                                      }
+                                  ]
 }

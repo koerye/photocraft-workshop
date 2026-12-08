@@ -2361,3 +2361,31 @@ fn the_unsaved_changes_prompt_is_listed_as_discard_and_answered_by_that_id() {
     crate::canvas::testing::frame(&mut app);
     assert!(app.session.documents().is_empty(), "Don't Save closed the document");
 }
+
+#[test]
+fn automation_place_reads_through_the_read_root() {
+    use photocraft_codecs::{ChannelLayout, EncodeOptions, Format, Image, SampleType as CodecSample};
+    let stamp = Image::from_raw(2, 2, ChannelLayout::Rgba, CodecSample::U8, vec![255; 16]).unwrap();
+    let png = photocraft_codecs::encode(&stamp, Format::Png, &EncodeOptions::default()).unwrap();
+    let services = crate::Services {
+        automation_read: Some(Box::new(move |path: &str| {
+            if path == "in/stamp.png" {
+                Ok(crate::AutomationReadResult { name: "stamp.png".into(), bytes: png.clone(), save_path: None })
+            } else {
+                Err(format!("automation path rejected: `{path}`"))
+            }
+        })),
+        ..Default::default()
+    };
+    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), services);
+    let ctx = app.ctx().clone();
+    app.run("file.new", json!({"width": 8, "height": 8})).unwrap();
+    let before = app.session.active().unwrap().doc.layers.len();
+    let r = call(&mut app, &ctx, "app.place", json!({"path": "in/stamp.png"}));
+    assert!(r.get("error").is_none(), "{r}");
+    let placed = app.session.active().unwrap().doc.layers.len() > before;
+    assert!(placed || r["result"].get("job").is_some(), "{r}");
+    // Paths the read capability refuses stay refused; `file.placeEmbedded` itself stays disabled.
+    let r = call(&mut app, &ctx, "app.place", json!({"path": "../secret.png"}));
+    assert!(r.get("error").is_some(), "{r}");
+}

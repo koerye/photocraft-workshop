@@ -6,7 +6,7 @@ use craft_ui_composer::{
     FiveScreenBenchmarkOutcome, InteractionState, NineSliceMetadata, ScreenArchetype, StyleDNA,
     UIBrief, UINode, UISpec, bake_button_standalone, bake_panel_standalone, canonical_brief,
     compile_ui, compile_ui_scaled, evaluate_aesthetics, evaluate_aesthetics_with_telemetry,
-    evaluate_contrast, export_layered_output, list_presets, render_candidate_comparison_sheet,
+    evaluate_contrast, evaluate_rendered_aesthetics, export_layered_output, list_presets, render_candidate_comparison_sheet,
     render_component_stress_sheet, render_dialog_showcase, render_five_screen_benchmark,
     sample_dialog_spec, solve_layout, style_by_name,
 };
@@ -133,11 +133,16 @@ pub enum UiCmd {
         out_dir: PathBuf,
     },
     /// Run the deterministic Aesthetic & Visual-Hierarchy Linter on a UISpec + StyleDNA.
+    /// Bakes the screen at 1× and folds in the pixel-level render audit (rendered WCAG under real
+    /// skins, flat-surface share) unless `--structural-only` is given.
     Lint {
         #[arg(long)]
         style: String,
         #[arg(long)]
         spec: PathBuf,
+        /// Skip baking and lint the spec tree only (fast, but blind to skins, stamps and textures).
+        #[arg(long)]
+        structural_only: bool,
     },
 }
 
@@ -244,6 +249,12 @@ pub fn run_ui(cmd: UiCmd) -> Result<String, String> {
             let outcome = compile_ui_scaled(&ui_spec, &dna, scale).map_err(|e| e.to_string())?;
             let manifest = export_layered_output(&outcome, &out_dir, &stem)
                 .map_err(|e| e.to_string())?;
+            let lint = evaluate_rendered_aesthetics(&ui_spec, &dna, &outcome);
+            std::fs::write(
+                out_dir.join(format!("{stem}_lint.json")),
+                serde_json::to_string_pretty(&lint).map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())?;
             serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())
         }
         UiCmd::Showcase {
@@ -454,11 +465,18 @@ pub fn run_ui(cmd: UiCmd) -> Result<String, String> {
                 render_five_screen_benchmark(&dna, &out_dir).map_err(|e| e.to_string())?;
             serde_json::to_string_pretty(&out).map_err(|e| e.to_string())
         }
-        UiCmd::Lint { style, spec } => {
+        UiCmd::Lint {
+            style,
+            spec,
+            structural_only,
+        } => {
             let dna = load_style(&style)?;
             dna.validate().map_err(|e| e.to_string())?;
             let ui_spec = UISpec::from_json_file(&spec).map_err(|e| e.to_string())?;
-            let report = if tree_has_die_cut(&ui_spec.root) {
+            let report = if !structural_only {
+                let outcome = compile_ui(&ui_spec, &dna).map_err(|e| e.to_string())?;
+                evaluate_rendered_aesthetics(&ui_spec, &dna, &outcome)
+            } else if tree_has_die_cut(&ui_spec.root) {
                 let outcome = compile_ui(&ui_spec, &dna).map_err(|e| e.to_string())?;
                 evaluate_aesthetics_with_telemetry(
                     &ui_spec,

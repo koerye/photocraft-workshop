@@ -48,7 +48,7 @@ pub fn style_by_name(name: &str) -> Option<StyleDNA> {
 /// Dark RPG carved slate + antique brushed gold chisel double-bevel frame + filigree diamond ornaments
 /// + warm rim catch-lights + deep inner cavity AO.
 pub fn dark_fantasy_gold() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "dark_fantasy_gold".to_owned(),
         description: "Dark RPG carved slate with antique burnished gold chisel frame, filigree diamond crests, warm rim highlights, and deep inner AO.".to_owned(),
         palette: PaletteTokens {
@@ -130,7 +130,7 @@ pub fn dark_fantasy_gold() -> StyleDNA {
 /// Chamfered carbon-weave armored hull + stepped brushed titanium bevel + cyan/amber neon tech notches
 /// + sharp directional specular glint + plasma energy glow.
 pub fn scifi_mecha_neon() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "scifi_mecha_neon".to_owned(),
         description: "Chamfered carbon-weave armored mecha hull with brushed titanium stepped bevels, cyan neon tech notches, and crisp telemetry accents.".to_owned(),
         palette: PaletteTokens {
@@ -212,7 +212,7 @@ pub fn scifi_mecha_neon() -> StyleDNA {
 /// Translucent frosted sapphire glass + pearlescent luminous inner border + soft diagonal sheen
 /// + radiant glow bars + vibrant RPG accents.
 pub fn stylized_glass_rpg() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "stylized_glass_rpg".to_owned(),
         description: "Translucent frosted glass RPG interface with pearlescent rounded rims, diagonal crystal sheen, luminous glow bars, and vibrant accents.".to_owned(),
         palette: PaletteTokens {
@@ -295,7 +295,7 @@ pub fn stylized_glass_rpg() -> StyleDNA {
 /// + peach-blossom corner sprigs + straddling coral `×` close badge + warm chestnut ink (`#5C3E2A`)
 /// + de-weighted cream inner SectionCards + warm caramel progress troughs + imperial gold primary CTA.
 pub fn xianxia_chibi() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "xianxia_chibi".to_owned(),
         description: "Calibrated Chinese Q-version Xianxia UI with sculpted wooden roof eave crown, peach-blossom sprigs, warm honey rice paper, chestnut ink contours, de-weighted cream subcards, and bamboo-jade plaques.".to_owned(),
         palette: PaletteTokens {
@@ -387,7 +387,7 @@ pub fn xianxia_chibi() -> StyleDNA {
 /// Chinese ink-wash martial arts UI: Xuan rice-paper base, extended intersecting ink-brush corners
 /// (`井`字出头墨框), subtle Chinese fretwork, vermilion wax-seal CTA, zero plastic gloss.
 pub fn wuxia_ink() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "wuxia_ink".to_owned(),
         description: "Chinese Wuxia ink-wash UI with Xuan rice-paper surfaces, extended intersecting ink-brush corners, calligraphic plaques, and vermilion wax-seal accents.".to_owned(),
         palette: PaletteTokens {
@@ -479,7 +479,7 @@ pub fn wuxia_ink() -> StyleDNA {
 /// Matte espresso-obsidian RPG interior framed by verdigris emerald-teal metalwork, antique brass trim,
 /// curled emerald filigree corners, and floating scroll ribbon header.
 pub fn vintage_emerald_rpg() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "vintage_emerald_rpg".to_owned(),
         description: "Vintage fantasy RPG interface with matte espresso-obsidian interior, sculpted verdigris-emerald metalwork, antique brass filigree corners, and floating scroll ribbon header.".to_owned(),
         palette: PaletteTokens {
@@ -571,7 +571,7 @@ pub fn vintage_emerald_rpg() -> StyleDNA {
 /// Bold Q-version casual cartoon game UI: soft lavender-white card interior, royal-cobalt frame,
 /// crisp dark-indigo outlines, chunky 3D header plaque with sparkle stars, stitched inner cards, golden CTA.
 pub fn chibi_cartoon_pop() -> StyleDNA {
-    StyleDNA {
+    StyleDNA { reference_images: Vec::new(),
         name: "chibi_cartoon_pop".to_owned(),
         description: "Punchy Q-version casual cartoon game UI with soft lavender-white interior, royal-indigo bold ink outlines, 3D extruded header plaque with stars, stitched subcards, and vivid golden CTA.".to_owned(),
         palette: PaletteTokens {
@@ -670,7 +670,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
 
     let slot_nodes = slots
         .into_iter()
-        .map(|(id, rarity, badge, emblem, lbl)| UINode::IconSlot {
+        .map(|(id, rarity, badge, emblem, lbl)| UINode::IconSlot { skin: None,
             id: id.to_owned(),
             rarity,
             badge: Some(badge.to_owned()),
@@ -989,7 +989,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button {
+                            UINode::Button { skin: None,
                                 id: "btn_danger".to_owned(),
                                 label: "关闭".to_owned(),
                                 variant: ButtonVariant::Danger,
@@ -1015,7 +1015,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                                     ..LayoutProps::default()
                                 },
                                 children: vec![
-                                    UINode::Button {
+                                    UINode::Button { skin: None,
                                         id: "btn_cancel".to_owned(),
                                         label: "一键捐献".to_owned(),
                                         variant: ButtonVariant::Secondary,
@@ -1030,7 +1030,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                                             ..LayoutProps::default()
                                         },
                                     },
-                                    UINode::Button {
+                                    UINode::Button { skin: None,
                                         id: "btn_confirm".to_owned(),
                                         label: "前往修炼".to_owned(),
                                         variant: ButtonVariant::Primary,
@@ -1118,7 +1118,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
 
     let slot_nodes = slots
         .into_iter()
-        .map(|(id, rarity, badge, emblem, lbl)| UINode::IconSlot {
+        .map(|(id, rarity, badge, emblem, lbl)| UINode::IconSlot { skin: None,
             id: id.to_owned(),
             rarity,
             badge: Some(badge.to_owned()),
@@ -1436,7 +1436,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button {
+                            UINode::Button { skin: None,
                                 id: "btn_danger".to_owned(),
                                 label: danger_lbl.to_owned(),
                                 variant: ButtonVariant::Danger,
@@ -1462,7 +1462,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                                     ..LayoutProps::default()
                                 },
                                 children: vec![
-                                    UINode::Button {
+                                    UINode::Button { skin: None,
                                         id: "btn_cancel".to_owned(),
                                         label: "CANCEL".to_owned(),
                                         variant: ButtonVariant::Secondary,
@@ -1477,7 +1477,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                                             ..LayoutProps::default()
                                         },
                                     },
-                                    UINode::Button {
+                                    UINode::Button { skin: None,
                                         id: "btn_confirm".to_owned(),
                                         label: confirm_lbl.to_owned(),
                                         variant: ButtonVariant::Primary,

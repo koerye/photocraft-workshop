@@ -122,6 +122,27 @@ enum SvgCmd {
         #[arg(long)]
         out_dir: PathBuf,
     },
+    /// Complete a traced SVG cut by its crop: strip named top-level groups (traced backdrop, cut
+    /// fragments) and/or mirror it across a cut side, then report the sides still cut.
+    Complete {
+        #[arg(long = "in")]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Comma-separated top-level group ids to remove.
+        #[arg(long)]
+        strip: Option<String>,
+        /// Mirror across this cut side (`left` | `right` | `top` | `bottom`).
+        #[arg(long)]
+        mirror: Option<String>,
+    },
+    /// Propose decorative elements to vectorize from a reference image (normalized crops).
+    Propose {
+        #[arg(long = "in")]
+        input: PathBuf,
+        #[arg(long, default_value_t = 12)]
+        max: usize,
+    },
     /// Purify a raw traced SVG (strip `<g id="background">`, optionally strip garbled text/labels, tight-crop viewBox via resvg alpha bbox).
     Purify {
         #[arg(long = "in")]
@@ -425,6 +446,43 @@ fn run_svg(cmd: SvgCmd) -> Result<(String, ExitCode), String> {
             let manifest = split_svg_layers(&svg, &out_dir).map_err(|e| e.to_string())?;
             let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())?;
             Ok((json, ExitCode::SUCCESS))
+        }
+        SvgCmd::Complete {
+            input,
+            out,
+            strip,
+            mirror,
+        } => {
+            let mut svg = std::fs::read_to_string(&input)
+                .map_err(|e| format!("failed to read `{}`: {e}", input.display()))?;
+            if let Some(ids) = strip.as_deref() {
+                let ids: Vec<&str> = ids.split(',').map(str::trim).filter(|s| !s.is_empty()).collect();
+                svg = craft_ui_composer::strip_svg_groups(&svg, &ids);
+            }
+            if let Some(side) = mirror.as_deref() {
+                svg = craft_ui_composer::mirror_complete_svg(&svg, side).map_err(|e| e.to_string())?;
+            }
+            let (nw, nh) = craft_ui_composer::parse_svg_natural_size(&svg).map_err(|e| e.to_string())?;
+            let raster = craft_ui_composer::render_svg_to_rgba(&svg, nw.round().max(16.0) as u32, nh.round().max(16.0) as u32)
+                .map_err(|e| e.to_string())?;
+            ensure_parent_dir(&out)?;
+            std::fs::write(&out, &svg).map_err(|e| format!("failed to write `{}`: {e}", out.display()))?;
+            Ok(serde_json::json!({
+                "out": out.display().to_string(),
+                "valid": craft_ui_composer::validate_svg_safe_subset(&svg).valid,
+                "bytes": svg.len(),
+                "cut_edges": craft_ui_composer::detect_cut_edges(&raster),
+            })
+            .to_string())
+            .map(|s| (s, ExitCode::SUCCESS))
+        }
+        SvgCmd::Propose { input, max } => {
+            let frame = craft_ui_composer::decode_image_path_to_rgba(&input).map_err(|e| e.to_string())?;
+            let img = craft_ui_composer::RgbaImageBuf::from_raw(frame.width, frame.height, frame.rgba)
+                .ok_or_else(|| "decoded image has an invalid size".to_owned())?;
+            serde_json::to_string_pretty(&craft_ui_composer::propose_reference_elements(&img, max))
+                .map(|s| (s, ExitCode::SUCCESS))
+                .map_err(|e| e.to_string())
         }
         SvgCmd::Purify {
             input,

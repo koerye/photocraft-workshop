@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="slf" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFD75E"/><stop offset="100%" stop-color="#FFB220"/></linearGradient></defs>
+  <rect x="1" y="1" width="{{w-2}}" height="{{h-2}}" rx="{{h*0.5}}" fill="url(#slf)" stroke="#E89B10" stroke-width="2.5"/>
+</svg>

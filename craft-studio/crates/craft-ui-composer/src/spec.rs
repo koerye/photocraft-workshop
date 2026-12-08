@@ -493,6 +493,11 @@ pub enum UINode {
         surface_edge: Option<SurfaceEdgeSpec>,
         #[serde(default)]
         text_align: Option<TextAlign>,
+        /// Optional CraftSVG skin (`svg_template` / `svg_template_path`, `bg_override` = the skin's real
+        /// fill) replacing the procedural button body. The engine still draws the label, so the button
+        /// keeps its CTA, contrast and interaction semantics.
+        #[serde(default)]
+        skin: Option<NodeSkin>,
         #[serde(default)]
         layout: LayoutProps,
     },
@@ -538,6 +543,10 @@ pub enum UINode {
         /// Primitive 4: Universal 6-state interaction visual (`Default`, `Hover`, `Pressed`, `Cooldown`, `Disabled`, `Focus`).
         #[serde(default)]
         interaction_state: WidgetInteractionState,
+        /// Optional CraftSVG skin replacing the slot tile frame; the emblem / stamp, badge, label and
+        /// alert dot are still drawn by the engine.
+        #[serde(default)]
+        skin: Option<NodeSkin>,
         #[serde(default)]
         layout: LayoutProps,
     },

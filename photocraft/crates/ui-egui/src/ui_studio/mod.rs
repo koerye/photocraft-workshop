@@ -31,11 +31,11 @@ use std::time::Duration;
 use craft::theme::variant::Tone;
 use craft_ui_composer::text::FontEngine;
 use craft_ui_composer::{
-    AestheticLintReport, ContrastReport, LayoutTree, NineSliceMetadata, RenderOutcome,
+    AestheticLintReport, ContrastReport, LayoutTree, NineSliceMetadata, RenderAudit, RenderOutcome,
     ScreenArchetype, StressSheetOutcome, StyleDNA, UIBrief, UINode, UISpec, compile_ui,
     compile_ui_fast, compose_candidates, compose_screen, compute_nine_slice_metadata,
-    evaluate_aesthetics, evaluate_contrast, export_layered_output, render_component_stress_sheet,
-    solve_layout,
+    apply_render_audit, evaluate_aesthetics, evaluate_contrast, export_layered_output,
+    render_component_stress_sheet, solve_layout,
 };
 use egui::{
     Color32, ColorImage, CornerRadius, Frame, Margin, RichText, Stroke, TextureHandle,
@@ -134,6 +134,9 @@ pub struct UiStudioState {
     contrast: Option<ContrastReport>,
     nine_slice: Option<NineSliceMetadata>,
     lint: Option<AestheticLintReport>,
+    /// Pixel-level audit of the newest full-quality bake and the `doc_rev` it was measured at;
+    /// folded into `lint` only while it still matches the current document.
+    render_audit: Option<(u64, RenderAudit)>,
 
     // Non-blocking background bake worker & adaptive upgrade state
     worker: Option<UiBakeWorker>,
@@ -204,6 +207,7 @@ impl Default for UiStudioState {
             contrast: None,
             nine_slice: None,
             lint: None,
+            render_audit: None,
             worker: None,
             submitted_main: None,
             submitted_stress: None,
@@ -701,9 +705,38 @@ impl UiStudioState {
             self.spec.canvas_width,
             self.spec.canvas_height,
         ));
+        self.refresh_lint();
+    }
+
+    /// Structural lint of the current spec, plus the pixel audit when it was measured on this very
+    /// document revision.
+    fn refresh_lint(&mut self) {
         if let (Some(layout), Some(contrast)) = (&self.layout, &self.contrast) {
-            self.lint = Some(evaluate_aesthetics(&self.spec, &self.style, layout, contrast));
+            let mut lint = evaluate_aesthetics(&self.spec, &self.style, layout, contrast);
+            if let Some((rev, audit)) = &self.render_audit
+                && *rev == self.doc_rev
+            {
+                apply_render_audit(&mut lint, audit);
+            }
+            self.lint = Some(lint);
         }
+    }
+
+    fn store_render_audit(&mut self, rev: u64, audit: Option<&RenderAudit>) {
+        if let Some(audit) = audit
+            && rev == self.doc_rev
+        {
+            self.render_audit = Some((rev, audit.clone()));
+            self.refresh_lint();
+        }
+    }
+
+    /// Pixel-level audit folded into the current lint, if it matches the current document.
+    pub fn render_audit(&self) -> Option<&RenderAudit> {
+        self.render_audit
+            .as_ref()
+            .filter(|(rev, _)| *rev == self.doc_rev)
+            .map(|(_, a)| a)
     }
 
     fn mark_spec_changed(&mut self, dragging: bool) {
@@ -778,16 +811,13 @@ impl UiStudioState {
                     preview.composite.height(),
                     preview.composite.as_raw(),
                 );
-                let lint = evaluate_aesthetics(
-                    &self.spec,
-                    &self.style,
-                    &preview.layout,
-                    &preview.contrast,
-                );
                 self.layout = Some(preview.layout);
                 self.contrast = Some(preview.contrast);
                 self.nine_slice = Some(preview.nine_slice);
-                self.lint = Some(lint);
+                if let Some(audit) = preview.render_audit {
+                    self.render_audit = Some((self.doc_rev, audit));
+                }
+                self.refresh_lint();
                 self.composite_rev = self.doc_rev;
                 self.composite_is_full = true;
                 self.composite_scale = preview.scale;
@@ -864,6 +894,7 @@ impl UiStudioState {
                     self.last_bake_is_fast = !is_full;
                     self.last_error = None;
                 }
+                self.store_render_audit(res.rev, preview.render_audit.as_ref());
             }
             BakePayload::FullLayers(outcome) => {
                 if res.rev >= self.layers_rev {
@@ -882,6 +913,7 @@ impl UiStudioState {
                         self.composite_is_full = true;
                         self.composite_scale = 1.0;
                     }
+                    self.store_render_audit(res.rev, outcome.render_audit.as_ref());
                     self.full_outcome = Some(*outcome);
                     self.layers_rev = res.rev;
                     self.last_bake_ms = res.elapsed_ms;
@@ -2097,11 +2129,15 @@ pub fn send_to_photo_now(app: &mut PhotocraftApp, ctx: &egui::Context) -> Result
     let style = app.ui_studio.style.clone();
     let spec = app.ui_studio.spec.clone();
     let stem = export_stem(&app.ui_studio);
-    send_to_photo_editor(app, ctx, &outcome, &style, &spec, &stem);
+    let layered = send_to_photo_editor(app, ctx, &outcome, &style, &spec, &stem);
     Ok(json!({
         "studioMode": "photo",
         "stem": stem,
         "documents": app.session.documents().len(),
+        "document": app.session.active().map(|d| d.doc.name.clone()),
+        // 7 separated layers, or 1 when only the flat composite could be opened.
+        "layers": app.session.active().map(|d| d.doc.layers.len()),
+        "layered": layered,
     }))
 }
 

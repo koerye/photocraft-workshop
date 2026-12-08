@@ -9,7 +9,9 @@
 use std::path::{Path, PathBuf};
 
 use craft_matgraph::{EnginePack, MaterialGraph};
-use craft_ui_composer::{ScreenArchetype, StyleDNA, UIBrief, UISpec};
+use craft_ui_composer::{
+    AestheticLintReport, LintSeverity, RenderAudit, ScreenArchetype, StyleDNA, UIBrief, UISpec,
+};
 use serde_json::{Value, json};
 
 use super::params::{err, ok};
@@ -96,6 +98,8 @@ fn status_json(app: &PhotocraftApp) -> Value {
             "primaryCtaCount": l.primary_cta_count,
             "whitespaceRatio": l.whitespace_ratio,
             "subpanelWeightAttenuated": l.subpanel_weight_attenuated,
+            "issues": lint_issues_json(l),
+            "renderAudit": ui.render_audit().map(render_audit_json),
         })
     });
     let nine_slice = ui.nine_slice().map(|n| {
@@ -771,9 +775,48 @@ fn ui_load(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
         "canvas": [app.ui_studio.spec().canvas_width, app.ui_studio.spec().canvas_height],
         "assetKitStamps": app.ui_studio.style().asset_kit.configured_stamp_count(),
         "lintScore": app.ui_studio.lint().map(|l| l.overall_score),
-        "wcagAllPassed": app.ui_studio.contrast().map(|c| c.all_passed),
-        "wcagMinRatio": app.ui_studio.contrast().map(|c| c.min_ratio),
+        "wcagAllPassed": app.ui_studio.lint().map(|l| l.wcag_all_passed),
+        "wcagMinRatio": app.ui_studio.lint().map(|l| l.wcag_min_ratio),
+        "lintIssues": app.ui_studio.lint().map(lint_issues_json),
+        "renderAudit": app.ui_studio.render_audit().map(render_audit_json),
     }))
+}
+
+/// Every non-passing lint finding, so an agent sees *why* a score is what it is.
+fn lint_issues_json(l: &AestheticLintReport) -> Value {
+    l.issues
+        .iter()
+        .filter(|i| i.severity != LintSeverity::Pass)
+        .map(|i| json!({ "severity": i.severity, "code": i.code, "message": i.message }))
+        .collect()
+}
+
+/// Pixel-level audit summary: rendered WCAG under the real skins and barren light expanses.
+fn render_audit_json(a: &RenderAudit) -> Value {
+    let failing: Vec<Value> = a
+        .failing_checks()
+        .take(8)
+        .map(|c| {
+            json!({
+                "nodeId": c.node_id,
+                "text": c.text,
+                "role": c.role,
+                "renderedRatio": c.rendered_ratio,
+                "requiredRatio": c.required_ratio,
+                "nominalRatio": c.nominal_ratio,
+                "renderedBg": c.rendered_bg.to_hex(),
+            })
+        })
+        .collect();
+    json!({
+        "measuredTexts": a.measured_texts,
+        "renderedWcagMinRatio": a.rendered_wcag_min_ratio,
+        "renderedWcagFailures": a.rendered_wcag_failures,
+        "hiddenWcagFailures": a.hidden_wcag_failures,
+        "barrenAreaApplicable": a.barren_area_applicable,
+        "barrenAreaRatio": a.barren_area_ratio,
+        "failingTexts": failing,
+    })
 }
 
 fn ui_playtest(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Reply {
@@ -878,6 +921,31 @@ fn ui_import_ps_stamp(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -
     match crate::ui_studio::import_ps_stamp_now(app, ctx, target) {
         Ok(v) => ok(v),
         Err(e) => err(e),
+    }
+}
+
+/// Completion of a trace cut by its crop: `stripGroups` (traced backdrop / fragments) and`mirror`
+/// (across a cut side).
+fn apply_workshop_completion(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> Result<(), String> {
+    let strip: Vec<String> = p
+        .get("stripGroups")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).map(str::to_owned).collect())
+        .unwrap_or_default();
+    let mirror = p.get("mirror").and_then(Value::as_str);
+    if strip.is_empty() && mirror.is_none() {
+        return Ok(());
+    }
+    let surface = app.ui_studio.style().palette.surface_elevated;
+    app.ui_studio.svg_workshop.complete_sync(ctx, &strip, mirror, surface)
+}
+
+/// Provenance sidecar next to a saved trace: paste it into the stamp / skin that uses the SVG.
+fn write_workshop_provenance(app: &PhotocraftApp, svg_path: &std::path::Path) {
+    let source = app.ui_studio.svg_workshop.source_label.clone();
+    let prov = app.ui_studio.svg_workshop.provenance(&source);
+    if let Ok(text) = serde_json::to_string_pretty(&prov) {
+        let _ = std::fs::write(svg_path.with_extension("provenance.json"), text);
     }
 }
 
@@ -1088,9 +1156,14 @@ fn ui_svg_workshop(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> R
         if let Err(e) = std::fs::write(&checked, svg.as_bytes()) {
             return err(format!("failed to write SVG `{save_raw}`: {e}"));
         }
+        write_workshop_provenance(app, &checked);
     }
 
-    // Optional action (`apply_svg` | `apply_fallback_png` | `probe_server`)
+    if let Err(e) = apply_workshop_completion(app, ctx, p) {
+        return err(e);
+    }
+
+    // Optional action (`trace` | `propose` | `apply_svg` | `apply_fallback_png` | `probe_server`)
     let mut action_msg: Option<String> = None;
     if let Some(act) = p.get("action").and_then(Value::as_str) {
         match act.trim().to_ascii_lowercase().as_str() {
@@ -1110,9 +1183,22 @@ fn ui_svg_workshop(app: &mut PhotocraftApp, ctx: &egui::Context, p: &Value) -> R
             "probe_server" | "probe" => {
                 app.ui_studio.svg_workshop.trigger_health_probe(ctx);
             }
+            // The toolbar's trace button: vectorize the current crop on the local server in the
+            // background; poll `studio_status` (`svgWorkshop.busy` / `fidelity`) for the result.
+            "propose" => {
+                let Some(frame) = app.ui_studio.svg_workshop.source_rgba_image() else {
+                    return err("load a reference with `sourcePath` first");
+                };
+                let proposals = craft_ui_composer::propose_reference_elements(&frame, 16);
+                return ok(json!({ "proposals": proposals }));
+            }
+            "trace" => {
+                let surface = app.ui_studio.style().palette.surface_elevated;
+                app.ui_studio.svg_workshop.submit_trace_job(ctx, surface);
+            }
             other => {
                 return err(format!(
-                    "unknown `action` `{other}` (expected `apply_svg` | `apply_fallback_png` | `probe_server`)"
+                    "unknown `action` `{other}` (expected `trace` | `apply_svg` | `apply_fallback_png` | `probe_server`)"
                 ));
             }
         }

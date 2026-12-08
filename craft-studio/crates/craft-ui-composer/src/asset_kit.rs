@@ -56,6 +56,46 @@ pub struct SpriteStampSpec {
     /// Runtime-only in-memory RGBA buffer injected directly from PhotoCraft's live PS canvas.
     #[serde(skip)]
     pub inline_rgba: Option<Arc<RgbaImage>>,
+    /// Where this artwork came from when a reference image drives the style (see [`TraceProvenance`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provenance: Option<TraceProvenance>,
+}
+
+/// Record that an ornament or skin was vectorized from a reference image region (or derived from
+/// such an artwork), with the fidelity it reached. With `StyleDNA.reference_images` set, the linter
+/// requires it on every ornament and skin: hand-drawn stand-ins (`UNTRACED_ORNAMENT`) and traces
+/// still cut by their crop (`TRACE_INCOMPLETE`) are penalized.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct TraceProvenance {
+    /// Reference image the region was traced from.
+    #[serde(default)]
+    pub source: String,
+    /// Normalized crop `[x0, y0, x1, y1]` in the reference.
+    #[serde(default)]
+    pub crop: [f32; 4],
+    #[serde(default)]
+    pub silhouette_iou: f32,
+    #[serde(default)]
+    pub mean_delta_e: f32,
+    /// Sides of the crop the traced artwork was cut by (`top` / `right` / `bottom` / `left`).
+    #[serde(default)]
+    pub cut_edges: Vec<String>,
+    /// The agent completed the cut / occluded parts (mirror, extend, merge, strip background).
+    #[serde(default)]
+    pub completed: bool,
+    /// Completion or extension steps applied, in order (audit trail).
+    #[serde(default)]
+    pub operations: Vec<String>,
+    /// Set for variants derived from another traced artwork (recolor, state, resize).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub derived_from: Option<String>,
+}
+
+impl TraceProvenance {
+    /// Traced from the reference and either never cut or completed afterwards.
+    pub fn is_complete(&self) -> bool {
+        self.cut_edges.is_empty() || self.completed
+    }
 }
 
 const fn default_scale() -> f32 {
@@ -68,7 +108,7 @@ const fn default_opacity() -> f32 {
 
 impl Default for SpriteStampSpec {
     fn default() -> Self {
-        Self {
+        Self { provenance: None,
             path: None,
             svg_inline: None,
             anchor: AssetAnchor::TopStraddle,
@@ -83,7 +123,7 @@ impl Default for SpriteStampSpec {
 impl SpriteStampSpec {
     /// Create an in-memory stamp directly from an RGBA image (e.g. PhotoCraft live PS bridge).
     pub fn from_rgba(image: Arc<RgbaImage>, anchor: AssetAnchor) -> Self {
-        Self {
+        Self { provenance: None,
             path: None,
             svg_inline: None,
             anchor,
@@ -102,7 +142,7 @@ impl SpriteStampSpec {
 
     /// Create a file-backed PNG or SVG stamp.
     pub fn from_path(path: impl Into<String>, anchor: AssetAnchor) -> Self {
-        Self {
+        Self { provenance: None,
             path: Some(path.into()),
             svg_inline: None,
             anchor,
@@ -115,7 +155,7 @@ impl SpriteStampSpec {
 
     /// Create an inline vector SVG stamp rasterized cleanly via `resvg`.
     pub fn from_svg_inline(svg: impl Into<String>, anchor: AssetAnchor) -> Self {
-        Self {
+        Self { provenance: None,
             path: None,
             svg_inline: Some(svg.into()),
             anchor,

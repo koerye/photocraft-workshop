@@ -1,0 +1,352 @@
+{
+  "canvas_width": 720,
+  "canvas_height": 1480,
+  "scale": 1.0,
+  "pixel_width": 720,
+  "pixel_height": 1480,
+  "nine_slice": {
+    "source_size": [
+      720,
+      1480
+    ],
+    "border": {
+      "left": 42,
+      "right": 42,
+      "top": 42,
+      "bottom": 50
+    },
+    "unity_border": [
+      42,
+      50,
+      42,
+      42
+    ],
+    "godot_patch_margin": {
+      "left": 42,
+      "top": 42,
+      "right": 42,
+      "bottom": 50
+    },
+    "unreal_slate_margin": [
+      42,
+      42,
+      42,
+      50
+    ],
+    "unreal_slate_margin_uv": [
+      0.058333334,
+      0.028378379,
+      0.058333334,
+      0.033783782
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "home_hud",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 720.0,
+      "height": 1480.0,
+      "interactive": false
+    },
+    {
+      "id": "player_card",
+      "kind": "panel",
+      "x": 16.0,
+      "y": 18.0,
+      "width": 410.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "player_row",
+      "kind": "row",
+      "x": 31.0,
+      "y": 33.0,
+      "width": 376.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "player_avatar",
+      "kind": "icon_slot",
+      "x": 31.0,
+      "y": 33.0,
+      "width": 92.0,
+      "height": 86.0,
+      "interactive": true
+    },
+    {
+      "id": "player_info",
+      "kind": "column",
+      "x": 135.0,
+      "y": 33.0,
+      "width": 272.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "player_name_row",
+      "kind": "row",
+      "x": 135.0,
+      "y": 42.0,
+      "width": 272.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "player_name",
+      "kind": "label",
+      "x": 135.0,
+      "y": 42.0,
+      "width": 199.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "player_lv",
+      "kind": "badge",
+      "x": 342.0,
+      "y": 45.0,
+      "width": 65.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "player_xp",
+      "kind": "progress_bar",
+      "x": 135.0,
+      "y": 82.0,
+      "width": 272.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "currency_col",
+      "kind": "column",
+      "x": 474.0,
+      "y": 22.0,
+      "width": 230.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_gem",
+      "kind": "badge",
+      "x": 504.0,
+      "y": 22.0,
+      "width": 200.0,
+      "height": 40.0,
+      "interactive": false
+    },
+    {
+      "id": "hud_coin",
+      "kind": "badge",
+      "x": 504.0,
+      "y": 72.0,
+      "width": 200.0,
+      "height": 40.0,
+      "interactive": false
+    },
+    {
+      "id": "event_timer",
+      "kind": "badge",
+      "x": 170.0,
+      "y": 156.0,
+      "width": 380.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "left_rail_card",
+      "kind": "panel",
+      "x": 12.0,
+      "y": 415.0,
+      "width": 124.0,
+      "height": 430.0,
+      "interactive": false
+    },
+    {
+      "id": "left_rail",
+      "kind": "column",
+      "x": 27.0,
+      "y": 430.0,
+      "width": 94.0,
+      "height": 400.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_event",
+      "kind": "icon_slot",
+      "x": 27.0,
+      "y": 430.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "nav_quest",
+      "kind": "icon_slot",
+      "x": 27.0,
+      "y": 567.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "nav_sign",
+      "kind": "icon_slot",
+      "x": 27.0,
+      "y": 705.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "right_rail_card",
+      "kind": "panel",
+      "x": 584.0,
+      "y": 415.0,
+      "width": 124.0,
+      "height": 430.0,
+      "interactive": false
+    },
+    {
+      "id": "right_rail",
+      "kind": "column",
+      "x": 599.0,
+      "y": 430.0,
+      "width": 94.0,
+      "height": 400.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_gift",
+      "kind": "icon_slot",
+      "x": 599.0,
+      "y": 430.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "nav_mail",
+      "kind": "icon_slot",
+      "x": 599.0,
+      "y": 567.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "nav_book",
+      "kind": "icon_slot",
+      "x": 599.0,
+      "y": 705.0,
+      "width": 94.0,
+      "height": 125.0,
+      "interactive": true
+    },
+    {
+      "id": "hero",
+      "kind": "hero_stage",
+      "x": 160.0,
+      "y": 460.0,
+      "width": 400.0,
+      "height": 420.0,
+      "interactive": false
+    },
+    {
+      "id": "cta_stack",
+      "kind": "column",
+      "x": 40.0,
+      "y": 1126.0,
+      "width": 640.0,
+      "height": 186.0,
+      "interactive": false
+    },
+    {
+      "id": "daily_login",
+      "kind": "list_item",
+      "x": 40.0,
+      "y": 1126.0,
+      "width": 640.0,
+      "height": 84.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_start",
+      "kind": "button",
+      "x": 180.0,
+      "y": 1224.0,
+      "width": 360.0,
+      "height": 84.0,
+      "interactive": true
+    },
+    {
+      "id": "bottom_nav",
+      "kind": "panel",
+      "x": 14.0,
+      "y": 1330.0,
+      "width": 692.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "bottom_nav_row",
+      "kind": "row",
+      "x": 31.0,
+      "y": 1343.0,
+      "width": 658.0,
+      "height": 110.0,
+      "interactive": false
+    },
+    {
+      "id": "tab_shop",
+      "kind": "icon_slot",
+      "x": 31.0,
+      "y": 1343.0,
+      "width": 116.0,
+      "height": 110.0,
+      "interactive": true
+    },
+    {
+      "id": "tab_hero",
+      "kind": "icon_slot",
+      "x": 167.0,
+      "y": 1343.0,
+      "width": 116.0,
+      "height": 110.0,
+      "interactive": true
+    },
+    {
+      "id": "tab_king",
+      "kind": "icon_slot",
+      "x": 302.0,
+      "y": 1343.0,
+      "width": 116.0,
+      "height": 110.0,
+      "interactive": true
+    },
+    {
+      "id": "tab_land",
+      "kind": "icon_slot",
+      "x": 438.0,
+      "y": 1343.0,
+      "width": 116.0,
+      "height": 110.0,
+      "interactive": true
+    },
+    {
+      "id": "tab_guild",
+      "kind": "icon_slot",
+      "x": 573.0,
+      "y": 1343.0,
+      "width": 116.0,
+      "height": 110.0,
+      "interactive": true
+    }
+  ]
+}

@@ -1,0 +1,1466 @@
+{
+    "canvas_width":  720,
+    "canvas_height":  1480,
+    "backdrop_color":  "#2A2E5E",
+    "backdrop_vignette":  true,
+    "root":  {
+                 "type":  "column",
+                 "id":  "screen",
+                 "layout":  {
+                                "width":  "fill",
+                                "height":  "fill",
+                                "padding":  {
+                                                "top":  150.0,
+                                                "right":  22.0,
+                                                "bottom":  40.0,
+                                                "left":  22.0
+                                            },
+                                "gap":  0.0,
+                                "align":  "stretch",
+                                "justify":  "center",
+                                "weight":  1.0,
+                                "min_width":  0.0,
+                                "min_height":  0.0,
+                                "semantic_id":  null,
+                                "data_binding":  null
+                            },
+                 "children":  [
+                                  {
+                                      "type":  "panel",
+                                      "id":  "bag_modal",
+                                      "title":  "星旅背包",
+                                      "panel_style":  "elevated",
+                                      "nine_slice":  false,
+                                      "close_button":  null,
+                                      "bubble_tail":  "none",
+                                      "layout":  {
+                                                     "width":  "fill",
+                                                     "height":  "auto",
+                                                     "padding":  {
+                                                                     "top":  26.0,
+                                                                     "right":  40.0,
+                                                                     "bottom":  46.0,
+                                                                     "left":  40.0
+                                                                 },
+                                                     "gap":  14.0,
+                                                     "align":  "stretch",
+                                                     "justify":  "start",
+                                                     "weight":  1.0,
+                                                     "min_width":  0.0,
+                                                     "min_height":  0.0,
+                                                     "semantic_id":  null,
+                                                     "data_binding":  null
+                                                 },
+                                      "children":  [
+                                                       {
+                                                           "type":  "row",
+                                                           "id":  "bag_currency",
+                                                           "skin":  null,
+                                                           "layout":  {
+                                                                          "width":  "fill",
+                                                                          "height":  {
+                                                                                         "fixed":  40.0
+                                                                                     },
+                                                                          "padding":  {
+                                                                                          "top":  0.0,
+                                                                                          "right":  0.0,
+                                                                                          "bottom":  0.0,
+                                                                                          "left":  0.0
+                                                                                      },
+                                                                          "gap":  12.0,
+                                                                          "align":  "center",
+                                                                          "justify":  "start",
+                                                                          "weight":  1.0,
+                                                                          "min_width":  0.0,
+                                                                          "min_height":  0.0,
+                                                                          "semantic_id":  null,
+                                                                          "data_binding":  null
+                                                                      },
+                                                           "children":  [
+                                                                            {
+                                                                                "type":  "badge",
+                                                                                "id":  "cur_gem",
+                                                                                "text":  "星钻 7,455",
+                                                                                "accent":  "#55CDB3",
+                                                                                "layout":  {
+                                                                                               "width":  {
+                                                                                                             "fixed":  150.0
+                                                                                                         },
+                                                                                               "height":  {
+                                                                                                              "fixed":  36.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "type":  "badge",
+                                                                                "id":  "cur_coin",
+                                                                                "text":  "金币 21,042",
+                                                                                "accent":  "#FFC43F",
+                                                                                "layout":  {
+                                                                                               "width":  {
+                                                                                                             "fixed":  160.0
+                                                                                                         },
+                                                                                               "height":  {
+                                                                                                              "fixed":  36.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "type":  "label",
+                                                                                "id":  "cur_cap",
+                                                                                "text":  "容量 42 / 60",
+                                                                                "role":  "caption",
+                                                                                "align":  "right",
+                                                                                "color_override":  null,
+                                                                                "layout":  {
+                                                                                               "width":  "fill",
+                                                                                               "height":  "auto",
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            }
+                                                                        ]
+                                                       },
+                                                       {
+                                                           "type":  "tab_bar",
+                                                           "id":  "bag_tabs",
+                                                           "tabs":  [
+                                                                        "全部",
+                                                                        "道具",
+                                                                        "礼物",
+                                                                        "材料",
+                                                                        "装扮"
+                                                                    ],
+                                                           "active_index":  0,
+                                                           "notification_dots":  [
+                                                                                     2
+                                                                                 ],
+                                                           "layout":  {
+                                                                          "width":  "fill",
+                                                                          "height":  {
+                                                                                         "fixed":  54.0
+                                                                                     },
+                                                                          "padding":  {
+                                                                                          "top":  0.0,
+                                                                                          "right":  0.0,
+                                                                                          "bottom":  0.0,
+                                                                                          "left":  0.0
+                                                                                      },
+                                                                          "gap":  0.0,
+                                                                          "align":  "stretch",
+                                                                          "justify":  "start",
+                                                                          "weight":  1.0,
+                                                                          "min_width":  0.0,
+                                                                          "min_height":  0.0,
+                                                                          "semantic_id":  null,
+                                                                          "data_binding":  null
+                                                                      }
+                                                       },
+                                                       {
+                                                           "type":  "panel",
+                                                           "id":  "bag_grid_card",
+                                                           "title":  null,
+                                                           "panel_style":  "section_card",
+                                                           "nine_slice":  false,
+                                                           "close_button":  null,
+                                                           "skin":  null,
+                                                           "bubble_tail":  "none",
+                                                           "layout":  {
+                                                                          "width":  "fill",
+                                                                          "height":  "auto",
+                                                                          "padding":  {
+                                                                                          "top":  16.0,
+                                                                                          "right":  14.0,
+                                                                                          "bottom":  16.0,
+                                                                                          "left":  14.0
+                                                                                      },
+                                                                          "gap":  12.0,
+                                                                          "align":  "stretch",
+                                                                          "justify":  "start",
+                                                                          "weight":  1.0,
+                                                                          "min_width":  0.0,
+                                                                          "min_height":  0.0,
+                                                                          "semantic_id":  null,
+                                                                          "data_binding":  null
+                                                                      },
+                                                           "children":  [
+                                                                            {
+                                                                                "type":  "grid",
+                                                                                "id":  "bag_grid",
+                                                                                "columns":  4,
+                                                                                "layout":  {
+                                                                                               "width":  "fill",
+                                                                                               "height":  "auto",
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  12.0,
+                                                                                               "align":  "center",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           },
+                                                                                "children":  [
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_0",
+                                                                                                     "rarity":  "legendary",
+                                                                                                     "badge":  "×3",
+                                                                                                     "emblem":  "crystal",
+                                                                                                     "label":  "星钻礼盒",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "focus",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_1",
+                                                                                                     "rarity":  "epic",
+                                                                                                     "badge":  "×12",
+                                                                                                     "emblem":  "potion",
+                                                                                                     "label":  "星辉药水",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_2",
+                                                                                                     "rarity":  "rare",
+                                                                                                     "badge":  "×5",
+                                                                                                     "emblem":  "core",
+                                                                                                     "label":  "计时沙漏",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  true,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_3",
+                                                                                                     "rarity":  "epic",
+                                                                                                     "badge":  "×8",
+                                                                                                     "emblem":  "star",
+                                                                                                     "label":  "星券",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_4",
+                                                                                                     "rarity":  "rare",
+                                                                                                     "badge":  "×24",
+                                                                                                     "emblem":  "ring",
+                                                                                                     "label":  "星环戒",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_5",
+                                                                                                     "rarity":  "common",
+                                                                                                     "badge":  "×2",
+                                                                                                     "emblem":  "scroll",
+                                                                                                     "label":  "星图卷轴",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_6",
+                                                                                                     "rarity":  "legendary",
+                                                                                                     "badge":  "×1",
+                                                                                                     "emblem":  "staff",
+                                                                                                     "label":  "流星法杖",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_7",
+                                                                                                     "rarity":  "rare",
+                                                                                                     "badge":  "×120",
+                                                                                                     "emblem":  "ore",
+                                                                                                     "label":  "星光尘",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_8",
+                                                                                                     "rarity":  "common",
+                                                                                                     "badge":  "×4",
+                                                                                                     "emblem":  "shield",
+                                                                                                     "label":  "云朵护盾",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_9",
+                                                                                                     "rarity":  "epic",
+                                                                                                     "badge":  "×2",
+                                                                                                     "emblem":  "boot",
+                                                                                                     "label":  "跃迁靴",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_10",
+                                                                                                     "rarity":  "rare",
+                                                                                                     "badge":  "×36",
+                                                                                                     "emblem":  "bolt",
+                                                                                                     "label":  "能量电池",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "it_11",
+                                                                                                     "rarity":  "legendary",
+                                                                                                     "badge":  "×99",
+                                                                                                     "emblem":  "spirit_lotus",
+                                                                                                     "label":  "星莲果",
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  128.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  150.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "skin":  {
+                                                                                                                  "bg_override":  "#F4F1FF",
+                                                                                                                  "svg_template_path":  "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/card_tile_violet.svg",
+                                                                                                                  "provenance":  {
+                                                                                                                                     "source":  "ref_star_voyage_journal.png",
+                                                                                                                                     "crop":  [
+                                                                                                                                                  0.515,
+                                                                                                                                                  0.335,
+                                                                                                                                                  0.705,
+                                                                                                                                                  0.46
+                                                                                                                                              ],
+                                                                                                                                     "silhouette_iou":  0.987,
+                                                                                                                                     "mean_delta_e":  12.06,
+                                                                                                                                     "cut_edges":  [
+
+                                                                                                                                                   ],
+                                                                                                                                     "completed":  true,
+                                                                                                                                     "operations":  [
+                                                                                                                                                        "strip:card-number,icon-shadow,gold-icon-frame,box-shadow,box-back,box-body,box-decoration"
+                                                                                                                                                    ]
+                                                                                                                                 }
+                                                                                                              }
+                                                                                                 }
+                                                                                             ]
+                                                                            }
+                                                                        ]
+                                                       },
+                                                       {
+                                                           "type":  "panel",
+                                                           "id":  "bag_inspect",
+                                                           "title":  null,
+                                                           "panel_style":  "section_card",
+                                                           "nine_slice":  false,
+                                                           "close_button":  null,
+                                                           "skin":  null,
+                                                           "bubble_tail":  "none",
+                                                           "layout":  {
+                                                                          "width":  "fill",
+                                                                          "height":  "auto",
+                                                                          "padding":  {
+                                                                                          "top":  16.0,
+                                                                                          "right":  18.0,
+                                                                                          "bottom":  18.0,
+                                                                                          "left":  18.0
+                                                                                      },
+                                                                          "gap":  12.0,
+                                                                          "align":  "stretch",
+                                                                          "justify":  "start",
+                                                                          "weight":  1.0,
+                                                                          "min_width":  0.0,
+                                                                          "min_height":  0.0,
+                                                                          "semantic_id":  null,
+                                                                          "data_binding":  null
+                                                                      },
+                                                           "children":  [
+                                                                            {
+                                                                                "type":  "row",
+                                                                                "id":  "inspect_row",
+                                                                                "skin":  null,
+                                                                                "layout":  {
+                                                                                               "width":  "fill",
+                                                                                               "height":  {
+                                                                                                              "fixed":  150.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  18.0,
+                                                                                               "align":  "center",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           },
+                                                                                "children":  [
+                                                                                                 {
+                                                                                                     "type":  "icon_slot",
+                                                                                                     "id":  "inspect_icon",
+                                                                                                     "rarity":  "legendary",
+                                                                                                     "badge":  null,
+                                                                                                     "emblem":  "crystal",
+                                                                                                     "label":  null,
+                                                                                                     "stamp_key":  null,
+                                                                                                     "frame_style":  "rpg_rarity",
+                                                                                                     "alert_dot":  false,
+                                                                                                     "contour":  null,
+                                                                                                     "surface_edge":  null,
+                                                                                                     "interaction_state":  "default",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  146.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  146.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "column",
+                                                                                                     "id":  "inspect_text",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  "fill",
+                                                                                                                    "height":  "fill",
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  8.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "center",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                },
+                                                                                                     "children":  [
+                                                                                                                      {
+                                                                                                                          "type":  "row",
+                                                                                                                          "id":  "inspect_title_row",
+                                                                                                                          "skin":  null,
+                                                                                                                          "layout":  {
+                                                                                                                                         "width":  "fill",
+                                                                                                                                         "height":  {
+                                                                                                                                                        "fixed":  44.0
+                                                                                                                                                    },
+                                                                                                                                         "padding":  {
+                                                                                                                                                         "top":  0.0,
+                                                                                                                                                         "right":  0.0,
+                                                                                                                                                         "bottom":  0.0,
+                                                                                                                                                         "left":  0.0
+                                                                                                                                                     },
+                                                                                                                                         "gap":  10.0,
+                                                                                                                                         "align":  "center",
+                                                                                                                                         "justify":  "start",
+                                                                                                                                         "weight":  1.0,
+                                                                                                                                         "min_width":  0.0,
+                                                                                                                                         "min_height":  0.0,
+                                                                                                                                         "semantic_id":  null,
+                                                                                                                                         "data_binding":  null
+                                                                                                                                     },
+                                                                                                                          "children":  [
+                                                                                                                                           {
+                                                                                                                                               "type":  "label",
+                                                                                                                                               "id":  "inspect_name",
+                                                                                                                                               "text":  "星钻礼盒",
+                                                                                                                                               "role":  "subtitle",
+                                                                                                                                               "align":  "left",
+                                                                                                                                               "color_override":  null,
+                                                                                                                                               "layout":  {
+                                                                                                                                                              "width":  "auto",
+                                                                                                                                                              "height":  "auto",
+                                                                                                                                                              "padding":  {
+                                                                                                                                                                              "top":  0.0,
+                                                                                                                                                                              "right":  0.0,
+                                                                                                                                                                              "bottom":  0.0,
+                                                                                                                                                                              "left":  0.0
+                                                                                                                                                                          },
+                                                                                                                                                              "gap":  0.0,
+                                                                                                                                                              "align":  "stretch",
+                                                                                                                                                              "justify":  "start",
+                                                                                                                                                              "weight":  1.0,
+                                                                                                                                                              "min_width":  0.0,
+                                                                                                                                                              "min_height":  0.0,
+                                                                                                                                                              "semantic_id":  null,
+                                                                                                                                                              "data_binding":  null
+                                                                                                                                                          }
+                                                                                                                                           },
+                                                                                                                                           {
+                                                                                                                                               "type":  "badge",
+                                                                                                                                               "id":  "inspect_rarity",
+                                                                                                                                               "text":  "传说",
+                                                                                                                                               "accent":  "#FFC43F",
+                                                                                                                                               "layout":  {
+                                                                                                                                                              "width":  {
+                                                                                                                                                                            "fixed":  70.0
+                                                                                                                                                                        },
+                                                                                                                                                              "height":  {
+                                                                                                                                                                             "fixed":  30.0
+                                                                                                                                                                         },
+                                                                                                                                                              "padding":  {
+                                                                                                                                                                              "top":  0.0,
+                                                                                                                                                                              "right":  0.0,
+                                                                                                                                                                              "bottom":  0.0,
+                                                                                                                                                                              "left":  0.0
+                                                                                                                                                                          },
+                                                                                                                                                              "gap":  0.0,
+                                                                                                                                                              "align":  "stretch",
+                                                                                                                                                              "justify":  "start",
+                                                                                                                                                              "weight":  1.0,
+                                                                                                                                                              "min_width":  0.0,
+                                                                                                                                                              "min_height":  0.0,
+                                                                                                                                                              "semantic_id":  null,
+                                                                                                                                                              "data_binding":  null
+                                                                                                                                                          }
+                                                                                                                                           }
+                                                                                                                                       ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "type":  "label",
+                                                                                                                          "id":  "inspect_desc_1",
+                                                                                                                          "text":  "开启后随机获得 200～500 星钻，",
+                                                                                                                          "role":  "body",
+                                                                                                                          "align":  "left",
+                                                                                                                          "color_override":  null,
+                                                                                                                          "layout":  {
+                                                                                                                                         "width":  "fill",
+                                                                                                                                         "height":  "auto",
+                                                                                                                                         "padding":  {
+                                                                                                                                                         "top":  0.0,
+                                                                                                                                                         "right":  0.0,
+                                                                                                                                                         "bottom":  0.0,
+                                                                                                                                                         "left":  0.0
+                                                                                                                                                     },
+                                                                                                                                         "gap":  0.0,
+                                                                                                                                         "align":  "stretch",
+                                                                                                                                         "justify":  "start",
+                                                                                                                                         "weight":  1.0,
+                                                                                                                                         "min_width":  0.0,
+                                                                                                                                         "min_height":  0.0,
+                                                                                                                                         "semantic_id":  null,
+                                                                                                                                         "data_binding":  null
+                                                                                                                                     }
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "type":  "label",
+                                                                                                                          "id":  "inspect_desc_2",
+                                                                                                                          "text":  "并有几率掉落限定头像框。",
+                                                                                                                          "role":  "body",
+                                                                                                                          "align":  "left",
+                                                                                                                          "color_override":  null,
+                                                                                                                          "layout":  {
+                                                                                                                                         "width":  "fill",
+                                                                                                                                         "height":  "auto",
+                                                                                                                                         "padding":  {
+                                                                                                                                                         "top":  0.0,
+                                                                                                                                                         "right":  0.0,
+                                                                                                                                                         "bottom":  0.0,
+                                                                                                                                                         "left":  0.0
+                                                                                                                                                     },
+                                                                                                                                         "gap":  0.0,
+                                                                                                                                         "align":  "stretch",
+                                                                                                                                         "justify":  "start",
+                                                                                                                                         "weight":  1.0,
+                                                                                                                                         "min_width":  0.0,
+                                                                                                                                         "min_height":  0.0,
+                                                                                                                                         "semantic_id":  null,
+                                                                                                                                         "data_binding":  null
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                 }
+                                                                                             ]
+                                                                            },
+                                                                            {
+                                                                                "type":  "divider",
+                                                                                "id":  "inspect_div",
+                                                                                "title":  "开启可得",
+                                                                                "layout":  {
+                                                                                               "width":  "fill",
+                                                                                               "height":  {
+                                                                                                              "fixed":  26.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "type":  "row",
+                                                                                "id":  "inspect_rewards",
+                                                                                "skin":  null,
+                                                                                "layout":  {
+                                                                                               "width":  "fill",
+                                                                                               "height":  {
+                                                                                                              "fixed":  40.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  12.0,
+                                                                                               "align":  "center",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           },
+                                                                                "children":  [
+                                                                                                 {
+                                                                                                     "type":  "badge",
+                                                                                                     "id":  "rw_gem",
+                                                                                                     "text":  "星钻 +200",
+                                                                                                     "accent":  "#55CDB3",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  146.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  34.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "badge",
+                                                                                                     "id":  "rw_frame",
+                                                                                                     "text":  "头像框 8%",
+                                                                                                     "accent":  "#B79BFF",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  146.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  34.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                }
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "badge",
+                                                                                                     "id":  "rw_coin",
+                                                                                                     "text":  "金币 +500",
+                                                                                                     "accent":  "#FFC43F",
+                                                                                                     "layout":  {
+                                                                                                                    "width":  {
+                                                                                                                                  "fixed":  146.0
+                                                                                                                              },
+                                                                                                                    "height":  {
+                                                                                                                                   "fixed":  34.0
+                                                                                                                               },
+                                                                                                                    "padding":  {
+                                                                                                                                    "top":  0.0,
+                                                                                                                                    "right":  0.0,
+                                                                                                                                    "bottom":  0.0,
+                                                                                                                                    "left":  0.0
+                                                                                                                                },
+                                                                                                                    "gap":  0.0,
+                                                                                                                    "align":  "stretch",
+                                                                                                                    "justify":  "start",
+                                                                                                                    "weight":  1.0,
+                                                                                                                    "min_width":  0.0,
+                                                                                                                    "min_height":  0.0,
+                                                                                                                    "semantic_id":  null,
+                                                                                                                    "data_binding":  null
+                                                                                                                }
+                                                                                                 }
+                                                                                             ]
+                                                                            }
+                                                                        ]
+                                                       },
+                                                       {
+                                                           "type":  "row",
+                                                           "id":  "bag_actions",
+                                                           "skin":  null,
+                                                           "layout":  {
+                                                                          "width":  "fill",
+                                                                          "height":  {
+                                                                                         "fixed":  86.0
+                                                                                     },
+                                                                          "padding":  {
+                                                                                          "top":  0.0,
+                                                                                          "right":  0.0,
+                                                                                          "bottom":  0.0,
+                                                                                          "left":  0.0
+                                                                                      },
+                                                                          "gap":  14.0,
+                                                                          "align":  "end",
+                                                                          "justify":  "end",
+                                                                          "weight":  1.0,
+                                                                          "min_width":  0.0,
+                                                                          "min_height":  0.0,
+                                                                          "semantic_id":  null,
+                                                                          "data_binding":  null
+                                                                      },
+                                                           "children":  [
+                                                                            {
+                                                                                "type":  "button",
+                                                                                "id":  "btn_gift",
+                                                                                "label":  "赠送",
+                                                                                "variant":  "ghost",
+                                                                                "state":  "normal",
+                                                                                "widget_state":  null,
+                                                                                "contour":  null,
+                                                                                "surface_edge":  null,
+                                                                                "text_align":  null,
+                                                                                "layout":  {
+                                                                                               "width":  {
+                                                                                                             "fixed":  140.0
+                                                                                                         },
+                                                                                               "height":  {
+                                                                                                              "fixed":  64.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "type":  "button",
+                                                                                "id":  "btn_preview",
+                                                                                "label":  "预览",
+                                                                                "variant":  "secondary",
+                                                                                "state":  "normal",
+                                                                                "widget_state":  null,
+                                                                                "contour":  null,
+                                                                                "surface_edge":  null,
+                                                                                "text_align":  null,
+                                                                                "layout":  {
+                                                                                               "width":  {
+                                                                                                             "fixed":  140.0
+                                                                                                         },
+                                                                                               "height":  {
+                                                                                                              "fixed":  64.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "type":  "button",
+                                                                                "id":  "btn_open",
+                                                                                "label":  "开启礼盒",
+                                                                                "variant":  "primary",
+                                                                                "state":  "normal",
+                                                                                "widget_state":  null,
+                                                                                "contour":  null,
+                                                                                "surface_edge":  null,
+                                                                                "text_align":  null,
+                                                                                "layout":  {
+                                                                                               "width":  {
+                                                                                                             "fixed":  210.0
+                                                                                                         },
+                                                                                               "height":  {
+                                                                                                              "fixed":  68.0
+                                                                                                          },
+                                                                                               "padding":  {
+                                                                                                               "top":  0.0,
+                                                                                                               "right":  0.0,
+                                                                                                               "bottom":  0.0,
+                                                                                                               "left":  0.0
+                                                                                                           },
+                                                                                               "gap":  0.0,
+                                                                                               "align":  "stretch",
+                                                                                               "justify":  "start",
+                                                                                               "weight":  1.0,
+                                                                                               "min_width":  0.0,
+                                                                                               "min_height":  0.0,
+                                                                                               "semantic_id":  null,
+                                                                                               "data_binding":  null
+                                                                                           }
+                                                                            }
+                                                                        ]
+                                                       }
+                                                   ]
+                                  }
+                              ]
+             }
+}

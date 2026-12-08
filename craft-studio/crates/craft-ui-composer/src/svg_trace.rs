@@ -377,6 +377,11 @@ pub struct SvgFidelityReport {
     pub verdict: SvgFidelityVerdict,
     pub recommended_action: String,
     pub qa_sheet_path: Option<String>,
+    /// Sides (`top` / `right` / `bottom` / `left`) where the traced artwork runs straight into the
+    /// crop border: the element continues beyond (or behind something in) the reference and must be
+    /// completed before use.
+    #[serde(default)]
+    pub cut_edges: Vec<String>,
 }
 
 /// Compare a purified CraftSVG (rasterized natively via `resvg`) against its source raster image
@@ -622,9 +627,35 @@ fn compare_svg_core(
         verdict,
         recommended_action: action,
         qa_sheet_path: None,
+        cut_edges: detect_cut_edges(&rendered_full),
     };
 
     Ok((report, rendered_full, heatmap))
+}
+
+/// Share of an image border covered by opaque artwork above which that side counts as cut.
+const CUT_EDGE_MIN_COVERAGE: f32 = 0.30;
+
+/// Sides whose outermost pixel row/column is covered by opaque artwork over`CUT_EDGE_MIN_COVERAGE`:
+/// a tight-cropped complete element only touches its box at a few points, a cut one runs along it.
+pub fn detect_cut_edges(img: &RgbaImage) -> Vec<String> {
+    let (w, h) = img.dimensions();
+    if w < 4 || h < 4 {
+        return Vec::new();
+    }
+    let opaque = |x: u32, y: u32| img.get_pixel(x, y).0[3] > 128;
+    let share = |n: u32, f: &dyn Fn(u32) -> bool| (0..n).filter(|&i| f(i)).count() as f32 / n as f32;
+    let sides = [
+        ("top", share(w, &|x| opaque(x, 0))),
+        ("right", share(h, &|y| opaque(w - 1, y))),
+        ("bottom", share(w, &|x| opaque(x, h - 1))),
+        ("left", share(h, &|y| opaque(0, y))),
+    ];
+    sides
+        .iter()
+        .filter(|(_, s)| *s > CUT_EDGE_MIN_COVERAGE)
+        .map(|(n, _)| (*n).to_owned())
+        .collect()
 }
 
 /// Convenience helper to read image pixel dimensions from disk.
@@ -1792,5 +1823,192 @@ mod tests {
         assert_eq!(out.tiles.svg_theme_tile.width, 160);
         assert_eq!(out.tiles.heatmap_tile.width, 160);
         Ok(())
+    }
+}
+
+/// Remove top-level `<g id="…">` groups (traced backdrop, cut fragments) from a purified SVG.
+/// Groups are matched by exact id; nested `<g>` inside a removed group is removed with it.
+pub fn strip_svg_groups(svg: &str, ids: &[&str]) -> String {
+    let mut out = svg.to_owned();
+    for id in ids {
+        let open = format!("<g id=\"{id}\"");
+        let Some(start) = out.find(&open) else { continue };
+        let mut depth = 0usize;
+        let mut i = start;
+        let bytes = out.as_bytes();
+        let mut end = None;
+        while i < bytes.len() {
+            if out[i..].starts_with("<g") && matches!(bytes.get(i + 2), Some(b' ' | b'>')) {
+                depth += 1;
+                i += 2;
+            } else if out[i..].starts_with("</g>") {
+                depth = depth.saturating_sub(1);
+                i += 4;
+                if depth == 0 {
+                    end = Some(i);
+                    break;
+                }
+            } else {
+                i += 1;
+            }
+        }
+        if let Some(e) = end {
+            out.replace_range(start..e, "");
+        }
+    }
+    out
+}
+
+/// Complete an artwork cut by one crop side by mirroring it across that side: the traced half and
+/// its reflection meet on the cut, so a half-visible arch, frame or banner becomes whole. Ids in
+/// the reflected copy get an `m-` prefix so they stay unique; `<defs>` are shared.
+pub fn mirror_complete_svg(svg: &str, side: &str) -> Result<String> {
+    let vb = parse_svg_viewbox(svg)?;
+    let [x, y, w, h] = vb;
+    let (new_vb, transform) = match side {
+        "left" => ([x - w, y, 2.0 * w, h], format!("translate({} 0) scale(-1 1)", 2.0 * x)),
+        "right" => ([x, y, 2.0 * w, h], format!("translate({} 0) scale(-1 1)", 2.0 * (x + w))),
+        "top" => ([x, y - h, w, 2.0 * h], format!("translate(0 {}) scale(1 -1)", 2.0 * y)),
+        "bottom" => ([x, y, w, 2.0 * h], format!("translate(0 {}) scale(1 -1)", 2.0 * (y + h))),
+        other => return Err(UiComposerError::Svg(format!("unknown mirror side `{other}`"))),
+    };
+    let open_end = svg.find('>').ok_or_else(|| UiComposerError::Svg("malformed SVG".to_owned()))? + 1;
+    let close = svg.rfind("</svg>").ok_or_else(|| UiComposerError::Svg("malformed SVG".to_owned()))?;
+    let inner = &svg[open_end..close];
+    let (defs, body) = match (inner.find("<defs>"), inner.find("</defs>")) {
+        (Some(a), Some(b)) => (&inner[a..b + 7], format!("{}{}", &inner[..a], &inner[b + 7..])),
+        _ => ("", inner.to_owned()),
+    };
+    let mirrored = body.replace("id=\"", "id=\"m-");
+    let (nat_w, nat_h) = parse_svg_natural_size(svg).unwrap_or((w, h));
+    let (out_w, out_h) = if matches!(side, "left" | "right") { (nat_w * 2.0, nat_h) } else { (nat_w, nat_h * 2.0) };
+    Ok(format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{} {} {} {}\" width=\"{}\" height=\"{}\">{defs}<g id=\"traced\">{body}</g><g id=\"mirrored\" transform=\"{transform}\">{mirrored}</g></svg>",
+        new_vb[0], new_vb[1], new_vb[2], new_vb[3], out_w.round(), out_h.round()
+    ))
+}
+
+/// A candidate decorative element found in a reference image (normalized crop + why it stood out).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ElementProposal {
+    /// Normalized `[x0, y0, x1, y1]`, padded by one grid cell.
+    pub crop: [f32; 4],
+    /// Share of the reference area covered by the box.
+    pub area_ratio: f32,
+    /// Mean OKLCH chroma of the element's cells (saturated stickers and plaques score high).
+    pub mean_chroma: f32,
+}
+
+/// Propose decorative elements to vectorize: saturated or high-contrast cells on an 8px grid are
+/// grouped into 8-connected blobs and returned as padded boxes, largest first. A checklist starter,
+/// not a segmentation: the agent still merges, splits and names the elements it traces.
+pub fn propose_reference_elements(img: &RgbaImage, max: usize) -> Vec<ElementProposal> {
+    const CELL: u32 = 8;
+    let (w, h) = img.dimensions();
+    let (gw, gh) = ((w / CELL) as usize, (h / CELL) as usize);
+    if gw < 3 || gh < 3 {
+        return Vec::new();
+    }
+    let mut chroma = vec![0.0_f32; gw * gh];
+    let mut range = vec![0.0_f32; gw * gh];
+    for gy in 0..gh {
+        for gx in 0..gw {
+            let (mut c_sum, mut lo, mut hi, mut n) = (0.0_f32, f32::MAX, f32::MIN, 0.0_f32);
+            for y in (gy as u32 * CELL..(gy as u32 + 1) * CELL).step_by(2) {
+                for x in (gx as u32 * CELL..(gx as u32 + 1) * CELL).step_by(2) {
+                    let p = img.get_pixel(x, y).0;
+                    let lch = rgb_to_oklch(crate::Color::rgb(p[0], p[1], p[2]));
+                    c_sum += lch.c;
+                    lo = lo.min(lch.l);
+                    hi = hi.max(lch.l);
+                    n += 1.0;
+                }
+            }
+            chroma[gy * gw + gx] = c_sum / n.max(1.0);
+            range[gy * gw + gx] = hi - lo;
+        }
+    }
+    let mean_c = chroma.iter().sum::<f32>() / chroma.len() as f32;
+    let hot: Vec<bool> = (0..gw * gh).map(|i| chroma[i] > (mean_c * 1.4).max(0.06) || range[i] > 0.35).collect();
+    let mut seen = vec![false; gw * gh];
+    let mut out = Vec::new();
+    for start in 0..gw * gh {
+        if !hot[start] || seen[start] {
+            continue;
+        }
+        let (mut x0, mut y0, mut x1, mut y1, mut cells, mut c_sum) = (gw, gh, 0, 0, 0usize, 0.0_f32);
+        let mut queue = VecDeque::from([start]);
+        seen[start] = true;
+        while let Some(i) = queue.pop_front() {
+            let (cx, cy) = (i % gw, i / gw);
+            x0 = x0.min(cx);
+            y0 = y0.min(cy);
+            x1 = x1.max(cx);
+            y1 = y1.max(cy);
+            cells += 1;
+            c_sum += chroma[i];
+            for dy in -1_i32..=1 {
+                for dx in -1_i32..=1 {
+                    let (nx, ny) = (cx as i32 + dx, cy as i32 + dy);
+                    if nx < 0 || ny < 0 || nx >= gw as i32 || ny >= gh as i32 {
+                        continue;
+                    }
+                    let j = ny as usize * gw + nx as usize;
+                    if hot[j] && !seen[j] {
+                        seen[j] = true;
+                        queue.push_back(j);
+                    }
+                }
+            }
+        }
+        if cells < 4 {
+            continue;
+        }
+        let bx0 = x0.saturating_sub(1) as f32 / gw as f32;
+        let by0 = y0.saturating_sub(1) as f32 / gh as f32;
+        let bx1 = ((x1 + 2).min(gw)) as f32 / gw as f32;
+        let by1 = ((y1 + 2).min(gh)) as f32 / gh as f32;
+        let area_ratio = (bx1 - bx0) * (by1 - by0);
+        if area_ratio > 0.6 {
+            continue; // the whole screen / backdrop, not an element
+        }
+        out.push(ElementProposal { crop: [bx0, by0, bx1, by1], area_ratio, mean_chroma: c_sum / cells as f32 });
+    }
+    out.sort_by(|a, b| b.area_ratio.total_cmp(&a.area_ratio));
+    out.truncate(max);
+    out
+}
+
+#[cfg(test)]
+mod completion_tests {
+    use super::*;
+    use crate::render_svg_to_rgba;
+
+    // Right half of a filled arch whose left side runs into the crop border.
+    const HALF_ARCH: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'><g id=\"sky\"><rect width='100' height='100' fill='#101828'/></g><g id=\"arch\"><path d='M0 10 C55 10 90 55 90 100 L60 100 C60 75 35 60 0 60 Z' fill='#FFB4C8'/></g></svg>";
+
+    #[test]
+    fn cut_sides_are_detected_and_cleared_by_strip_and_mirror() -> Result<()> {
+        let stripped = strip_svg_groups(HALF_ARCH, &["sky"]);
+        assert!(!stripped.contains("id=\"sky\""));
+        let half = render_svg_to_rgba(&stripped, 100, 100)?;
+        assert!(detect_cut_edges(&half).contains(&"left".to_owned()));
+        let whole = mirror_complete_svg(&stripped, "left")?;
+        let full = render_svg_to_rgba(&whole, 200, 100)?;
+        assert!(!detect_cut_edges(&full).contains(&"left".to_owned()));
+        assert!(validate_svg_safe_subset(&whole).valid);
+        Ok(())
+    }
+
+    #[test]
+    fn saturated_stickers_on_a_dark_screen_are_proposed() {
+        let mut img = RgbaImage::from_pixel(200, 200, Rgba([20, 24, 40, 255]));
+        for y in 40..80 {
+            for x in 120..170 {
+                img.put_pixel(x, y, Rgba([255, 200, 60, 255]));
+            }
+        }
+        let props = propose_reference_elements(&img, 5);
+        assert!(props.iter().any(|p| p.crop[0] <= 0.6 && p.crop[2] >= 0.85 && p.crop[1] <= 0.2 && p.crop[3] >= 0.4));
     }
 }

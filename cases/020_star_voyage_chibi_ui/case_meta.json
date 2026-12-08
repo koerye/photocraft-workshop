@@ -1,0 +1,81 @@
+{
+  "case_id": "020_star_voyage_chibi_ui",
+  "number": 20,
+  "title": "星游星系 Q 版休闲手账 UI 三界面拓展套件 (Star Voyage Chibi Pop 3-Screen UI Suite)",
+  "category": "game_ui",
+  "created_at": "2026-12-07T16:05:00+08:00",
+  "pipeline": "game-ui-design SKILL v5.1 (Reference StyleDNA lock + Function-First semantics: calm selection rim / calm inspect medallion / reward-claim glow only / calm settings list) + craft-ui-composer v5 (color_policy_version 2, HighKeySunlit, CandyEnamel, UnifiedSingleContourBevel) + 34 parametric CraftSVG skins + 31 vector icon stamps + 3x 7-Layer PSD + 1080x1920 portrait mobile",
+  "style_dna": {
+    "name": "star_voyage_chibi",
+    "file": "star_voyage_chibi_style.json",
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "surface_kind": "smooth",
+    "canvas_size": [
+      1080,
+      1920
+    ],
+    "svg_skins_count": 45,
+    "vector_icons_count": 32
+  },
+  "screens": [
+    {
+      "id": "01_home",
+      "label": "01 · 主界面 · 星海大厅 HUD (1080x1920)",
+      "spec": "screens/01_home/spec.json",
+      "composite": "screens/01_home/output/01_home_composite.png",
+      "ui_bounds": "screens/01_home/output/01_home_ui_bounds.json",
+      "nine_slice": "screens/01_home/output/01_home_nine_slice.json",
+      "lint": "screens/01_home/output/01_home_lint.json",
+      "psd": "screens/01_home/01_home_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_bag",
+      "label": "02 · 背包界面 · 星旅背包 (1080x1920)",
+      "spec": "screens/02_bag/spec.json",
+      "composite": "screens/02_bag/output/02_bag_composite.png",
+      "ui_bounds": "screens/02_bag/output/02_bag_ui_bounds.json",
+      "nine_slice": "screens/02_bag/output/02_bag_nine_slice.json",
+      "lint": "screens/02_bag/output/02_bag_lint.json",
+      "psd": "screens/02_bag/02_bag_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "03_settings",
+      "label": "03 · 设置界面 · 星系设置 (1080x1920)",
+      "spec": "screens/03_settings/spec.json",
+      "composite": "screens/03_settings/output/03_settings_composite.png",
+      "ui_bounds": "screens/03_settings/output/03_settings_ui_bounds.json",
+      "nine_slice": "screens/03_settings/output/03_settings_nine_slice.json",
+      "lint": "screens/03_settings/output/03_settings_lint.json",
+      "psd": "screens/03_settings/03_settings_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "showcase_board": "star_voyage_3screens_showcase.png",
+  "reference": "reference/ref_star_voyage_log.png",
+  "verification_sheets": [
+    "star_voyage_3screens_showcase.png",
+    "qa_020_ref_vs_generated.png",
+    "qa_icons_3backdrops.png",
+    "star_voyage_stress_sheet.png"
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_home": 100,
+      "02_bag": 100,
+      "03_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 4.83,
+    "stress_sheet_min_ratio": 4.66,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 45,
+    "vector_icons": 32,
+    "psd_files": 3,
+    "psd_layers": 7
+  }
+}

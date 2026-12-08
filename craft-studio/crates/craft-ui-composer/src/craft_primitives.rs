@@ -4000,7 +4000,7 @@ mod tests {
                          lbl: &str,
                          contour: ContourPolicy,
                          interaction_state: WidgetInteractionState,
-                         stamp_key: Option<&str>| UINode::IconSlot {
+                         stamp_key: Option<&str>| UINode::IconSlot { skin: None,
             id: id.to_owned(),
             rarity: ItemRarity::Rare,
             badge: None,
@@ -4319,7 +4319,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 children: vec![
-                    UINode::Button {
+                    UINode::Button { skin: None,
                         id: "btn_cd".to_owned(),
                         label: "释放".to_owned(),
                         variant: ButtonVariant::Primary,
@@ -4342,7 +4342,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button {
+                    UINode::Button { skin: None,
                         id: "btn_focus".to_owned(),
                         label: "确认".to_owned(),
                         variant: ButtonVariant::Secondary,
@@ -4368,7 +4368,7 @@ mod tests {
     #[test]
     fn hover_and_focus_button_without_contour_preserves_non_black_face_pixels() -> Result<()> {
         let style = chibi_cartoon_pop();
-        let make_btn = |id: &str, ws: WidgetInteractionState| UINode::Button {
+        let make_btn = |id: &str, ws: WidgetInteractionState| UINode::Button { skin: None,
             id: id.to_owned(),
             label: "Play".to_owned(),
             variant: ButtonVariant::Primary,

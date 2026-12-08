@@ -1,0 +1,90 @@
+{
+    "case_id":  "021_star_voyage_journal_mcp_ui",
+    "number":  21,
+    "title":  "星游日志 Q 版三界面 · 全程 PhotoCraft MCP 实测 (Star Voyage Journal 3-Screen UI, MCP-only)",
+    "category":  "game_ui",
+    "created_at":  "2026-12-08T12:30:00+08:00",
+    "pipeline":  "game-ui-design SKILL v5.2 core + craft-ui-composer v5 (pixel render audit: RENDER_WCAG / RENDER_BARREN_EXPANSE / TEXT_COLLISION) + PhotoCraft live MCP only (ui_studio_load inline StyleDNA/UISpec, ui_studio_export, ui_studio_send_to_photo -\u003e doc_save .psd); no external scripts or generated images + mandatory reference trace (svg workshop propose/trace/complete via MCP, TraceProvenance gate)",
+    "production_notes":  {
+                             "authored_data":  "1 StyleDNA, 3 UISpec; every ornament/skin traced from the reference via the SVG workshop (MCP) with provenance; v1 hand-drawn sources kept as *_v1_handdrawn.json",
+                             "engine_native":  "layout, all widgets (semantic button/icon_slot/tab_bar/slider/toggle/list_item/hero_stage), procedural emblems, 7-layer bake, 9-slice/ui_bounds",
+                             "known_gaps":  "journal binder frame not traceable cleanly (covered by cards); home backdrop shooting stars rejected by the fidelity gate; item icons are engine emblems",
+                             "pseudo_widgets":  "none (all interactive elements are semantic widgets)",
+                             "skipped_steps":  [
+                                                   "ui brief candidates: skipped, the reference fixes the journal/modal layout",
+                                                   "painterly sprites + 3-backdrop QA: not applicable, no painted assets"
+                                               ],
+                             "traced_elements":  [
+                                                     "rainbow_cloud_crown_v2: trace -\u003e cutEdges right,left -\u003e wider crop -\u003e strip 3 groups + mirror:left -\u003e no cut",
+                                                     "star_stickers_v2: trace -\u003e strip frame edge -\u003e no cut",
+                                                     "close_star: trace, no cut (IoU 0.92)",
+                                                     "card_tile_violet: widget_skin trace, extended into an icon_slot skin by stripping the item icon groups"
+                                                 ],
+                             "rejected_traces":  [
+                                                     "shooting_stars (home backdrop): IoU 0.36, verdict fallback_png -\u003e not used"
+                                                 ]
+                         },
+    "style_dna":  {
+                      "name":  "star_voyage_journal",
+                      "file":  "star_voyage_journal_style.json",
+                      "color_policy_version":  2,
+                      "luminance_key":  "split_chiaroscuro",
+                      "shadow_material":  "candy_enamel",
+                      "canvas_size":  [
+                                          720,
+                                          1480
+                                      ],
+                      "svg_skins_count":  1,
+                      "svg_stamps_count":  3
+                  },
+    "screens":  [
+                    {
+                        "id":  "01_home",
+                        "label":  "01 · 主界面 · 星海大厅 HUD (720x1480)",
+                        "spec":  "screens/01_home/spec.json",
+                        "composite":  "screens/01_home/output/01_home_composite.png",
+                        "ui_bounds":  "screens/01_home/output/01_home_ui_bounds.json",
+                        "nine_slice":  "screens/01_home/output/01_home_nine_slice.json",
+                        "lint":  "screens/01_home/output/01_home_lint.json",
+                        "psd":  "screens/01_home/01_home_7layers.psd",
+                        "lint_score":  100,
+                        "rendered_wcag_min_ratio":  4.77,
+                        "barren_area_ratio":  0.0
+                    },
+                    {
+                        "id":  "02_bag",
+                        "label":  "02 · 背包 · 星旅背包 (720x1480)",
+                        "spec":  "screens/02_bag/spec.json",
+                        "composite":  "screens/02_bag/output/02_bag_composite.png",
+                        "ui_bounds":  "screens/02_bag/output/02_bag_ui_bounds.json",
+                        "nine_slice":  "screens/02_bag/output/02_bag_nine_slice.json",
+                        "lint":  "screens/02_bag/output/02_bag_lint.json",
+                        "psd":  "screens/02_bag/02_bag_7layers.psd",
+                        "lint_score":  100,
+                        "rendered_wcag_min_ratio":  5.08,
+                        "barren_area_ratio":  0.009
+                    },
+                    {
+                        "id":  "03_settings",
+                        "label":  "03 · 设置 · 星系设置 (720x1480)",
+                        "spec":  "screens/03_settings/spec.json",
+                        "composite":  "screens/03_settings/output/03_settings_composite.png",
+                        "ui_bounds":  "screens/03_settings/output/03_settings_ui_bounds.json",
+                        "nine_slice":  "screens/03_settings/output/03_settings_nine_slice.json",
+                        "lint":  "screens/03_settings/output/03_settings_lint.json",
+                        "psd":  "screens/03_settings/03_settings_7layers.psd",
+                        "lint_score":  100,
+                        "rendered_wcag_min_ratio":  4.62,
+                        "barren_area_ratio":  0.020
+                    }
+                ],
+    "showcase_board":  "star_voyage_journal_3screens_showcase.png",
+    "stress_sheet":  "star_voyage_journal_stress_sheet.png",
+    "reference":  "reference/ref_star_voyage_journal.png",
+    "svg_kit":  [
+                    "svg_kit/traced/rainbow_cloud_crown_v2.svg",
+                    "svg_kit/traced/star_stickers_v2.svg",
+                    "svg_kit/traced/close_star.svg",
+                    "svg_kit/traced/card_tile_violet.svg"
+                ]
+}

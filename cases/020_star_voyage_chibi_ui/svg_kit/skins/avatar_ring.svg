@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="avr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE9A8"/><stop offset="60%" stop-color="#FFC63D"/><stop offset="100%" stop-color="#E99612"/></linearGradient>
+    <clipPath id="avc"><circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.38}}"/></clipPath>
+  </defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.47}}" fill="url(#avr)" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.39}}" fill="#BFD8FF"/>
+</svg>

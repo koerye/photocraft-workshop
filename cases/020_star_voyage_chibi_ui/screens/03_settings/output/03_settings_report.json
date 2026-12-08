@@ -1,0 +1,340 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "rail_audio_t",
+        "text": "声音",
+        "role": "label_body",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rail_video_t",
+        "text": "画面",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EEF5FD",
+        "ratio": 10.805589,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rail_ctl_t",
+        "text": "操作",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EEF5FD",
+        "ratio": 10.805589,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "rail_acc_t",
+        "text": "账号",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EEF5FD",
+        "ratio": 10.805589,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "audio_title_tag_t",
+        "text": "声音与画面",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#3B4186",
+        "ratio": 9.18504,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_bgm_l",
+        "text": "背景音乐",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_bgm_v",
+        "text": "80%",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_sfx_l",
+        "text": "音效",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_sfx_v",
+        "text": "90%",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_voice_l",
+        "text": "伙伴语音",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "s_voice_v",
+        "text": "45%",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "video_title_tag_t",
+        "text": "画面品质",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#3B4186",
+        "ratio": 9.18504,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "seg_low_t",
+        "text": "流畅",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "seg_mid_t",
+        "text": "精致",
+        "role": "label_body",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "seg_high_t",
+        "text": "超清",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_save_l",
+        "text": "省电模式",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_save_d",
+        "text": "画面静止时自动降低渲染帧率",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ctl_title_tag_t",
+        "text": "操作偏好",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#3B4186",
+        "ratio": 9.18504,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_vibe_l",
+        "text": "震动反馈",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_vibe_d",
+        "text": "采集点击与抽卡的细微抖动",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_auto_l",
+        "text": "自动战斗",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "t_auto_d",
+        "text": "关卡内自动释放技能与走位",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#F6FAFF",
+        "ratio": 5.4480557,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_title_tag_t",
+        "text": "账号与支持",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#3B4186",
+        "ratio": 9.18504,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row1_l",
+        "text": "兑换码",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row1_c_t",
+        "text": "去兑换",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row2_l",
+        "text": "账号绑定",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row2_c_t",
+        "text": "未绑定",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row3_l",
+        "text": "客服中心",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#F6FAFF",
+        "ratio": 11.326823,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "acc_row3_c_t",
+        "text": "在线",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "foot_reset_t",
+        "text": "恢复默认",
+        "role": "label_body",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "foot_ver",
+        "text": "星游星系 v2.7.0 · 数据已同步",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#EDF4FE",
+        "ratio": 5.1586213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "foot_save_t",
+        "text": "保存设置",
+        "role": "label_subtitle",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "set_plaque_t",
+        "text": "星系设置",
+        "role": "label_title",
+        "fg": "#4A3005",
+        "bg": "#FFE7A6",
+        "ratio": 10.041713,
+        "required_ratio": 3.0,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1586213,
+    "all_passed": true,
+    "warnings": []
+  }
+}

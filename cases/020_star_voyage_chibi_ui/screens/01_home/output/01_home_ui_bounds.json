@@ -1,0 +1,838 @@
+{
+  "canvas_width": 1080,
+  "canvas_height": 1920,
+  "scale": 1.0,
+  "pixel_width": 1080,
+  "pixel_height": 1920,
+  "nine_slice": {
+    "source_size": [
+      1080,
+      1920
+    ],
+    "border": {
+      "left": 48,
+      "right": 48,
+      "top": 48,
+      "bottom": 55
+    },
+    "unity_border": [
+      48,
+      55,
+      48,
+      48
+    ],
+    "godot_patch_margin": {
+      "left": 48,
+      "top": 48,
+      "right": 48,
+      "bottom": 55
+    },
+    "unreal_slate_margin": [
+      48,
+      48,
+      48,
+      55
+    ],
+    "unreal_slate_margin_uv": [
+      0.044444446,
+      0.025,
+      0.044444446,
+      0.028645834
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "root",
+      "kind": "stack",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1080.0,
+      "height": 1920.0,
+      "interactive": false
+    },
+    {
+      "id": "bg",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1080.0,
+      "height": 1920.0,
+      "interactive": false
+    },
+    {
+      "id": "hud",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1080.0,
+      "height": 1920.0,
+      "interactive": false
+    },
+    {
+      "id": "mascot_cloud",
+      "kind": "panel",
+      "x": 140.0,
+      "y": 956.0,
+      "width": 800.0,
+      "height": 264.0,
+      "interactive": false
+    },
+    {
+      "id": "mascot",
+      "kind": "panel",
+      "x": 240.0,
+      "y": 420.0,
+      "width": 600.0,
+      "height": 700.0,
+      "interactive": false
+    },
+    {
+      "id": "player_card",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 34.0,
+      "width": 392.0,
+      "height": 158.0,
+      "interactive": false
+    },
+    {
+      "id": "player_row",
+      "kind": "row",
+      "x": 48.0,
+      "y": 50.0,
+      "width": 358.0,
+      "height": 124.0,
+      "interactive": false
+    },
+    {
+      "id": "avatar_box",
+      "kind": "panel",
+      "x": 48.0,
+      "y": 51.0,
+      "width": 122.0,
+      "height": 122.0,
+      "interactive": false
+    },
+    {
+      "id": "avatar_ring",
+      "kind": "panel",
+      "x": 48.0,
+      "y": 51.0,
+      "width": 122.0,
+      "height": 122.0,
+      "interactive": false
+    },
+    {
+      "id": "player_info",
+      "kind": "column",
+      "x": 184.0,
+      "y": 50.0,
+      "width": 222.0,
+      "height": 124.0,
+      "interactive": false
+    },
+    {
+      "id": "player_name",
+      "kind": "label",
+      "x": 184.0,
+      "y": 50.0,
+      "width": 222.0,
+      "height": 45.0,
+      "interactive": false
+    },
+    {
+      "id": "player_meta",
+      "kind": "row",
+      "x": 184.0,
+      "y": 103.0,
+      "width": 222.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "lv_badge",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 103.0,
+      "width": 84.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "lv_t",
+      "kind": "label",
+      "x": 203.0,
+      "y": 108.0,
+      "width": 47.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "player_chap",
+      "kind": "label",
+      "x": 278.0,
+      "y": 108.0,
+      "width": 127.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina",
+      "kind": "row",
+      "x": 184.0,
+      "y": 147.0,
+      "width": 222.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina_bar",
+      "kind": "row",
+      "x": 184.0,
+      "y": 147.0,
+      "width": 128.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina_bar_f",
+      "kind": "panel",
+      "x": 184.0,
+      "y": 151.0,
+      "width": 103.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina_bar_k",
+      "kind": "panel",
+      "x": 287.0,
+      "y": 147.0,
+      "width": 25.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina_bar_e",
+      "kind": "panel",
+      "x": 312.0,
+      "y": 151.0,
+      "width": 0.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "stamina_tx",
+      "kind": "label",
+      "x": 322.0,
+      "y": 147.0,
+      "width": 75.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "currency_row",
+      "kind": "row",
+      "x": 480.0,
+      "y": 44.0,
+      "width": 568.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_dia",
+      "kind": "panel",
+      "x": 480.0,
+      "y": 44.0,
+      "width": 280.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_dia_r",
+      "kind": "row",
+      "x": 492.0,
+      "y": 52.0,
+      "width": 256.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_dia_i",
+      "kind": "panel",
+      "x": 492.0,
+      "y": 52.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_dia_t",
+      "kind": "label",
+      "x": 548.0,
+      "y": 59.0,
+      "width": 154.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_dia_p",
+      "kind": "panel",
+      "x": 712.0,
+      "y": 57.0,
+      "width": 36.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_coin",
+      "kind": "panel",
+      "x": 768.0,
+      "y": 44.0,
+      "width": 280.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_coin_r",
+      "kind": "row",
+      "x": 780.0,
+      "y": 52.0,
+      "width": 256.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_coin_i",
+      "kind": "panel",
+      "x": 780.0,
+      "y": 52.0,
+      "width": 46.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_coin_t",
+      "kind": "label",
+      "x": 836.0,
+      "y": 59.0,
+      "width": 154.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "cur_coin_p",
+      "kind": "panel",
+      "x": 1000.0,
+      "y": 57.0,
+      "width": 36.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "event_pill",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 210.0,
+      "width": 392.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "event_row",
+      "kind": "row",
+      "x": 42.0,
+      "y": 218.0,
+      "width": 366.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "event_ic",
+      "kind": "panel",
+      "x": 42.0,
+      "y": 218.0,
+      "width": 42.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "event_tx",
+      "kind": "label",
+      "x": 94.0,
+      "y": 226.0,
+      "width": 314.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "rail_left",
+      "kind": "column",
+      "x": 34.0,
+      "y": 428.0,
+      "width": 124.0,
+      "height": 452.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_act",
+      "kind": "column",
+      "x": 44.0,
+      "y": 428.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_act_b",
+      "kind": "panel",
+      "x": 44.0,
+      "y": 428.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_act_l",
+      "kind": "label",
+      "x": 77.0,
+      "y": 538.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_task",
+      "kind": "column",
+      "x": 44.0,
+      "y": 584.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_task_b",
+      "kind": "panel",
+      "x": 44.0,
+      "y": 584.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_task_l",
+      "kind": "label",
+      "x": 77.0,
+      "y": 694.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_sign",
+      "kind": "column",
+      "x": 44.0,
+      "y": 741.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_sign_b",
+      "kind": "panel",
+      "x": 44.0,
+      "y": 741.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_sign_l",
+      "kind": "label",
+      "x": 77.0,
+      "y": 851.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "rail_right",
+      "kind": "column",
+      "x": 922.0,
+      "y": 428.0,
+      "width": 124.0,
+      "height": 452.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_gift",
+      "kind": "column",
+      "x": 932.0,
+      "y": 428.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_gift_b",
+      "kind": "panel",
+      "x": 932.0,
+      "y": 428.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_gift_l",
+      "kind": "label",
+      "x": 965.0,
+      "y": 538.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_book",
+      "kind": "column",
+      "x": 932.0,
+      "y": 584.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_book_b",
+      "kind": "panel",
+      "x": 932.0,
+      "y": 584.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_book_l",
+      "kind": "label",
+      "x": 965.0,
+      "y": 694.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_shop",
+      "kind": "column",
+      "x": 932.0,
+      "y": 741.0,
+      "width": 104.0,
+      "height": 136.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_shop_b",
+      "kind": "panel",
+      "x": 932.0,
+      "y": 741.0,
+      "width": 104.0,
+      "height": 104.0,
+      "interactive": false
+    },
+    {
+      "id": "ri_shop_l",
+      "kind": "label",
+      "x": 965.0,
+      "y": 851.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "util_row",
+      "kind": "row",
+      "x": 836.0,
+      "y": 132.0,
+      "width": 212.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "util_mail",
+      "kind": "panel",
+      "x": 837.0,
+      "y": 132.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "util_rank",
+      "kind": "panel",
+      "x": 952.0,
+      "y": 132.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "banner",
+      "kind": "panel",
+      "x": 68.0,
+      "y": 1304.0,
+      "width": 944.0,
+      "height": 142.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_row",
+      "kind": "row",
+      "x": 90.0,
+      "y": 1320.0,
+      "width": 896.0,
+      "height": 100.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_icon",
+      "kind": "panel",
+      "x": 90.0,
+      "y": 1320.0,
+      "width": 100.0,
+      "height": 100.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_txt",
+      "kind": "column",
+      "x": 208.0,
+      "y": 1332.0,
+      "width": 584.0,
+      "height": 76.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_title",
+      "kind": "label",
+      "x": 208.0,
+      "y": 1332.0,
+      "width": 584.0,
+      "height": 45.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_sub",
+      "kind": "label",
+      "x": 208.0,
+      "y": 1381.0,
+      "width": 584.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_claim",
+      "kind": "panel",
+      "x": 810.0,
+      "y": 1338.0,
+      "width": 176.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "banner_claim_t",
+      "kind": "label",
+      "x": 871.0,
+      "y": 1357.0,
+      "width": 55.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "cta_go",
+      "kind": "panel",
+      "x": 248.0,
+      "y": 1496.0,
+      "width": 584.0,
+      "height": 128.0,
+      "interactive": false
+    },
+    {
+      "id": "cta_go_c",
+      "kind": "column",
+      "x": 476.0,
+      "y": 1523.0,
+      "width": 129.0,
+      "height": 74.0,
+      "interactive": false
+    },
+    {
+      "id": "cta_go_t",
+      "kind": "label",
+      "x": 476.0,
+      "y": 1523.0,
+      "width": 129.0,
+      "height": 45.0,
+      "interactive": false
+    },
+    {
+      "id": "cta_go_s",
+      "kind": "label",
+      "x": 477.0,
+      "y": 1570.0,
+      "width": 128.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_bar",
+      "kind": "panel",
+      "x": 38.0,
+      "y": 1702.0,
+      "width": 1004.0,
+      "height": 178.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_row",
+      "kind": "row",
+      "x": 68.0,
+      "y": 1718.0,
+      "width": 944.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_shop2",
+      "kind": "column",
+      "x": 68.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_shop2_b",
+      "kind": "panel",
+      "x": 68.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_shop2_l",
+      "kind": "label",
+      "x": 92.0,
+      "y": 1808.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_hero",
+      "kind": "column",
+      "x": 283.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_hero_b",
+      "kind": "panel",
+      "x": 283.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_hero_l",
+      "kind": "label",
+      "x": 307.0,
+      "y": 1808.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_king",
+      "kind": "column",
+      "x": 497.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_king_b",
+      "kind": "panel",
+      "x": 497.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_king_l",
+      "kind": "label",
+      "x": 521.0,
+      "y": 1808.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_land",
+      "kind": "column",
+      "x": 712.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_land_b",
+      "kind": "panel",
+      "x": 712.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_land_l",
+      "kind": "label",
+      "x": 736.0,
+      "y": 1808.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_guild",
+      "kind": "column",
+      "x": 926.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 116.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_guild_b",
+      "kind": "panel",
+      "x": 926.0,
+      "y": 1718.0,
+      "width": 86.0,
+      "height": 86.0,
+      "interactive": false
+    },
+    {
+      "id": "nav_guild_l",
+      "kind": "label",
+      "x": 950.0,
+      "y": 1808.0,
+      "width": 38.0,
+      "height": 26.0,
+      "interactive": false
+    }
+  ]
+}

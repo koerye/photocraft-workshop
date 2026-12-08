@@ -1,0 +1,2020 @@
+{
+  "canvas_width": 1080,
+  "canvas_height": 1920,
+  "backdrop_color": "#141838",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "stack",
+    "id": "root",
+    "layout": {
+      "width": "fill",
+      "height": "fill"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "bg",
+        "panel_style": "frameless",
+        "layout": {
+          "width": "fill",
+          "height": "fill"
+        },
+        "skin": {
+          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\bg_night_sky.svg"
+        },
+        "children": []
+      },
+      {
+        "type": "column",
+        "id": "page",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "gap": 0,
+          "align": "stretch",
+          "justify": "start",
+          "padding": {
+            "top": 182,
+            "right": 40,
+            "bottom": 92,
+            "left": 40
+          }
+        },
+        "children": [
+          {
+            "type": "panel",
+            "id": "bag_modal",
+            "panel_style": "elevated",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 46,
+                "right": 42,
+                "bottom": 22,
+                "left": 42
+              },
+              "gap": 20,
+              "justify": "space_between"
+            },
+            "skin": {
+              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\page_star_frame.svg"
+            },
+            "title": null,
+            "close_button": false,
+            "children": [
+              {
+                "type": "row",
+                "id": "bag_head",
+                "layout": {
+                  "width": "fill",
+                  "gap": 14,
+                  "align": "center",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "bag_dia",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 244
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "padding": {
+                        "top": 6,
+                        "right": 18,
+                        "bottom": 6,
+                        "left": 8
+                      },
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                      "bg_override": "#FFFFFF"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "bag_dia_r",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 10,
+                          "align": "center",
+                          "justify": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "bag_dia_i",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 44
+                              },
+                              "height": {
+                                "fixed": 44
+                              }
+                            },
+                            "skin": {
+                              "ornaments": [
+                                {
+                                  "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_diamond.svg",
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "scale": 1
+                                }
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "label",
+                            "id": "bag_dia_t",
+                            "text": "7,455",
+                            "role": "body",
+                            "align": "left",
+                            "color_override": "#2F3266",
+                            "layout": {
+                              "weight": 1,
+                              "width": "fill"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "bag_coin",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 244
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "padding": {
+                        "top": 6,
+                        "right": 18,
+                        "bottom": 6,
+                        "left": 8
+                      },
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                      "bg_override": "#FFFFFF"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "bag_coin_r",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 10,
+                          "align": "center",
+                          "justify": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "bag_coin_i",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 44
+                              },
+                              "height": {
+                                "fixed": 44
+                              }
+                            },
+                            "skin": {
+                              "ornaments": [
+                                {
+                                  "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_coin.svg",
+                                  "anchor": "center_fill",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "scale": 1
+                                }
+                              ]
+                            },
+                            "children": []
+                          },
+                          {
+                            "type": "label",
+                            "id": "bag_coin_t",
+                            "text": "21,042",
+                            "role": "body",
+                            "align": "left",
+                            "color_override": "#2F3266",
+                            "layout": {
+                              "weight": 1,
+                              "width": "fill"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "label",
+                    "id": "bag_cap",
+                    "text": "收纳 42 / 60",
+                    "role": "caption",
+                    "align": "right",
+                    "color_override": "#5D6394",
+                    "layout": {}
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "id": "bag_tabs2",
+                "layout": {
+                  "width": "fill",
+                  "gap": 12,
+                  "align": "center",
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "tab_all",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 158
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_on.svg",
+                      "bg_override": "#FFD75E"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "tab_all_t",
+                        "text": "全部",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#5B3A06",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "tab_tool",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 158
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                      "bg_override": "#EAF3FF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "tab_tool_t",
+                        "text": "道具",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "tab_gift",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 158
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                      "bg_override": "#EAF3FF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "tab_gift_t",
+                        "text": "礼物",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "tab_mat",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 158
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                      "bg_override": "#EAF3FF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "tab_mat_t",
+                        "text": "材料",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "tab_skin",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 158
+                      },
+                      "height": {
+                        "fixed": 66
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                      "bg_override": "#EAF3FF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "tab_skin_t",
+                        "text": "装扮",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "grid",
+                "id": "bag_grid",
+                "columns": 4,
+                "layout": {
+                  "width": "fill",
+                  "gap": 18
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "item_0",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_selected.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_gift_gold.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_0_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_0_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_0_cnt_t",
+                                "text": "×3",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_0_n",
+                        "text": "星钻礼盒",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_1",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_epic.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_potion.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_1_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_1_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_1_cnt_t",
+                                "text": "×12",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_1_n",
+                        "text": "星辉药水",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_2",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_stopwatch.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_2_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_2_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_2_cnt_t",
+                                "text": "×5",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_2_n",
+                        "text": "计时沙漏",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_3",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_epic.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_star_ticket.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_3_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_3_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_3_cnt_t",
+                                "text": "×8",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_3_n",
+                        "text": "星券",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_4",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_heart.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_4_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_4_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_4_cnt_t",
+                                "text": "×24",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_4_n",
+                        "text": "薄荷糖",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_5",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_chest.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_5_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_5_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_5_cnt_t",
+                                "text": "×2",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_5_n",
+                        "text": "宝箱钥匙",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_6",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_epic.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_scroll.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_6_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_6_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_6_cnt_t",
+                                "text": "×1",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_6_n",
+                        "text": "皮肤卷轴",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_7",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_sparkle.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_7_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_7_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_7_cnt_t",
+                                "text": "×120",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_7_n",
+                        "text": "星光尘",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_8",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_gift_blue.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_8_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_8_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_8_cnt_t",
+                                "text": "×4",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_8_n",
+                        "text": "蓝调礼盒",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_9",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_epic.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_gift_pink.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_9_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_9_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_9_cnt_t",
+                                "text": "×2",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_9_n",
+                        "text": "樱粉礼盒",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_10",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_common.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_star_plain.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_10_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_10_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_10_cnt_t",
+                                "text": "×36",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_10_n",
+                        "text": "星愿草",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "item_11",
+                    "panel_style": "section_card",
+                    "layout": {
+                      "height": {
+                        "fixed": 238
+                      },
+                      "padding": {
+                        "top": 20,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12
+                      },
+                      "justify": "space_between"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\card_legend.svg",
+                      "bg_override": "#FFFFFF",
+                      "ornaments": [
+                        {
+                          "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_energy.svg",
+                          "anchor": "center_fill",
+                          "offset": [
+                            0,
+                            -6
+                          ],
+                          "scale": 0.82
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "id": "item_11_top",
+                        "layout": {
+                          "width": "fill",
+                          "gap": 0,
+                          "align": "stretch",
+                          "justify": "end"
+                        },
+                        "children": [
+                          {
+                            "type": "panel",
+                            "id": "item_11_cnt",
+                            "panel_style": "frameless",
+                            "layout": {
+                              "width": {
+                                "fixed": 80
+                              },
+                              "height": {
+                                "fixed": 38
+                              },
+                              "justify": "center",
+                              "align": "center"
+                            },
+                            "skin": {
+                              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_count.svg",
+                              "bg_override": "#FFD75E"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "item_11_cnt_t",
+                                "text": "×99",
+                                "role": "caption",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "label",
+                        "id": "item_11_n",
+                        "text": "星轨口粮",
+                        "role": "caption",
+                        "align": "center",
+                        "color_override": "#2F3266",
+                        "layout": {}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "panel",
+                "id": "bag_detail",
+                "panel_style": "section_card",
+                "layout": {
+                  "width": "fill",
+                  "padding": {
+                    "top": 20,
+                    "right": 26,
+                    "bottom": 20,
+                    "left": 26
+                  },
+                  "gap": 16
+                },
+                "skin": {
+                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\panel_detail_sheet.svg",
+                  "bg_override": "#FBFDFF"
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "id": "detail_row",
+                    "layout": {
+                      "width": "fill",
+                      "gap": 22,
+                      "align": "center",
+                      "justify": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "panel",
+                        "id": "detail_medal",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 186
+                          },
+                          "height": {
+                            "fixed": 186
+                          }
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\medallion_inspect.svg",
+                          "bg_override": "#E9F3FE",
+                          "ornaments": [
+                            {
+                              "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_gift_gold.svg",
+                              "anchor": "center_fill",
+                              "offset": [
+                                0,
+                                0
+                              ],
+                              "scale": 0.72
+                            }
+                          ]
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "column",
+                        "id": "detail_info",
+                        "layout": {
+                          "width": "fill",
+                          "height": "auto",
+                          "gap": 10,
+                          "align": "stretch",
+                          "justify": "start",
+                          "weight": 1
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "detail_title_row",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 12,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "detail_name",
+                                "text": "星钻礼盒",
+                                "role": "subtitle",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {}
+                              },
+                              {
+                                "type": "panel",
+                                "id": "detail_rarity",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 106
+                                  },
+                                  "height": {
+                                    "fixed": 44
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_action.svg",
+                                  "bg_override": "#FFD75E"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "detail_rarity_t",
+                                    "text": "传说",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#5B3A06",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "label",
+                            "id": "detail_desc",
+                            "text": "开启后随机获得 200~500 星钻，并有几率掉落限定头像框。",
+                            "role": "caption",
+                            "align": "left",
+                            "color_override": "#5D6394",
+                            "layout": {}
+                          },
+                          {
+                            "type": "row",
+                            "id": "detail_chips",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 10,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "detail_s1",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 152
+                                  },
+                                  "height": {
+                                    "fixed": 46
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                                  "bg_override": "#FFFFFF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "detail_s1_t",
+                                    "text": "星钻 +200",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "detail_s2",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 152
+                                  },
+                                  "height": {
+                                    "fixed": 46
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                                  "bg_override": "#FFFFFF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "detail_s2_t",
+                                    "text": "头像框 8%",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "id": "detail_actions",
+                    "layout": {
+                      "width": "fill",
+                      "gap": 14,
+                      "align": "center",
+                      "justify": "end"
+                    },
+                    "children": [
+                      {
+                        "type": "panel",
+                        "id": "detail_give",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 190
+                          },
+                          "height": {
+                            "fixed": 84
+                          },
+                          "justify": "center",
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                          "bg_override": "#FFFFFF"
+                        },
+                        "children": [
+                          {
+                            "type": "label",
+                            "id": "detail_give_t",
+                            "text": "赠送",
+                            "role": "body",
+                            "align": "center",
+                            "color_override": "#5D6394",
+                            "layout": {}
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "detail_preview",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 190
+                          },
+                          "height": {
+                            "fixed": 84
+                          },
+                          "justify": "center",
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\btn_secondary_sky.svg",
+                          "bg_override": "#EAF3FF"
+                        },
+                        "children": [
+                          {
+                            "type": "label",
+                            "id": "detail_preview_t",
+                            "text": "预览",
+                            "role": "body",
+                            "align": "center",
+                            "color_override": "#2F3266",
+                            "layout": {}
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "detail_open",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 262
+                          },
+                          "height": {
+                            "fixed": 84
+                          },
+                          "justify": "center",
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\btn_primary_gold.svg",
+                          "bg_override": "#FFD75E"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "id": "detail_open_c",
+                            "layout": {
+                              "width": "auto",
+                              "height": "auto",
+                              "gap": 2,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "label",
+                                "id": "detail_open_t",
+                                "text": "开启礼盒",
+                                "role": "subtitle",
+                                "align": "center",
+                                "color_override": "#5B3A06",
+                                "layout": {}
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "id": "bag_foot",
+                "layout": {
+                  "width": "fill",
+                  "gap": 14,
+                  "align": "center",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "foot_sort",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 200
+                      },
+                      "height": {
+                        "fixed": 74
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                      "bg_override": "#FFFFFF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "foot_sort_t",
+                        "text": "一键整理",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#5D6394",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "panel",
+                    "id": "foot_sell",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 200
+                      },
+                      "height": {
+                        "fixed": 74
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                      "bg_override": "#FFFFFF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "foot_sell_t",
+                        "text": "批量出售",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#5D6394",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "label",
+                    "id": "foot_load_l",
+                    "text": "背包负重",
+                    "role": "caption",
+                    "align": "right",
+                    "color_override": "#5D6394",
+                    "layout": {}
+                  },
+                  {
+                    "type": "row",
+                    "id": "foot_load",
+                    "layout": {
+                      "width": {
+                        "fixed": 220
+                      },
+                      "gap": 0,
+                      "align": "center",
+                      "justify": "start",
+                      "height": {
+                        "fixed": 26
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "panel",
+                        "id": "foot_load_f",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 119
+                          },
+                          "height": {
+                            "fixed": 18
+                          }
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_fill.svg"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "panel",
+                        "id": "foot_load_k",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 26
+                          },
+                          "height": {
+                            "fixed": 26
+                          }
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_thumb.svg"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "panel",
+                        "id": "foot_load_e",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": "fill",
+                          "height": {
+                            "fixed": 18
+                          },
+                          "weight": 1
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_track.svg"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "anchor_overlay",
+        "id": "bag_chrome",
+        "layout": {
+          "width": "fill",
+          "height": "fill"
+        },
+        "items": [
+          {
+            "anchor": "top_center",
+            "offset_x": 0,
+            "offset_y": 24,
+            "width": {
+              "fixed": 716
+            },
+            "height": {
+              "fixed": 224
+            },
+            "node": {
+              "type": "panel",
+              "id": "bag_plaque",
+              "panel_style": "frameless",
+              "layout": {
+                "width": {
+                  "fixed": 716
+                },
+                "height": {
+                  "fixed": 224
+                },
+                "padding": {
+                  "top": 82,
+                  "bottom": 72,
+                  "left": 96,
+                  "right": 96
+                },
+                "justify": "center",
+                "align": "center"
+              },
+              "skin": {
+                "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\crown_plaque_big.svg",
+                "bg_override": "#FFE7A6"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_plaque_t",
+                  "text": "星旅背包",
+                  "role": "title",
+                  "align": "center",
+                  "color_override": "#4A3005",
+                  "layout": {}
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_right",
+            "offset_x": -30,
+            "offset_y": 128,
+            "width": {
+              "fixed": 120
+            },
+            "height": {
+              "fixed": 120
+            },
+            "node": {
+              "type": "panel",
+              "id": "bag_close",
+              "panel_style": "frameless",
+              "layout": {
+                "width": "fill",
+                "height": "fill"
+              },
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\badge_close_coral.svg",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "scale": 0.78
+                  }
+                ]
+              },
+              "children": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

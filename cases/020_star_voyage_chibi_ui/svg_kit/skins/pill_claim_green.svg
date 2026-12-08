@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6BEE9E"/><stop offset="100%" stop-color="#25C46C"/></linearGradient></defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="{{h*0.5}}" fill="url(#pcg)" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 18 8 Q {{w*0.5}} 2 {{w-18}} 8" fill="none" stroke="#D6FFE6" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+</svg>

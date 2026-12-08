@@ -1,0 +1,119 @@
+{
+  "name": "star_voyage_chibi",
+  "description": "星游日志 Q 版休闲手账风：薰衣草蓝白内页 + 皇家靛蓝立体描边 + 彩虹云朵徽章 + 糖果鎏金主钮 + 星光点缀",
+  "palette": {
+    "bg_primary": "#EDF4FE",
+    "bg_secondary": "#D8E8FA",
+    "surface_elevated": "#7288E4",
+    "frame_outer": "#7288E4",
+    "frame_inner": "#BFD3FA",
+    "frame_highlight": "#FFFFFF",
+    "accent_primary": "#FFC63D",
+    "accent_secondary": "#8E8FE0",
+    "accent_glow": "#FFE9A8",
+    "text_primary": "#2F3266",
+    "text_secondary": "#5D6394",
+    "text_disabled": "#9AA0BE",
+    "shadow_color": "#252860",
+    "danger": "#F97267",
+    "success": "#2ED37C"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 30,
+    "outer_border_width": 11,
+    "inner_border_width": 3,
+    "inner_inset": 5,
+    "ornament": "none",
+    "ornament_size": 12,
+    "ink_outline_width": 5.4,
+    "ink_outline_color": "#3B3F7C",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "smooth",
+    "grain_strength": 0.1,
+    "grain_scale": 1,
+    "gradient_top_boost": 0.05,
+    "gradient_bottom_shade": 0.05,
+    "seed": 7319
+  },
+  "lighting": {
+    "light_azimuth_deg": -128,
+    "light_elevation_deg": 60,
+    "bevel_width": 11,
+    "bevel_height": 3.4,
+    "bevel_profile": "pillow",
+    "metallic": 0.1,
+    "roughness": 0.28,
+    "specular_strength": 0.6,
+    "rim_light_strength": 0.78,
+    "inner_ao_strength": 0.12,
+    "outer_glow_radius": 8,
+    "outer_glow_strength": 0.1,
+    "drop_shadow_offset": [
+      0,
+      11
+    ],
+    "drop_shadow_blur": 17,
+    "drop_shadow_opacity": 0.32
+  },
+  "typography": {
+    "font_path": null,
+    "title_font_path": null,
+    "title_size": 40,
+    "body_size": 21,
+    "label_size": 17,
+    "text_shadow_offset": [
+      1.2,
+      2.2
+    ],
+    "text_outline_width": 1.5
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.3,
+    "subpanel_ink_scale": 0,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": true,
+    "warm_trough_color": "#C3D6F2",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.14,
+    "target_whitespace_max": 0.62,
+    "visual_budget": {
+      "emphasis": 0.62,
+      "ornament": 0.55,
+      "boundary": 0.52,
+      "density": 0.56,
+      "allow_borderless_subpanels": false,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "high_key_sunlit",
+    "shadow_material": "candy_enamel",
+    "extrusion_mode": null,
+    "inner_crease": "none",
+    "depth_roles": {
+      "primary_cta_px": 11,
+      "secondary_button_px": 7,
+      "floating_plaque_px": 7,
+      "static_container_px": 0,
+      "recessed_well_px": 0,
+      "flat_badge_px": 0,
+      "min_bevel_height_px": 30
+    }
+  },
+  "asset_kit": {
+    "name": "star_voyage_kit",
+    "hero_crown": null,
+    "corner_tl": null,
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": null,
+    "close_badge": null,
+    "footer_crest": null,
+    "icon_stamps": {}
+  }
+}

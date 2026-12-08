@@ -24,11 +24,13 @@ use crate::layout::{
     effective_tab_style_v2_scaled, effective_timeline_clip_colors, effective_timeline_header_bg,
     effective_timeline_lane_bg, effective_title_colors, effective_title_style_v2_scaled,
     evaluate_contrast, label_font_size, measure_rich_text_spans, panel_surface_color,
-    panel_title_bar_height, progress_fill_color, progress_trough_color, solve_layout,
+    panel_title_bar_height, progress_fill_color, progress_trough_color, skinned_button_text_color,
+    solve_layout,
 };
 use crate::nineslice::{
     NineSliceMetadata, compute_nine_slice_metadata, compute_nine_slice_metadata_scaled,
 };
+use crate::render_audit::{AuditInputs, RenderAudit, audit_render};
 use crate::node_skin::{
     NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
     composite_node_svg_skin_scaled,
@@ -48,12 +50,23 @@ use crate::style_dna::{
 use crate::surface::sample_surface;
 use crate::text::{FontEngine, TextDrawParams};
 
+/// Tight glyph box (layer pixels), face colour and content of one line of text drawn into a layer.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TextMark {
+    pub rect: Rect,
+    pub color: Color,
+    pub text: String,
+}
+
 /// Floating-point straight-alpha RGBA image layer (`[r, g, b, a]` in `[0.0, 1.0]`).
 #[derive(Debug, Clone)]
 pub struct LayerBuffer {
     pub width: u32,
     pub height: u32,
     pub pixels: Vec<[f32; 4]>,
+    /// Every text line drawn into this layer, so the render audit can attribute glyph pixels to
+    /// the text that drew them.
+    pub text_marks: Vec<TextMark>,
 }
 
 impl LayerBuffer {
@@ -76,6 +89,7 @@ impl LayerBuffer {
             width,
             height,
             pixels: vec![[0.0, 0.0, 0.0, 0.0]; len],
+            text_marks: Vec::new(),
         })
     }
 
@@ -122,6 +136,7 @@ impl LayerBuffer {
         if self.width != top.width || self.height != top.height {
             return;
         }
+        self.text_marks.extend_from_slice(&top.text_marks);
         self.pixels
             .par_iter_mut()
             .zip(top.pixels.par_iter())
@@ -267,6 +282,8 @@ pub struct RenderOutcome {
     pub contrast: ContrastReport,
     pub nine_slice: NineSliceMetadata,
     pub die_cut_telemetry: Vec<DieCutTelemetry>,
+    /// Pixel-level audit of the baked screen (rendered WCAG under real skins, flat-surface share).
+    pub render_audit: Option<RenderAudit>,
 }
 
 pub(crate) struct LayerStack {
@@ -296,29 +313,41 @@ impl LayerStack {
         })
     }
 
-    fn finalize_composite_only(self) -> RgbaImage {
-        let mut comp = self.backdrop;
+    /// Composite every layer below `07_typography` into `backdrop`, run the optional render audit
+    /// on that exact under-text composite, then composite typography on top.
+    fn composite_all(&mut self, audit: Option<&AuditInputs<'_>>) -> Option<RenderAudit> {
+        let comp = &mut self.backdrop;
         comp.composite_over(&self.drop_shadow);
         comp.composite_over(&self.base_surface);
         comp.composite_over(&self.micro_texture);
         comp.composite_over(&self.bevel_lighting);
         comp.composite_over(&self.ornaments);
         comp.composite_over(&self.components_overlay);
+        let report = audit.map(|inputs| audit_render(inputs, comp, &self.typography));
         comp.composite_over(&self.typography);
-        comp.to_rgba_image()
+        report
+    }
+
+    fn finalize_composite_only(mut self, audit: Option<&AuditInputs<'_>>) -> (RgbaImage, Option<RenderAudit>) {
+        let report = self.composite_all(audit);
+        (self.backdrop.to_rgba_image(), report)
     }
 
     fn finalize(self, document_name: &str, style_name: &str) -> (RgbaImage, RenderedLayers, PhotoCraftLayerRecipe) {
+        let (composite, layers, recipe, _) = self.finalize_audited(document_name, style_name, None);
+        (composite, layers, recipe)
+    }
+
+    fn finalize_audited(
+        mut self,
+        document_name: &str,
+        style_name: &str,
+        audit: Option<&AuditInputs<'_>>,
+    ) -> (RgbaImage, RenderedLayers, PhotoCraftLayerRecipe, Option<RenderAudit>) {
         let w = self.base_surface.width;
         let h = self.base_surface.height;
-        let mut comp = self.backdrop;
-        comp.composite_over(&self.drop_shadow);
-        comp.composite_over(&self.base_surface);
-        comp.composite_over(&self.micro_texture);
-        comp.composite_over(&self.bevel_lighting);
-        comp.composite_over(&self.ornaments);
-        comp.composite_over(&self.components_overlay);
-        comp.composite_over(&self.typography);
+        let report = self.composite_all(audit);
+        let comp = self.backdrop;
 
         let layers = RenderedLayers {
             drop_shadow: self.drop_shadow.to_rgba_image(),
@@ -406,7 +435,7 @@ impl LayerStack {
             ],
         };
 
-        (comp.to_rgba_image(), layers, recipe)
+        (comp.to_rgba_image(), layers, recipe, report)
     }
 }
 
@@ -470,7 +499,16 @@ pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<
     );
 
     let die_cut_telemetry = std::mem::take(&mut stack.die_cut_telemetry);
-    let (composite, layers, recipe) = stack.finalize("game_ui_screen", &style.name);
+    let audit_inputs = AuditInputs {
+        spec,
+        style,
+        layout: &layout,
+        contrast: &contrast,
+        root_bg,
+        scale: s,
+    };
+    let (composite, layers, recipe, render_audit) =
+        stack.finalize_audited("game_ui_screen", &style.name, Some(&audit_inputs));
     let nine_slice =
         compute_nine_slice_metadata_scaled(style, spec.canvas_width, spec.canvas_height, s);
 
@@ -482,6 +520,7 @@ pub fn compile_ui_scaled(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<
         contrast,
         nine_slice,
         die_cut_telemetry,
+        render_audit,
     })
 }
 
@@ -497,6 +536,9 @@ pub struct FastUiPreview {
     pub contrast: ContrastReport,
     pub nine_slice: NineSliceMetadata,
     pub die_cut_telemetry: Vec<DieCutTelemetry>,
+    /// Pixel-level audit, measured only for full-quality bakes (`scale >= 1.0`); `None` for
+    /// low-resolution scrub previews whose glyphs are too small to judge.
+    pub render_audit: Option<RenderAudit>,
 }
 
 fn scale_layout_node(node: &LayoutNode, s: f32) -> LayoutNode {
@@ -609,7 +651,16 @@ pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<Fa
         &mut stack,
     );
     let die_cut_telemetry = std::mem::take(&mut stack.die_cut_telemetry);
-    let composite = stack.finalize_composite_only();
+    let audit_inputs = AuditInputs {
+        spec,
+        style,
+        layout: &layout,
+        contrast: &contrast,
+        root_bg,
+        scale: s,
+    };
+    let (composite, render_audit) =
+        stack.finalize_composite_only((s >= 0.99).then_some(&audit_inputs));
 
     Ok(FastUiPreview {
         composite,
@@ -618,6 +669,7 @@ pub fn compile_ui_fast(spec: &UISpec, style: &StyleDNA, scale: f32) -> Result<Fa
         contrast,
         nine_slice,
         die_cut_telemetry,
+        render_audit,
     })
 }
 
@@ -1198,9 +1250,24 @@ fn render_node_recursive(
             contour,
             surface_edge,
             text_align,
+            skin,
             ..
         } => {
-            if widget_state.is_none() && contour.is_none() && surface_edge.is_none() {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+                render_skinned_button(
+                    lnode.rect,
+                    label,
+                    *variant,
+                    *state,
+                    *text_align,
+                    sk,
+                    style,
+                    fonts,
+                    parent_bg,
+                    preview_scale,
+                    stack,
+                );
+            } else if widget_state.is_none() && contour.is_none() && surface_edge.is_none() {
                 render_button_separated(
                     lnode.rect,
                     label,
@@ -1266,9 +1333,41 @@ fn render_node_recursive(
             contour,
             surface_edge,
             interaction_state,
+            skin,
             ..
         } => {
-            if contour.is_none() && surface_edge.is_none() && !interaction_state.is_non_default() {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+                // The skin replaces the tile frame; the engine still draws emblem, badge and label.
+                let label_h = if label.is_some() {
+                    style.typography.label_size + 6.0
+                } else {
+                    0.0
+                };
+                let box_sz = lnode.rect.width.min((lnode.rect.height - label_h).max(24.0));
+                let tile = Rect::new(
+                    lnode.rect.x + (lnode.rect.width - box_sz) * 0.5,
+                    lnode.rect.y,
+                    box_sz,
+                    box_sz,
+                );
+                composite_node_svg_skin_scaled(&mut stack.components_overlay, tile, sk, style, preview_scale);
+                render_icon_slot(
+                    lnode.rect,
+                    id,
+                    *rarity,
+                    badge.as_deref(),
+                    *emblem,
+                    label.as_deref(),
+                    stamp_key.as_deref(),
+                    SlotFrameStyle::Borderless,
+                    *alert_dot,
+                    preview_scale,
+                    parent_bg,
+                    style,
+                    fonts,
+                    stack,
+                );
+            } else if contour.is_none() && surface_edge.is_none() && !interaction_state.is_non_default() {
                 render_icon_slot(
                     lnode.rect,
                     id,
@@ -3541,6 +3640,39 @@ fn render_button_separated(
     }
 }
 
+/// A `Button` whose body is a CraftSVG skin: the skin replaces the procedural body and the engine
+/// still draws the label, in the colour the contrast check assumes ([`skinned_button_text_color`]).
+#[allow(clippy::too_many_arguments)]
+fn render_skinned_button(
+    rect: Rect,
+    label: &str,
+    variant: ButtonVariant,
+    state: InteractionState,
+    text_align: Option<TextAlign>,
+    skin: &NodeSkin,
+    style: &StyleDNA,
+    fonts: &FontEngine,
+    parent_bg: Color,
+    preview_scale: f32,
+    stack: &mut LayerStack,
+) {
+    let ps = preview_scale.clamp(0.25, 3.0);
+    let shift_y = if state == InteractionState::Pressed { 2.0 * ps } else { 0.0 };
+    let eff_rect = Rect::new(rect.x, rect.y + shift_y, rect.width, rect.height);
+    composite_node_svg_skin_scaled(&mut stack.components_overlay, eff_rect, skin, style, preview_scale);
+    let text_col = skinned_button_text_color(variant, state, skin, parent_bg, style);
+    draw_styled_text(
+        &mut stack.typography,
+        fonts,
+        label,
+        eff_rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 12.0 * ps),
+        style.typography.body_size,
+        text_col,
+        text_align.unwrap_or(TextAlign::Center),
+        style,
+    );
+}
+
 #[allow(clippy::too_many_arguments)]
 fn render_progress_bar(
     rect: Rect,
@@ -5507,7 +5639,7 @@ pub(crate) fn draw_styled_text_role(
         )
     };
 
-    fonts.draw_line_into_with_role(
+    let drawn = fonts.draw_line_into_with_role(
         &mut layer.pixels,
         layer.width,
         layer.height,
@@ -5527,6 +5659,17 @@ pub(crate) fn draw_styled_text_role(
         },
         use_title_font,
     );
+    record_text_mark(layer, drawn, color, text);
+}
+
+fn record_text_mark(layer: &mut LayerBuffer, drawn: Option<[f32; 4]>, color: Color, text: &str) {
+    if let Some([x0, y0, x1, y1]) = drawn {
+        layer.text_marks.push(TextMark {
+            rect: Rect::new(x0, y0, (x1 - x0).max(1.0), (y1 - y0).max(1.0)),
+            color,
+            text: text.to_owned(),
+        });
+    }
 }
 
 /// Render text directly from a unified v2 [`ResolvedControlStyle`] (single source of truth
@@ -5556,7 +5699,7 @@ pub(crate) fn draw_styled_text_v2(
         (Color::TRANSPARENT, 0.0, Color::TRANSPARENT, [0.0, 0.0])
     };
 
-    fonts.draw_line_into_with_role(
+    let drawn = fonts.draw_line_into_with_role(
         &mut layer.pixels,
         layer.width,
         layer.height,
@@ -5576,6 +5719,7 @@ pub(crate) fn draw_styled_text_v2(
         },
         use_title_font,
     );
+    record_text_mark(layer, drawn, res.text_fg, text);
 }
 
 /// Render a flush pro-desktop toolbar strip (`PanelStyle::ToolbarStrip`) with flat surface fill

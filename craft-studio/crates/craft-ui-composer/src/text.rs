@@ -228,6 +228,7 @@ impl FontEngine {
     }
 
     /// Rasterize a single line of text, optionally using the display/calligraphy title font.
+    /// Returns the drawn line's tight glyph box `[x0, y0, x1, y1]` in canvas pixels.
     #[allow(clippy::too_many_arguments)]
     pub fn draw_line_into_with_role(
         &self,
@@ -241,9 +242,9 @@ impl FontEngine {
         box_h: f32,
         params: TextDrawParams,
         use_title_font: bool,
-    ) {
+    ) -> Option<[f32; 4]> {
         if text.is_empty() || canvas_w == 0 || canvas_h == 0 || box_w <= 1.0 || box_h <= 1.0 {
-            return;
+            return None;
         }
         let metrics = self.measure_line_with_role(text, params.size, use_title_font);
         let pad = (params.outline_width + params.shadow_offset[0].abs().max(params.shadow_offset[1].abs()) + 6.0).ceil();
@@ -276,9 +277,7 @@ impl FontEngine {
 
         let pm_w = (local_x1 - local_x0).clamp(1, canvas_w as i32 + 64) as u32;
         let pm_h = (local_y1 - local_y0).clamp(1, canvas_h as i32 + 64) as u32;
-        let Some(mut pixmap) = Pixmap::new(pm_w, pm_h) else {
-            return;
-        };
+        let mut pixmap = Pixmap::new(pm_w, pm_h)?;
 
         let path = self.build_line_path(
             text,
@@ -288,9 +287,7 @@ impl FontEngine {
             use_title_font,
         );
 
-        let Some(path) = path else {
-            return;
-        };
+        let path = path?;
 
         // 1. Soft multi-offset drop shadow for high legibility over textured metal/glass.
         if params.shadow_color.a > 0
@@ -400,6 +397,12 @@ impl FontEngine {
                 }
             }
         }
+        Some([
+            start_x,
+            baseline_y - eff_metrics.ascent,
+            start_x + eff_metrics.width,
+            baseline_y + eff_metrics.descent.abs(),
+        ])
     }
 
     fn build_line_path(

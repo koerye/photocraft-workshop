@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="tth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E6EEFA"/></linearGradient></defs>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.47}}" fill="url(#tth)" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="{{w*0.5}}" cy="{{h*0.5}}" r="{{w*0.24}}" fill="#FFFFFF" opacity="0.8"/>
+</svg>

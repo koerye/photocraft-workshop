@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="181.08 17.47 663.84 909.19" width="93" height="128">
+<defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e4e7ff"/>
+      <stop offset="1" stop-color="#d5e5f5"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a28be8"/>
+      <stop offset="1" stop-color="#b8a5f0"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".65" stop-color="#fff"/>
+      <stop offset="1" stop-color="#f5fcff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe9a0"/>
+      <stop offset=".45" stop-color="#ffd16a"/>
+      <stop offset="1" stop-color="#f6b74e"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0b1"/>
+      <stop offset=".5" stop-color="#ffd16a"/>
+      <stop offset="1" stop-color="#e9a13c"/>
+    </linearGradient>
+    <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffc4ff"/>
+      <stop offset=".55" stop-color="#f7a0f7"/>
+      <stop offset="1" stop-color="#e87be8"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d77de9"/>
+      <stop offset=".5" stop-color="#b65bd4"/>
+      <stop offset="1" stop-color="#8b4bb9"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffd8ff"/>
+      <stop offset="1" stop-color="#f5a5f5"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffba6"/>
+      <stop offset="1" stop-color="#ffd34c"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="192" y="32" width="640" height="896" rx="96"/>
+    </clipPath>
+    <path id="star" d="M188-32 199-11 222-8 205 8 209 31 188 20 167 31 171 8 154-8 177-11Z"/>
+  </defs>
+
+  
+
+  <g id="card-surface" clip-path="url(#cardClip)">
+    <path d="M188 32H836V96H520Q456 96 424 160L392 224Q360 292 284 300H188Z" fill="url(#back)"/>
+    <path d="M188 284H284Q360 284 392 216L424 152Q456 88 520 88H836V112H520Q464 112 440 168L408 232Q376 308 292 316H188Z" fill="#f4d9f4"/>
+    <path d="M188 316H284Q368 308 408 232L440 168Q464 112 520 112H836V828Q836 888 772 888H260Q188 888 188 820Z" fill="url(#paper)"/>
+    <path d="M188 820Q188 880 260 880H772Q828 880 836 828V860Q820 912 764 912H260Q196 912 188 860Z" fill="#b8a6e9"/>
+    <path d="M196 868Q220 904 268 904H764Q812 904 828 868" fill="none" stroke="#d8c9f6" stroke-width="8"/>
+    <path d="M196 324H284Q360 316 400 244" fill="none" stroke="#fff" stroke-width="12"/>
+  </g>
+
+  <g id="upper-decoration">
+    <path d="M604 152 628 192 672 196 640 232 648 276 604 260 564 284 564 236 532 204 580 196Z" fill="#eaf7fa"/>
+    <path d="M724 160 764 168 780 212 820 228 804 276 756 276 732 316 700 276 656 268 672 220 660 180 708 188Z" fill="#eaf7fa"/>
+    <path d="M812 308 836 332V416L796 392 772 348Z" fill="#eaf7fa"/>
+  </g>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</svg>

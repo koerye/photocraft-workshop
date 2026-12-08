@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="pfOuter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6B6F4"/>
+      <stop offset="50%" stop-color="#93A6EE"/>
+      <stop offset="100%" stop-color="#8295E7"/>
+    </linearGradient>
+    <linearGradient id="pfBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CFDEFC"/>
+      <stop offset="100%" stop-color="#B4CBF8"/>
+    </linearGradient>
+    <linearGradient id="pfPage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FBFF"/>
+      <stop offset="42%" stop-color="#ECF5FE"/>
+      <stop offset="100%" stop-color="#DFEDFC"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="58" fill="url(#pfOuter)" stroke="#5E6DC0" stroke-width="4"/>
+  <rect x="13" y="13" width="{{w-26}}" height="{{h-26}}" rx="49" fill="url(#pfBand)" stroke="#7385D6" stroke-width="2.5"/>
+  <rect x="25" y="25" width="{{w-50}}" height="{{h-50}}" rx="40" fill="url(#pfPage)" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="25" y="25" width="{{w-50}}" height="96" rx="40" fill="#BBD5F6" opacity="0.26"/>
+  <rect x="25" y="{{h-72}}" width="{{w-50}}" height="47" fill="#CFE2FA" opacity="0.5"/>
+  <line x1="86" y1="92" x2="{{w-86}}" y2="92" stroke="#9CC0EB" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 52"/>
+  <line x1="86" y1="{{h-52}}" x2="{{w-86}}" y2="{{h-52}}" stroke="#A9C7EE" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 54" opacity="0.85"/>
+  <rect x="{{w-172}}" y="6" width="30" height="30" rx="9" fill="#FFC63D" stroke="#E09B1E" stroke-width="3"/>
+  <rect x="{{w-128}}" y="6" width="30" height="30" rx="9" fill="#FFD96E" stroke="#E09B1E" stroke-width="3"/>
+</svg>

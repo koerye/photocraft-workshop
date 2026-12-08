@@ -379,6 +379,10 @@ pub struct StyleDNA {
     /// Optional hybrid sprite / PS-painted stamp kit composited cleanly onto ornaments & icon slots.
     #[serde(default)]
     pub asset_kit: AssetKit,
+    /// Reference images this style is calibrated from. When set, every ornament and skin must be
+    /// vectorized from them (`TraceProvenance`) instead of hand-drawn.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reference_images: Vec<String>,
 }
 
 impl StyleDNA {

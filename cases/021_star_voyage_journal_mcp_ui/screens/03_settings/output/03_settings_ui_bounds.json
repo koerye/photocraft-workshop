@@ -1,0 +1,244 @@
+{
+  "canvas_width": 720,
+  "canvas_height": 1480,
+  "scale": 1.0,
+  "pixel_width": 720,
+  "pixel_height": 1480,
+  "nine_slice": {
+    "source_size": [
+      720,
+      1480
+    ],
+    "border": {
+      "left": 42,
+      "right": 42,
+      "top": 42,
+      "bottom": 50
+    },
+    "unity_border": [
+      42,
+      50,
+      42,
+      42
+    ],
+    "godot_patch_margin": {
+      "left": 42,
+      "top": 42,
+      "right": 42,
+      "bottom": 50
+    },
+    "unreal_slate_margin": [
+      42,
+      42,
+      42,
+      50
+    ],
+    "unreal_slate_margin_uv": [
+      0.058333334,
+      0.028378379,
+      0.058333334,
+      0.033783782
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "screen",
+      "kind": "column",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 720.0,
+      "height": 1480.0,
+      "interactive": false
+    },
+    {
+      "id": "set_modal",
+      "kind": "panel",
+      "x": 22.0,
+      "y": 150.0,
+      "width": 676.0,
+      "height": 1290.0,
+      "interactive": false
+    },
+    {
+      "id": "set_tabs",
+      "kind": "tab_bar",
+      "x": 81.0,
+      "y": 283.0,
+      "width": 558.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "sec_sound",
+      "kind": "panel",
+      "x": 81.0,
+      "y": 345.0,
+      "width": 558.0,
+      "height": 255.0,
+      "interactive": false
+    },
+    {
+      "id": "dv_sound",
+      "kind": "divider",
+      "x": 104.0,
+      "y": 364.0,
+      "width": 512.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "sl_bgm",
+      "kind": "slider",
+      "x": 104.0,
+      "y": 398.0,
+      "width": 512.0,
+      "height": 55.0,
+      "interactive": true
+    },
+    {
+      "id": "sl_sfx",
+      "kind": "slider",
+      "x": 104.0,
+      "y": 461.0,
+      "width": 512.0,
+      "height": 55.0,
+      "interactive": true
+    },
+    {
+      "id": "sl_voice",
+      "kind": "slider",
+      "x": 104.0,
+      "y": 524.0,
+      "width": 512.0,
+      "height": 55.0,
+      "interactive": true
+    },
+    {
+      "id": "sec_gfx",
+      "kind": "panel",
+      "x": 81.0,
+      "y": 615.0,
+      "width": 558.0,
+      "height": 363.0,
+      "interactive": false
+    },
+    {
+      "id": "dv_gfx",
+      "kind": "divider",
+      "x": 104.0,
+      "y": 634.0,
+      "width": 512.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "gfx_quality",
+      "kind": "tab_bar",
+      "x": 104.0,
+      "y": 670.0,
+      "width": 512.0,
+      "height": 43.0,
+      "interactive": true
+    },
+    {
+      "id": "tg_power",
+      "kind": "toggle_switch",
+      "x": 104.0,
+      "y": 723.0,
+      "width": 512.0,
+      "height": 71.0,
+      "interactive": true
+    },
+    {
+      "id": "tg_haptic",
+      "kind": "toggle_switch",
+      "x": 104.0,
+      "y": 805.0,
+      "width": 512.0,
+      "height": 71.0,
+      "interactive": true
+    },
+    {
+      "id": "tg_auto",
+      "kind": "toggle_switch",
+      "x": 104.0,
+      "y": 886.0,
+      "width": 512.0,
+      "height": 71.0,
+      "interactive": true
+    },
+    {
+      "id": "sec_account",
+      "kind": "panel",
+      "x": 81.0,
+      "y": 991.0,
+      "width": 558.0,
+      "height": 293.0,
+      "interactive": false
+    },
+    {
+      "id": "dv_account",
+      "kind": "divider",
+      "x": 104.0,
+      "y": 1010.0,
+      "width": 512.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "li_code",
+      "kind": "list_item",
+      "x": 104.0,
+      "y": 1046.0,
+      "width": 512.0,
+      "height": 66.0,
+      "interactive": true
+    },
+    {
+      "id": "li_bind",
+      "kind": "list_item",
+      "x": 104.0,
+      "y": 1122.0,
+      "width": 512.0,
+      "height": 66.0,
+      "interactive": true
+    },
+    {
+      "id": "li_help",
+      "kind": "list_item",
+      "x": 104.0,
+      "y": 1197.0,
+      "width": 512.0,
+      "height": 66.0,
+      "interactive": true
+    },
+    {
+      "id": "set_actions",
+      "kind": "row",
+      "x": 81.0,
+      "y": 1298.0,
+      "width": 558.0,
+      "height": 77.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_reset",
+      "kind": "button",
+      "x": 213.0,
+      "y": 1311.0,
+      "width": 180.0,
+      "height": 64.0,
+      "interactive": true
+    },
+    {
+      "id": "btn_save",
+      "kind": "button",
+      "x": 409.0,
+      "y": 1307.0,
+      "width": 230.0,
+      "height": 68.0,
+      "interactive": true
+    }
+  ]
+}

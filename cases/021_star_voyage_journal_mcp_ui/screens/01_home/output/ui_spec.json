@@ -1,0 +1,1138 @@
+{
+  "canvas_width": 720,
+  "canvas_height": 1480,
+  "backdrop_color": "#262A55",
+  "backdrop_vignette": true,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "home_hud",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0,
+      "semantic_id": null,
+      "data_binding": null
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 16.0,
+        "offset_y": 18.0,
+        "width": {
+          "fixed": 410.0
+        },
+        "height": {
+          "fixed": 116.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "player_card",
+          "title": null,
+          "panel_style": "section_card",
+          "nine_slice": false,
+          "close_button": null,
+          "skin": null,
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 10.0,
+              "right": 14.0,
+              "bottom": 10.0,
+              "left": 10.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "row",
+              "id": "player_row",
+              "skin": null,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 12.0,
+                "align": "center",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              },
+              "children": [
+                {
+                  "type": "icon_slot",
+                  "id": "player_avatar",
+                  "rarity": "epic",
+                  "badge": null,
+                  "emblem": "star",
+                  "label": null,
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 92.0
+                    },
+                    "height": {
+                      "fixed": 92.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "column",
+                  "id": "player_info",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 6.0,
+                    "align": "stretch",
+                    "justify": "center",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "player_name_row",
+                      "skin": null,
+                      "layout": {
+                        "width": "fill",
+                        "height": {
+                          "fixed": 34.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 8.0,
+                        "align": "center",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0,
+                        "semantic_id": null,
+                        "data_binding": null
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "player_name",
+                          "text": "爱看书的皮蛋",
+                          "role": "subtitle",
+                          "align": "left",
+                          "color_override": null,
+                          "layout": {
+                            "width": "auto",
+                            "height": "auto",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0,
+                            "semantic_id": null,
+                            "data_binding": null
+                          }
+                        },
+                        {
+                          "type": "badge",
+                          "id": "player_lv",
+                          "text": "Lv.71",
+                          "accent": "#FFC43F",
+                          "layout": {
+                            "width": {
+                              "fixed": 72.0
+                            },
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0,
+                            "semantic_id": null,
+                            "data_binding": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "progress_bar",
+                      "id": "player_xp",
+                      "value": 0.62,
+                      "label": "星旅经验 62%",
+                      "fill_style": "xp",
+                      "segments": null,
+                      "layout": {
+                        "width": "fill",
+                        "height": {
+                          "fixed": 28.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0,
+                        "semantic_id": null,
+                        "data_binding": null
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "anchor": "top_right",
+        "offset_x": -16.0,
+        "offset_y": 22.0,
+        "width": {
+          "fixed": 230.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "column",
+          "id": "currency_col",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 10.0,
+            "align": "end",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "badge",
+              "id": "hud_gem",
+              "text": "星钻 7,455",
+              "accent": "#55CDB3",
+              "layout": {
+                "width": {
+                  "fixed": 200.0
+                },
+                "height": {
+                  "fixed": 40.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              }
+            },
+            {
+              "type": "badge",
+              "id": "hud_coin",
+              "text": "金币 21,042",
+              "accent": "#FFC43F",
+              "layout": {
+                "width": {
+                  "fixed": 200.0
+                },
+                "height": {
+                  "fixed": 40.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              }
+            }
+          ]
+        }
+      },
+      {
+        "anchor": "top_center",
+        "offset_x": 0.0,
+        "offset_y": 156.0,
+        "width": {
+          "fixed": 380.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "badge",
+          "id": "event_timer",
+          "text": "星游日志 · 剩余 18天 14小时",
+          "accent": "#B79BFF",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "center_left",
+        "offset_x": 12.0,
+        "offset_y": -110.0,
+        "width": {
+          "fixed": 124.0
+        },
+        "height": {
+          "fixed": 430.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "left_rail_card",
+          "title": null,
+          "panel_style": "section_card",
+          "nine_slice": false,
+          "close_button": null,
+          "skin": null,
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 10.0,
+              "right": 10.0,
+              "bottom": 10.0,
+              "left": 10.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "column",
+              "id": "left_rail",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 12.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              },
+              "children": [
+                {
+                  "type": "icon_slot",
+                  "id": "nav_event",
+                  "rarity": "legendary",
+                  "badge": null,
+                  "emblem": "star",
+                  "label": "活动",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": true,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "nav_quest",
+                  "rarity": "rare",
+                  "badge": null,
+                  "emblem": "scroll",
+                  "label": "任务",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "nav_sign",
+                  "rarity": "epic",
+                  "badge": null,
+                  "emblem": "ring",
+                  "label": "签到",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": true,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "anchor": "center_right",
+        "offset_x": -12.0,
+        "offset_y": -110.0,
+        "width": {
+          "fixed": 124.0
+        },
+        "height": {
+          "fixed": 430.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "right_rail_card",
+          "title": null,
+          "panel_style": "section_card",
+          "nine_slice": false,
+          "close_button": null,
+          "skin": null,
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 10.0,
+              "right": 10.0,
+              "bottom": 10.0,
+              "left": 10.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "column",
+              "id": "right_rail",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 12.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              },
+              "children": [
+                {
+                  "type": "icon_slot",
+                  "id": "nav_gift",
+                  "rarity": "legendary",
+                  "badge": null,
+                  "emblem": "crystal",
+                  "label": "礼包",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "nav_mail",
+                  "rarity": "rare",
+                  "badge": null,
+                  "emblem": "scroll",
+                  "label": "邮件",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": true,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "nav_book",
+                  "rarity": "common",
+                  "badge": null,
+                  "emblem": "core",
+                  "label": "图鉴",
+                  "stamp_key": null,
+                  "frame_style": "rpg_rarity",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 104.0
+                    },
+                    "height": {
+                      "fixed": 126.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "anchor": "center",
+        "offset_x": 0.0,
+        "offset_y": -70.0,
+        "width": {
+          "fixed": 400.0
+        },
+        "height": {
+          "fixed": 420.0
+        },
+        "node": {
+          "type": "hero_stage",
+          "id": "hero",
+          "title": "星旅人 · 皮蛋",
+          "subtitle": "第 7 章 · 银河港湾",
+          "level_badge": "Lv.71",
+          "stars": 4,
+          "max_stars": 5,
+          "emblem": "star",
+          "power_text": "战力 12,580",
+          "stamp_key": null,
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          }
+        }
+      },
+      {
+        "anchor": "bottom_center",
+        "offset_x": 0.0,
+        "offset_y": -168.0,
+        "width": {
+          "fixed": 640.0
+        },
+        "height": {
+          "fixed": 186.0
+        },
+        "node": {
+          "type": "column",
+          "id": "cta_stack",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0.0,
+              "right": 0.0,
+              "bottom": 0.0,
+              "left": 0.0
+            },
+            "gap": 14.0,
+            "align": "center",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "list_item",
+              "id": "daily_login",
+              "title": "星游登录礼 · 第 3 天",
+              "subtitle": "今日可得 星钻×2 · 星券×5",
+              "badge_text": null,
+              "action_label": "可领取",
+              "selected": false,
+              "accent": null,
+              "emblem": "crystal",
+              "stamp_key": null,
+              "pill_style": true,
+              "layout": {
+                "width": "fill",
+                "height": {
+                  "fixed": 84.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              }
+            },
+            {
+              "type": "button",
+              "id": "btn_start",
+              "label": "开始挑战",
+              "variant": "primary",
+              "state": "normal",
+              "widget_state": null,
+              "contour": null,
+              "surface_edge": null,
+              "text_align": null,
+              "skin": null,
+              "layout": {
+                "width": {
+                  "fixed": 360.0
+                },
+                "height": {
+                  "fixed": 84.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              }
+            }
+          ]
+        }
+      },
+      {
+        "anchor": "bottom_center",
+        "offset_x": 0.0,
+        "offset_y": -14.0,
+        "width": {
+          "fixed": 692.0
+        },
+        "height": {
+          "fixed": 136.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bottom_nav",
+          "title": null,
+          "panel_style": "section_card",
+          "nine_slice": false,
+          "close_button": null,
+          "skin": null,
+          "bubble_tail": "none",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 8.0,
+              "right": 12.0,
+              "bottom": 8.0,
+              "left": 12.0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0,
+            "semantic_id": null,
+            "data_binding": null
+          },
+          "children": [
+            {
+              "type": "row",
+              "id": "bottom_nav_row",
+              "skin": null,
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 10.0,
+                "align": "center",
+                "justify": "space_between",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0,
+                "semantic_id": null,
+                "data_binding": null
+              },
+              "children": [
+                {
+                  "type": "icon_slot",
+                  "id": "tab_shop",
+                  "rarity": "legendary",
+                  "badge": null,
+                  "emblem": "crystal",
+                  "label": "商城",
+                  "stamp_key": null,
+                  "frame_style": "borderless",
+                  "alert_dot": true,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 116.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "tab_hero",
+                  "rarity": "epic",
+                  "badge": null,
+                  "emblem": "shield",
+                  "label": "英雄",
+                  "stamp_key": null,
+                  "frame_style": "borderless",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 116.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "tab_king",
+                  "rarity": "legendary",
+                  "badge": null,
+                  "emblem": "star",
+                  "label": "星系",
+                  "stamp_key": null,
+                  "frame_style": "borderless",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 116.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "tab_land",
+                  "rarity": "rare",
+                  "badge": null,
+                  "emblem": "ore",
+                  "label": "领地",
+                  "stamp_key": null,
+                  "frame_style": "borderless",
+                  "alert_dot": true,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 116.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                },
+                {
+                  "type": "icon_slot",
+                  "id": "tab_guild",
+                  "rarity": "epic",
+                  "badge": null,
+                  "emblem": "core",
+                  "label": "公会",
+                  "stamp_key": null,
+                  "frame_style": "borderless",
+                  "alert_dot": false,
+                  "contour": null,
+                  "surface_edge": null,
+                  "interaction_state": "default",
+                  "skin": null,
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 116.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0,
+                    "semantic_id": null,
+                    "data_binding": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

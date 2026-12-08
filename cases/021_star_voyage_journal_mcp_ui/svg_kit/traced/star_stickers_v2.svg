@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14.71 1024 994.58" width="54" height="52">
+<defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffedb"/>
+      <stop offset="1" stop-color="#fffbd0"/>
+    </linearGradient>
+    <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d4d4ff"/>
+      <stop offset="1" stop-color="#b8b4f5"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#ffb5e4"/>
+      <stop offset="1" stop-color="#f5a1d9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#fff5a2"/>
+      <stop offset="1" stop-color="#ffe58d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a4e8d8"/>
+      <stop offset="1" stop-color="#b8e9d8"/>
+    </linearGradient>
+  </defs>
+  
+  
+  
+  <g id="large-star">
+    <path fill="url(#rim)" d="M768 27C832 27 864 64 896 128 960 128 1024 160 1024 213 1024 256 992 288 960 320 960 384 928 448 864 448 832 448 800 416 768 416 736 416 704 448 672 448 608 448 576 384 608 320 576 288 544 256 544 213 544 160 608 128 672 128 704 64 736 27 768 27Z"/>
+    <path fill="url(#rose)" d="M768 64C811 64 832 128 864 160 896 160 992 160 992 213 992 256 928 288 928 320 928 384 896 416 864 416 832 416 800 384 768 384 736 384 704 416 672 416 640 416 608 384 640 320 640 288 576 256 576 213 576 160 640 160 672 160 704 128 736 64 768 64Z"/>
+  </g>
+  <g id="foreground-star">
+    <path fill="url(#rim)" d="M363 416C416 416 448 448 469 512 480 544 480 576 512 608 576 608 640 640 640 704 640 768 576 800 512 832 512 896 480 960 448 997H320C288 960 256 928 224 928 160 960 64 960 32 896 0 832 64 768 64 704 64 640 0 608 0 576 0 512 64 480 128 480 192 480 224 512 256 512 288 448 320 416 363 416Z"/>
+    <path fill="url(#gold)" d="M363 448C416 448 427 512 448 576 448 608 448 640 480 640 544 640 608 640 608 704 608 768 544 800 480 800 480 864 448 928 416 960 384 960 352 928 320 928 256 896 192 928 128 928 64 928 32 896 64 832 96 768 128 704 128 640 128 576 64 576 64 576 64 512 128 512 192 512 256 512 288 576 320 576 320 512 320 448 363 448Z"/>
+  </g>
+</svg>

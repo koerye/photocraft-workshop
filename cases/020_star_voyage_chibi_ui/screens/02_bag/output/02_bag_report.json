@@ -1,0 +1,450 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "bag_dia_t",
+        "text": "7,455",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bag_coin_t",
+        "text": "21,042",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bag_cap",
+        "text": "收纳 42 / 60",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#EDF4FE",
+        "ratio": 5.1586213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "tab_all_t",
+        "text": "全部",
+        "role": "label_body",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "tab_tool_t",
+        "text": "道具",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "tab_gift_t",
+        "text": "礼物",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "tab_mat_t",
+        "text": "材料",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "tab_skin_t",
+        "text": "装扮",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_0_cnt_t",
+        "text": "×3",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_0_n",
+        "text": "星钻礼盒",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_1_cnt_t",
+        "text": "×12",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_1_n",
+        "text": "星辉药水",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_2_cnt_t",
+        "text": "×5",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_2_n",
+        "text": "计时沙漏",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_3_cnt_t",
+        "text": "×8",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_3_n",
+        "text": "星券",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_4_cnt_t",
+        "text": "×24",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_4_n",
+        "text": "薄荷糖",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_5_cnt_t",
+        "text": "×2",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_5_n",
+        "text": "宝箱钥匙",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_6_cnt_t",
+        "text": "×1",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_6_n",
+        "text": "皮肤卷轴",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_7_cnt_t",
+        "text": "×120",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_7_n",
+        "text": "星光尘",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_8_cnt_t",
+        "text": "×4",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_8_n",
+        "text": "蓝调礼盒",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_9_cnt_t",
+        "text": "×2",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_9_n",
+        "text": "樱粉礼盒",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_10_cnt_t",
+        "text": "×36",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_10_n",
+        "text": "星愿草",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_11_cnt_t",
+        "text": "×99",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "item_11_n",
+        "text": "星轨口粮",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_name",
+        "text": "星钻礼盒",
+        "role": "label_subtitle",
+        "fg": "#2F3266",
+        "bg": "#FBFDFF",
+        "ratio": 11.642909,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "detail_rarity_t",
+        "text": "传说",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_desc",
+        "text": "开启后随机获得 200~500 星钻，并有几率掉落限定头像框。",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#FBFDFF",
+        "ratio": 5.6000886,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_s1_t",
+        "text": "星钻 +200",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_s2_t",
+        "text": "头像框 8%",
+        "role": "label_caption",
+        "fg": "#2F3266",
+        "bg": "#FFFFFF",
+        "ratio": 11.871313,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_give_t",
+        "text": "赠送",
+        "role": "label_body",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_preview_t",
+        "text": "预览",
+        "role": "label_body",
+        "fg": "#2F3266",
+        "bg": "#EAF3FF",
+        "ratio": 10.60658,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "detail_open_t",
+        "text": "开启礼盒",
+        "role": "label_subtitle",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "foot_sort_t",
+        "text": "一键整理",
+        "role": "label_body",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "foot_sell_t",
+        "text": "批量出售",
+        "role": "label_body",
+        "fg": "#5D6394",
+        "bg": "#FFFFFF",
+        "ratio": 5.7099485,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "foot_load_l",
+        "text": "背包负重",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#EDF4FE",
+        "ratio": 5.1586213,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "bag_plaque_t",
+        "text": "星旅背包",
+        "role": "label_title",
+        "fg": "#4A3005",
+        "bg": "#FFE7A6",
+        "ratio": 10.041713,
+        "required_ratio": 3.0,
+        "passed": true
+      }
+    ],
+    "min_ratio": 5.1586213,
+    "all_passed": true,
+    "warnings": []
+  }
+}

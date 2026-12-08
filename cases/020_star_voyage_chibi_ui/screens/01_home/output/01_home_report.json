@@ -1,0 +1,240 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "player_name",
+        "text": "爱看书的皮蛋",
+        "role": "label_subtitle",
+        "fg": "#FFFFFF",
+        "bg": "#333A72",
+        "ratio": 10.558255,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "lv_t",
+        "text": "Lv.71",
+        "role": "label_caption",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "player_chap",
+        "text": "星游使 · 第 7 章",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#333A72",
+        "ratio": 7.70972,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "stamina_tx",
+        "text": "118/120",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#333A72",
+        "ratio": 7.70972,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cur_dia_t",
+        "text": "7,455",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#2B3168",
+        "ratio": 12.055533,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cur_coin_t",
+        "text": "21,042",
+        "role": "label_body",
+        "fg": "#FFFFFF",
+        "bg": "#2B3168",
+        "ratio": 12.055533,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "event_tx",
+        "text": "星海灯会 · 18天14小时",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#2B3168",
+        "ratio": 12.055533,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_act_l",
+        "text": "活动",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_task_l",
+        "text": "任务",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_sign_l",
+        "text": "签到",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_gift_l",
+        "text": "礼包",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_book_l",
+        "text": "图鉴",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ri_shop_l",
+        "text": "商城",
+        "role": "label_caption",
+        "fg": "#FFFFFF",
+        "bg": "#141838",
+        "ratio": 17.248419,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "banner_title",
+        "text": "星游登录礼 · 第 3 天",
+        "role": "label_subtitle",
+        "fg": "#2F3266",
+        "bg": "#FFF6E0",
+        "ratio": 11.029396,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "banner_sub",
+        "text": "今日可领：星钻礼盒 ×2 · 星券 ×5",
+        "role": "label_caption",
+        "fg": "#5D6394",
+        "bg": "#FFF6E0",
+        "ratio": 5.3049974,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "banner_claim_t",
+        "text": "可领取",
+        "role": "label_caption",
+        "fg": "#0A3D22",
+        "bg": "#3ED47F",
+        "ratio": 6.415421,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "cta_go_t",
+        "text": "开始挑战",
+        "role": "label_subtitle",
+        "fg": "#5B3A06",
+        "bg": "#FFD75E",
+        "ratio": 7.372701,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "cta_go_s",
+        "text": "消耗挑战券 ×10",
+        "role": "label_caption",
+        "fg": "#7A5510",
+        "bg": "#FFD75E",
+        "ratio": 4.8282986,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "nav_shop2_l",
+        "text": "商城",
+        "role": "label_caption",
+        "fg": "#FFF0C2",
+        "bg": "#3E4585",
+        "ratio": 7.72311,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "nav_hero_l",
+        "text": "英雄",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#3E4585",
+        "ratio": 6.403281,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "nav_king_l",
+        "text": "国王",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#3E4585",
+        "ratio": 6.403281,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "nav_land_l",
+        "text": "领地",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#3E4585",
+        "ratio": 6.403281,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "nav_guild_l",
+        "text": "公会",
+        "role": "label_caption",
+        "fg": "#CFDCFF",
+        "bg": "#3E4585",
+        "ratio": 6.403281,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 4.8282986,
+    "all_passed": true,
+    "warnings": []
+  }
+}

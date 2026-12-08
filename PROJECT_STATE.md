@@ -54,6 +54,19 @@ python tools/validate_cases.py; python -m unittest discover -s design_engine -v
 10. `craft-i18n/locales/zh-hans/photocraft.tsv`：简体中文 `1831/1831 (100.00%)`。
 
 ## 已验证功能与证据（最后验证：2026-12-04 18:02 +08:00）
+- **参考图描图成为必经流程（2026-12-08）**：
+  - **来源门禁**：`StyleDNA.reference_images` 一旦声明，lint 要求每个装饰（AssetKit 冠饰/角饰/关闭按钮/图标）与 SVG 皮肤带 `TraceProvenance`（来源图、裁框、轮廓吻合度、色差、截断边、补全步骤）；手绘替身报 `UNTRACED_ORNAMENT`（每处 -4，至多 -16），截断未补全报 `TRACE_INCOMPLETE`（每处 -6，至多 -18）。Case 021 v1 手绘版在门禁下降为 84。
+  - **截断检测与补全**：描图比对报告新增 `cut_edges`；`strip_svg_groups` / `mirror_complete_svg`；CLI `svg propose`（从参考图提出候选元素）、`svg complete`（去组 / 镜像并复检截断）。
+  - **MCP**：`studio.ui.svg_workshop` 新增 `action: propose | trace`、`stripGroups`、`mirror`，状态返回 `cutEdges`，`savePath` 同时写 `*.provenance.json`（记录描图时的保真度与补全步骤）。
+  - **引擎修复**：描图得到的固定画稿（自带 viewBox 单位、无 `{{w}}`/`{{h}}`）作为皮肤时按控件尺寸适配，不再被当成出血坐标放大溢出。
+  - **Case 021 重做**：冠饰（彩虹云条：截断 → 放宽裁框 → 去 3 组 + 左侧镜像补全）、星星贴纸、X 星关闭钮、卡片框皮肤（描出后去掉道具图标组扩展为 `icon_slot` 皮肤）全部来自参考图；首页流星描图保真度 0.36 被门禁拒用。
+- **像素级渲染审计 + 规则单一真源 + MCP 链路修复 + Case `021`（2026-12-08）**：
+  - **`craft-ui-composer` 渲染审计（`render_audit.rs`）**：lint 现在读烘焙像素——`RENDER_WCAG_FAIL`（每个字底下实际像素的最差 10% 对比度，渲染器记录文字位置后按位置归属像素）、`RENDER_BARREN_EXPANSE`（主面板成片空白浅色平涂 > 0.12）、`TEXT_COLLISION`（不同文字行压叠或贴死）、`DEBUG_TEXT_LEAK` / `VERSION_TEXT`；接入 `ui lint`（默认烘焙）、`ui compile`（写 `{stem}_lint.json`）、UI Studio 与 MCP `ui_studio_load` / `studio_status`（新增 `lintIssues`、`renderAudit`）。62 个历史界面重跑：旧版低于 95 分约 4 个，新版 25 个，`TEXT_COLLISION` 0 误报。
+  - **引擎修复**：`button` / `icon_slot` 支持 `skin`（CraftSVG 皮肤，保留 CTA / 对比度 / 状态语义）；`HeroStage` 文字行高按真实字号计算、空间不足时整体缩放，不再标题压副标题。
+  - **MCP 修复**：`ui_studio_send_to_photo` 在内存中直接建 7 层文档（原先 `loadFilesIntoStack` 被自动化禁用后静默降级为 1 层，现回复 `layers: 7`）；新增控制方法 `app.place`，桥接模式 `doc_place` 经读根能力读取文件（原 `file.placeEmbedded` 被拒）。
+  - **规则**：`game-ui-design/SKILL.md` 压缩为 8.5K 核心（门禁表 + 已裁定政策 + 已知限制），细节拆到 `reference/`；`AGENT_MANUAL.md` 描边/遮罩/门禁条目与 SKILL 对齐；路径改为 `<ROOT>`。
+  - **验证**：`craft-studio` 全仓单测通过（`craft-ui-composer` 67/67）+ `clippy --all-targets -D warnings` 0 警告；`photocraft-ui-egui` 相关 26 测试（含新 `automation_place_reads_through_the_read_root`）+ `photocraft-automation` 147/147 + 两包 clippy 0 警告；Release `photocraft.exe` / `photocraft-cli.exe` / `craft-studio.exe` 已重编并同步至根目录。
+  - **Case `021_star_voyage_journal_mcp_ui`**：主界面 / 背包 / 设置三屏全程只用 PhotoCraft MCP 生产（内联 StyleDNA + UISpec + 5 段 CraftSVG），三屏 100/100（含像素审计）、3 个 7 层 PSD 经 `ui_studio_send_to_photo` + `doc_save` 产出。`tools/validate_cases.py` 本机无 Python 未运行。
 - **功能优先视觉语义算法 & 同色系厚壳描边引擎落地 Rust + CLI + Desktop Inspector + 文档（v5.1）**：
   - **Rust 算法内核 (`craft-ui-composer`)**：
     - `color_intel::derive_chromatic_outline(fill, material, is_high_key)`：基于 OKLCH `shade_oklch` + CSS Color 4 色域映射自动推导同色系厚壳描边（`outline_hex` 保证 `WCAG >= 3.2:1` 与高色度 `C >= 0.06`、杜绝统一深黑描边拉平层级），同步输出 4 边厚壳 `bezel_top / bezel_mid / bezel_lip` 与同色淡内窗色 `inner_window_hex`；

@@ -49,6 +49,9 @@ pub struct NodeSkin {
     /// `SecondaryButton`, `PrimaryCta`, `FlatBadge`, `InteractiveEntry`) guiding depth defaults and lint checks.
     #[serde(default)]
     pub surface_role: Option<SurfaceRole>,
+    /// Reference provenance of the SVG skin (see [`crate::asset_kit::TraceProvenance`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provenance: Option<crate::asset_kit::TraceProvenance>,
 }
 
 impl NodeSkin {
@@ -333,10 +336,15 @@ pub fn composite_node_svg_skin_scaled(
 
     let vb = svg_skin::parse_svg_viewbox(&resolved_svg)
         .unwrap_or([0.0, 0.0, logical_w, logical_h]);
-    let has_bleed = vb[0] < -0.01
+    // A parametric template draws in logical pixels, so a viewBox beyond the rect is deliberate
+    // bleed. Fixed artwork (a traced CraftSVG without `{{w}}`/`{{h}}`) has its own units and is
+    // fitted into the rect instead.
+    let parametric = template.contains("{{");
+    let has_bleed = parametric
+        && (vb[0] < -0.01
         || vb[1] < -0.01
         || vb[2] > logical_w + 0.5
-        || vb[3] > logical_h + 0.5;
+        || vb[3] > logical_h + 0.5);
 
     let (raster_w, raster_h, dst_rect) = if has_bleed {
         let bw = vb[2] * ps;

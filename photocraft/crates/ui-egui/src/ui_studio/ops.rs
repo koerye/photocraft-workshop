@@ -998,7 +998,7 @@ pub fn breadcrumb_text(root: &UINode, path: &[usize]) -> String {
 pub fn default_widget(kind: WidgetKind, style: &StyleDNA, serial: usize) -> UINode {
     let is_light = style.is_light_theme();
     match kind {
-        WidgetKind::Button => UINode::Button {
+        WidgetKind::Button => UINode::Button { skin: None,
             id: format!("btn_new_{serial}"),
             label: if is_light { "确认操作".to_owned() } else { "确认按钮".to_owned() },
             variant: ButtonVariant::Primary,
@@ -1037,7 +1037,7 @@ pub fn default_widget(kind: WidgetKind, style: &StyleDNA, serial: usize) -> UINo
                 ..LayoutProps::default()
             },
         },
-        WidgetKind::IconSlot => UINode::IconSlot {
+        WidgetKind::IconSlot => UINode::IconSlot { skin: None,
             id: format!("slot_new_{serial}"),
             rarity: ItemRarity::Epic,
             badge: Some("+1".to_owned()),
@@ -1466,24 +1466,22 @@ pub fn send_to_photo_editor(
     style: &StyleDNA,
     spec: &UISpec,
     stem: &str,
-) {
+) -> bool {
     match export_ui_bundle(outcome, style, spec, stem) {
         Ok((out_dir, manifest)) => {
-            let layer_paths: Vec<String> = manifest
-                .layer_pngs
-                .iter()
-                .filter(|p| p.is_file())
-                .map(|p| p.to_string_lossy().into_owned())
-                .collect();
             let comp_str = manifest.composite_png.to_string_lossy().into_owned();
 
-            let loaded_stack = !layer_paths.is_empty()
-                && app
-                    .run(
-                        "file.scripts.loadFilesIntoStack",
-                        json!({"paths": layer_paths, "align": false}),
-                    )
-                    .is_ok();
+            // Built in RAM: the layers are already in memory, and automation may not open ambient
+            // paths (`file.scripts.loadFilesIntoStack` is refused there), which used to drop this
+            // to the flat composite silently.
+            let loaded_stack = match layered_ui_document(outcome, stem) {
+                Ok(doc) => {
+                    app.session.add_document(doc, None);
+                    app.sync_views();
+                    true
+                }
+                Err(_) => false,
+            };
             if !loaded_stack && manifest.composite_png.is_file() {
                 let _ = crate::menus::invoke(app, ctx, "file.open", json!({"path": comp_str}));
             }
@@ -1504,14 +1502,46 @@ pub fn send_to_photo_editor(
                 Tone::Neutral,
                 None,
             );
+            loaded_stack
         }
         Err(err) => {
             let title = format!("发送到图像编辑失败：{err}");
             app.ui.status = title.clone();
             app.ui.status_error = true;
             crate::notices::post(app, title, Vec::new(), Tone::Bad, None);
+            false
         }
     }
+}
+
+/// The 7 baked layers as one native 8-bit document, `01_drop_shadow` at the bottom.
+fn layered_ui_document(outcome: &RenderOutcome, name: &str) -> Result<photocraft_doc::Document, String> {
+    let (w, h) = outcome.composite.dimensions();
+    let mut doc = photocraft_doc::Document::new(
+        name,
+        photocraft_geom::Size::new(w, h),
+        photocraft_doc::ColorMode::Rgb,
+        photocraft_doc::SampleType::U8,
+    );
+    let fmt = doc.pixel_format();
+    let ch = fmt.channels();
+    for (layer_name, img) in outcome.layers.named_layers() {
+        if img.dimensions() != (w, h) {
+            return Err(format!("layer `{layer_name}` is not {w}x{h}"));
+        }
+        let mut raw = Vec::with_capacity((w as usize) * (h as usize) * ch);
+        for p in img.pixels() {
+            let rgba = p.0.map(|c| f32::from(c) / 255.0);
+            raw.extend_from_slice(&photocraft_raster::from_rgba(&fmt, rgba)[..ch]);
+        }
+        let mut surface = photocraft_raster::Surface::new(fmt);
+        surface.write_region(doc.bounds(), &raw);
+        doc.layers.push(photocraft_doc::Layer::new(
+            layer_name,
+            photocraft_doc::LayerContent::Raster(surface),
+        ));
+    }
+    Ok(doc)
 }
 
 /// Export bundle to disk and surface a Chinese toast notice with the full output folder path.
@@ -1794,7 +1824,7 @@ mod tests {
                 ..LayoutProps::default()
             },
         };
-        let btn = UINode::Button {
+        let btn = UINode::Button { skin: None,
             id: "align_btn".to_owned(),
             label: "左对齐操作".to_owned(),
             variant: ButtonVariant::Primary,
@@ -1809,7 +1839,7 @@ mod tests {
                 ..LayoutProps::default()
             },
         };
-        let slot = UINode::IconSlot {
+        let slot = UINode::IconSlot { skin: None,
             id: "ult_slot".to_owned(),
             rarity: ItemRarity::Legendary,
             badge: Some("Q".to_owned()),
@@ -1909,7 +1939,7 @@ mod tests {
             SpriteStampSpec::from_svg_inline(inline_svg, AssetAnchor::CenterFill),
         );
 
-        let arch_slot = UINode::IconSlot {
+        let arch_slot = UINode::IconSlot { skin: None,
             id: "tab_bag".to_owned(),
             rarity: ItemRarity::Rare,
             badge: Some("x3".to_owned()),

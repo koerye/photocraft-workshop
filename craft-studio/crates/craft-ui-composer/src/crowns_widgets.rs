@@ -1868,15 +1868,25 @@ pub(crate) fn render_hero_stage(
     let x1 = (rect.right().ceil() as i32).min(stack.components_overlay.width as i32) as u32;
     let y1 = (rect.bottom().ceil() as i32).min(stack.components_overlay.height as i32) as u32;
     let cx = rect.center_x();
-    let title_h_est = (style.typography.title_size * 0.85 * 1.22).clamp(20.0, 26.0);
-    let sub_h_est = if subtitle.is_some() {
-        (style.typography.label_size * 1.25).max(16.0) + 3.0
-    } else {
-        0.0
+    // Line boxes follow the real font sizes (a fixed 20–26px title box let 30px+ display titles spill
+    // into the subtitle and power pill). When the stage is too short for medallion + text, the text
+    // block scales down (to 60%) before anything is allowed to overlap.
+    let title_fs0 = (style.typography.title_size * 0.82).max(style.typography.body_size + 2.0);
+    let label_fs0 = style.typography.label_size;
+    let stars_h_est = if max_stars > 0 { 23.0 } else { 0.0 };
+    let text_block_h = |k: f32| {
+        let title_h = title_fs0 * k * 1.25;
+        let sub_h = if subtitle.is_some() { label_fs0 * k * 1.35 + 4.0 } else { 0.0 };
+        let pow_h = if power_text.is_some() { label_fs0 * k + 14.0 } else { 0.0 };
+        title_h + 1.0 + sub_h + pow_h
     };
-    let stars_h_est = if max_stars > 0 { 24.0 } else { 0.0 };
-    let pow_h_est = if power_text.is_some() { 26.0 } else { 0.0 };
-    let reserve_bottom = title_h_est + 4.0 + sub_h_est + stars_h_est + pow_h_est;
+    let min_medallion_h = 2.0 * 20.0 + 22.0;
+    let text_k = if rect.height >= text_block_h(1.0) + stars_h_est + min_medallion_h {
+        1.0
+    } else {
+        ((rect.height - stars_h_est - min_medallion_h) / text_block_h(1.0)).clamp(0.6, 1.0)
+    };
+    let reserve_bottom = stars_h_est + text_block_h(text_k);
     let avail_for_med = (rect.height - reserve_bottom - 22.0).max(40.0);
     let med_r = (avail_for_med * 0.48).min(rect.width * 0.34).clamp(20.0, 76.0);
     let total_block_h = med_r * 2.0 + 8.0 + reserve_bottom;
@@ -2096,13 +2106,15 @@ pub(crate) fn render_hero_stage(
         cursor_y += pill_h + 4.0;
     }
 
-    let title_h = (style.typography.title_size * 0.85 * 1.22).clamp(20.0, 26.0);
+    let title_fs = title_fs0 * text_k;
+    let label_fs = label_fs0 * text_k;
+    let title_h = title_fs * 1.25;
     draw_styled_text_role(
         &mut stack.typography,
         fonts,
         title,
         Rect::new(rect.x + 10.0, cursor_y, rect.width - 20.0, title_h),
-        (style.typography.title_size * 0.82).max(style.typography.body_size + 2.0),
+        title_fs,
         style.palette.text_primary,
         TextAlign::Center,
         style,
@@ -2111,13 +2123,13 @@ pub(crate) fn render_hero_stage(
     cursor_y += title_h + 1.0;
 
     if let Some(sub) = subtitle {
-        let sh = (style.typography.label_size * 1.25).max(16.0);
+        let sh = label_fs * 1.35;
         draw_styled_text(
             &mut stack.typography,
             fonts,
             sub,
             Rect::new(rect.x + 10.0, cursor_y, rect.width - 20.0, sh),
-            style.typography.label_size,
+            label_fs,
             style.palette.text_secondary,
             TextAlign::Center,
             style,
@@ -2126,11 +2138,11 @@ pub(crate) fn render_hero_stage(
     }
 
     if let Some(pow) = power_text {
-        let pw_w = (fonts.measure_line(pow, style.typography.label_size).width + 24.0)
+        let pw_w = (fonts.measure_line(pow, label_fs).width + 24.0)
             .min(rect.width - 20.0)
             .max(76.0);
-        let ph_h = 22.0_f32;
-        let p_rect = Rect::new(cx - pw_w * 0.5, cursor_y.min(rect.bottom() - ph_h - 6.0), pw_w, ph_h);
+        let ph_h = label_fs + 10.0;
+        let p_rect = Rect::new(cx - pw_w * 0.5, cursor_y, pw_w, ph_h);
         let (p_bg, p_fg) = effective_slot_badge_colors(stage_bg, style);
         draw_mini_pill(p_rect, p_bg, style.palette.accent_primary.with_alpha(180), &mut stack.components_overlay);
         draw_styled_text(
@@ -2138,7 +2150,7 @@ pub(crate) fn render_hero_stage(
             fonts,
             pow,
             p_rect.inset(0.5, 6.0, 0.5, 6.0),
-            style.typography.label_size,
+            label_fs,
             p_fg,
             TextAlign::Center,
             style,

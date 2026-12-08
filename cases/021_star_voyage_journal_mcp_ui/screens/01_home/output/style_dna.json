@@ -1,0 +1,227 @@
+{
+  "name": "star_voyage_journal_traced",
+  "description": "Star Voyage chibi journal UI: lavender-periwinkle candy bezel with indigo ink, white star-paper cards, cheerful teal/peach/violet accents, golden CTA, night-sky world behind.",
+  "palette": {
+    "bg_primary": "#F2F1FF",
+    "bg_secondary": "#E3E0FB",
+    "surface_elevated": "#5E52D6",
+    "frame_outer": "#9D93F4",
+    "frame_inner": "#C3BCFF",
+    "frame_highlight": "#FFFFFF",
+    "accent_primary": "#FFC43F",
+    "accent_secondary": "#55CDB3",
+    "accent_glow": "#FFE48A",
+    "text_primary": "#352F72",
+    "text_secondary": "#4E488A",
+    "text_disabled": "#9894C2",
+    "shadow_color": "#28225A",
+    "danger": "#FF5B6B",
+    "success": "#38C483"
+  },
+  "geometry": {
+    "corner_style": "rounded",
+    "corner_radius": 28.0,
+    "outer_border_width": 9.0,
+    "inner_border_width": 2.2,
+    "inner_inset": 3.0,
+    "ornament": "rivets",
+    "ornament_size": 9.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#3B3392",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "smooth",
+    "grain_strength": 0.14,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.06,
+    "gradient_bottom_shade": 0.07,
+    "seed": 2077
+  },
+  "lighting": {
+    "light_azimuth_deg": -125.0,
+    "light_elevation_deg": 62.0,
+    "bevel_width": 7.0,
+    "bevel_height": 2.4,
+    "bevel_profile": "pillow",
+    "metallic": 0.12,
+    "roughness": 0.3,
+    "specular_strength": 0.58,
+    "rim_light_strength": 0.74,
+    "inner_ao_strength": 0.14,
+    "outer_glow_radius": 6.0,
+    "outer_glow_strength": 0.14,
+    "drop_shadow_offset": [
+      0.0,
+      8.0
+    ],
+    "drop_shadow_blur": 12.0,
+    "drop_shadow_opacity": 0.42
+  },
+  "typography": {
+    "font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_font_path": "E:/YYeGame/Gemini/photocraft-workshop/cases/011_peach_island_sunlit_full_ui/fonts/MaoKenZhuYuanTi.ttf",
+    "title_size": 46.0,
+    "body_size": 22.0,
+    "label_size": 18.0,
+    "text_shadow_offset": [
+      0.0,
+      1.6
+    ],
+    "text_outline_width": 1.3
+  },
+  "hierarchy": {
+    "hero_crown": "cartoon_plaque",
+    "close_button_straddle": true,
+    "subpanel_border_scale": 0.3,
+    "subpanel_ink_scale": 0.0,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": true,
+    "warm_trough_color": "#5A55A0",
+    "dotted_section_dividers": true,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.16,
+    "target_whitespace_max": 0.62,
+    "visual_budget": {
+      "emphasis": 0.65,
+      "ornament": 0.6,
+      "boundary": 0.55,
+      "density": 0.55,
+      "allow_borderless_subpanels": false,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "split_chiaroscuro",
+    "shadow_material": "candy_enamel",
+    "extrusion_mode": null,
+    "inner_crease": "none",
+    "depth_roles": {
+      "primary_cta_px": 9.0,
+      "secondary_button_px": 5.0,
+      "floating_plaque_px": 5.0,
+      "static_container_px": 0.0,
+      "recessed_well_px": 0.0,
+      "flat_badge_px": 0.0,
+      "min_bevel_height_px": 32.0
+    }
+  },
+  "asset_kit": {
+    "name": "star_voyage_kit",
+    "hero_crown": {
+      "path": "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/rainbow_cloud_crown_v2.svg",
+      "svg_inline": null,
+      "anchor": "top_straddle",
+      "offset": [
+        0.0,
+        -40.0
+      ],
+      "scale": 1.15,
+      "opacity": 1.0,
+      "provenance": {
+        "source": "ref_star_voyage_journal.png",
+        "crop": [
+          0.5,
+          0.2,
+          0.998,
+          0.3
+        ],
+        "silhouette_iou": 0.786,
+        "mean_delta_e": 18.44,
+        "cut_edges": [],
+        "completed": true,
+        "operations": [
+          "strip:distant-sky-details,cross-badge,foreground-rail",
+          "mirror:left"
+        ]
+      }
+    },
+    "corner_tl": {
+      "path": "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/star_stickers_v2.svg",
+      "svg_inline": null,
+      "anchor": "top_left_outset",
+      "offset": [
+        8.0,
+        8.0
+      ],
+      "scale": 1.6,
+      "opacity": 1.0,
+      "provenance": {
+        "source": "ref_star_voyage_journal.png",
+        "crop": [
+          0.865,
+          0.762,
+          0.99,
+          0.812
+        ],
+        "silhouette_iou": 0.418,
+        "mean_delta_e": 7.37,
+        "cut_edges": [],
+        "completed": true,
+        "operations": [
+          "strip:lavender-body,violet-body",
+          "strip:right-edge"
+        ]
+      }
+    },
+    "corner_tr": null,
+    "corner_bl": null,
+    "corner_br": {
+      "path": "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/star_stickers_v2.svg",
+      "svg_inline": null,
+      "anchor": "bottom_right_outset",
+      "offset": [
+        -6.0,
+        -6.0
+      ],
+      "scale": 1.8,
+      "opacity": 1.0,
+      "provenance": {
+        "source": "ref_star_voyage_journal.png",
+        "crop": [
+          0.865,
+          0.762,
+          0.99,
+          0.812
+        ],
+        "silhouette_iou": 0.418,
+        "mean_delta_e": 7.37,
+        "cut_edges": [],
+        "completed": true,
+        "operations": [
+          "strip:lavender-body,violet-body",
+          "strip:right-edge"
+        ]
+      }
+    },
+    "close_badge": {
+      "path": "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/svg_kit/traced/close_star.svg",
+      "svg_inline": null,
+      "anchor": "top_right_outset",
+      "offset": [
+        -4.0,
+        4.0
+      ],
+      "scale": 1.7,
+      "opacity": 1.0,
+      "provenance": {
+        "source": "ref_star_voyage_journal.png",
+        "crop": [
+          0.82,
+          0.185,
+          0.96,
+          0.232
+        ],
+        "silhouette_iou": 0.916,
+        "mean_delta_e": 16.77,
+        "cut_edges": [],
+        "completed": false,
+        "operations": []
+      }
+    },
+    "footer_crest": null,
+    "icon_stamps": {}
+  },
+  "reference_images": [
+    "E:/YYeGame/Gemini/photocraft-workshop/cases/021_star_voyage_journal_mcp_ui/reference/ref_star_voyage_journal.png"
+  ]
+}

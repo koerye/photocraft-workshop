@@ -12,6 +12,9 @@ use crate::director::{
 };
 use crate::error::Result;
 use crate::layout::{ContrastReport, LayoutNode, LayoutTree, Rect};
+use crate::asset_kit::TraceProvenance;
+use crate::node_skin::NodeSkin;
+use crate::render_audit::{RenderAudit, RenderedTextCheck};
 use crate::spec::{ButtonVariant, PanelStyle, TextAlign, UINode, UISpec};
 use crate::style_dna::{StrokeGrammar, StyleDNA};
 use crate::text::{FontEngine, TextDrawParams};
@@ -67,6 +70,9 @@ pub struct AestheticLintReport {
     /// Perceptual OKLCH color guardrails audit (populated when `color_policy_version >= 2`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color_guardrails: Option<ColorGuardrailReport>,
+    /// Pixel-level audit of the baked screen, folded in by [`apply_render_audit`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub render_audit: Option<RenderAudit>,
     pub issues: Vec<AestheticIssue>,
 }
 
@@ -625,6 +631,87 @@ pub fn evaluate_aesthetics_with_telemetry(
         });
     }
 
+    // 11. Player-facing copy hygiene (tool/workspace screens may legitimately show technical text)
+    if !metrics.is_dock_split_root {
+        let mut copy = Vec::new();
+        collect_player_copy(&spec.root, &mut copy);
+        let mut jargon_hits = 0;
+        let mut version_hit: Option<(&str, &str)> = None;
+        for &(node_id, text) in &copy {
+            if let Some(word) = find_debug_jargon(text) {
+                jargon_hits += 1;
+                if jargon_hits <= 3 {
+                    issues.push(AestheticIssue {
+                        severity: LintSeverity::Warn,
+                        code: "DEBUG_TEXT_LEAK".to_owned(),
+                        message: format!(
+                            "玩家可见文案含工程/调试词 `{word}`（`{node_id}`：「{text}」），请改为世界观内文案。"
+                        ),
+                    });
+                }
+            }
+            if version_hit.is_none() && has_version_string(text) {
+                version_hit = Some((node_id, text));
+            }
+        }
+        score -= (jargon_hits * 6).min(18);
+        if let Some((node_id, text)) = version_hit {
+            score -= 3;
+            issues.push(AestheticIssue {
+                severity: LintSeverity::Warn,
+                code: "VERSION_TEXT".to_owned(),
+                message: format!(
+                    "玩家可见文案含版本号（`{node_id}`：「{text}」），版本信息应放进「关于」子页而非主界面。"
+                ),
+            });
+        }
+    }
+
+    // 12. Reference provenance: with reference images, ornaments and skins must be traced from them
+    if !style.reference_images.is_empty() {
+        let mut artworks: Vec<(String, Option<&TraceProvenance>)> = Vec::new();
+        collect_style_artworks(style, &mut artworks);
+        collect_spec_artworks(&spec.root, &mut artworks);
+        let untraced: Vec<&str> =
+            artworks.iter().filter(|(_, p)| p.is_none()).map(|(n, _)| n.as_str()).collect();
+        let incomplete: Vec<&str> = artworks
+            .iter()
+            .filter(|(_, p)| p.is_some_and(|p| !p.is_complete()))
+            .map(|(n, _)| n.as_str())
+            .collect();
+        if !untraced.is_empty() {
+            score -= (untraced.len() as i32 * 4).min(16);
+            issues.push(AestheticIssue {
+                severity: LintSeverity::Error,
+                code: "UNTRACED_ORNAMENT".to_owned(),
+                message: format!(
+                    "风格声明了参考图，但 {} 处装饰/皮肤没有来源记录（手绘替身）：{}。请用矢量工坊从参考图描出并补全。",
+                    untraced.len(),
+                    untraced.iter().take(6).copied().collect::<Vec<_>>().join("、")
+                ),
+            });
+        }
+        if !incomplete.is_empty() {
+            score -= (incomplete.len() as i32 * 6).min(18);
+            issues.push(AestheticIssue {
+                severity: LintSeverity::Error,
+                code: "TRACE_INCOMPLETE".to_owned(),
+                message: format!(
+                    "{} 处描图仍被裁框截断、未补全：{}。请去背景、镜像、延伸或合并后再用。",
+                    incomplete.len(),
+                    incomplete.iter().take(6).copied().collect::<Vec<_>>().join("、")
+                ),
+            });
+        }
+        if untraced.is_empty() && incomplete.is_empty() && !artworks.is_empty() {
+            issues.push(AestheticIssue {
+                severity: LintSeverity::Pass,
+                code: "TRACE_PROVENANCE_OK".to_owned(),
+                message: format!("{} 处装饰/皮肤均来自参考图描图且已补全。", artworks.len()),
+            });
+        }
+    }
+
     // Small aesthetic bonus for rich focal stage or out-of-bounds hero crown
     if metrics.has_hero_stage && score <= 98 {
         score = (score + 2).min(100);
@@ -646,8 +733,274 @@ pub fn evaluate_aesthetics_with_telemetry(
         die_cut_fallbacks,
         die_cut_telemetry: die_cut_telemetry.to_vec(),
         color_guardrails,
+        render_audit: None,
         issues,
     }
+}
+
+/// Barren-expanse share above which the main modal reads as an empty form. Calibrated on the
+/// archived cases: dense screens stay below `0.07`, visibly empty cream journals reach `0.2+`.
+const BARREN_AREA_WARN: f32 = 0.12;
+/// Barren-expanse share above which the main modal reads as a white wasteland.
+const BARREN_AREA_SEVERE: f32 = 0.20;
+
+/// Fold a pixel-level [`RenderAudit`] into a structural lint report.
+///
+/// - Rendered WCAG failures that the nominal check reported as passing ("hidden" failures: skins,
+///   stamps or textures under the text) trigger the same `-22` hard gate as a nominal failure.
+/// - Text drawn over other text loses `-12` per collision (at most `-24`).
+/// - A main modal with large barren light expanses loses `-6` / `-12`.
+pub fn apply_render_audit(report: &mut AestheticLintReport, audit: &RenderAudit) {
+    let mut score = report.overall_score as i32;
+    let failing: Vec<&RenderedTextCheck> = audit.failing_checks().collect();
+    if !failing.is_empty() {
+        let details = failing
+            .iter()
+            .take(5)
+            .map(|c| {
+                format!(
+                    "`{}`「{}」{:.2}:1 < {:.1}:1（名义 {:.2}:1，实际底色 {}）",
+                    c.node_id,
+                    c.text,
+                    c.rendered_ratio,
+                    c.required_ratio,
+                    c.nominal_ratio,
+                    c.rendered_bg.to_hex()
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("；");
+        let hidden = audit.hidden_wcag_failures > 0;
+        if hidden && report.wcag_all_passed {
+            score -= 22;
+            report.issues.retain(|i| i.code != "WCAG_OK");
+        }
+        report.wcag_all_passed = false;
+        report.wcag_min_ratio = report.wcag_min_ratio.min(audit.rendered_wcag_min_ratio);
+        report.issues.push(AestheticIssue {
+            severity: if hidden { LintSeverity::Error } else { LintSeverity::Warn },
+            code: "RENDER_WCAG_FAIL".to_owned(),
+            message: format!(
+                "按实际渲染像素测得 {} 处文字对比度不足（其中 {} 处名义检查漏判，皮肤/贴图/纹理压暗或提亮了字底）：{}",
+                failing.len(),
+                audit.hidden_wcag_failures,
+                details
+            ),
+        });
+    } else if audit.measured_texts > 0 {
+        report.issues.push(AestheticIssue {
+            severity: LintSeverity::Pass,
+            code: "RENDER_WCAG_OK".to_owned(),
+            message: format!(
+                "实际渲染像素对比度全部达标（实测 {} 处文字，最低 {:.2}:1）。",
+                audit.measured_texts, audit.rendered_wcag_min_ratio
+            ),
+        });
+    }
+
+    if !audit.text_collisions.is_empty() {
+        score -= (audit.text_collisions.len() as i32 * 12).min(24);
+        let pairs = audit
+            .text_collisions
+            .iter()
+            .take(4)
+            .map(|c| format!("「{}」×「{}」", c.first, c.second))
+            .collect::<Vec<_>>()
+            .join("；");
+        report.issues.push(AestheticIssue {
+            severity: LintSeverity::Error,
+            code: "TEXT_COLLISION".to_owned(),
+            message: format!(
+                "检测到 {} 处文字互相压叠或贴死（控件高度装不下字号，或说明文字挤进下一行）：{pairs}",
+                audit.text_collisions.len()
+            ),
+        });
+    }
+
+    if audit.barren_area_applicable {
+        let pct = audit.barren_area_ratio * 100.0;
+        if audit.barren_area_ratio > BARREN_AREA_WARN {
+            score -= if audit.barren_area_ratio > BARREN_AREA_SEVERE { 12 } else { 6 };
+            report.issues.push(AestheticIssue {
+                severity: LintSeverity::Warn,
+                code: "RENDER_BARREN_EXPANSE".to_owned(),
+                message: format!(
+                    "主面板 {pct:.0}% 面积是成片的空白浅色平涂（周边约 30px 内没有任何内容，> {:.0}%），读起来像空白表单；请用主视觉、分区卡片、材质纹理或收紧画布填满它。",
+                    BARREN_AREA_WARN * 100.0
+                ),
+            });
+        } else {
+            report.issues.push(AestheticIssue {
+                severity: LintSeverity::Pass,
+                code: "RENDER_SURFACE_OK".to_owned(),
+                message: format!("主面板空白浅色平涂仅占 {pct:.0}%，内容与层次充足。"),
+            });
+        }
+    }
+
+    report.overall_score = score.clamp(0, 100) as u32;
+    report.render_audit = Some(audit.clone());
+}
+
+/// Structural lint plus the pixel-level audit carried by `outcome` (when present).
+pub fn evaluate_rendered_aesthetics(
+    spec: &UISpec,
+    style: &StyleDNA,
+    outcome: &RenderOutcome,
+) -> AestheticLintReport {
+    let mut report = evaluate_aesthetics_with_telemetry(
+        spec,
+        style,
+        &outcome.layout,
+        &outcome.contrast,
+        &outcome.die_cut_telemetry,
+    );
+    if let Some(audit) = &outcome.render_audit {
+        apply_render_audit(&mut report, audit);
+    }
+    report
+}
+
+fn collect_style_artworks<'a>(style: &'a StyleDNA, out: &mut Vec<(String, Option<&'a TraceProvenance>)>) {
+    let kit = &style.asset_kit;
+    let slots = [
+        ("hero_crown", &kit.hero_crown),
+        ("corner_tl", &kit.corner_tl),
+        ("corner_tr", &kit.corner_tr),
+        ("corner_bl", &kit.corner_bl),
+        ("corner_br", &kit.corner_br),
+        ("close_badge", &kit.close_badge),
+        ("footer_crest", &kit.footer_crest),
+    ];
+    for (name, stamp) in slots {
+        if let Some(s) = stamp.as_ref().filter(|s| s.is_configured()) {
+            out.push((format!("asset_kit.{name}"), s.provenance.as_ref()));
+        }
+    }
+    for (key, s) in &kit.icon_stamps {
+        if s.is_configured() {
+            out.push((format!("icon_stamps.{key}"), s.provenance.as_ref()));
+        }
+    }
+}
+
+fn collect_spec_artworks<'a>(node: &'a UINode, out: &mut Vec<(String, Option<&'a TraceProvenance>)>) {
+    let mut push_skin = |id: &str, skin: &'a Option<NodeSkin>| {
+        if let Some(sk) = skin {
+            if sk.has_svg_skin() {
+                out.push((format!("{id}.skin"), sk.provenance.as_ref()));
+            }
+            for (i, o) in sk.ornaments.iter().enumerate() {
+                out.push((format!("{id}.ornaments[{i}]"), o.provenance.as_ref()));
+            }
+        }
+    };
+    match node {
+        UINode::Panel { id, skin, children, .. } | UINode::Row { id, skin, children, .. } => {
+            push_skin(id, skin);
+            children.iter().for_each(|c| collect_spec_artworks(c, out));
+        }
+        UINode::Button { id, skin, .. } | UINode::IconSlot { id, skin, .. } => push_skin(id, skin),
+        UINode::Column { children, .. } | UINode::Stack { children, .. } | UINode::Grid { children, .. } => {
+            children.iter().for_each(|c| collect_spec_artworks(c, out));
+        }
+        UINode::AnchorOverlay { items, .. } => items.iter().for_each(|it| collect_spec_artworks(&it.node, out)),
+        UINode::DockSplit { panes, .. } => panes.iter().for_each(|p| collect_spec_artworks(&p.node, out)),
+        _ => {}
+    }
+}
+
+/// `(node_id, text)` for every player-facing string in the tree.
+fn collect_player_copy<'a>(node: &'a UINode, out: &mut Vec<(&'a str, &'a str)>) {
+    let mut push = |id: &'a str, text: Option<&'a String>| {
+        if let Some(t) = text {
+            out.push((id, t.as_str()));
+        }
+    };
+    match node {
+        UINode::Column { children, .. }
+        | UINode::Row { children, .. }
+        | UINode::Stack { children, .. }
+        | UINode::Grid { children, .. } => {
+            children.iter().for_each(|c| collect_player_copy(c, out));
+        }
+        UINode::Panel { id, title, children, .. } => {
+            push(id, title.as_ref());
+            children.iter().for_each(|c| collect_player_copy(c, out));
+        }
+        UINode::AnchorOverlay { items, .. } => {
+            items.iter().for_each(|it| collect_player_copy(&it.node, out));
+        }
+        UINode::DockSplit { panes, .. } => {
+            panes.iter().for_each(|p| collect_player_copy(&p.node, out));
+        }
+        UINode::Button { id, label, .. } => push(id, Some(label)),
+        UINode::Label { id, text, .. } | UINode::Badge { id, text, .. } => push(id, Some(text)),
+        UINode::ProgressBar { id, label, .. } => push(id, label.as_ref()),
+        UINode::IconSlot { id, badge, label, .. } => {
+            push(id, badge.as_ref());
+            push(id, label.as_ref());
+        }
+        UINode::TabBar { id, tabs, .. } => tabs.iter().for_each(|t| push(id, Some(t))),
+        UINode::Divider { id, title, .. } => push(id, title.as_ref()),
+        UINode::ToggleSwitch { id, label, description, .. } => {
+            push(id, Some(label));
+            push(id, description.as_ref());
+        }
+        UINode::Slider { id, label, value_text, .. } => {
+            push(id, Some(label));
+            push(id, value_text.as_ref());
+        }
+        UINode::ListItem { id, title, subtitle, badge_text, action_label, .. } => {
+            push(id, Some(title));
+            push(id, subtitle.as_ref());
+            push(id, badge_text.as_ref());
+            push(id, action_label.as_ref());
+        }
+        UINode::HeroStage { id, title, subtitle, level_badge, power_text, .. } => {
+            push(id, Some(title));
+            push(id, subtitle.as_ref());
+            push(id, level_badge.as_ref());
+            push(id, power_text.as_ref());
+        }
+        UINode::RichText { id, spans, .. } => spans.iter().for_each(|s| push(id, Some(&s.text))),
+        UINode::TimelineTrack { .. }
+        | UINode::MiniRadar { .. }
+        | UINode::HeroStat { .. }
+        | UINode::EqCurve { .. } => {}
+    }
+}
+
+/// Engineering / AI-tooling words that never belong in diegetic game copy.
+const DEBUG_JARGON: &[&str] = &[
+    "api", "json", "debug", "todo", "fixme", "lorem", "ipsum", "placeholder", "null",
+    "undefined", "nan", "deepseek", "openai", "chatgpt", "gpt", "llm",
+];
+
+fn find_debug_jargon(text: &str) -> Option<&'static str> {
+    text.split(|c: char| !c.is_ascii_alphanumeric())
+        .map(str::to_ascii_lowercase)
+        .find_map(|w| {
+            DEBUG_JARGON
+                .iter()
+                .copied()
+                .find(|&j| w == j || (j == "gpt" && w.starts_with("gpt")))
+        })
+}
+
+/// `v1.2`, `V2.7.0`: a `v` that starts a word, digits, a dot, digits.
+fn has_version_string(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    chars.iter().enumerate().any(|(i, &c)| {
+        if !matches!(c, 'v' | 'V') || (i > 0 && chars[i - 1].is_ascii_alphanumeric()) {
+            return false;
+        }
+        let rest = &chars[i + 1..];
+        let major = rest.iter().take_while(|c| c.is_ascii_digit()).count();
+        major > 0
+            && rest.get(major) == Some(&'.')
+            && rest.get(major + 1).is_some_and(char::is_ascii_digit)
+    })
 }
 
 #[derive(Debug, Clone)]
@@ -923,13 +1276,7 @@ pub fn render_candidate_comparison_sheet(
     let mut evaluated = Vec::with_capacity(plans.len());
     for plan in plans {
         let outcome = compile_ui(&plan.spec, style)?;
-        let lint = evaluate_aesthetics_with_telemetry(
-            &plan.spec,
-            style,
-            &outcome.layout,
-            &outcome.contrast,
-            &outcome.die_cut_telemetry,
-        );
+        let lint = evaluate_rendered_aesthetics(&plan.spec, style, &outcome);
         evaluated.push(EvaluatedCandidate {
             candidate: plan,
             outcome,
@@ -1138,13 +1485,7 @@ pub fn render_five_screen_benchmark(
                 reason: "expected at least one layout candidate".to_owned(),
             })?;
         let outcome = compile_ui(&chosen.spec, style)?;
-        let lint = evaluate_aesthetics_with_telemetry(
-            &chosen.spec,
-            style,
-            &outcome.layout,
-            &outcome.contrast,
-            &outcome.die_cut_telemetry,
-        );
+        let lint = evaluate_rendered_aesthetics(&chosen.spec, style, &outcome);
 
         let sub_dir = out_dir.join(arch.slug());
         let stem = format!("{}_{}", style.name, arch.slug());

@@ -1332,6 +1332,10 @@ fn app_methods(app: &mut PhotocraftApp, ctx: &egui::Context, req: &ControlReques
             },
             None => err("missing `path`"),
         },
+        "app.place" => match str_param(p, "path") {
+            Some(path) => app_place(app, path, p),
+            None => err("missing `path`"),
+        },
         "app.save" => match crate::FormatChoices::from_params(p, "app.save") {
             Ok(choices) => {
                 let path = str_param(p, "path").map(str::to_string);
@@ -1350,6 +1354,21 @@ fn app_methods(app: &mut PhotocraftApp, ctx: &egui::Context, req: &ControlReques
         }
         _ => return None,
     })
+}
+
+/// The `app.place` control method: Place Embedded from a path read through the configured automation
+/// read capability (`file.placeEmbedded` reads an ambient path and is refused to automation). The
+/// other params (`scale`, `fit`, `center`, …) are the command's own.
+fn app_place(app: &mut PhotocraftApp, path: &str, p: &Value) -> Reply {
+    let read = match app.services.automation_read.as_mut() {
+        Some(read) => read(path),
+        None => Err("automation read authority is not configured".into()),
+    };
+    Reply::from_result(read.and_then(|crate::AutomationReadResult { name, bytes, .. }| {
+        let mut opts = p.as_object().cloned().unwrap_or_default();
+        opts.remove("path");
+        app.place_bytes_with(&name, bytes, None, &Value::Object(opts))
+    }))
 }
 
 /// The `app.open` control method: opens a path through the configured automation read

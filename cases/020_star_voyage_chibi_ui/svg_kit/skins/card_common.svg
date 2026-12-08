@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="cdcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F2F8FF"/></linearGradient></defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="24" fill="url(#cdcg)" stroke="#C6DAF3" stroke-width="3.5"/>
+  <path d="M 24 2 H {{w-24}} A 22 22 0 0 1 {{w-2}} 24 V 26 H 2 V 24 A 22 22 0 0 1 24 2 Z" fill="#C6DAF3"/>
+  <rect x="9" y="30" width="{{w-18}}" height="{{h-42}}" rx="16" fill="none" stroke="#C6DAF3" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="7 7"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="250" viewBox="0 0 680 250">
+  <defs>
+    <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFB8D9"/>
+      <stop offset="50%" stop-color="#FFD98A"/>
+      <stop offset="100%" stop-color="#A9E5FF"/>
+    </linearGradient>
+    <linearGradient id="cl1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEDFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M 96 214 A 244 244 0 0 1 584 214" fill="none" stroke="#C7B4F7" stroke-width="26" opacity="0.55" stroke-linecap="round"/>
+  <path d="M 118 214 A 222 222 0 0 1 562 214" fill="none" stroke="#FFC2DE" stroke-width="20" opacity="0.6" stroke-linecap="round"/>
+  <path d="M 140 214 A 200 200 0 0 1 540 214" fill="none" stroke="#FFE39B" stroke-width="18" opacity="0.6" stroke-linecap="round"/>
+  <path d="M 160 214 A 180 180 0 0 1 520 214" fill="none" stroke="#A8E8C9" stroke-width="15" opacity="0.55" stroke-linecap="round"/>
+  <g fill="url(#cl1)" stroke="#BFD7F5" stroke-width="3">
+    <ellipse cx="120" cy="196" rx="72" ry="34"/>
+    <ellipse cx="168" cy="176" rx="50" ry="30"/>
+    <ellipse cx="560" cy="196" rx="76" ry="34"/>
+    <ellipse cx="512" cy="176" rx="48" ry="28"/>
+    <ellipse cx="340" cy="222" rx="120" ry="30"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <path d="M 44 96 L 44 96"/>
+  </g>
+  <path d="M 60 104 L 66 122 L 84 128 L 66 134 L 60 152 L 54 134 L 36 128 L 54 122 Z" fill="#FFE066" stroke="#F2B324" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 626 74 L 631 88 L 645 93 L 631 98 L 626 112 L 621 98 L 607 93 L 621 88 Z" fill="#FFC2DE" stroke="#E88DB4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 588 152 L 592 163 L 603 167 L 592 171 L 588 182 L 584 171 L 573 167 L 584 163 Z" fill="#A9E5FF" stroke="#5FB6DE" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 96 44 L 100 55 L 111 59 L 100 63 L 96 74 L 92 63 L 81 59 L 92 55 Z" fill="#C9B8F8" stroke="#8E77D8" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

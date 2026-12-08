@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs><linearGradient id="tbo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE07A"/><stop offset="100%" stop-color="#FFB220"/></linearGradient></defs>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-4}}" rx="{{h*0.48}}" fill="url(#tbo)" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 24 9 Q {{w*0.5}} 4 {{w-24}} 9" fill="none" stroke="#FFF6D6" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+</svg>

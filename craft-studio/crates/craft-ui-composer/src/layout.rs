@@ -1388,6 +1388,7 @@ fn collect_contrast_checks(
             state,
             widget_state,
             surface_edge,
+            skin,
             ..
         } => {
             let eff_legacy = widget_state.map_or(*state, |ws| ws.to_legacy());
@@ -1398,7 +1399,14 @@ fn collect_contrast_checks(
             } else {
                 4.5
             };
-            if style.uses_color_policy_v2() && surface_edge.is_none() {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+                let bg = sk.bg_override.map_or_else(
+                    || effective_button_colors(*variant, eff_legacy, parent_bg, style).0,
+                    |c| c.over(parent_bg),
+                );
+                let fg = skinned_button_text_color(*variant, eff_legacy, sk, parent_bg, style);
+                push_check(id, label, "button", fg, bg, req, out);
+            } else if style.uses_color_policy_v2() && surface_edge.is_none() {
                 let res =
                     crate::color_intel::resolve_button_style_v2(*variant, eff_legacy, parent_bg, style);
                 push_check_v2(id, label, "button", &res, req, out);
@@ -1870,6 +1878,21 @@ fn push_check_v2(
         stroke_contrast_ratio: stroke_cr,
         policy_branch: Some(res.policy_branch.clone()),
     });
+}
+
+/// Label colour of a CraftSVG-skinned button: the most legible ink on the skin's declared fill
+/// (`bg_override`), else the variant's own label colour.
+pub fn skinned_button_text_color(
+    variant: ButtonVariant,
+    state: InteractionState,
+    skin: &crate::node_skin::NodeSkin,
+    parent_bg: Color,
+    style: &StyleDNA,
+) -> Color {
+    skin.bg_override.map_or_else(
+        || effective_button_colors(variant, state, parent_bg, style).1,
+        |bg| best_text_on(bg.over(parent_bg), style),
+    )
 }
 
 /// Choose highest-contrast legible text color on a colored fill (for buttons, badges, bars, plaques).

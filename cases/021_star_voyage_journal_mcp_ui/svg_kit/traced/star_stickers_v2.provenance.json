@@ -1,0 +1,17 @@
+{
+  "source": "ref_star_voyage_journal.png",
+  "crop": [
+    0.865,
+    0.762,
+    0.99,
+    0.812
+  ],
+  "silhouette_iou": 0.418,
+  "mean_delta_e": 7.37,
+  "cut_edges": [],
+  "completed": true,
+  "operations": [
+    "strip:lavender-body,violet-body",
+    "strip:right-edge"
+  ]
+}

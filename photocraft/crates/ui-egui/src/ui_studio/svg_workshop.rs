@@ -521,6 +521,11 @@ pub struct SvgWorkshopState {
     pub source_label: String,
     pub source_path: Option<PathBuf>,
     pub crop_norm: [f32; 4],
+    /// Completion steps applied to the current trace (strip / mirror), for its provenance.
+    pub completion_ops: Vec<String>,
+    /// Fidelity of the raw trace against its crop, kept once completion starts (a completed
+    /// artwork no longer matches the crop it was cut from).
+    pub trace_fidelity: Option<SvgFidelityReport>,
     crop_drag_start: Option<Pos2>,
 
     // Purification & tracing options
@@ -583,6 +588,8 @@ impl Default for SvgWorkshopState {
             source_label: String::new(),
             source_path: None,
             crop_norm: [0.0, 0.0, 1.0, 1.0],
+            completion_ops: Vec::new(),
+            trace_fidelity: None,
             crop_drag_start: None,
             mode: SvgTraceMode::Icon,
             strip_bg: true,
@@ -633,6 +640,12 @@ impl SvgWorkshopState {
     pub fn close_workshop(&mut self) {
         self.open = false;
         self.crop_drag_start = None;
+    }
+
+    /// The full loaded reference as an RGBA image (for element proposals).
+    pub fn source_rgba_image(&self) -> Option<craft_ui_composer::RgbaImageBuf> {
+        let f = self.source_full.as_ref()?;
+        craft_ui_composer::RgbaImageBuf::from_raw(f.width, f.height, f.rgba.clone())
     }
 
     pub fn has_source(&self) -> bool {
@@ -821,6 +834,56 @@ impl SvgWorkshopState {
         Ok(())
     }
 
+    /// Complete the current trace: strip named top-level groups and/or mirror across a cut side,
+    /// then re-run the fidelity comparison (which re-detects cut sides).
+    pub fn complete_sync(
+        &mut self,
+        ctx: &egui::Context,
+        strip: &[String],
+        mirror: Option<&str>,
+        theme_surface: Color,
+    ) -> Result<(), String> {
+        let mut svg = self.purified_svg.clone().ok_or("no traced SVG to complete")?;
+        if self.completion_ops.is_empty() {
+            self.trace_fidelity = self.fidelity_report.clone();
+        }
+        if !strip.is_empty() {
+            let ids: Vec<&str> = strip.iter().map(String::as_str).collect();
+            svg = craft_ui_composer::strip_svg_groups(&svg, &ids);
+            self.completion_ops.push(format!("strip:{}", ids.join(",")));
+        }
+        if let Some(side) = mirror {
+            svg = craft_ui_composer::mirror_complete_svg(&svg, side).map_err(|e| e.to_string())?;
+            self.completion_ops.push(format!("mirror:{side}"));
+        }
+        self.display_svg = Some(apply_oklch_transform(&svg, self.hue_shift_deg, self.chroma_scale, self.lightness_shift));
+        if let Some(rep) = self.purify_report.as_mut() {
+            let val = craft_ui_composer::validate_svg_safe_subset(&svg);
+            rep.top_level_groups = val.top_level_groups;
+            rep.purified_bytes = svg.len();
+        }
+        self.purified_svg = Some(svg);
+        self.recompute_preview_sync(ctx, theme_surface)
+    }
+
+    /// Provenance of the current trace, for `SpriteStampSpec.provenance` / `NodeSkin.provenance`.
+    /// A mirror counts as completing the sides it was applied to.
+    pub fn provenance(&self, source: &str) -> craft_ui_composer::TraceProvenance {
+        let f = self.trace_fidelity.as_ref().or(self.fidelity_report.as_ref());
+        let cut = self.trace_fidelity.as_ref().or(self.fidelity_report.as_ref()).map(|f| f.cut_edges.clone()).unwrap_or_default();
+        let still_cut = self.fidelity_report.as_ref().is_some_and(|f| !f.cut_edges.is_empty());
+        craft_ui_composer::TraceProvenance {
+            source: source.to_owned(),
+            crop: self.crop_norm,
+            silhouette_iou: f.map_or(0.0, |f| f.silhouette_iou),
+            mean_delta_e: f.map_or(0.0, |f| f.mean_oklab_delta_e),
+            completed: !self.completion_ops.is_empty() && !still_cut,
+            cut_edges: cut,
+            operations: self.completion_ops.clone(),
+            derived_from: None,
+        }
+    }
+
     /// Synchronously apply current OKLCH parameters to `purified_svg` and rebuild the 4 preview tiles.
     pub fn recompute_preview_sync(
         &mut self,
@@ -863,6 +926,8 @@ impl SvgWorkshopState {
 
     /// Queue a non-blocking local `Unlimited-SVG` trace + purify + 4-panel compare job.
     pub fn submit_trace_job(&mut self, ctx: &egui::Context, theme_surface: Color) {
+        self.completion_ops.clear();
+        self.trace_fidelity = None;
         let Some(crop) = self.current_crop_frame() else {
             self.last_error = Some("请先导入参考图片或从当前 PS 画布抓取图像".to_owned());
             return;
@@ -1123,6 +1188,7 @@ impl SvgWorkshopState {
                 "svgValid": f.svg_valid,
                 "sourceTooSmall": f.source_too_small_or_blurry,
                 "recommendedAction": f.recommended_action,
+                "cutEdges": f.cut_edges,
             })
         });
         let purify_json = self.purify_report.as_ref().map(|p| {

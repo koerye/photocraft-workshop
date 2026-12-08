@@ -1,0 +1,1904 @@
+{
+  "canvas_width": 1080,
+  "canvas_height": 1920,
+  "backdrop_color": "#141838",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "stack",
+    "id": "root",
+    "layout": {
+      "width": "fill",
+      "height": "fill"
+    },
+    "children": [
+      {
+        "type": "panel",
+        "id": "bg",
+        "panel_style": "frameless",
+        "layout": {
+          "width": "fill",
+          "height": "fill"
+        },
+        "skin": {
+          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\bg_night_sky.svg"
+        },
+        "children": []
+      },
+      {
+        "type": "column",
+        "id": "page",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "gap": 0,
+          "align": "stretch",
+          "justify": "start",
+          "padding": {
+            "top": 182,
+            "right": 40,
+            "bottom": 92,
+            "left": 40
+          }
+        },
+        "children": [
+          {
+            "type": "panel",
+            "id": "set_modal",
+            "panel_style": "elevated",
+            "layout": {
+              "width": "fill",
+              "height": "fill",
+              "padding": {
+                "top": 46,
+                "right": 42,
+                "bottom": 22,
+                "left": 42
+              },
+              "gap": 18,
+              "justify": "space_between"
+            },
+            "skin": {
+              "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\page_star_frame.svg"
+            },
+            "title": null,
+            "close_button": false,
+            "children": [
+              {
+                "type": "row",
+                "id": "set_body",
+                "layout": {
+                  "width": "fill",
+                  "gap": 20,
+                  "align": "stretch",
+                  "justify": "start",
+                  "height": "fill"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "id": "set_rail",
+                    "layout": {
+                      "width": {
+                        "fixed": 212
+                      },
+                      "height": "auto",
+                      "gap": 14,
+                      "align": "stretch",
+                      "justify": "start"
+                    },
+                    "children": [
+                      {
+                        "type": "panel",
+                        "id": "rail_audio",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 212
+                          },
+                          "height": {
+                            "fixed": 100
+                          },
+                          "padding": {
+                            "top": 12,
+                            "right": 14,
+                            "bottom": 12,
+                            "left": 16
+                          },
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_rail_on.svg",
+                          "bg_override": "#FFD75E"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "rail_audio_r",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 10,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "rail_audio_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 52
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\set_sound.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "rail_audio_t",
+                                "text": "声音",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#5B3A06",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "rail_video",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 212
+                          },
+                          "height": {
+                            "fixed": 100
+                          },
+                          "padding": {
+                            "top": 12,
+                            "right": 14,
+                            "bottom": 12,
+                            "left": 16
+                          },
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_rail_off.svg",
+                          "bg_override": "#EEF5FD"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "rail_video_r",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 10,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "rail_video_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 52
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\set_display.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "rail_video_t",
+                                "text": "画面",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "rail_ctl",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 212
+                          },
+                          "height": {
+                            "fixed": 100
+                          },
+                          "padding": {
+                            "top": 12,
+                            "right": 14,
+                            "bottom": 12,
+                            "left": 16
+                          },
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_rail_off.svg",
+                          "bg_override": "#EEF5FD"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "rail_ctl_r",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 10,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "rail_ctl_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 52
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\set_control.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "rail_ctl_t",
+                                "text": "操作",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "rail_acc",
+                        "panel_style": "frameless",
+                        "layout": {
+                          "width": {
+                            "fixed": 212
+                          },
+                          "height": {
+                            "fixed": 100
+                          },
+                          "padding": {
+                            "top": 12,
+                            "right": 14,
+                            "bottom": 12,
+                            "left": 16
+                          },
+                          "align": "center"
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_rail_off.svg",
+                          "bg_override": "#EEF5FD"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "rail_acc_r",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 10,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "rail_acc_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 52
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\set_account.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "rail_acc_t",
+                                "text": "账号",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "id": "set_content",
+                    "layout": {
+                      "width": "fill",
+                      "height": "auto",
+                      "gap": 16,
+                      "align": "stretch",
+                      "justify": "start",
+                      "weight": 1
+                    },
+                    "children": [
+                      {
+                        "type": "panel",
+                        "id": "grp_audio",
+                        "panel_style": "section_card",
+                        "layout": {
+                          "width": "fill",
+                          "padding": {
+                            "top": 18,
+                            "right": 22,
+                            "bottom": 18,
+                            "left": 22
+                          },
+                          "gap": 16
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_group.svg",
+                          "bg_override": "#F6FAFF"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "audio_title",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "audio_title_tag",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 176
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_mini.svg",
+                                  "bg_override": "#3B4186"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "audio_title_tag_t",
+                                    "text": "声音与画面",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#FFFFFF",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "audio_title_line",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 4
+                                  },
+                                  "weight": 1
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\row_hairline.svg"
+                                },
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "id": "s_bgm",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "height": "auto",
+                              "gap": 8,
+                              "align": "stretch",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "row",
+                                "id": "s_bgm_h",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "space_between"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "s_bgm_l",
+                                    "text": "背景音乐",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "s_bgm_v",
+                                    "text": "80%",
+                                    "role": "caption",
+                                    "align": "right",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "row",
+                                "id": "s_bgm_r",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "start"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "s_bgm_f",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 392
+                                      },
+                                      "height": {
+                                        "fixed": 22
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_fill.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_bgm_k",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 56
+                                      },
+                                      "height": {
+                                        "fixed": 56
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_thumb.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_bgm_e",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": "fill",
+                                      "height": {
+                                        "fixed": 22
+                                      },
+                                      "weight": 1
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_track.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "id": "s_sfx",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "height": "auto",
+                              "gap": 8,
+                              "align": "stretch",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "row",
+                                "id": "s_sfx_h",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "space_between"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "s_sfx_l",
+                                    "text": "音效",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "s_sfx_v",
+                                    "text": "90%",
+                                    "role": "caption",
+                                    "align": "right",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "row",
+                                "id": "s_sfx_r",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "start"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "s_sfx_f",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 441
+                                      },
+                                      "height": {
+                                        "fixed": 22
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_fill.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_sfx_k",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 56
+                                      },
+                                      "height": {
+                                        "fixed": 56
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_thumb.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_sfx_e",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": "fill",
+                                      "height": {
+                                        "fixed": 22
+                                      },
+                                      "weight": 1
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_track.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "id": "s_voice",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "height": "auto",
+                              "gap": 8,
+                              "align": "stretch",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "row",
+                                "id": "s_voice_h",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "space_between"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "s_voice_l",
+                                    "text": "伙伴语音",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "s_voice_v",
+                                    "text": "45%",
+                                    "role": "caption",
+                                    "align": "right",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "row",
+                                "id": "s_voice_r",
+                                "layout": {
+                                  "width": "fill",
+                                  "gap": 0,
+                                  "align": "center",
+                                  "justify": "start"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "s_voice_f",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 221
+                                      },
+                                      "height": {
+                                        "fixed": 22
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_fill.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_voice_k",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 56
+                                      },
+                                      "height": {
+                                        "fixed": 56
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_thumb.svg"
+                                    },
+                                    "children": []
+                                  },
+                                  {
+                                    "type": "panel",
+                                    "id": "s_voice_e",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": "fill",
+                                      "height": {
+                                        "fixed": 22
+                                      },
+                                      "weight": 1
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\slider_track.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "grp_video",
+                        "panel_style": "section_card",
+                        "layout": {
+                          "width": "fill",
+                          "padding": {
+                            "top": 18,
+                            "right": 22,
+                            "bottom": 18,
+                            "left": 22
+                          },
+                          "gap": 16
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_group.svg",
+                          "bg_override": "#F6FAFF"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "video_title",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "video_title_tag",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 176
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_mini.svg",
+                                  "bg_override": "#3B4186"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "video_title_tag_t",
+                                    "text": "画面品质",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#FFFFFF",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "video_title_line",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 4
+                                  },
+                                  "weight": 1
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\row_hairline.svg"
+                                },
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "video_seg",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "center"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "seg_low",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 172
+                                  },
+                                  "height": {
+                                    "fixed": 68
+                                  },
+                                  "justify": "center",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                                  "bg_override": "#EAF3FF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "seg_low_t",
+                                    "text": "流畅",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "seg_mid",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 172
+                                  },
+                                  "height": {
+                                    "fixed": 68
+                                  },
+                                  "justify": "center",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_on.svg",
+                                  "bg_override": "#FFD75E"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "seg_mid_t",
+                                    "text": "精致",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#5B3A06",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "seg_high",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 172
+                                  },
+                                  "height": {
+                                    "fixed": 68
+                                  },
+                                  "justify": "center",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\tab_off.svg",
+                                  "bg_override": "#EAF3FF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "seg_high_t",
+                                    "text": "超清",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "t_save",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "column",
+                                "id": "t_save_c",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": "auto",
+                                  "gap": 4,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "t_save_l",
+                                    "text": "省电模式",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "t_save_d",
+                                    "text": "画面静止时自动降低渲染帧率",
+                                    "role": "caption",
+                                    "align": "left",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "t_save_tr",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 112
+                                  },
+                                  "height": {
+                                    "fixed": 62
+                                  },
+                                  "padding": {
+                                    "top": 5,
+                                    "right": 5,
+                                    "bottom": 5,
+                                    "left": 5
+                                  },
+                                  "justify": "start",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_track_off.svg",
+                                  "bg_override": "#C9D9EE"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "t_save_th",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 52
+                                      },
+                                      "height": {
+                                        "fixed": 52
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_thumb.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "grp_ctl",
+                        "panel_style": "section_card",
+                        "layout": {
+                          "width": "fill",
+                          "padding": {
+                            "top": 18,
+                            "right": 22,
+                            "bottom": 18,
+                            "left": 22
+                          },
+                          "gap": 16
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_group.svg",
+                          "bg_override": "#F6FAFF"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "ctl_title",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "ctl_title_tag",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 176
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_mini.svg",
+                                  "bg_override": "#3B4186"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "ctl_title_tag_t",
+                                    "text": "操作偏好",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#FFFFFF",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "ctl_title_line",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 4
+                                  },
+                                  "weight": 1
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\row_hairline.svg"
+                                },
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "t_vibe",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "column",
+                                "id": "t_vibe_c",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": "auto",
+                                  "gap": 4,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "t_vibe_l",
+                                    "text": "震动反馈",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "t_vibe_d",
+                                    "text": "采集点击与抽卡的细微抖动",
+                                    "role": "caption",
+                                    "align": "left",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "t_vibe_tr",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 112
+                                  },
+                                  "height": {
+                                    "fixed": 62
+                                  },
+                                  "padding": {
+                                    "top": 5,
+                                    "right": 5,
+                                    "bottom": 5,
+                                    "left": 5
+                                  },
+                                  "justify": "end",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_track_on.svg",
+                                  "bg_override": "#7BC9A6"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "t_vibe_th",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 52
+                                      },
+                                      "height": {
+                                        "fixed": 52
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_thumb.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "t_auto",
+                            "layout": {
+                              "width": {
+                                "fixed": 546
+                              },
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "column",
+                                "id": "t_auto_c",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": "auto",
+                                  "gap": 4,
+                                  "align": "stretch",
+                                  "justify": "start",
+                                  "weight": 1
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "t_auto_l",
+                                    "text": "自动战斗",
+                                    "role": "body",
+                                    "align": "left",
+                                    "color_override": "#2F3266",
+                                    "layout": {}
+                                  },
+                                  {
+                                    "type": "label",
+                                    "id": "t_auto_d",
+                                    "text": "关卡内自动释放技能与走位",
+                                    "role": "caption",
+                                    "align": "left",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "t_auto_tr",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 112
+                                  },
+                                  "height": {
+                                    "fixed": 62
+                                  },
+                                  "padding": {
+                                    "top": 5,
+                                    "right": 5,
+                                    "bottom": 5,
+                                    "left": 5
+                                  },
+                                  "justify": "start",
+                                  "align": "center"
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_track_off.svg",
+                                  "bg_override": "#C9D9EE"
+                                },
+                                "children": [
+                                  {
+                                    "type": "panel",
+                                    "id": "t_auto_th",
+                                    "panel_style": "frameless",
+                                    "layout": {
+                                      "width": {
+                                        "fixed": 52
+                                      },
+                                      "height": {
+                                        "fixed": 52
+                                      }
+                                    },
+                                    "skin": {
+                                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\toggle_thumb.svg"
+                                    },
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "panel",
+                        "id": "grp_acc",
+                        "panel_style": "section_card",
+                        "layout": {
+                          "width": "fill",
+                          "padding": {
+                            "top": 18,
+                            "right": 22,
+                            "bottom": 18,
+                            "left": 22
+                          },
+                          "gap": 14
+                        },
+                        "skin": {
+                          "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\settings_group.svg",
+                          "bg_override": "#F6FAFF"
+                        },
+                        "children": [
+                          {
+                            "type": "row",
+                            "id": "acc_title",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 14,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "acc_title_tag",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 176
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_mini.svg",
+                                  "bg_override": "#3B4186"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "acc_title_tag_t",
+                                    "text": "账号与支持",
+                                    "role": "body",
+                                    "align": "center",
+                                    "color_override": "#FFFFFF",
+                                    "layout": {}
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "panel",
+                                "id": "acc_title_line",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": "fill",
+                                  "height": {
+                                    "fixed": 4
+                                  },
+                                  "weight": 1
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\row_hairline.svg"
+                                },
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "acc_row1",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 12,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "acc_row1_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 48
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\icon_ticket.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "acc_row1_l",
+                                "text": "兑换码",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              },
+                              {
+                                "type": "panel",
+                                "id": "acc_row1_c",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 132
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_action.svg",
+                                  "bg_override": "#FFD75E"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "acc_row1_c_t",
+                                    "text": "去兑换",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#5B3A06",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "acc_row2",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 12,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "acc_row2_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 48
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\side_mail.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "acc_row2_l",
+                                "text": "账号绑定",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              },
+                              {
+                                "type": "panel",
+                                "id": "acc_row2_c",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 132
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                                  "bg_override": "#FFFFFF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "acc_row2_c_t",
+                                    "text": "未绑定",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "id": "acc_row3",
+                            "layout": {
+                              "width": "fill",
+                              "gap": 12,
+                              "align": "center",
+                              "justify": "start"
+                            },
+                            "children": [
+                              {
+                                "type": "panel",
+                                "id": "acc_row3_i",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 48
+                                  },
+                                  "height": {
+                                    "fixed": 48
+                                  }
+                                },
+                                "skin": {
+                                  "ornaments": [
+                                    {
+                                      "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\assets\\set_sound.svg",
+                                      "anchor": "center_fill",
+                                      "offset": [
+                                        0,
+                                        0
+                                      ],
+                                      "scale": 1
+                                    }
+                                  ]
+                                },
+                                "children": []
+                              },
+                              {
+                                "type": "label",
+                                "id": "acc_row3_l",
+                                "text": "客服中心",
+                                "role": "body",
+                                "align": "left",
+                                "color_override": "#2F3266",
+                                "layout": {
+                                  "weight": 1,
+                                  "width": "fill"
+                                }
+                              },
+                              {
+                                "type": "panel",
+                                "id": "acc_row3_c",
+                                "panel_style": "frameless",
+                                "layout": {
+                                  "width": {
+                                    "fixed": 132
+                                  },
+                                  "height": {
+                                    "fixed": 52
+                                  },
+                                  "justify": "center",
+                                  "align": "center",
+                                  "padding": {
+                                    "left": 14,
+                                    "right": 14,
+                                    "top": 4,
+                                    "bottom": 4
+                                  }
+                                },
+                                "skin": {
+                                  "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                                  "bg_override": "#FFFFFF"
+                                },
+                                "children": [
+                                  {
+                                    "type": "label",
+                                    "id": "acc_row3_c_t",
+                                    "text": "在线",
+                                    "role": "caption",
+                                    "align": "center",
+                                    "color_override": "#5D6394",
+                                    "layout": {}
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "id": "set_foot",
+                "layout": {
+                  "width": "fill",
+                  "gap": 16,
+                  "align": "center",
+                  "justify": "start"
+                },
+                "children": [
+                  {
+                    "type": "panel",
+                    "id": "foot_reset",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 210
+                      },
+                      "height": {
+                        "fixed": 84
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\chip_light.svg",
+                      "bg_override": "#FFFFFF"
+                    },
+                    "children": [
+                      {
+                        "type": "label",
+                        "id": "foot_reset_t",
+                        "text": "恢复默认",
+                        "role": "body",
+                        "align": "center",
+                        "color_override": "#5D6394",
+                        "layout": {}
+                      }
+                    ]
+                  },
+                  {
+                    "type": "label",
+                    "id": "foot_ver",
+                    "text": "星游星系 v2.7.0 · 数据已同步",
+                    "role": "caption",
+                    "align": "right",
+                    "color_override": "#5D6394",
+                    "layout": {
+                      "weight": 1,
+                      "width": "fill"
+                    }
+                  },
+                  {
+                    "type": "panel",
+                    "id": "foot_save",
+                    "panel_style": "frameless",
+                    "layout": {
+                      "width": {
+                        "fixed": 260
+                      },
+                      "height": {
+                        "fixed": 84
+                      },
+                      "justify": "center",
+                      "align": "center"
+                    },
+                    "skin": {
+                      "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\btn_primary_gold.svg",
+                      "bg_override": "#FFD75E"
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "id": "foot_save_c",
+                        "layout": {
+                          "width": "auto",
+                          "height": "auto",
+                          "gap": 2,
+                          "align": "center",
+                          "justify": "start"
+                        },
+                        "children": [
+                          {
+                            "type": "label",
+                            "id": "foot_save_t",
+                            "text": "保存设置",
+                            "role": "subtitle",
+                            "align": "center",
+                            "color_override": "#5B3A06",
+                            "layout": {}
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "anchor_overlay",
+        "id": "set_chrome",
+        "layout": {
+          "width": "fill",
+          "height": "fill"
+        },
+        "items": [
+          {
+            "anchor": "top_center",
+            "offset_x": 0,
+            "offset_y": 24,
+            "width": {
+              "fixed": 716
+            },
+            "height": {
+              "fixed": 224
+            },
+            "node": {
+              "type": "panel",
+              "id": "set_plaque",
+              "panel_style": "frameless",
+              "layout": {
+                "width": {
+                  "fixed": 716
+                },
+                "height": {
+                  "fixed": 224
+                },
+                "padding": {
+                  "top": 82,
+                  "bottom": 72,
+                  "left": 96,
+                  "right": 96
+                },
+                "justify": "center",
+                "align": "center"
+              },
+              "skin": {
+                "svg_template_path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\crown_plaque_big.svg",
+                "bg_override": "#FFE7A6"
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "set_plaque_t",
+                  "text": "星系设置",
+                  "role": "title",
+                  "align": "center",
+                  "color_override": "#4A3005",
+                  "layout": {}
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_right",
+            "offset_x": -30,
+            "offset_y": 128,
+            "width": {
+              "fixed": 120
+            },
+            "height": {
+              "fixed": 120
+            },
+            "node": {
+              "type": "panel",
+              "id": "set_close",
+              "panel_style": "frameless",
+              "layout": {
+                "width": "fill",
+                "height": "fill"
+              },
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:\\YYeGame\\Gemini\\photocraft-workshop\\out_020\\svg_kit\\skins\\badge_close_coral.svg",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "scale": 0.78
+                  }
+                ]
+              },
+              "children": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
