@@ -111,7 +111,7 @@ pub fn options_bar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let has_material_link = app
         .session
         .active()
-        .is_some_and(|st| app.studio_bridge.has_link_for_doc(st.doc.id));
+        .is_some_and(|st| app.has_workshop_bridge_link(st.doc.id));
     let workshop_props = WorkshopBarProps {
         seam_on,
         can_make_seamless,

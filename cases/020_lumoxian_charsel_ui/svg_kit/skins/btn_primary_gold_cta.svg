@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="bpgFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE875"/>
+      <stop offset="46%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#DF9C12"/>
+    </linearGradient>
+    <linearGradient id="bpgLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A66D0B"/>
+      <stop offset="100%" stop-color="#6B4204"/>
+    </linearGradient>
+    <clipPath id="bpgClip"><rect x="3" y="3" width="{{w-6}}" height="{{h-11}}" rx="8"/></clipPath>
+  </defs>
+  <rect x="3" y="9" width="{{w-6}}" height="{{h-9}}" rx="9" fill="#06080C" opacity="0.78"/>
+  <rect x="2" y="7" width="{{w-4}}" height="{{h-9}}" rx="9" fill="url(#bpgLip)"/>
+  <rect x="2" y="7" width="{{w-4}}" height="{{h-9}}" rx="9" fill="none" stroke="#0A0907" stroke-width="2.6"/>
+  <g clip-path="url(#bpgClip)">
+    <rect x="3" y="3" width="{{w-6}}" height="{{h-11}}" fill="url(#bpgFace)"/>
+    <rect x="12" y="5.5" width="{{w-24}}" height="6.5" rx="3" fill="#FFF9D6" opacity="0.82"/>
+    <rect x="3" y="{{h-15}}" width="{{w-6}}" height="7" fill="#C2810B" opacity="0.55"/>
+  </g>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-11}}" rx="8" fill="none" stroke="#0A0907" stroke-width="3.2"/>
+  <polygon points="18,{{(h-8)*0.5+1}} 24,{{(h-8)*0.5-5}} 30,{{(h-8)*0.5+1}} 24,{{(h-8)*0.5+7}}" fill="#C9352B"/>
+  <polygon points="{{w-30}},{{(h-8)*0.5+1}} {{w-24}},{{(h-8)*0.5-5}} {{w-18}},{{(h-8)*0.5+1}} {{w-24}},{{(h-8)*0.5+7}}" fill="#C9352B"/>
+</svg>

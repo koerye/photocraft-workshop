@@ -408,6 +408,12 @@ fn find_text_collisions(marks: &[crate::baker::TextMark], scale: f32) -> Vec<Tex
             if a.text == b.text {
                 continue;
             }
+            if a.overlap_group.is_some()
+                && a.overlap_group == b.overlap_group
+                && a.owner_item != b.owner_item
+            {
+                continue;
+            }
             // The font box (ascent + descent) is ~1.3 em; CJK and Latin ink sits in its middle ~70%.
             let (a_top, a_bot) = ink_band(a.rect);
             let (b_top, b_bot) = ink_band(b.rect);
@@ -722,5 +728,109 @@ mod tests {
         assert!(inside[0] > 180 && inside[1] < 80, "artwork fills the widget: {inside:?}");
         assert!(outside[1] > 180, "nothing bleeds outside it: {outside:?}");
         Ok(())
+    }
+
+    #[test]
+    fn image_skin_button_with_hidden_label_and_panel_preserves_layer_order() -> crate::Result<()> {
+        let dir = std::env::temp_dir().join("craft_ui_image_skin_test");
+        std::fs::create_dir_all(&dir)?;
+        let png_path = dir.join("jade_shield.png");
+        let mut img = image::RgbaImage::new(64, 64);
+        for p in img.pixels_mut() {
+            *p = image::Rgba([38, 125, 102, 255]);
+        }
+        img.save(&png_path)?;
+        let path_str = png_path.to_string_lossy().replace('\\', "/");
+
+        let style = chibi_cartoon_pop();
+        let spec_str = format!(
+            r##"{{
+              "canvas_width": 320, "canvas_height": 200, "backdrop_color": "#101815",
+              "root": {{
+                "type": "anchor_overlay", "id": "root",
+                "layout": {{ "width": "fill", "height": "fill" }},
+                "items": [
+                  {{ "anchor": "top_left", "offset_x": 20, "offset_y": 20, "width": {{ "fixed": 120 }}, "height": {{ "fixed": 120 }},
+                    "node": {{ "type": "panel", "id": "p1", "panel_style": "section_card",
+                      "skin": {{ "image_skin": {{ "path": "{path_str}", "fit": "contain" }}, "bg_override": "#267D66" }},
+                      "layout": {{ "width": "fill", "height": "fill" }}, "children": [] }} }},
+                  {{ "anchor": "top_left", "offset_x": 160, "offset_y": 40, "width": {{ "fixed": 96 }}, "height": {{ "fixed": 96 }},
+                    "node": {{ "type": "button", "id": "icon_btn", "label": "设置", "visible_label": false, "variant": "primary",
+                      "skin": {{ "image_skin": {{ "path": "{path_str}", "fit": "contain" }}, "bg_override": "#267D66" }},
+                      "layout": {{ "width": "fill", "height": "fill" }} }} }}
+                ]
+              }}
+            }}"##
+        );
+        let spec = UISpec::from_json_str(&spec_str)?;
+        let out = compile_ui(&spec, &style)?;
+        let lint = evaluate_rendered_aesthetics(&spec, &style, &out);
+        assert_eq!(lint.primary_cta_count, 1);
+        // Panel image_skin draws to base_surface (layer 2), icon button draws to components_overlay (layer 6) with no text drawn
+        let p_px = out.layers.base_surface.get_pixel(80, 80).0;
+        let b_px = out.layers.components_overlay.get_pixel(208, 88).0;
+        let t_px = out.layers.typography.get_pixel(208, 88).0;
+        assert!(p_px[1] > 100 && p_px[3] > 200, "panel image_skin should paint onto base_surface: {p_px:?}");
+        assert!(b_px[1] > 100 && b_px[3] > 200, "button image_skin should paint onto components_overlay: {b_px:?}");
+        assert_eq!(t_px[3], 0, "hidden-label icon button must not paint text pixels");
+        assert!(lint.wcag_all_passed, "icon-only button should not fail text WCAG");
+        Ok(())
+    }
+
+    #[test]
+    fn rotated_overlap_group_cards_prevent_rear_text_bleed_through() -> crate::Result<()> {
+        let style = chibi_cartoon_pop();
+        let spec = UISpec::from_json_str(
+            r##"{
+              "canvas_width": 480, "canvas_height": 300, "backdrop_color": "#14221C",
+              "root": {
+                "type": "anchor_overlay", "id": "root",
+                "layout": { "width": "fill", "height": "fill" },
+                "items": [
+                  { "anchor": "top_left", "offset_x": 90, "offset_y": 50, "width": { "fixed": 180 }, "height": { "fixed": 200 },
+                    "rotation_deg": -8.0, "overlap_group": "hand_fan",
+                    "node": { "type": "panel", "id": "card_back", "panel_style": "section_card",
+                      "skin": { "bg_override": "#EAD9B1", "svg_template": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {{w}} {{h}}'><rect width='{{w}}' height='{{h}}' fill='#EAD9B1'/></svg>" },
+                      "layout": { "width": "fill", "height": "fill", "padding": { "top": 70, "right": 10, "bottom": 10, "left": 10 } },
+                      "children": [ { "type": "label", "id": "lbl_back", "text": "后牌暗字", "color_override": "#1A120A", "layout": { "width": "fill", "height": { "fixed": 40 } } } ] } },
+                  { "anchor": "top_left", "offset_x": 160, "offset_y": 50, "width": { "fixed": 180 }, "height": { "fixed": 200 },
+                    "rotation_deg": 6.0, "overlap_group": "hand_fan",
+                    "node": { "type": "panel", "id": "card_front", "panel_style": "section_card",
+                      "skin": { "bg_override": "#1E5448", "svg_template": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {{w}} {{h}}'><rect width='{{w}}' height='{{h}}' fill='#1E5448'/></svg>" },
+                      "layout": { "width": "fill", "height": "fill", "padding": { "top": 12, "right": 10, "bottom": 10, "left": 10 } },
+                      "children": [ { "type": "label", "id": "lbl_front", "text": "前牌主标题", "color_override": "#F6E7BE", "layout": { "width": "fill", "height": { "fixed": 36 } } } ] } }
+                ]
+              }
+            }"##,
+        )?;
+        let out = compile_ui(&spec, &style)?;
+        // Inside the overlap region (x=220, y=140: covered solidly by front dark-jade card),
+        // rear card's typography must have been masked out so front card's jade surface stays clean!
+        let ty_overlap = out.layers.typography.get_pixel(220, 140).0;
+        let comp_overlap = out.composite.get_pixel(220, 140).0;
+        assert_eq!(ty_overlap[3], 0, "rear card text must not bleed over front card body: {ty_overlap:?}");
+        assert!(comp_overlap[1] > comp_overlap[0] + 20, "front jade card surface should dominate overlap pixel: {comp_overlap:?}");
+        Ok(())
+    }
+
+    #[test]
+    fn generated_raster_provenance_requires_source_and_sha256() {
+        let incomplete = crate::TraceProvenance {
+            kind: crate::ProvenanceKind::GeneratedRaster,
+            source: "ref_mayan.jpg".into(),
+            sha256: None,
+            ..Default::default()
+        };
+        assert!(!incomplete.is_complete(), "generated_raster without sha256 must fail completeness");
+
+        let complete = crate::TraceProvenance {
+            kind: crate::ProvenanceKind::GeneratedRaster,
+            source: "ref_mayan.jpg".into(),
+            model: Some("nanobanana3".into()),
+            sha256: Some("a1b2c3d4e5f60718293a4b5c6d7e8f90".into()),
+            operations: vec!["nanobanana3:sculpted-part".into(), "w3c:decontaminate".into()],
+            ..Default::default()
+        };
+        assert!(complete.is_complete(), "generated_raster with source + sha256 must pass cleanly");
     }
 }

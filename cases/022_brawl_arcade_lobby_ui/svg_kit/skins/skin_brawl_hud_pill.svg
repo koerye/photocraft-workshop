@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <polygon points="10,6 {{w-3}},6 {{w-9}},{{h-2}} 3,{{h-2}}" fill="#080C17" opacity="0.72"/>
+  <polygon points="9,2 {{w-4}},2 {{w-10}},{{h-6}} 2,{{h-6}}" fill="#161E38" stroke="#0C101E" stroke-width="3.2" stroke-linejoin="round"/>
+  <polygon points="12,5 {{w-8}},5 {{w-10}},10 10,10" fill="#3B4F85" opacity="0.45"/>
+</svg>

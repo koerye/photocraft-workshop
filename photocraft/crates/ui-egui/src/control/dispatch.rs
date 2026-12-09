@@ -21,8 +21,12 @@ type Handler = fn(&mut PhotocraftApp, &egui::Context, &ControlRequest) -> Option
 /// A validated `ui.set` field, applied after every field has parsed.
 type Write = Box<dyn FnOnce(&mut PhotocraftApp)>;
 
+fn studio_host_methods(app: &mut PhotocraftApp, ctx: &egui::Context, req: &ControlRequest) -> Option<Reply> {
+    app.with_workshop(|ws, app| ws.handle_studio_rpc(app, ctx, req)).flatten()
+}
+
 pub(super) fn dispatch(app: &mut PhotocraftApp, ctx: &egui::Context, req: &ControlRequest) -> Reply {
-    const HANDLERS: [Handler; 6] = [engine_methods, shell_methods, dialog_methods, input_methods, app_methods, super::studio::studio_methods];
+    const HANDLERS: [Handler; 6] = [engine_methods, shell_methods, dialog_methods, input_methods, app_methods, studio_host_methods];
     HANDLERS.iter().find_map(|handler| handler(app, ctx, req)).unwrap_or_else(|| err(photocraft_engine::command_hints::unknown_method(&req.method, METHODS)))
 }
 

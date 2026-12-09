@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="pg_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE055"/>
+      <stop offset="100%" stop-color="#E59819"/>
+    </linearGradient>
+  </defs>
+  <polygon points="8,3 {{w-8}},3 {{w-8}},7 {{w-4}},7 {{w-4}},{{h-6}} {{w-8}},{{h-6}} {{w-8}},{{h-2}} 8,{{h-2}} 8,{{h-6}} 4,{{h-6}} 4,7 8,7" fill="#92400E" stroke="#0D0B18" stroke-width="3.2"/>
+  <polygon points="8,3 {{w-8}},3 {{w-8}},7 {{w-4}},7 {{w-4}},{{h-12}} {{w-8}},{{h-12}} {{w-8}},{{h-8}} 8,{{h-8}} 8,{{h-12}} 4,{{h-12}} 4,7 8,7" fill="url(#pg_g)" stroke="#0D0B18" stroke-width="2.5"/>
+  <rect x="10" y="7" width="{{w-20}}" height="5" fill="#FEF9C3" opacity="0.75"/>
+</svg>

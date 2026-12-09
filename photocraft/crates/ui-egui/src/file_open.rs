@@ -261,10 +261,12 @@ impl PhotocraftApp {
         }
         // Studio JSON projects (`MaterialGraph`, `StyleDNA`, `UISpec`, `UIBrief`, `.pcui.json`, `case_meta.json`)
         // route directly into Material Studio or Game UI Studio with zero recompilation.
-        if crate::studio_project::is_studio_json_path(path) {
+        if self.is_studio_json_path(path) {
             let ctx = self.ctx().clone();
-            crate::studio_project::open_studio_json_bytes(self, Some(&ctx), path, bytes)?;
-            return Ok(Vec::new());
+            if let Some(res) = self.with_workshop(|ws, app| ws.open_studio_json_bytes(app, Some(&ctx), path, bytes)) {
+                res?;
+                return Ok(Vec::new());
+            }
         }
         if self.background_jobs {
             // The path and Open Recent are recorded when the background open finishes.
@@ -322,10 +324,12 @@ impl PhotocraftApp {
         // Documents opening in the background are read on the worker too (a 2 GB PSB read
         // would block the window). Preset files (brushes, gradients) and studio JSON projects go the usual way.
         let ext = std::path::Path::new(path).extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
-        if crate::studio_project::is_studio_json_path(path) {
+        if self.is_studio_json_path(path) {
             let ctx = self.ctx().clone();
-            crate::studio_project::open_studio_json_path(self, Some(&ctx), std::path::Path::new(path), None)?;
-            return Ok(Vec::new());
+            if let Some(res) = self.with_workshop(|ws, app| ws.open_studio_json_path(app, Some(&ctx), std::path::Path::new(path))) {
+                res?;
+                return Ok(Vec::new());
+            }
         }
         if self.background_jobs && !crate::preset_files_ui::PRESET_EXTS.contains(&ext.as_str()) {
             crate::jobs_ui::start_open(

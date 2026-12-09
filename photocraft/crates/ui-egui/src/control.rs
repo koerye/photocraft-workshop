@@ -54,7 +54,6 @@ pub(crate) mod dialogs;
 mod dispatch;
 mod inspect;
 mod params;
-mod studio;
 
 pub use craft::automation::synthetic::{MAX_CLICKS, MAX_SCREEN_POINT};
 use dispatch::dispatch;

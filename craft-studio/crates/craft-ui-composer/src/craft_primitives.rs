@@ -4319,7 +4319,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 children: vec![
-                    UINode::Button { skin: None,
+                    UINode::Button { skin: None, visible_label: None,
                         id: "btn_cd".to_owned(),
                         label: "释放".to_owned(),
                         variant: ButtonVariant::Primary,
@@ -4342,7 +4342,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button { skin: None,
+                    UINode::Button { skin: None, visible_label: None,
                         id: "btn_focus".to_owned(),
                         label: "确认".to_owned(),
                         variant: ButtonVariant::Secondary,
@@ -4368,7 +4368,7 @@ mod tests {
     #[test]
     fn hover_and_focus_button_without_contour_preserves_non_black_face_pixels() -> Result<()> {
         let style = chibi_cartoon_pop();
-        let make_btn = |id: &str, ws: WidgetInteractionState| UINode::Button { skin: None,
+        let make_btn = |id: &str, ws: WidgetInteractionState| UINode::Button { skin: None, visible_label: None,
             id: id.to_owned(),
             label: "Play".to_owned(),
             variant: ButtonVariant::Primary,
@@ -4662,7 +4662,7 @@ mod tests {
                 id: "root".to_owned(),
                 layout: LayoutProps::default(),
                 items: vec![
-                    crate::spec::AnchorItem {
+                    crate::spec::AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: crate::spec::AnchorPoint::TopLeft,
                         offset_x: 10.0,
                         offset_y: 10.0,
@@ -4687,7 +4687,7 @@ mod tests {
                             children: vec![],
                         }),
                     },
-                    crate::spec::AnchorItem {
+                    crate::spec::AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: crate::spec::AnchorPoint::TopLeft,
                         offset_x: 16.0,
                         offset_y: 16.0,
@@ -4708,7 +4708,7 @@ mod tests {
                             children: vec![],
                         }),
                     },
-                    crate::spec::AnchorItem {
+                    crate::spec::AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: crate::spec::AnchorPoint::TopLeft,
                         offset_x: 22.0,
                         offset_y: 22.0,

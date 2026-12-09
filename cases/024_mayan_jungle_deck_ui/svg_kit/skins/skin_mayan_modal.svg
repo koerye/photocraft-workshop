@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="mj_jade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#286B5A"/>
+      <stop offset="100%" stop-color="#173F35"/>
+    </linearGradient>
+    <linearGradient id="mj_parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEE0BC"/>
+      <stop offset="100%" stop-color="#D9C18D"/>
+    </linearGradient>
+  </defs>
+  <polygon points="18,4 {{w-18}},4 {{w-4}},18 {{w-4}},{{h-18}} {{w-18}},{{h-4}} 18,{{h-4}} 4,{{h-18}} 4,18" fill="url(#mj_jade)" stroke="#1C1810" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="18" y="16" width="{{w-36}}" height="{{h-32}}" rx="8" fill="url(#mj_parch)" stroke="#1C1810" stroke-width="3.2"/>
+  <path d="M 24 24 H 72 V 34 H 34 V 72 H 24 Z" fill="#4DB59A" stroke="#1C1810" stroke-width="1.5"/>
+  <path d="M {{w-24}} 24 H {{w-72}} V 34 H {{w-34}} V 72 H {{w-24}} Z" fill="#4DB59A" stroke="#1C1810" stroke-width="1.5"/>
+  <path d="M 24 {{h-24}} H 72 V {{h-34}} H 34 V {{h-72}} H 24 Z" fill="#4DB59A" stroke="#1C1810" stroke-width="1.5"/>
+  <path d="M {{w-24}} {{h-24}} H {{w-72}} V {{h-34}} H {{w-34}} V {{h-72}} H {{w-24}} Z" fill="#4DB59A" stroke="#1C1810" stroke-width="1.5"/>
+</svg>

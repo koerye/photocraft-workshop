@@ -62,6 +62,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("engine-core", Class::Layer(5)),
     ("engine", Class::Layer(5)),
     ("ui-egui", Class::Layer(6)),
+    ("workshop", Class::Layer(6)),
     ("automation", Class::Layer(6)),
     ("platform", Class::Layer(6)),
     ("testkit", Class::Testkit),
@@ -79,7 +80,21 @@ pub const TABLE: &[(&str, Class)] = &[
 /// `geom`, which the §3 diagram draws on one line. The GPU backend (`gpu`)
 /// reuses the CPU reference (`compose`) for LUTs and parity tests. The engine's crates form one
 /// chain per leaf crate, from `engine-core` to the top crate `engine` (photocraft#15710).
-pub const INTRA_LAYER_ORDER: &[&[&str]] = &[&["geom", "color", "raster"], &["compose", "gpu"], &["engine-core", "engine"]];
+pub const INTRA_LAYER_ORDER: &[&[&str]] = &[
+    &["geom", "color", "raster"],
+    &["compose", "gpu"],
+    &["engine-core", "engine"],
+    &["ui-egui", "workshop"],
+];
+
+/// Explicit forbidden dependency edges to prevent 268k-LOC monolith recompile amplification.
+/// `photocraft-ui-egui` must never depend on `craft-studio` UI/PBR engine crates; all studio
+/// logic belongs in `photocraft-workshop` (L6, ordered after `ui-egui`).
+pub const FORBIDDEN_DEPS: &[(&str, &str)] = &[
+    ("ui-egui", "craft-ui-composer"),
+    ("ui-egui", "craft-matgraph"),
+    ("ui-egui", "craft-pbr-preview"),
+];
 
 fn intra_layer_allowed(from: &str, to: &str) -> bool {
     let (from, to) = (short_name(from), short_name(to));
@@ -164,6 +179,7 @@ pub enum Violation {
     StandaloneHasWorkspaceDep { krate: String, dep: String },
     TestkitAsNormalDep { krate: String },
     UiBelowL6 { krate: String, dep: String, layer: u8 },
+    ForbiddenDep { krate: String, dep: String },
 }
 
 impl std::fmt::Display for Violation {
@@ -184,6 +200,9 @@ impl std::fmt::Display for Violation {
             Violation::UiBelowL6 { krate, dep, layer } => {
                 write!(f, "{krate} (L{layer}) depends on UI crate `{dep}`; UI toolkits are only allowed in L6+")
             }
+            Violation::ForbiddenDep { krate, dep } => {
+                write!(f, "{krate} must not depend on `{dep}` (keep studio engine deps isolated inside photocraft-workshop)")
+            }
         }
     }
 }
@@ -203,6 +222,13 @@ pub fn check(crates: &[Crate]) -> Vec<Violation> {
         for d in &c.deps {
             // Self dev-dependencies (e.g. to enable features in tests) are fine.
             if d.name == c.name {
+                continue;
+            }
+            if FORBIDDEN_DEPS
+                .iter()
+                .any(|(from, to)| short_name(&c.name) == *from && d.name == *to)
+            {
+                out.push(Violation::ForbiddenDep { krate: c.name.clone(), dep: d.name.clone() });
                 continue;
             }
             if d.workspace {

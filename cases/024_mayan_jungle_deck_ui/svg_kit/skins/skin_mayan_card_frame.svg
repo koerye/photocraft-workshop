@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="mcf_b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B705E"/>
+      <stop offset="100%" stop-color="#19453A"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="{{w-8}}" height="{{h-8}}" rx="10" fill="url(#mcf_b)" stroke="#1C1810" stroke-width="3.8"/>
+  <rect x="11" y="11" width="{{w-22}}" height="{{h-22}}" rx="6" fill="#EDE0BC" stroke="#1C1810" stroke-width="2.2"/>
+  <rect x="11" y="{{h-66}}" width="{{w-22}}" height="55" rx="4" fill="#DFC896" stroke="#8C6B38" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,1162 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#F4ECDC",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "anchor_overlay",
+    "id": "lumoxian_02_charsel_dao_created_root",
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "items": [
+      {
+        "anchor": "top_left",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "width": {
+          "fixed": 1280.0
+        },
+        "height": {
+          "fixed": 720.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bg_shrine",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/backdrop_dao_shrine.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 28.0,
+        "offset_y": 18.0,
+        "width": {
+          "fixed": 132.0
+        },
+        "height": {
+          "fixed": 46.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "btn_return",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/btn_return.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 360.0,
+        "offset_y": 11.0,
+        "width": {
+          "fixed": 560.0
+        },
+        "height": {
+          "fixed": 62.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "top_title",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/top_title_plaque.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 726.0,
+        "offset_y": 22.0,
+        "width": {
+          "fixed": 36.0
+        },
+        "height": {
+          "fixed": 36.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "top_seal_xian",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/top_seal_xian.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 40.0,
+        "offset_y": 104.0,
+        "width": {
+          "fixed": 84.0
+        },
+        "height": {
+          "fixed": 84.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "prof_sq_sword",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_sq_off_sword.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 36.0,
+        "offset_y": 196.0,
+        "width": {
+          "fixed": 92.0
+        },
+        "height": {
+          "fixed": 92.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "prof_sq_dao",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_sq_on_dao.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 40.0,
+        "offset_y": 296.0,
+        "width": {
+          "fixed": 84.0
+        },
+        "height": {
+          "fixed": 84.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "prof_sq_qiang",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_sq_off_qiang.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 40.0,
+        "offset_y": 392.0,
+        "width": {
+          "fixed": 84.0
+        },
+        "height": {
+          "fixed": 84.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "prof_sq_zhen",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_sq_off_zhen.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 40.0,
+        "offset_y": 488.0,
+        "width": {
+          "fixed": 84.0
+        },
+        "height": {
+          "fixed": 84.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "prof_sq_dan",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_sq_off_dan.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 220.0,
+        "offset_y": 88.0,
+        "width": {
+          "fixed": 508.0
+        },
+        "height": {
+          "fixed": 48.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "stage_quote",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_quote.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 218.0,
+        "offset_y": 124.0,
+        "width": {
+          "fixed": 516.0
+        },
+        "height": {
+          "fixed": 408.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "stage_hero",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/hero_dao_stage.png",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 302.0,
+        "offset_y": 540.0,
+        "width": {
+          "fixed": 332.0
+        },
+        "height": {
+          "fixed": 46.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "stage_skin_bar",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_skin_bar.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 824.0,
+        "offset_y": 96.0,
+        "width": {
+          "fixed": 428.0
+        },
+        "height": {
+          "fixed": 496.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_frame",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_dossier.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 854.0,
+        "offset_y": 126.0,
+        "width": {
+          "fixed": 66.0
+        },
+        "height": {
+          "fixed": 66.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_prof_sq",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_dossier_crest.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 934.0,
+        "offset_y": 137.0,
+        "width": {
+          "fixed": 126.0
+        },
+        "height": {
+          "fixed": 44.0
+        },
+        "node": {
+          "type": "label",
+          "id": "dossier_prof_name",
+          "text": "刀 修",
+          "role": "title",
+          "align": "left",
+          "color_override": "#14100C",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 222.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 26.0
+        },
+        "node": {
+          "type": "label",
+          "id": "dossier_tags",
+          "text": "重劈破罡  ·  霸体压制  ·  势大力沉",
+          "role": "body",
+          "align": "left",
+          "color_override": "#18130E",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 248.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 22.0
+        },
+        "node": {
+          "type": "label",
+          "id": "dossier_subtags",
+          "text": "重刀蓄势  ·  劈地震波  ·  破甲摧敌",
+          "role": "caption",
+          "align": "left",
+          "color_override": "#5A4B38",
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          }
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 284.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_stat_0",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_stat_0.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 324.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_stat_1",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_stat_1.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 364.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_stat_2",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_stat_2.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 404.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 30.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_stat_3",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_stat_3.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 850.0,
+        "offset_y": 452.0,
+        "width": {
+          "fixed": 376.0
+        },
+        "height": {
+          "fixed": 114.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "dossier_mech",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_mech.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 28.0,
+        "offset_y": 623.0,
+        "width": {
+          "fixed": 612.0
+        },
+        "height": {
+          "fixed": 42.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "bottom_hints",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/bottom_keycap_hints.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      },
+      {
+        "anchor": "top_left",
+        "offset_x": 824.0,
+        "offset_y": 612.0,
+        "width": {
+          "fixed": 428.0
+        },
+        "height": {
+          "fixed": 68.0
+        },
+        "node": {
+          "type": "panel",
+          "id": "btn_primary_cta",
+          "title": null,
+          "panel_style": "frameless",
+          "close_button": false,
+          "skin": {
+            "ornaments": [
+              {
+                "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/svg_kit/instances/02_charsel_dao_created_cta.svg",
+                "anchor": "center_fill",
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "scale": 1.1628,
+                "opacity": 1.0
+              }
+            ]
+          },
+          "layout": {
+            "width": "fill",
+            "height": "fill",
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "gap": 0.0,
+            "align": "stretch",
+            "justify": "start",
+            "weight": 1.0,
+            "min_width": 0.0,
+            "min_height": 0.0
+          },
+          "children": []
+        }
+      }
+    ]
+  }
+}

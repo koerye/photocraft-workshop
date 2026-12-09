@@ -1,0 +1,271 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 28,
+      "right": 28,
+      "top": 28,
+      "bottom": 33
+    },
+    "unity_border": [
+      28,
+      33,
+      28,
+      28
+    ],
+    "godot_patch_margin": {
+      "left": 28,
+      "top": 28,
+      "right": 28,
+      "bottom": 33
+    },
+    "unreal_slate_margin": [
+      28,
+      28,
+      28,
+      33
+    ],
+    "unreal_slate_margin_uv": [
+      0.021875,
+      0.03888889,
+      0.021875,
+      0.045833334
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "lumoxian_02_charsel_dao_created_root",
+      "kind": "anchor_overlay",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "bg_shrine",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_return",
+      "kind": "panel",
+      "x": 28.0,
+      "y": 18.0,
+      "width": 132.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "top_title",
+      "kind": "panel",
+      "x": 360.0,
+      "y": 11.0,
+      "width": 560.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "top_seal_xian",
+      "kind": "panel",
+      "x": 726.0,
+      "y": 22.0,
+      "width": 36.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "prof_sq_sword",
+      "kind": "panel",
+      "x": 40.0,
+      "y": 104.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "prof_sq_dao",
+      "kind": "panel",
+      "x": 36.0,
+      "y": 196.0,
+      "width": 92.0,
+      "height": 92.0,
+      "interactive": false
+    },
+    {
+      "id": "prof_sq_qiang",
+      "kind": "panel",
+      "x": 40.0,
+      "y": 296.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "prof_sq_zhen",
+      "kind": "panel",
+      "x": 40.0,
+      "y": 392.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "prof_sq_dan",
+      "kind": "panel",
+      "x": 40.0,
+      "y": 488.0,
+      "width": 84.0,
+      "height": 84.0,
+      "interactive": false
+    },
+    {
+      "id": "stage_quote",
+      "kind": "panel",
+      "x": 220.0,
+      "y": 88.0,
+      "width": 508.0,
+      "height": 48.0,
+      "interactive": false
+    },
+    {
+      "id": "stage_hero",
+      "kind": "panel",
+      "x": 218.0,
+      "y": 124.0,
+      "width": 516.0,
+      "height": 408.0,
+      "interactive": false
+    },
+    {
+      "id": "stage_skin_bar",
+      "kind": "panel",
+      "x": 302.0,
+      "y": 540.0,
+      "width": 332.0,
+      "height": 46.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_frame",
+      "kind": "panel",
+      "x": 824.0,
+      "y": 96.0,
+      "width": 428.0,
+      "height": 496.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_prof_sq",
+      "kind": "panel",
+      "x": 854.0,
+      "y": 126.0,
+      "width": 66.0,
+      "height": 66.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_prof_name",
+      "kind": "label",
+      "x": 934.0,
+      "y": 137.0,
+      "width": 126.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_tags",
+      "kind": "label",
+      "x": 850.0,
+      "y": 222.0,
+      "width": 376.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_subtags",
+      "kind": "label",
+      "x": 850.0,
+      "y": 248.0,
+      "width": 376.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_stat_0",
+      "kind": "panel",
+      "x": 850.0,
+      "y": 284.0,
+      "width": 376.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_stat_1",
+      "kind": "panel",
+      "x": 850.0,
+      "y": 324.0,
+      "width": 376.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_stat_2",
+      "kind": "panel",
+      "x": 850.0,
+      "y": 364.0,
+      "width": 376.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_stat_3",
+      "kind": "panel",
+      "x": 850.0,
+      "y": 404.0,
+      "width": 376.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "dossier_mech",
+      "kind": "panel",
+      "x": 850.0,
+      "y": 452.0,
+      "width": 376.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "bottom_hints",
+      "kind": "panel",
+      "x": 28.0,
+      "y": 623.0,
+      "width": 612.0,
+      "height": 42.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_primary_cta",
+      "kind": "panel",
+      "x": 824.0,
+      "y": 612.0,
+      "width": 428.0,
+      "height": 68.0,
+      "interactive": false
+    }
+  ]
+}

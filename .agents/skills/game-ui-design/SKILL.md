@@ -9,7 +9,7 @@ description: >-
   layouts, Unity/Godot/Unreal 9-slice + ui_bounds.json assets, or reference-calibrated StyleDNA UI kits.
 ---
 
-# Game UI Design — core workflow (v5.2)
+# Game UI Design — core workflow (v5.3)
 
 This file is the **single source of truth** for the Game UI workflow, its delivery gate and its
 policies. Read it completely; open a `reference/` file only for the step you are working on.
@@ -51,10 +51,11 @@ Every step is required. If you skip one, write the step and the reason into `cas
    skin. Extend traced pieces into what the screens need (recolor, states, sizes) with
    `derived_from` set. Hand-drawn stand-ins fail `UNTRACED_ORNAMENT`; uncompleted traces fail
    `TRACE_INCOMPLETE`. CLI equivalents: `svg propose`, `svg trace`, `svg complete`.
-4. **Skins and assets.** Parametric CraftSVG templates (inline `skin.svg_template` or
-   `skin.svg_template_path`, ≤ 16 KiB, `svg validate` with 0 errors and 0 warnings). Start from an
-   archived case's skin kit and adapt it before writing new SVG from scratch. Painterly sprites
-   need the 3-backdrop QA. Details: `reference/architecture.md`, `reference/cli-and-vectorization.md`.
+4. **Skins and assets (Dual-Track Rule).**
+   - **Track 1 — Geometric / Vector / Arcade / Pixel UI** (clean lines, skewed cartoon, crisp pixel):
+     parametric CraftSVG templates (`skin.svg_template` / `skin.svg_template_path`, ≤ 16 KiB, `svg validate` 0 errors/0 warnings). Start from an archived case's skin kit and adapt it before writing new SVG from scratch.
+   - **Track 2 — Hand-Inked / Carved-Stone / Painterly-Sculpted UI** (chipped stone, torn rolled scrolls, feathered shields, hanging cloth banners, organic moss borders):
+     never force flat geometric SVG polygons onto organic sculpted hardware. Generate clean text-free sculpted PNG parts (connected-component isolated + W3C 3-backdrop QA) and mount them via `NodeSkin.image_skin` (`Contain` / `Stretch` / `Cover` / `NineSlice { left, top, right, bottom }` + optional `content_insets`), with honest `TraceProvenance { kind: "generated_raster", source, model, sha256, completed: true }`. Use `Button.visible_label: false` for carved icon-only buttons (retaining `label` for a11y/playtest), and use `AnchorItem { rotation_deg, overlap_group }` for fanned cards or tilted deck stacks (the engine handles 2×2 supersampled premultiplied rotation + per-group foreground-alpha attenuation so rear card text never bleeds through in 7-layer exports). Details: `reference/architecture.md`, `reference/cli-and-vectorization.md`.
 5. **Compile and lint.** `ui compile` (also writes `{stem}_lint.json`), `ui lint`, or MCP
    `ui_studio_load` (returns `lintScore`, `lintIssues`, `renderAudit`). Fix every issue in §2.
    7-layer PSD over MCP: `ui_studio_send_to_photo` (reply `layers: 7`) then `doc_save` to a `.psd`.
@@ -116,9 +117,11 @@ Earlier documents contradicted each other on these points; this is the decision.
 State these to the user instead of working around them silently.
 
 - `panel`, `row`, `button` and `icon_slot` accept a `skin` (`NodeSkin`: `svg_template` /
-  `svg_template_path`, `bg_override`). A skinned `button` keeps its CTA, contrast and state
-  semantics (the engine draws the label in the most legible ink for `bg_override`); a skinned
-  `icon_slot` replaces only the tile frame. `tab_bar`, `slider`, `toggle_switch`,
+  `svg_template_path`, `image_skin` with `Contain`/`Stretch`/`Cover`/`NineSlice` + `content_insets`,
+  `bg_override`). A skinned `button` keeps its CTA, contrast and state semantics (`visible_label: false`
+  renders pure carved-icon art while keeping `label` for a11y/playtest); a skinned `icon_slot`
+  replaces only the tile frame. `AnchorItem` supports `rotation_deg` + `overlap_group` (fanned cards /
+  tilted stacks with 7-layer foreground-alpha masking). `tab_bar`, `slider`, `toggle_switch`,
   `progress_bar`, `list_item` and `badge` still take no skin: never rebuild them as `panel` +
   `label` look-alikes (CTA and state checks cannot see those); list any pseudo-widget in
   `case_meta.json`.

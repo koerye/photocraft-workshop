@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="30" viewBox="0 0 376 30">
+  <defs>
+    <linearGradient id="slDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#273040"/>
+      <stop offset="100%" stop-color="#141922"/>
+    </linearGradient>
+    <linearGradient id="sgtIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141922"/>
+      <stop offset="50%" stop-color="#202734"/>
+      <stop offset="100%" stop-color="#283040"/>
+    </linearGradient>
+    <linearGradient id="sgfGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE97E"/>
+      <stop offset="42%" stop-color="#F2BD2B"/>
+      <stop offset="100%" stop-color="#B97B10"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2.5" width="60" height="27" rx="4.5" fill="#080A0E" opacity="0.32"/>
+  <rect x="1" y="1" width="60" height="26.5" rx="4.5" fill="#9A7A40" stroke="#0A0D12" stroke-width="1.8"/>
+  <rect x="3" y="3" width="56" height="22.5" rx="3" fill="url(#slDark)"/>
+  <path d="M942 161Q942 87 935 20Q931 -24 920 -46Q909 -69 886 -78Q864 -87 822 -86H774Q722 -87 699 -61Q677 -36 677 27V640H545V403Q545 263 532 176Q520 89 488 22Q457 -44 395 -115L300 -52Q351 4 378 50Q405 97 418 154Q431 211 435 297L372 232Q339 279 287 338V-102H186V291Q145 209 94 137L23 218Q61 272 105 358Q150 444 180 526H63V631H186V805L287 800V631H404V526H287V424L315 449Q338 426 376 382Q414 338 436 308Q437 337 437 404V751H786V58Q786 35 790 29Q794 24 810 24Q822 24 826 31Q831 38 835 67Q842 120 843 190Z" transform="translate(16.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <path d="M906 630Q904 545 899 419Q895 294 891 184L886 49Q884 -1 871 -25Q858 -50 828 -60Q799 -70 738 -77L678 -83L641 22L696 28Q738 33 754 38Q771 43 777 56Q784 70 786 103Q790 169 799 485L800 525H669L667 487Q659 303 649 216Q639 129 607 51Q576 -26 506 -118L408 -51Q449 -1 471 33L415 -4L406 23L397 47Q361 42 325 35Q289 29 258 24Q202 13 166 7Q145 4 119 -1L95 -5L54 108Q70 115 77 123Q84 132 89 142Q95 153 98 158Q112 185 137 251Q162 318 184 386H51V493H489V386H298Q274 305 246 225Q218 146 202 120L359 149Q322 248 302 293L400 330Q457 194 497 79Q523 130 535 187Q548 245 553 316Q559 387 564 525H467V630H567L572 806L675 802L672 630ZM100 740H456V637H100Z" transform="translate(31.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <rect x="74" y="6.5" width="302" height="20" rx="4.5" fill="#0A0C10" opacity="0.22"/>
+  <rect x="74" y="5" width="302" height="20" rx="4.5" fill="url(#sgtIn)" stroke="#14110E" stroke-width="2.2"/>
+  <rect x="77" y="8" width="159.8" height="14" rx="2.2" fill="url(#sgfGold)"/>
+  <rect x="78.5" y="9.2" width="156.8" height="3.2" rx="1.4" fill="#FFF8CE" opacity="0.82"/>
+  <rect x="136.2" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="195.4" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="254.6" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="313.8" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="76.5" y="7" width="297" height="2" rx="1" fill="#06080C" opacity="0.35"/>
+</svg>

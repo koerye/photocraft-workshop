@@ -1,0 +1,368 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 6.166532,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.7420833,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 2.074074,
+  "border_density_ratio": 0.25,
+  "visual_weight_spread": 52.07027,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "split_chiaroscuro",
+    "stage_oklab_l": 0.9324261,
+    "stage_oklab_c": 0.038760327,
+    "anchor_oklab_l": 0.21099676,
+    "backdrop_oklab_l": 0.2417192,
+    "stage_anchor_delta_l": 0.72142935,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.26170176,
+    "primary_cta_delta_l_vs_stage": 0.23176587,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "mjs_title",
+        "text": "神庙设置",
+        "role": "label_title",
+        "nominal_ratio": 12.340621,
+        "nominal_passed": true,
+        "rendered_ratio": 6.936665,
+        "required_ratio": 3.0,
+        "rendered_bg": "#DFC89D",
+        "glyph_samples": 1505,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjs_tabs[0]",
+        "text": "雨林声景",
+        "role": "tab_active",
+        "nominal_ratio": 7.407378,
+        "nominal_passed": true,
+        "rendered_ratio": 7.407378,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "mjs_tabs[1]",
+        "text": "卡牌操控",
+        "role": "tab_inactive",
+        "nominal_ratio": 10.533499,
+        "nominal_passed": true,
+        "rendered_ratio": 10.533499,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "mjs_tabs[2]",
+        "text": "画质显示",
+        "role": "tab_inactive",
+        "nominal_ratio": 10.533499,
+        "nominal_passed": true,
+        "rendered_ratio": 10.533499,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "mjs_tabs[3]",
+        "text": "探险记录",
+        "role": "tab_inactive",
+        "nominal_ratio": 10.533499,
+        "nominal_passed": true,
+        "rendered_ratio": 10.533499,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "mjs_close",
+        "text": "×",
+        "role": "button",
+        "nominal_ratio": 6.32287,
+        "nominal_passed": true,
+        "rendered_ratio": 6.32287,
+        "required_ratio": 4.5,
+        "rendered_bg": "#A83828",
+        "glyph_samples": 21,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjsl_h",
+        "text": "丛林声景与触感",
+        "role": "label_subtitle",
+        "nominal_ratio": 7.3322687,
+        "nominal_passed": true,
+        "rendered_ratio": 7.735488,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F3E6C7",
+        "glyph_samples": 1422,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjsl_bgm",
+        "text": "雨林鼓乐配乐",
+        "role": "slider_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 13.410116,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F1E3C2",
+        "glyph_samples": 699,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjsl_sfx",
+        "text": "出牌与石雕音效",
+        "role": "slider_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 12.830281,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEDFBA",
+        "glyph_samples": 767,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_fast",
+        "text": "极速出牌动画模式",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 12.234265,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EBD9B1",
+        "glyph_samples": 934,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_shake",
+        "text": "图腾释放微震效果",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 11.805375,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E8D5AA",
+        "glyph_samples": 940,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_amb",
+        "text": "保留丛林鸟鸣环境音",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 11.360528,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E5D1A3",
+        "glyph_samples": 997,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjsr_h",
+        "text": "画面与卡牌提示",
+        "role": "label_subtitle",
+        "nominal_ratio": 7.3322687,
+        "nominal_passed": true,
+        "rendered_ratio": 7.737055,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F3E6C7",
+        "glyph_samples": 1386,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_fps",
+        "text": "高帧率 60FPS",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 13.380044,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F1E3C1",
+        "glyph_samples": 602,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_tip",
+        "text": "悬停展开关键词详解",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 12.830281,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEDFBA",
+        "glyph_samples": 1063,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_end",
+        "text": "回合结束二次确认",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 12.364877,
+        "required_ratio": 4.5,
+        "rendered_bg": "#ECDBB3",
+        "glyph_samples": 804,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjtg_num",
+        "text": "显示手牌快捷键序号",
+        "role": "toggle_label",
+        "nominal_ratio": 13.053063,
+        "nominal_passed": true,
+        "rendered_ratio": 11.931742,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E9D7AD",
+        "glyph_samples": 996,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjpb_codex",
+        "text": "神庙圣物图鉴收集  68%",
+        "role": "progress_label",
+        "nominal_ratio": 6.166532,
+        "nominal_passed": true,
+        "rendered_ratio": 4.736053,
+        "required_ratio": 4.5,
+        "rendered_bg": "#D58210",
+        "glyph_samples": 822,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mjsr_note",
+        "text": "探险设置将在当前回合结束后自动保存至石碑档案。",
+        "role": "label_caption",
+        "nominal_ratio": 8.525684,
+        "nominal_passed": true,
+        "rendered_ratio": 7.3471456,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E5D0A2",
+        "glyph_samples": 1804,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mj_btn_def",
+        "text": "恢复初始",
+        "role": "button",
+        "nominal_ratio": 7.4121575,
+        "nominal_passed": true,
+        "rendered_ratio": 6.364441,
+        "required_ratio": 4.5,
+        "rendered_bg": "#236252",
+        "glyph_samples": 342,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "mj_cta_save",
+        "text": "保存设置",
+        "role": "button",
+        "nominal_ratio": 9.042113,
+        "nominal_passed": true,
+        "rendered_ratio": 7.7909813,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E7AE41",
+        "glyph_samples": 456,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 17,
+    "rendered_wcag_min_ratio": 4.736053,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.010534591
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 6.17:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（74%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.72，主按钮焦距 ΔE=0.26）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "16 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 17 处文字，最低 4.74:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 1%，内容与层次充足。"
+    }
+  ]
+}

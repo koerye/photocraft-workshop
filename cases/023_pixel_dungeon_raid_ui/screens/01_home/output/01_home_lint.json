@@ -1,0 +1,342 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 5.8682547,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.8433507,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 1.8125,
+  "border_density_ratio": 0.083333336,
+  "visual_weight_spread": 19.938461,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "low_key_luminous",
+    "stage_oklab_l": 0.2627596,
+    "stage_oklab_c": 0.051551506,
+    "anchor_oklab_l": 0.15491043,
+    "backdrop_oklab_l": 0.19466555,
+    "stage_anchor_delta_l": 0.107849166,
+    "visible_chroma_budget_score": 0.0037998722,
+    "primary_cta_delta_e_vs_stage": 0.6149129,
+    "primary_cta_delta_l_vs_stage": 0.5766603,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "px_pn",
+        "text": "深渊剑圣 · Lv.60",
+        "role": "label_subtitle",
+        "nominal_ratio": 11.03663,
+        "nominal_passed": true,
+        "rendered_ratio": 11.03663,
+        "required_ratio": 3.0,
+        "rendered_bg": "#161326",
+        "glyph_samples": 1100,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_hp",
+        "text": "生命 12,400 / 12,400",
+        "role": "progress_label",
+        "nominal_ratio": 17.334732,
+        "nominal_passed": true,
+        "rendered_ratio": 17.334732,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EBBD24",
+        "glyph_samples": 527,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxg_v",
+        "text": "1,280",
+        "role": "label_body",
+        "nominal_ratio": 10.902695,
+        "nominal_passed": true,
+        "rendered_ratio": 10.902695,
+        "required_ratio": 4.5,
+        "rendered_bg": "#161326",
+        "glyph_samples": 199,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxk_v",
+        "text": "9 / 10",
+        "role": "label_body",
+        "nominal_ratio": 11.03663,
+        "nominal_passed": true,
+        "rendered_ratio": 11.03663,
+        "required_ratio": 4.5,
+        "rendered_bg": "#161326",
+        "glyph_samples": 133,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_bag_top",
+        "text": "行囊",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 188,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_set_top",
+        "text": "设置",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 228,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxb_t",
+        "text": "魔王悬赏令 · 第42层",
+        "role": "label_body",
+        "nominal_ratio": 7.6996813,
+        "nominal_passed": true,
+        "rendered_ratio": 8.146841,
+        "required_ratio": 4.5,
+        "rendered_bg": "#E2B975",
+        "glyph_samples": 915,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxb_s",
+        "text": "净化暗影魔龙领主 (2/3)",
+        "role": "label_caption",
+        "nominal_ratio": 5.8682547,
+        "nominal_passed": true,
+        "rendered_ratio": 5.7532535,
+        "required_ratio": 4.5,
+        "rendered_bg": "#DCB16C",
+        "glyph_samples": 856,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxb_r",
+        "text": "悬赏：传说魔核 ×2 + 500 钻",
+        "role": "label_caption",
+        "nominal_ratio": 8.209825,
+        "nominal_passed": true,
+        "rendered_ratio": 7.411213,
+        "required_ratio": 4.5,
+        "rendered_bg": "#D6A963",
+        "glyph_samples": 806,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_quest",
+        "text": "任务",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 225,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_forge",
+        "text": "锻造",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 235,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_shop",
+        "text": "秘宝",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 213,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_skill",
+        "text": "技能",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 221,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_card",
+        "text": "魂卡",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 189,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_btn_guild",
+        "text": "公会",
+        "role": "button",
+        "nominal_ratio": 11.573905,
+        "nominal_passed": true,
+        "rendered_ratio": 10.886257,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3A3461",
+        "glyph_samples": 189,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_pwr_t",
+        "text": "战力  48,920",
+        "role": "label_subtitle",
+        "nominal_ratio": 11.03663,
+        "nominal_passed": true,
+        "rendered_ratio": 11.03663,
+        "required_ratio": 3.0,
+        "rendered_bg": "#161326",
+        "glyph_samples": 815,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxp_t",
+        "text": "混沌秘境 · 魔神降临",
+        "role": "label_subtitle",
+        "nominal_ratio": 18.177856,
+        "nominal_passed": true,
+        "rendered_ratio": 18.177856,
+        "required_ratio": 3.0,
+        "rendered_bg": "#161326",
+        "glyph_samples": 1561,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pxp_s",
+        "text": "推荐战力 45,000 · 必掉红武碎片",
+        "role": "label_caption",
+        "nominal_ratio": 10.902695,
+        "nominal_passed": true,
+        "rendered_ratio": 10.902695,
+        "required_ratio": 4.5,
+        "rendered_bg": "#161326",
+        "glyph_samples": 958,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "px_cta_raid",
+        "text": "进入秘境",
+        "role": "button",
+        "nominal_ratio": 9.3822565,
+        "nominal_passed": true,
+        "rendered_ratio": 8.2721195,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F1B934",
+        "glyph_samples": 433,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 19,
+    "rendered_wcag_min_ratio": 5.7532535,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.0
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 5.87:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（11 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（84%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.11，主按钮焦距 ΔE=0.61）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "30 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 19 处文字，最低 5.75:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 0%，内容与层次充足。"
+    }
+  ]
+}

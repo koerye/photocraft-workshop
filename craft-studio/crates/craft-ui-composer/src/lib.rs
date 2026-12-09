@@ -36,7 +36,10 @@ pub mod svg_trace;
 pub mod text;
 pub mod verify;
 
-pub use asset_kit::{AssetAnchor, AssetKit, SpriteStampSpec, TraceProvenance, composite_stamp_into_layer};
+pub use asset_kit::{
+    AssetAnchor, AssetKit, ProvenanceKind, SpriteStampSpec, TraceProvenance,
+    composite_stamp_into_layer,
+};
 pub use baker::{
     FastUiPreview, LayerBuffer, PhotoCraftLayerEntry, PhotoCraftLayerRecipe, RenderOutcome,
     RenderedLayers, TextMark, bake_button_standalone, bake_panel_standalone, compile_ui, compile_ui_fast,
@@ -91,7 +94,8 @@ pub use nineslice::{
     compute_nine_slice_metadata, compute_nine_slice_metadata_scaled, render_nine_slice,
 };
 pub use node_skin::{
-    NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
+    ImageFitMode, ImageSkinSpec, NodeSkin, composite_node_caps_only,
+    composite_node_image_skin_scaled, composite_node_ornaments, composite_node_skin_caps,
     composite_node_svg_skin, composite_node_svg_skin_scaled,
 };
 pub use presets::{
@@ -787,7 +791,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 items: vec![
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::TopLeft,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -822,7 +826,7 @@ mod tests {
                             }],
                         }),
                     },
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::BottomCenter,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -996,7 +1000,7 @@ mod tests {
                                                 color_override: None,
                                                 layout: LayoutProps::default(),
                                             },
-                                            UINode::Button { skin: None,
+                                            UINode::Button { skin: None, visible_label: None,
                                                 id: "btn_add_track".to_owned(),
                                                 label: "+ Add Track".to_owned(),
                                                 variant: ButtonVariant::Primary,
@@ -1193,7 +1197,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 items: vec![
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::TopLeft,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -1206,7 +1210,7 @@ mod tests {
                             layout: LayoutProps::default(),
                         }),
                     },
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::TopRight,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -1407,7 +1411,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 items: vec![
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::TopLeft,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -1426,7 +1430,7 @@ mod tests {
                             },
                         }),
                     },
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::BottomLeft,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -1499,7 +1503,7 @@ mod tests {
                             ],
                         }),
                     },
-                    AnchorItem {
+                    AnchorItem { rotation_deg: 0.0, overlap_group: None,
                         anchor: AnchorPoint::BottomRight,
                         offset_x: 0.0,
                         offset_y: 0.0,
@@ -1803,7 +1807,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button { skin: None,
+                            UINode::Button { skin: None, visible_label: None,
                                 id: "nav_general".to_owned(),
                                 label: "General".to_owned(),
                                 variant: ButtonVariant::Secondary,
@@ -1818,7 +1822,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::Button { skin: None,
+                            UINode::Button { skin: None, visible_label: None,
                                 id: "nav_audio".to_owned(),
                                 label: "Audio".to_owned(),
                                 variant: ButtonVariant::Ghost,
@@ -1833,7 +1837,7 @@ mod tests {
                                     ..LayoutProps::default()
                                 },
                             },
-                            UINode::Button { skin: None,
+                            UINode::Button { skin: None, visible_label: None,
                                 id: "nav_centered".to_owned(),
                                 label: "Apply".to_owned(),
                                 variant: ButtonVariant::Primary,
@@ -2529,7 +2533,7 @@ mod tests {
             canvas_height: 80,
             backdrop_color: Some(Color::rgb(240, 235, 224)),
             backdrop_vignette: false,
-            root: UINode::Button { skin: None,
+            root: UINode::Button { skin: None, visible_label: None,
                 id: "b3".to_owned(),
                 label: "OK".to_owned(),
                 variant: ButtonVariant::Primary,
@@ -2743,7 +2747,7 @@ mod tests {
                     ..LayoutProps::default()
                 },
                 children: vec![
-                    UINode::Button { skin: None,
+                    UINode::Button { skin: None, visible_label: None,
                         id: "fixed_a".to_owned(),
                         label: "A".to_owned(),
                         variant: ButtonVariant::Primary,
@@ -2759,7 +2763,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button { skin: None,
+                    UINode::Button { skin: None, visible_label: None,
                         id: "fixed_b".to_owned(),
                         label: "B".to_owned(),
                         variant: ButtonVariant::Secondary,
@@ -2775,7 +2779,7 @@ mod tests {
                             ..LayoutProps::default()
                         },
                     },
-                    UINode::Button { skin: None,
+                    UINode::Button { skin: None, visible_label: None,
                         id: "fill_c".to_owned(),
                         label: "C".to_owned(),
                         variant: ButtonVariant::Ghost,

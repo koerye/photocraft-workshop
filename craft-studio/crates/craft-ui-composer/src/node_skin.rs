@@ -1,17 +1,63 @@
 use image::RgbaImage;
 use serde::{Deserialize, Serialize};
 
-use crate::asset_kit::{SpriteStampSpec, composite_stamp_into_layer};
+use crate::asset_kit::{AssetAnchor, SpriteStampSpec, composite_stamp_into_layer};
 use crate::baker::{LayerBuffer, blend_over};
 use crate::color::Color;
 use crate::craft_primitives::{ContourPolicy, SandwichDockSkin, SurfaceEdgeSpec, SurfaceRole};
 use crate::layout::Rect;
+use crate::spec::InteractionState;
 use crate::style_dna::StyleDNA;
 use crate::svg_skin;
 
-/// Per-node visual skin allowing parametric SVG skins, 3-slice endcap bars, 9-slice image backgrounds,
-/// per-node ornament stamps, flat surface/border overrides, and the 4 Craft Primitives
-/// (`ContourPolicy`, `SurfaceEdgeSpec`, `SandwichDockSkin`) without altering layout geometry.
+/// How a sculpted/painterly PNG `ImageSkinSpec` maps into its target widget rectangle.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageFitMode {
+    /// Preserve natural aspect ratio and center inside the widget rect (ideal for irregular
+    /// hand-inked shields, totems, feathered buttons, and stone medallions).
+    #[default]
+    Contain,
+    /// Stretch to fill the exact widget rect.
+    Stretch,
+    /// Aspect-fill the widget rect, cropping overflow symmetrically.
+    Cover,
+    /// 9-slice border preservation in source image pixels (`left`, `top`, `right`, `bottom`).
+    NineSlice {
+        left: f32,
+        top: f32,
+        right: f32,
+        bottom: f32,
+    },
+}
+
+const fn default_image_opacity() -> f32 {
+    1.0
+}
+
+/// Sculpted painterly transparent PNG skin usable directly on `Panel`, `Button`, and `IconSlot`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ImageSkinSpec {
+    /// Disk path to a transparent RGBA PNG skin (e.g., NanoBanana3 + W3C decontaminated asset).
+    pub path: String,
+    #[serde(default)]
+    pub fit: ImageFitMode,
+    /// Optional safe interior padding `[top, right, bottom, left]` in logical pixels for button text.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_insets: Option<[f32; 4]>,
+    #[serde(default = "default_image_opacity")]
+    pub opacity: f32,
+}
+
+impl ImageSkinSpec {
+    pub fn is_configured(&self) -> bool {
+        !self.path.trim().is_empty()
+    }
+}
+
+/// Per-node visual skin allowing parametric SVG skins, sculpted PNG image skins, 3-slice endcap bars,
+/// 9-slice image backgrounds, per-node ornament stamps, flat surface/border overrides, and the 4 Craft
+/// Primitives (`ContourPolicy`, `SurfaceEdgeSpec`, `SandwichDockSkin`) without altering layout geometry.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct NodeSkin {
     #[serde(default)]
@@ -22,6 +68,10 @@ pub struct NodeSkin {
     pub right_cap: Option<SpriteStampSpec>,
     #[serde(default)]
     pub nine_slice_bg: Option<SpriteStampSpec>,
+    /// Optional sculpted/painterly transparent PNG skin (`Contain` / `Stretch` / `Cover` / `NineSlice`)
+    /// supported natively on `Panel` (onto `02_base_surface`), `Button`, and `IconSlot`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_skin: Option<ImageSkinSpec>,
     #[serde(default)]
     pub ornaments: Vec<SpriteStampSpec>,
     #[serde(default)]
@@ -49,7 +99,7 @@ pub struct NodeSkin {
     /// `SecondaryButton`, `PrimaryCta`, `FlatBadge`, `InteractiveEntry`) guiding depth defaults and lint checks.
     #[serde(default)]
     pub surface_role: Option<SurfaceRole>,
-    /// Reference provenance of the SVG skin (see [`crate::asset_kit::TraceProvenance`]).
+    /// Reference provenance of the SVG or sculpted image skin (see [`crate::asset_kit::TraceProvenance`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provenance: Option<crate::asset_kit::TraceProvenance>,
 }
@@ -64,6 +114,18 @@ impl NodeSkin {
                 .svg_template_path
                 .as_deref()
                 .is_some_and(|p| !p.trim().is_empty())
+    }
+
+    /// Returns `true` if a sculpted PNG `image_skin` is configured.
+    pub fn has_image_skin(&self) -> bool {
+        self.image_skin
+            .as_ref()
+            .is_some_and(ImageSkinSpec::is_configured)
+    }
+
+    /// Returns `true` if either a parametric SVG skin or a sculpted PNG image skin is configured.
+    pub fn has_custom_skin(&self) -> bool {
+        self.has_svg_skin() || self.has_image_skin()
     }
 
     /// Resolve raw SVG template source (inline `svg_template` takes priority over `svg_template_path`).
@@ -522,4 +584,242 @@ pub fn composite_node_ornaments(
         }
     }
     count
+}
+
+#[inline]
+fn apply_interaction_tone(mut px: [f32; 4], state: InteractionState, opacity: f32) -> [f32; 4] {
+    px[3] = (px[3] * opacity).clamp(0.0, 1.0);
+    match state {
+        InteractionState::Normal => px,
+        InteractionState::Hover => [
+            (px[0] * 1.08 + 0.03).clamp(0.0, 1.0),
+            (px[1] * 1.08 + 0.03).clamp(0.0, 1.0),
+            (px[2] * 1.08 + 0.03).clamp(0.0, 1.0),
+            px[3],
+        ],
+        InteractionState::Pressed => [
+            (px[0] * 0.90).clamp(0.0, 1.0),
+            (px[1] * 0.90).clamp(0.0, 1.0),
+            (px[2] * 0.90).clamp(0.0, 1.0),
+            px[3],
+        ],
+        InteractionState::Disabled => {
+            let luma = 0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2];
+            [
+                px[0] * 0.45 + luma * 0.55,
+                px[1] * 0.45 + luma * 0.55,
+                px[2] * 0.45 + luma * 0.55,
+                px[3] * 0.65,
+            ]
+        }
+    }
+}
+
+fn sample_rgba_bilinear_toned(
+    src: &RgbaImage,
+    sx: f32,
+    sy: f32,
+    state: InteractionState,
+    opacity: f32,
+) -> [f32; 4] {
+    let sw = src.width().max(1) as f32;
+    let sh = src.height().max(1) as f32;
+    let cx = sx.clamp(0.0, (sw - 1.0).max(0.0));
+    let cy = sy.clamp(0.0, (sh - 1.0).max(0.0));
+    let x0 = cx.floor() as u32;
+    let y0 = cy.floor() as u32;
+    let x1 = (x0 + 1).min(src.width() - 1);
+    let y1 = (y0 + 1).min(src.height() - 1);
+    let fx = cx - x0 as f32;
+    let fy = cy - y0 as f32;
+    let p00 = src.get_pixel(x0, y0).0;
+    let p10 = src.get_pixel(x1, y0).0;
+    let p01 = src.get_pixel(x0, y1).0;
+    let p11 = src.get_pixel(x1, y1).0;
+    let w00 = (1.0 - fx) * (1.0 - fy);
+    let w10 = fx * (1.0 - fy);
+    let w01 = (1.0 - fx) * fy;
+    let w11 = fx * fy;
+    // Premultiplied-alpha bilinear interpolation avoids dark/white fringe halos on hand-inked edges.
+    let a00 = f32::from(p00[3]) / 255.0;
+    let a10 = f32::from(p10[3]) / 255.0;
+    let a01 = f32::from(p01[3]) / 255.0;
+    let a11 = f32::from(p11[3]) / 255.0;
+    let a = a00 * w00 + a10 * w10 + a01 * w01 + a11 * w11;
+    if a <= 1e-5 {
+        return [0.0, 0.0, 0.0, 0.0];
+    }
+    let mut rgb = [0.0f32; 3];
+    for c in 0..3 {
+        let pm = (f32::from(p00[c]) / 255.0) * a00 * w00
+            + (f32::from(p10[c]) / 255.0) * a10 * w10
+            + (f32::from(p01[c]) / 255.0) * a01 * w01
+            + (f32::from(p11[c]) / 255.0) * a11 * w11;
+        rgb[c] = (pm / a).clamp(0.0, 1.0);
+    }
+    apply_interaction_tone([rgb[0], rgb[1], rgb[2], a.clamp(0.0, 1.0)], state, opacity)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn blit_subrect_toned(
+    target: &mut LayerBuffer,
+    src: &RgbaImage,
+    src_rect: Rect,
+    dst_rect: Rect,
+    clip: Rect,
+    state: InteractionState,
+    opacity: f32,
+) {
+    if src_rect.width < 0.5 || src_rect.height < 0.5 || dst_rect.width < 0.5 || dst_rect.height < 0.5
+    {
+        return;
+    }
+    let x_min = dst_rect.x.max(clip.x).max(0.0).floor() as i32;
+    let y_min = dst_rect.y.max(clip.y).max(0.0).floor() as i32;
+    let x_max = dst_rect
+        .right()
+        .min(clip.right())
+        .min(target.width as f32)
+        .ceil() as i32;
+    let y_max = dst_rect
+        .bottom()
+        .min(clip.bottom())
+        .min(target.height as f32)
+        .ceil() as i32;
+    if x_min >= x_max || y_min >= y_max {
+        return;
+    }
+    let inv_dw = 1.0 / dst_rect.width.max(1.0);
+    let inv_dh = 1.0 / dst_rect.height.max(1.0);
+    for y in y_min..y_max {
+        let v = ((y as f32 + 0.5) - dst_rect.y) * inv_dh;
+        let sy = src_rect.y + v.clamp(0.0, 1.0) * (src_rect.height - 1.0).max(0.0);
+        let row_off = (y as u32) as usize * target.width as usize;
+        for x in x_min..x_max {
+            let u = ((x as f32 + 0.5) - dst_rect.x) * inv_dw;
+            let sx = src_rect.x + u.clamp(0.0, 1.0) * (src_rect.width - 1.0).max(0.0);
+            let px = sample_rgba_bilinear_toned(src, sx, sy, state, opacity);
+            if px[3] > 1e-4 {
+                let idx = row_off + x as usize;
+                target.pixels[idx] = blend_over(px, target.pixels[idx]);
+            }
+        }
+    }
+}
+
+/// Composite a sculpted/painterly PNG `NodeSkin::image_skin` (`Contain` | `Stretch` | `Cover` |
+/// `NineSlice`) onto `target` inside `rect` with interaction-state toning (no per-state recrop).
+pub fn composite_node_image_skin_scaled(
+    target: &mut LayerBuffer,
+    rect: Rect,
+    skin: &NodeSkin,
+    state: InteractionState,
+    preview_scale: f32,
+) -> bool {
+    let Some(img_skin) = skin.image_skin.as_ref().filter(|s| s.is_configured()) else {
+        return false;
+    };
+    if rect.width < 2.0 || rect.height < 2.0 {
+        return false;
+    }
+    let stamp = SpriteStampSpec::from_path(&img_skin.path, AssetAnchor::CenterFill);
+    let Some(img) = stamp.resolve_image() else {
+        return false;
+    };
+    let sw = img.width() as f32;
+    let sh = img.height() as f32;
+    if sw < 1.0 || sh < 1.0 {
+        return false;
+    }
+    let ps = preview_scale.clamp(0.25, 3.0);
+    let opacity = img_skin.opacity.clamp(0.0, 1.0);
+    let canvas_clip = Rect::new(0.0, 0.0, target.width as f32, target.height as f32);
+    let full_src = Rect::new(0.0, 0.0, sw, sh);
+
+    match img_skin.fit {
+        ImageFitMode::Stretch => {
+            blit_subrect_toned(target, &img, full_src, rect, canvas_clip, state, opacity);
+        }
+        ImageFitMode::Contain => {
+            let sc = (rect.width / sw).min(rect.height / sh);
+            let dw = (sw * sc).max(1.0);
+            let dh = (sh * sc).max(1.0);
+            let dst = Rect::new(
+                rect.x + (rect.width - dw) * 0.5,
+                rect.y + (rect.height - dh) * 0.5,
+                dw,
+                dh,
+            );
+            blit_subrect_toned(target, &img, full_src, dst, canvas_clip, state, opacity);
+        }
+        ImageFitMode::Cover => {
+            let sc = (rect.width / sw).max(rect.height / sh);
+            let dw = (sw * sc).max(1.0);
+            let dh = (sh * sc).max(1.0);
+            let dst = Rect::new(
+                rect.x + (rect.width - dw) * 0.5,
+                rect.y + (rect.height - dh) * 0.5,
+                dw,
+                dh,
+            );
+            let clip = Rect::new(
+                rect.x.max(0.0),
+                rect.y.max(0.0),
+                rect.width.min(target.width as f32 - rect.x.max(0.0)).max(0.0),
+                rect.height.min(target.height as f32 - rect.y.max(0.0)).max(0.0),
+            );
+            blit_subrect_toned(target, &img, full_src, dst, clip, state, opacity);
+        }
+        ImageFitMode::NineSlice {
+            left,
+            top,
+            right,
+            bottom,
+        } => {
+            let sl = left.clamp(0.0, sw * 0.48);
+            let sr = right.clamp(0.0, sw * 0.48);
+            let st = top.clamp(0.0, sh * 0.48);
+            let sb = bottom.clamp(0.0, sh * 0.48);
+            let dl_raw = sl * ps;
+            let dr_raw = sr * ps;
+            let dt_raw = st * ps;
+            let db_raw = sb * ps;
+            let sx_shrink = if dl_raw + dr_raw > rect.width && dl_raw + dr_raw > 0.0 {
+                rect.width / (dl_raw + dr_raw)
+            } else {
+                1.0
+            };
+            let sy_shrink = if dt_raw + db_raw > rect.height && dt_raw + db_raw > 0.0 {
+                rect.height / (dt_raw + db_raw)
+            } else {
+                1.0
+            };
+            let dl = dl_raw * sx_shrink;
+            let dr = dr_raw * sx_shrink;
+            let dt = dt_raw * sy_shrink;
+            let db = db_raw * sy_shrink;
+            let sx_cuts = [0.0, sl, (sw - sr).max(sl), sw];
+            let sy_cuts = [0.0, st, (sh - sb).max(st), sh];
+            let dx_cuts = [rect.x, rect.x + dl, (rect.right() - dr).max(rect.x + dl), rect.right()];
+            let dy_cuts = [rect.y, rect.y + dt, (rect.bottom() - db).max(rect.y + dt), rect.bottom()];
+            for r in 0..3 {
+                for c in 0..3 {
+                    let s_r = Rect::new(
+                        sx_cuts[c],
+                        sy_cuts[r],
+                        (sx_cuts[c + 1] - sx_cuts[c]).max(0.0),
+                        (sy_cuts[r + 1] - sy_cuts[r]).max(0.0),
+                    );
+                    let d_r = Rect::new(
+                        dx_cuts[c],
+                        dy_cuts[r],
+                        (dx_cuts[c + 1] - dx_cuts[c]).max(0.0),
+                        (dy_cuts[r + 1] - dy_cuts[r]).max(0.0),
+                    );
+                    blit_subrect_toned(target, &img, s_r, d_r, canvas_clip, state, opacity);
+                }
+            }
+        }
+    }
+    true
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="sgfGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE87A"/>
+      <stop offset="42%" stop-color="#F2BD2B"/>
+      <stop offset="100%" stop-color="#B97B10"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="{{w}}" height="{{h}}" rx="2.5" fill="url(#sgfGold)"/>
+  <rect x="2" y="1.5" width="{{w-4}}" height="3.2" rx="1.5" fill="#FFF7CA" opacity="0.82"/>
+</svg>

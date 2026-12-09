@@ -1,0 +1,40 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "dossier_prof_name",
+        "text": "刀 修",
+        "role": "label_title",
+        "fg": "#14100C",
+        "bg": "#F4ECDC",
+        "ratio": 16.1186,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "dossier_tags",
+        "text": "重劈破罡  ·  霸体压制  ·  势大力沉",
+        "role": "label_body",
+        "fg": "#18130E",
+        "bg": "#F4ECDC",
+        "ratio": 15.70572,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "dossier_subtags",
+        "text": "重刀蓄势  ·  劈地震波  ·  破甲摧敌",
+        "role": "label_caption",
+        "fg": "#5A4B38",
+        "bg": "#F4ECDC",
+        "ratio": 7.156265,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 7.156265,
+    "all_passed": true,
+    "warnings": []
+  }
+}

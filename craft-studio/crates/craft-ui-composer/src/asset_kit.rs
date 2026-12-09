@@ -61,13 +61,27 @@ pub struct SpriteStampSpec {
     pub provenance: Option<TraceProvenance>,
 }
 
-/// Record that an ornament or skin was vectorized from a reference image region (or derived from
-/// such an artwork), with the fidelity it reached. With `StyleDNA.reference_images` set, the linter
-/// requires it on every ornament and skin: hand-drawn stand-ins (`UNTRACED_ORNAMENT`) and traces
-/// still cut by their crop (`TRACE_INCOMPLETE`) are penalized.
+/// Source workflow that produced an ornament or skin artwork.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProvenanceKind {
+    /// Vectorized from a reference region via `Unlimited-SVG` / CraftSVG safe subset.
+    #[default]
+    VectorTrace,
+    /// Reference-conditioned sculpted/painterly raster PNG (e.g., NanoBanana3 + W3C decontamination).
+    GeneratedRaster,
+}
+
+/// Record that an ornament or skin was vectorized from a reference image region (or generated as a
+/// reference-conditioned sculpted raster asset), with verifiable evidence. With `StyleDNA.reference_images`
+/// set, the linter requires it on every ornament and skin: hand-drawn stand-ins (`UNTRACED_ORNAMENT`) and
+/// incomplete traces (`TRACE_INCOMPLETE`) are penalized.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct TraceProvenance {
-    /// Reference image the region was traced from.
+    /// Production track (`vector_trace` default for backward compatibility, or `generated_raster`).
+    #[serde(default)]
+    pub kind: ProvenanceKind,
+    /// Reference image the region was traced or conditioned from.
     #[serde(default)]
     pub source: String,
     /// Normalized crop `[x0, y0, x1, y1]` in the reference.
@@ -89,12 +103,25 @@ pub struct TraceProvenance {
     /// Set for variants derived from another traced artwork (recolor, state, resize).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub derived_from: Option<String>,
+    /// Generator model identifier when `kind == GeneratedRaster` (e.g., `"nanobanana3"`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    /// Lowercase hex SHA-256 of the decontaminated raster PNG when `kind == GeneratedRaster`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sha256: Option<String>,
 }
 
 impl TraceProvenance {
-    /// Traced from the reference and either never cut or completed afterwards.
+    /// Complete when a vector trace has no uncompleted cuts, or when a generated raster records
+    /// its reference source and SHA-256 digest honestly (without faking SVG IoU).
     pub fn is_complete(&self) -> bool {
-        self.cut_edges.is_empty() || self.completed
+        match self.kind {
+            ProvenanceKind::VectorTrace => self.cut_edges.is_empty() || self.completed,
+            ProvenanceKind::GeneratedRaster => {
+                !self.source.trim().is_empty()
+                    && self.sha256.as_deref().is_some_and(|h| h.trim().len() >= 16)
+            }
+        }
     }
 }
 

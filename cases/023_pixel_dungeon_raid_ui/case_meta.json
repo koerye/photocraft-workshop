@@ -1,0 +1,74 @@
+{
+  "case_id": "023_pixel_dungeon_raid_ui",
+  "number": 23,
+  "title": "我的勇者像素暗夜地牢 RPG 3 屏 UI 套件 (Pixel Dungeon Hub / Bag / Settings)",
+  "category": "game_ui",
+  "created_at": "2026-12-09T14:53:00+08:00",
+  "pipeline": "NanoBanana3 (Exact-HEX Backdrops, Hero Cutouts & 3x3 Asset Sheets) + W3C 3-Backdrop Decontamination + Unlimited-SVG RTX 4090 D Trace + craft-ui-composer v5.2 Pixel Audit + Live PhotoCraft MCP (ui_studio_load -> ui_studio_send_to_photo 7-layer -> doc_save PSD)",
+  "summary": "NanoBanana3 32-bit 像素地牢城邦底图/角盔勇者/3×3 像素武器图标表 + PhotoCraft MCP 全流程 3 屏（像素主城、勇者行囊、系统设置），10 套像素阶梯角双材质 CraftSVG 皮肤（暗夜紫石板 + 像素羊皮卷，0 错误/0 警告），全 3 屏像素级 Lint 100/100，3 份真 7 层 PSD 实机产出。",
+  "reference_images": [
+    "reference/ref_pixel_dungeon.jpg"
+  ],
+  "style_dna": "pixel_dungeon_style.json",
+  "primary_preview": "023_pixel_dungeon_raid_ui_showcase_board.png",
+  "stress_sheet": "023_pixel_dungeon_raid_ui_stress_sheet.png",
+  "qa_3backdrops": "qa_pixel_3backdrops.png",
+  "screens": [
+    {
+      "id": "01_home",
+      "title": "主界面",
+      "spec": "screens/01_home/spec.json",
+      "composite": "screens/01_home/output/01_home_composite.png",
+      "lint_report": "screens/01_home/output/01_home_lint.json",
+      "ui_bounds": "screens/01_home/output/01_home_ui_bounds.json",
+      "nine_slice": "screens/01_home/output/01_home_nine_slice.json",
+      "layered_psd": "screens/01_home/01_home_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 4.52
+    },
+    {
+      "id": "02_bag",
+      "title": "背包",
+      "spec": "screens/02_bag/spec.json",
+      "composite": "screens/02_bag/output/02_bag_composite.png",
+      "lint_report": "screens/02_bag/output/02_bag_lint.json",
+      "ui_bounds": "screens/02_bag/output/02_bag_ui_bounds.json",
+      "nine_slice": "screens/02_bag/output/02_bag_nine_slice.json",
+      "layered_psd": "screens/02_bag/02_bag_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 1.69
+    },
+    {
+      "id": "03_settings",
+      "title": "设置",
+      "spec": "screens/03_settings/spec.json",
+      "composite": "screens/03_settings/output/03_settings_composite.png",
+      "lint_report": "screens/03_settings/output/03_settings_lint.json",
+      "ui_bounds": "screens/03_settings/output/03_settings_ui_bounds.json",
+      "nine_slice": "screens/03_settings/output/03_settings_nine_slice.json",
+      "layered_psd": "screens/03_settings/03_settings_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 1.46
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_home": 100,
+      "02_bag": 100,
+      "03_settings": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 4.59,
+    "rendered_wcag_min_ratio": 4.59,
+    "barren_area_max": 0.0,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 10,
+    "painterly_assets": 12,
+    "psd_files": 3,
+    "psd_layers": 7
+  }
+}

@@ -1,0 +1,1650 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#141224",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "pixel_home_root_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/backdrop.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.04,
+            0.04,
+            0.96,
+            0.96
+          ],
+          "silhouette_iou": 0.93,
+          "mean_delta_e": 6.0,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "reference-grammar:pixel-stepped-frame",
+            "craft-svg:validated"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "pixel_home_root",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 400.0,
+            "offset_y": 175.0,
+            "width": {
+              "fixed": 360.0
+            },
+            "height": {
+              "fixed": 360.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "px_hero",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/hero_slayer.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.08,
+                    "opacity": 1.0,
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  }
+                ]
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 18.0,
+            "width": {
+              "fixed": 370.0
+            },
+            "height": {
+              "fixed": 78.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "px_prof",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_hud_bar.svg",
+                "bg_override": "#161326",
+                "provenance": {
+                  "source": "reference/ref_pixel_dungeon.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.93,
+                  "mean_delta_e": 6.0,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:pixel-stepped-frame",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_pixel_dungeon.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 14.0,
+                  "bottom": 8.0,
+                  "left": 12.0
+                },
+                "gap": 10.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "px_pr",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 10.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "px_av",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_crimson_helm.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.05,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "source": "reference/ref_pixel_dungeon.jpg",
+                              "crop": [
+                                0.04,
+                                0.04,
+                                0.96,
+                                0.96
+                              ],
+                              "silhouette_iou": 0.93,
+                              "mean_delta_e": 6.0,
+                              "cut_edges": [],
+                              "completed": true,
+                              "operations": [
+                                "reference-grammar:pixel-stepped-frame",
+                                "craft-svg:validated"
+                              ],
+                              "derived_from": "ref_pixel_dungeon.jpg"
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 52.0
+                        },
+                        "height": {
+                          "fixed": 52.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "column",
+                      "id": "px_pc",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 4.0,
+                        "align": "stretch",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "px_pn",
+                          "text": "深渊剑圣 · Lv.60",
+                          "role": "subtitle",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 24.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#F6C324"
+                        },
+                        {
+                          "type": "progress_bar",
+                          "id": "px_hp",
+                          "value": 0.92,
+                          "label": "生命 12,400 / 12,400",
+                          "color": "#38D46A",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 22.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 764.0,
+            "offset_y": 18.0,
+            "width": {
+              "fixed": 494.0
+            },
+            "height": {
+              "fixed": 54.0
+            },
+            "node": {
+              "type": "row",
+              "id": "px_res",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 8.0,
+                "align": "center",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "px_gem",
+                  "title": null,
+                  "panel_style": "section_card",
+                  "close_button": false,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_hud_bar.svg",
+                    "bg_override": "#161326",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 130.0
+                    },
+                    "height": {
+                      "fixed": 50.0
+                    },
+                    "padding": {
+                      "top": 5.0,
+                      "right": 10.0,
+                      "bottom": 5.0,
+                      "left": 10.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "pxg_r",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 6.0,
+                        "align": "center",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "pxg_i",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_mana_gem.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.05,
+                                "opacity": 1.0,
+                                "provenance": {
+                                  "source": "reference/ref_pixel_dungeon.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.93,
+                                  "mean_delta_e": 6.0,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:pixel-stepped-frame",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_pixel_dungeon.jpg"
+                                }
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": {
+                              "fixed": 32.0
+                            },
+                            "height": {
+                              "fixed": 32.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "label",
+                          "id": "pxg_v",
+                          "text": "1,280",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#7DD3FC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "id": "px_key",
+                  "title": null,
+                  "panel_style": "section_card",
+                  "close_button": false,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_hud_bar.svg",
+                    "bg_override": "#161326",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 116.0
+                    },
+                    "height": {
+                      "fixed": 50.0
+                    },
+                    "padding": {
+                      "top": 5.0,
+                      "right": 10.0,
+                      "bottom": 5.0,
+                      "left": 10.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "id": "pxk_r",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 6.0,
+                        "align": "center",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "panel",
+                          "id": "pxk_i",
+                          "title": null,
+                          "panel_style": "frameless",
+                          "close_button": false,
+                          "skin": {
+                            "ornaments": [
+                              {
+                                "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_boss_key.png",
+                                "anchor": "center_fill",
+                                "offset": [
+                                  0.0,
+                                  0.0
+                                ],
+                                "scale": 1.05,
+                                "opacity": 1.0,
+                                "provenance": {
+                                  "source": "reference/ref_pixel_dungeon.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.93,
+                                  "mean_delta_e": 6.0,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:pixel-stepped-frame",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_pixel_dungeon.jpg"
+                                }
+                              }
+                            ]
+                          },
+                          "layout": {
+                            "width": {
+                              "fixed": 32.0
+                            },
+                            "height": {
+                              "fixed": 32.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "label",
+                          "id": "pxk_v",
+                          "text": "9 / 10",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#F6C324"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "px_bag_top",
+                  "label": "行囊",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 110.0
+                    },
+                    "height": {
+                      "fixed": 50.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "px_set_top",
+                  "label": "设置",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 110.0
+                    },
+                    "height": {
+                      "fixed": 50.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 120.0,
+            "width": {
+              "fixed": 268.0
+            },
+            "height": {
+              "fixed": 124.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "px_bounty",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_parchment_card.svg",
+                "bg_override": "#DFB16B",
+                "provenance": {
+                  "source": "reference/ref_pixel_dungeon.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.93,
+                  "mean_delta_e": 6.0,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:pixel-stepped-frame",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_pixel_dungeon.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 14.0,
+                  "right": 16.0,
+                  "bottom": 14.0,
+                  "left": 16.0
+                },
+                "gap": 6.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "pxb_t",
+                  "text": "魔王悬赏令 · 第42层",
+                  "role": "body",
+                  "align": "left",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 24.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "color_override": "#3A1F0D"
+                },
+                {
+                  "type": "label",
+                  "id": "pxb_s",
+                  "text": "净化暗影魔龙领主 (2/3)",
+                  "role": "caption",
+                  "align": "left",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 22.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "color_override": "#543018"
+                },
+                {
+                  "type": "label",
+                  "id": "pxb_r",
+                  "text": "悬赏：传说魔核 ×2 + 500 钻",
+                  "role": "caption",
+                  "align": "left",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 22.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "color_override": "#3B1506"
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 264.0,
+            "width": {
+              "fixed": 124.0
+            },
+            "height": {
+              "fixed": 240.0
+            },
+            "node": {
+              "type": "column",
+              "id": "px_ldock",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 10.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "id": "px_btn_quest",
+                  "label": "任务",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "px_btn_forge",
+                  "label": "锻造",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "px_btn_shop",
+                  "label": "秘宝",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1134.0,
+            "offset_y": 120.0,
+            "width": {
+              "fixed": 124.0
+            },
+            "height": {
+              "fixed": 240.0
+            },
+            "node": {
+              "type": "column",
+              "id": "px_rdock",
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 10.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "id": "px_btn_skill",
+                  "label": "技能",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "px_btn_card",
+                  "label": "魂卡",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "px_btn_guild",
+                  "label": "公会",
+                  "variant": "secondary",
+                  "icon": null,
+                  "skin": {
+                    "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_btn_indigo.svg",
+                    "bg_override": "#36305C",
+                    "provenance": {
+                      "source": "reference/ref_pixel_dungeon.jpg",
+                      "crop": [
+                        0.04,
+                        0.04,
+                        0.96,
+                        0.96
+                      ],
+                      "silhouette_iou": 0.93,
+                      "mean_delta_e": 6.0,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference-grammar:pixel-stepped-frame",
+                        "craft-svg:validated"
+                      ],
+                      "derived_from": "ref_pixel_dungeon.jpg"
+                    }
+                  },
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 72.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 468.0,
+            "offset_y": 538.0,
+            "width": {
+              "fixed": 224.0
+            },
+            "height": {
+              "fixed": 44.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "px_pwr_tag",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_hud_bar.svg",
+                "bg_override": "#161326",
+                "provenance": {
+                  "source": "reference/ref_pixel_dungeon.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.93,
+                  "mean_delta_e": 6.0,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:pixel-stepped-frame",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_pixel_dungeon.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 12.0,
+                  "bottom": 6.0,
+                  "left": 12.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "px_pwr_t",
+                  "text": "战力  48,920",
+                  "role": "subtitle",
+                  "align": "center",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 26.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "color_override": "#F6C324"
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 600.0,
+            "width": {
+              "fixed": 440.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "px_portal_info",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_hud_bar.svg",
+                "bg_override": "#161326",
+                "provenance": {
+                  "source": "reference/ref_pixel_dungeon.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.93,
+                  "mean_delta_e": 6.0,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:pixel-stepped-frame",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_pixel_dungeon.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 10.0,
+                  "right": 16.0,
+                  "bottom": 10.0,
+                  "left": 14.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "pxp_r",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 12.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "pxp_ic",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_demon_seal.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.08,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "source": "reference/ref_pixel_dungeon.jpg",
+                              "crop": [
+                                0.04,
+                                0.04,
+                                0.96,
+                                0.96
+                              ],
+                              "silhouette_iou": 0.93,
+                              "mean_delta_e": 6.0,
+                              "cut_edges": [],
+                              "completed": true,
+                              "operations": [
+                                "reference-grammar:pixel-stepped-frame",
+                                "craft-svg:validated"
+                              ],
+                              "derived_from": "ref_pixel_dungeon.jpg"
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 62.0
+                        },
+                        "height": {
+                          "fixed": 62.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "column",
+                      "id": "pxp_c",
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 3.0,
+                        "align": "stretch",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "pxp_t",
+                          "text": "混沌秘境 · 魔神降临",
+                          "role": "subtitle",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#FFFFFF"
+                        },
+                        {
+                          "type": "label",
+                          "id": "pxp_s",
+                          "text": "推荐战力 45,000 · 必掉红武碎片",
+                          "role": "caption",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 24.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#7DD3FC"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 966.0,
+            "offset_y": 600.0,
+            "width": {
+              "fixed": 292.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "node": {
+              "type": "button",
+              "id": "px_cta_raid",
+              "label": "进入秘境",
+              "variant": "primary",
+              "icon": null,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/svg_kit/skins/skin_pixel_cta_gold.svg",
+                "bg_override": "#F6C324",
+                "provenance": {
+                  "source": "reference/ref_pixel_dungeon.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.93,
+                  "mean_delta_e": 6.0,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:pixel-stepped-frame",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_pixel_dungeon.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

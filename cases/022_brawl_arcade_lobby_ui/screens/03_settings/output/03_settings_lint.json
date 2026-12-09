@@ -1,0 +1,368 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 7.8830566,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.6806836,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 1.875,
+  "border_density_ratio": 0.25,
+  "visual_weight_spread": 34.154705,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "low_key_luminous",
+    "stage_oklab_l": 0.2663201,
+    "stage_oklab_c": 0.043947015,
+    "anchor_oklab_l": 0.18483807,
+    "backdrop_oklab_l": 0.23020993,
+    "stage_anchor_delta_l": 0.08148204,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.64829916,
+    "primary_cta_delta_l_vs_stage": 0.6101615,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "set_title",
+        "text": "系统设置",
+        "role": "label_title",
+        "nominal_ratio": 12.335051,
+        "nominal_passed": true,
+        "rendered_ratio": 11.144056,
+        "required_ratio": 3.0,
+        "rendered_bg": "#212C51",
+        "glyph_samples": 1421,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_tabs[0]",
+        "text": "音频震动",
+        "role": "tab_active",
+        "nominal_ratio": 12.351121,
+        "nominal_passed": true,
+        "rendered_ratio": 12.351121,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "set_tabs[1]",
+        "text": "战斗操控",
+        "role": "tab_inactive",
+        "nominal_ratio": 16.770071,
+        "nominal_passed": true,
+        "rendered_ratio": 16.770071,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "set_tabs[2]",
+        "text": "画面性能",
+        "role": "tab_inactive",
+        "nominal_ratio": 16.770071,
+        "nominal_passed": true,
+        "rendered_ratio": 16.770071,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "set_tabs[3]",
+        "text": "账号隐私",
+        "role": "tab_inactive",
+        "nominal_ratio": 16.770071,
+        "nominal_passed": true,
+        "rendered_ratio": 16.770071,
+        "required_ratio": 4.5,
+        "rendered_bg": "#00000000",
+        "glyph_samples": 0,
+        "measured": false,
+        "passed": true
+      },
+      {
+        "node_id": "set_close",
+        "text": "×",
+        "role": "button",
+        "nominal_ratio": 7.8830566,
+        "nominal_passed": true,
+        "rendered_ratio": 6.578894,
+        "required_ratio": 4.5,
+        "rendered_bg": "#AC1C2E",
+        "glyph_samples": 16,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "sl_h",
+        "text": "音频与触觉反馈",
+        "role": "label_subtitle",
+        "nominal_ratio": 8.91672,
+        "nominal_passed": true,
+        "rendered_ratio": 8.91672,
+        "required_ratio": 3.0,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 1489,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "sl_bgm",
+        "text": "大厅与对战音乐",
+        "role": "slider_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 686,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "sl_sfx",
+        "text": "击杀与技能音效",
+        "role": "slider_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 720,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_vib",
+        "text": "受击震动反馈",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 681,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_voice",
+        "text": "小队语音快捷播报",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 850,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_mute_bg",
+        "text": "切出后台自动静音",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 846,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "sr_h",
+        "text": "画面与竞技操控",
+        "role": "label_subtitle",
+        "nominal_ratio": 8.91672,
+        "nominal_passed": true,
+        "rendered_ratio": 8.91672,
+        "required_ratio": 3.0,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 1511,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_fps",
+        "text": "高帧率 60FPS",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 568,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_stick",
+        "text": "固定移动摇杆位置",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 886,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_aim",
+        "text": "快速普攻智能索敌",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 875,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "tg_outline",
+        "text": "敌方英雄高亮描边",
+        "role": "toggle_label",
+        "nominal_ratio": 14.209142,
+        "nominal_passed": true,
+        "rendered_ratio": 14.209142,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 843,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "pb_cache",
+        "text": "本地美术资源缓存  24%",
+        "role": "progress_label",
+        "nominal_ratio": 17.334732,
+        "nominal_passed": true,
+        "rendered_ratio": 17.334732,
+        "required_ratio": 4.5,
+        "rendered_bg": "#31374A",
+        "glyph_samples": 722,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "sr_note",
+        "text": "调整帧率与特效选项将在下一局对战即时生效。",
+        "role": "label_caption",
+        "nominal_ratio": 10.013241,
+        "nominal_passed": true,
+        "rendered_ratio": 10.013241,
+        "required_ratio": 4.5,
+        "rendered_bg": "#1C2645",
+        "glyph_samples": 1574,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "btn_reset",
+        "text": "恢复默认",
+        "role": "button",
+        "nominal_ratio": 11.44776,
+        "nominal_passed": true,
+        "rendered_ratio": 11.318618,
+        "required_ratio": 4.5,
+        "rendered_bg": "#243156",
+        "glyph_samples": 359,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cta_save",
+        "text": "保存设置",
+        "role": "button",
+        "nominal_ratio": 10.651209,
+        "nominal_passed": true,
+        "rendered_ratio": 8.190985,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAC318",
+        "glyph_samples": 477,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 17,
+    "rendered_wcag_min_ratio": 6.578894,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.0
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 7.88:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（68%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.08，主按钮焦距 ΔE=0.65）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "16 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 17 处文字，最低 6.58:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 0%，内容与层次充足。"
+    }
+  ]
+}

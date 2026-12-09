@@ -1,0 +1,828 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#11241E",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "mayan_set_root_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/asset_kit/backdrop_scrim.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "kind": "generated_raster",
+          "source": "reference/ref_mayan_jungle.jpg",
+          "model": "nanobanana3",
+          "sha256": "02b6d44d0e8a50b0973b63baa5b53907a0fcd396a6b8492b9da3e6e20a059e8e",
+          "completed": true,
+          "operations": [
+            "nanobanana3:sculpted-mayan-part",
+            "w3c:decontaminate-white",
+            "qa:3backdrops-pass"
+          ]
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "mayan_set_root",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 70.0,
+            "offset_y": 22.0,
+            "width": {
+              "fixed": 1140.0
+            },
+            "height": {
+              "fixed": 676.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "mj_set_modal",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/asset_kit/sculpted/ui_stone_modal_9slice.png",
+                  "fit": {
+                    "nine_slice": {
+                      "left": 96.0,
+                      "top": 96.0,
+                      "right": 96.0,
+                      "bottom": 96.0
+                    }
+                  },
+                  "opacity": 1.0
+                },
+                "bg_override": "#E9D9B0",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_mayan_jungle.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "63e32931013c362c60925a2932f68541c6066ffd2bdae692109ea3b886f5569d",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:sculpted-mayan-part",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 88.0,
+                  "right": 96.0,
+                  "bottom": 80.0,
+                  "left": 102.0
+                },
+                "gap": 16.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "mjs_hdr",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 52.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 14.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "mjs_title",
+                      "text": "神庙设置",
+                      "role": "title",
+                      "align": "left",
+                      "layout": {
+                        "width": {
+                          "fixed": 200.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "color_override": "#23190E"
+                    },
+                    {
+                      "type": "tab_bar",
+                      "id": "mjs_tabs",
+                      "tabs": [
+                        "雨林声景",
+                        "卡牌操控",
+                        "画质显示",
+                        "探险记录"
+                      ],
+                      "active": 0,
+                      "notification_dots": [],
+                      "layout": {
+                        "width": "fill",
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "mjs_close",
+                      "label": "×",
+                      "variant": "danger",
+                      "icon": null,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/svg_kit/skins/skin_mayan_btn_terra.svg",
+                        "bg_override": "#A83828",
+                        "provenance": {
+                          "source": "reference/ref_mayan_jungle.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.93,
+                          "mean_delta_e": 6.4,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:mayan-jade-stepfret",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_mayan_jungle.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 52.0
+                        },
+                        "height": {
+                          "fixed": 48.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "id": "mjs_cols",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 22.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "mjs_l",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/svg_kit/skins/skin_mayan_parchment_card.svg",
+                        "bg_override": "#EFE0BC",
+                        "provenance": {
+                          "source": "reference/ref_mayan_jungle.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.93,
+                          "mean_delta_e": 6.4,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:mayan-jade-stepfret",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_mayan_jungle.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 20.0,
+                          "right": 22.0,
+                          "bottom": 20.0,
+                          "left": 22.0
+                        },
+                        "gap": 16.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "mjsl_h",
+                          "text": "丛林声景与触感",
+                          "role": "subtitle",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#1D4D41"
+                        },
+                        {
+                          "type": "slider",
+                          "id": "mjsl_bgm",
+                          "label": "雨林鼓乐配乐",
+                          "value": 0.8,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 56.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "slider",
+                          "id": "mjsl_sfx",
+                          "label": "出牌与石雕音效",
+                          "value": 0.9,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 56.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_fast",
+                          "label": "极速出牌动画模式",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_shake",
+                          "label": "图腾释放微震效果",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_amb",
+                          "label": "保留丛林鸟鸣环境音",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "mjs_r",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/svg_kit/skins/skin_mayan_parchment_card.svg",
+                        "bg_override": "#EFE0BC",
+                        "provenance": {
+                          "source": "reference/ref_mayan_jungle.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.93,
+                          "mean_delta_e": 6.4,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:mayan-jade-stepfret",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_mayan_jungle.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 20.0,
+                          "right": 22.0,
+                          "bottom": 20.0,
+                          "left": 22.0
+                        },
+                        "gap": 16.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "mjsr_h",
+                          "text": "画面与卡牌提示",
+                          "role": "subtitle",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#1D4D41"
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_fps",
+                          "label": "高帧率 60FPS",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_tip",
+                          "label": "悬停展开关键词详解",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_end",
+                          "label": "回合结束二次确认",
+                          "checked": false,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "toggle_switch",
+                          "id": "mjtg_num",
+                          "label": "显示手牌快捷键序号",
+                          "checked": true,
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 48.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "progress_bar",
+                          "id": "mjpb_codex",
+                          "value": 0.68,
+                          "label": "神庙圣物图鉴收集  68%",
+                          "color": "#2D7D69",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 30.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "id": "mjsr_note",
+                          "text": "探险设置将在当前回合结束后自动保存至石碑档案。",
+                          "role": "caption",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#4A3825"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "id": "mjs_foot",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 56.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 16.0,
+                    "align": "center",
+                    "justify": "end",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "button",
+                      "id": "mj_btn_def",
+                      "label": "恢复初始",
+                      "variant": "secondary",
+                      "icon": null,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/svg_kit/skins/skin_mayan_btn_jade.svg",
+                        "bg_override": "#225E4F",
+                        "provenance": {
+                          "source": "reference/ref_mayan_jungle.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.93,
+                          "mean_delta_e": 6.4,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:mayan-jade-stepfret",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_mayan_jungle.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 180.0
+                        },
+                        "height": {
+                          "fixed": 54.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "mj_cta_save",
+                      "label": "保存设置",
+                      "variant": "primary",
+                      "icon": null,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/024_mayan_jungle_deck_ui/svg_kit/skins/skin_mayan_cta_sun.svg",
+                        "bg_override": "#EBB43B",
+                        "provenance": {
+                          "source": "reference/ref_mayan_jungle.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.93,
+                          "mean_delta_e": 6.4,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:mayan-jade-stepfret",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_mayan_jungle.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 230.0
+                        },
+                        "height": {
+                          "fixed": 56.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

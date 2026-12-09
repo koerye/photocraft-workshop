@@ -1,0 +1,152 @@
+{
+  "name": "lumoxian_ink_scroll_v1",
+  "description": "《戮魔仙》国漫炭墨宣纸仙侠卷轴 UI 套件 (Case 020 v2 · 1:1 艺术字宗门方印版): 哑光炭墨水墨悬崖八卦石台祭坛、左侧 5 枚 1:1 阿里妈妈东方大楷艺术字宗门方格、漆黑鎏金回纹宣纸名帖、朱砂木刻官印、唯一电光金 2.5D 主按钮。",
+  "palette": {
+    "bg_primary": "#F4ECDC",
+    "bg_secondary": "#E5D8BE",
+    "surface_elevated": "#1A202B",
+    "frame_outer": "#26201B",
+    "frame_inner": "#F4ECDC",
+    "frame_highlight": "#D8AA46",
+    "accent_primary": "#C9352B",
+    "accent_secondary": "#D8AA46",
+    "accent_glow": "#FFE680",
+    "text_primary": "#14100C",
+    "text_secondary": "#4B3F31",
+    "text_disabled": "#5A4F42",
+    "shadow_color": "#080A0E",
+    "danger": "#C9352B",
+    "success": "#249A5C"
+  },
+  "geometry": {
+    "corner_style": "chamfer",
+    "corner_radius": 8.0,
+    "outer_border_width": 6.0,
+    "inner_border_width": 2.2,
+    "inner_inset": 4.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#0A0C10",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "parchment",
+    "grain_strength": 0.16,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.06,
+    "seed": 2020
+  },
+  "lighting": {
+    "light_azimuth_deg": -105.0,
+    "light_elevation_deg": 66.0,
+    "bevel_width": 4.5,
+    "bevel_height": 2.0,
+    "bevel_profile": "chisel",
+    "metallic": 0.18,
+    "roughness": 0.48,
+    "specular_strength": 0.3,
+    "rim_light_strength": 0.45,
+    "inner_ao_strength": 0.18,
+    "outer_glow_radius": 0.0,
+    "outer_glow_strength": 0.0,
+    "drop_shadow_offset": [
+      0.0,
+      5.0
+    ],
+    "drop_shadow_blur": 10.0,
+    "drop_shadow_opacity": 0.46
+  },
+  "typography": {
+    "font_path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/fonts/lmx_body_b.ttf",
+    "title_font_path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/fonts/lmx_hero.ttf",
+    "title_size": 34.0,
+    "body_size": 16.5,
+    "label_size": 13.5,
+    "text_shadow_offset": [
+      0.0,
+      0.0
+    ],
+    "text_outline_width": 0.0
+  },
+  "hierarchy": {
+    "hero_crown": "scroll_ribbon",
+    "close_button_straddle": false,
+    "subpanel_border_scale": 0.48,
+    "subpanel_ink_scale": 0.8,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#D9CCB2",
+    "dotted_section_dividers": false,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.14,
+    "target_whitespace_max": 0.88,
+    "visual_budget": {
+      "emphasis": 0.84,
+      "ornament": 0.48,
+      "boundary": 0.56,
+      "density": 0.58,
+      "allow_borderless_subpanels": true,
+      "outer_halo_color": null
+    },
+    "color_policy_version": 2,
+    "luminance_key": "split_chiaroscuro",
+    "shadow_material": "parchment_paper"
+  },
+  "asset_kit": {
+    "name": "lumoxian_charsel_kit_v2",
+    "icon_stamps": {
+      "icon_sword": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/icon_sword.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      },
+      "icon_dao": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/icon_dao.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      },
+      "icon_qiang": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/icon_qiang.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      },
+      "icon_zhen": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/icon_zhen.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      },
+      "icon_dan": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/020_lumoxian_charsel_ui/asset_kit/icon_dan.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "opacity": 1.0
+      }
+    }
+  }
+}

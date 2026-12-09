@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="30" viewBox="0 0 376 30">
+  <defs>
+    <linearGradient id="slDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#273040"/>
+      <stop offset="100%" stop-color="#141922"/>
+    </linearGradient>
+    <linearGradient id="sgtIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141922"/>
+      <stop offset="50%" stop-color="#202734"/>
+      <stop offset="100%" stop-color="#283040"/>
+    </linearGradient>
+    <linearGradient id="sgfGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE97E"/>
+      <stop offset="42%" stop-color="#F2BD2B"/>
+      <stop offset="100%" stop-color="#B97B10"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2.5" width="60" height="27" rx="4.5" fill="#080A0E" opacity="0.32"/>
+  <rect x="1" y="1" width="60" height="26.5" rx="4.5" fill="#9A7A40" stroke="#0A0D12" stroke-width="1.8"/>
+  <rect x="3" y="3" width="56" height="22.5" rx="3" fill="url(#slDark)"/>
+  <path d="M460 601V494H356V701H576Q566 733 546 791L652 805Q668 766 688 701H910V494H810V601ZM307 394 324 320 263 293V12Q263 -34 252 -56Q242 -78 216 -87Q191 -96 137 -101L97 -105L66 -1L114 3Q137 5 146 8Q156 11 159 19Q163 27 163 47V252Q100 226 56 213L33 320Q85 335 163 367V530H62V636H163V804L263 800V636H332V530H263V410Q276 415 300 427ZM609 473Q565 430 520 394Q475 359 392 298L336 382Q448 453 541 548ZM708 548Q754 517 829 462Q904 407 939 377L883 285Q843 321 770 377Q697 433 649 465ZM862 192H683V36H931V-62H329V36H573V192H393V291H862Z" transform="translate(16.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <path d="M390 578V489H584V390H390V313H564V47Q564 -1 543 -21Q522 -41 469 -44L428 -47L396 50L433 53Q454 55 460 61Q467 67 467 88V217H390V-107H289V217H197V-41H100V313H289V390H50V489H289V578H187Q169 527 151 490L57 523Q112 649 137 771L235 756Q226 713 217 678H289V800L390 796V678H564V578ZM799 789 900 784V23Q900 -27 889 -51Q878 -75 851 -86Q824 -97 766 -103L703 -109L666 -2L732 4Q770 7 784 19Q799 32 799 65ZM621 708 725 704V111H621Z" transform="translate(31.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <rect x="74" y="6.5" width="302" height="20" rx="4.5" fill="#0A0C10" opacity="0.22"/>
+  <rect x="74" y="5" width="302" height="20" rx="4.5" fill="url(#sgtIn)" stroke="#14110E" stroke-width="2.2"/>
+  <rect x="77" y="8" width="165.8" height="14" rx="2.2" fill="url(#sgfGold)"/>
+  <rect x="78.5" y="9.2" width="162.8" height="3.2" rx="1.4" fill="#FFF8CE" opacity="0.82"/>
+  <rect x="136.2" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="195.4" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="254.6" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="313.8" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="76.5" y="7" width="297" height="2" rx="1" fill="#06080C" opacity="0.35"/>
+</svg>

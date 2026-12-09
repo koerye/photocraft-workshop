@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="sqaPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF8EC"/>
+      <stop offset="58%" stop-color="#F2E7CF"/>
+      <stop offset="100%" stop-color="#E1CFAF"/>
+    </linearGradient>
+    <linearGradient id="sqaGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE784"/>
+      <stop offset="50%" stop-color="#D9A536"/>
+      <stop offset="100%" stop-color="#8A6116"/>
+    </linearGradient>
+  </defs>
+  <!-- 2.5D Grounded Extrusion Pedestal -->
+  <rect x="3" y="7" width="{{w-6}}" height="{{h-7}}" rx="9" fill="#06080C" opacity="0.82"/>
+  <!-- 4-Sided Burnished Imperial-Gold Outer Frame -->
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-7}}" rx="9" fill="url(#sqaGold)" stroke="#090B0F" stroke-width="2.8"/>
+  <!-- Unstroked Inset Bronze Step + Aged Xuan Ivory Square Face -->
+  <rect x="6" y="6" width="{{w-12}}" height="{{h-15}}" rx="6" fill="#6E5120"/>
+  <rect x="7.5" y="7.5" width="{{w-15}}" height="{{h-18}}" rx="5" fill="url(#sqaPaper)"/>
+  <!-- Classical Subtle Rice-Paper Seal Hairline Grid -->
+  <line x1="{{w*0.5}}" y1="11" x2="{{w*0.5}}" y2="{{h-14}}" stroke="#B5935A" stroke-width="0.9" opacity="0.22"/>
+  <line x1="11" y1="{{(h-5)*0.5}}" x2="{{w-11}}" y2="{{(h-5)*0.5}}" stroke="#B5935A" stroke-width="0.9" opacity="0.22"/>
+  <!-- Sculpted Vermilion Active Corner Marker & Gilded Fret Ticks -->
+  <polygon points="10,10 21,10 10,21" fill="#C9352B"/>
+  <path d="M {{w-22}} 11.5 L {{w-11.5}} 11.5 L {{w-11.5}} 22" fill="none" stroke="#A67926" stroke-width="1.8" stroke-linecap="square"/>
+  <path d="M 11.5 {{h-25}} L 11.5 {{h-14.5}} L 22 {{h-14.5}}" fill="none" stroke="#A67926" stroke-width="1.8" stroke-linecap="square"/>
+  <!-- Crisp Top Chamfer Gleam -->
+  <rect x="14" y="3.8" width="{{w-28}}" height="2.2" rx="1" fill="#FFF8D4" opacity="0.84"/>
+</svg>

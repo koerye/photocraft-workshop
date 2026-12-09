@@ -6524,6 +6524,7 @@ dependencies = [
  "photocraft-raster",
  "photocraft-tablet",
  "photocraft-ui-egui",
+ "photocraft-workshop",
  "plist",
  "rfd",
  "ron",
@@ -6984,12 +6985,9 @@ dependencies = [
  "craft-file-formats",
  "craft-i18n",
  "craft-image-codecs",
- "craft-matgraph",
- "craft-pbr-preview",
  "craft-print",
  "craft-psd",
  "craft-seamless",
- "craft-ui-composer",
  "eframe",
  "egui",
  "egui_extras",
@@ -7065,6 +7063,38 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+]
+
+[[package]]
+name = "photocraft-workshop"
+version = "0.23.1"
+dependencies = [
+ "base64 0.23.1",
+ "chrono",
+ "craft",
+ "craft-image-codecs",
+ "craft-matgraph",
+ "craft-pbr-preview",
+ "craft-seamless",
+ "craft-ui-composer",
+ "egui",
+ "log",
+ "photocraft-color",
+ "photocraft-compose",
+ "photocraft-doc",
+ "photocraft-engine",
+ "photocraft-format",
+ "photocraft-geom",
+ "photocraft-io",
+ "photocraft-raster",
+ "photocraft-ui-egui",
+ "rayon",
+ "rfd",
+ "rustc-hash 2.1.3",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "web-time",
 ]
 
 [[package]]

@@ -895,7 +895,7 @@ fn build_footer_bar(brief: &UIBrief) -> UINode {
         } else {
             148.0
         };
-        buttons.push(UINode::Button { skin: None,
+        buttons.push(UINode::Button { skin: None, visible_label: None,
             id: format!("footer_btn_{idx}"),
             label: act.label.clone(),
             variant,

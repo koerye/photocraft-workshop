@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <polygon points="12,4 {{w-12}},4 {{w-12}},8 {{w-8}},8 {{w-8}},12 {{w-4}},12 {{w-4}},{{h-12}} {{w-8}},{{h-12}} {{w-8}},{{h-8}} {{w-12}},{{h-8}} {{w-12}},{{h-4}} 12,{{h-4}} 12,{{h-8}} 8,{{h-8}} 8,{{h-12}} 4,{{h-12}} 4,12 8,12 8,8 12,8" fill="#1C182E" stroke="#0C0A17" stroke-width="4"/>
+  <polygon points="16,10 {{w-16}},10 {{w-16}},14 {{w-10}},14 {{w-10}},{{h-14}} {{w-16}},{{h-14}} {{w-16}},{{h-10}} 16,{{h-10}} 16,{{h-14}} 10,{{h-14}} 10,14 16,14" fill="#24203C" stroke="#5B5185" stroke-width="2.5"/>
+  <rect x="16" y="14" width="8" height="8" fill="#7C71AB"/>
+  <rect x="{{w-24}}" y="14" width="8" height="8" fill="#7C71AB"/>
+  <rect x="16" y="{{h-22}}" width="8" height="8" fill="#463E6B"/>
+  <rect x="{{w-24}}" y="{{h-22}}" width="8" height="8" fill="#463E6B"/>
+</svg>

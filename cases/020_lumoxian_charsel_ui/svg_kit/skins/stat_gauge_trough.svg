@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="sgtIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141922"/>
+      <stop offset="45%" stop-color="#202734"/>
+      <stop offset="100%" stop-color="#2A3242"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="{{w-2}}" height="{{h-2}}" rx="4" fill="url(#sgtIn)" stroke="#14110E" stroke-width="2.2"/>
+  <rect x="3" y="3" width="{{w-6}}" height="3" rx="1" fill="#07090D" opacity="0.65"/>
+</svg>

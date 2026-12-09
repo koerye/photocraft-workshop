@@ -1,0 +1,1365 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#14193B",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "brawl_bag_root_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/asset_kit/backdrop_scrim.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_brawl_arcade.jpg",
+          "crop": [
+            0.04,
+            0.04,
+            0.96,
+            0.96
+          ],
+          "silhouette_iou": 0.92,
+          "mean_delta_e": 6.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "reference-grammar:brawl-skew",
+            "craft-svg:validated"
+          ],
+          "derived_from": "ref_brawl_arcade.jpg"
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "brawl_bag_root",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 64.0,
+            "offset_y": 38.0,
+            "width": {
+              "fixed": 1152.0
+            },
+            "height": {
+              "fixed": 644.0
+            },
+            "node": {
+              "type": "panel",
+              "id": "bag_modal",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_modal.svg",
+                "bg_override": "#1B2544",
+                "provenance": {
+                  "source": "reference/ref_brawl_arcade.jpg",
+                  "crop": [
+                    0.04,
+                    0.04,
+                    0.96,
+                    0.96
+                  ],
+                  "silhouette_iou": 0.92,
+                  "mean_delta_e": 6.8,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference-grammar:brawl-skew",
+                    "craft-svg:validated"
+                  ],
+                  "derived_from": "ref_brawl_arcade.jpg"
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 28.0,
+                  "right": 34.0,
+                  "bottom": 28.0,
+                  "left": 34.0
+                },
+                "gap": 16.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "bag_hdr",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 54.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 14.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "bag_title",
+                      "text": "英雄装备库",
+                      "role": "title",
+                      "align": "left",
+                      "layout": {
+                        "width": {
+                          "fixed": 240.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "color_override": "#FFE97D"
+                    },
+                    {
+                      "type": "tab_bar",
+                      "id": "bag_tabs",
+                      "tabs": [
+                        "随身妙具",
+                        "星徽之力",
+                        "强化装备",
+                        "限定徽章"
+                      ],
+                      "active": 0,
+                      "notification_dots": [
+                        1
+                      ],
+                      "layout": {
+                        "width": "fill",
+                        "height": {
+                          "fixed": 46.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "id": "bag_close",
+                      "label": "×",
+                      "variant": "danger",
+                      "icon": null,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_btn_red.svg",
+                        "bg_override": "#991B2B",
+                        "provenance": {
+                          "source": "reference/ref_brawl_arcade.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.92,
+                          "mean_delta_e": 6.8,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:brawl-skew",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_brawl_arcade.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 54.0
+                        },
+                        "height": {
+                          "fixed": 48.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "id": "bag_body",
+                  "layout": {
+                    "width": "fill",
+                    "height": "fill",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 24.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "bag_grid_wrap",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_card_dark.svg",
+                        "bg_override": "#1C2645",
+                        "provenance": {
+                          "source": "reference/ref_brawl_arcade.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.92,
+                          "mean_delta_e": 6.8,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:brawl-skew",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_brawl_arcade.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 628.0
+                        },
+                        "height": "fill",
+                        "padding": {
+                          "top": 20.0,
+                          "right": 20.0,
+                          "bottom": 20.0,
+                          "left": 20.0
+                        },
+                        "gap": 14.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "bag_grid_cap",
+                          "text": "已解锁妙具与战备（已选：蜂电脉冲炮）",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#7DD3FC"
+                        },
+                        {
+                          "type": "grid",
+                          "id": "bag_grid",
+                          "columns": 4,
+                          "layout": {
+                            "width": "fill",
+                            "height": "fill",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 14.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_0",
+                              "rarity": "epic",
+                              "badge": "LV.9",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_blaster",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_selected.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_1",
+                              "rarity": "legendary",
+                              "badge": "星辉",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_star_power",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_2",
+                              "rarity": "epic",
+                              "badge": "LV.7",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_rocket_gear",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_3",
+                              "rarity": "rare",
+                              "badge": "LV.6",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_shield_core",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_4",
+                              "rarity": "legendary",
+                              "badge": "×3",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_trophy",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_5",
+                              "rarity": "rare",
+                              "badge": "×80",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_gem",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_6",
+                              "rarity": "common",
+                              "badge": "×1235",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_coin",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "icon_slot",
+                              "id": "slot_7",
+                              "rarity": "epic",
+                              "badge": "×12",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_ticket",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_normal.svg",
+                                "bg_override": "#18223D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 138.0
+                                },
+                                "height": {
+                                  "fixed": 138.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "row",
+                          "id": "bag_foot",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 36.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 12.0,
+                            "align": "center",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "badge",
+                              "id": "bdg_cap",
+                              "text": "容量 8 / 32",
+                              "color": "#26355E",
+                              "layout": {
+                                "width": {
+                                  "fixed": 148.0
+                                },
+                                "height": {
+                                  "fixed": 32.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "label",
+                              "id": "bag_tip",
+                              "text": "点击槽位切换右侧装备属性详情",
+                              "role": "caption",
+                              "align": "left",
+                              "layout": {
+                                "width": "fill",
+                                "height": {
+                                  "fixed": 24.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "color_override": "#CBD5E1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_detail",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_card_dark.svg",
+                        "bg_override": "#1C2645",
+                        "provenance": {
+                          "source": "reference/ref_brawl_arcade.jpg",
+                          "crop": [
+                            0.04,
+                            0.04,
+                            0.96,
+                            0.96
+                          ],
+                          "silhouette_iou": 0.92,
+                          "mean_delta_e": 6.8,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference-grammar:brawl-skew",
+                            "craft-svg:validated"
+                          ],
+                          "derived_from": "ref_brawl_arcade.jpg"
+                        }
+                      },
+                      "layout": {
+                        "width": "fill",
+                        "height": "fill",
+                        "padding": {
+                          "top": 20.0,
+                          "right": 22.0,
+                          "bottom": 20.0,
+                          "left": 22.0
+                        },
+                        "gap": 12.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "row",
+                          "id": "det_top",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 128.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 16.0,
+                            "align": "center",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "icon_slot",
+                              "id": "det_icon",
+                              "rarity": "epic",
+                              "badge": "LV.9",
+                              "emblem": "star",
+                              "label": null,
+                              "stamp_key": "ic_blaster",
+                              "frame_style": "clean_cozy",
+                              "alert_dot": false,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_slot_inspect.svg",
+                                "bg_override": "#131B33",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 122.0
+                                },
+                                "height": {
+                                  "fixed": 122.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "column",
+                              "id": "det_meta",
+                              "layout": {
+                                "width": "fill",
+                                "height": "fill",
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 6.0,
+                                "align": "stretch",
+                                "justify": "center",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              },
+                              "children": [
+                                {
+                                  "type": "label",
+                                  "id": "det_name",
+                                  "text": "蜂电脉冲炮",
+                                  "role": "subtitle",
+                                  "align": "left",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 32.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "color_override": "#FFFFFF"
+                                },
+                                {
+                                  "type": "badge",
+                                  "id": "det_rar",
+                                  "text": "史诗随身妙具",
+                                  "color": "#7E22CE",
+                                  "layout": {
+                                    "width": {
+                                      "fixed": 156.0
+                                    },
+                                    "height": {
+                                      "fixed": 30.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  }
+                                },
+                                {
+                                  "type": "label",
+                                  "id": "det_pwr",
+                                  "text": "战力加成 +420",
+                                  "role": "body",
+                                  "align": "left",
+                                  "layout": {
+                                    "width": "fill",
+                                    "height": {
+                                      "fixed": 24.0
+                                    },
+                                    "padding": {
+                                      "top": 0.0,
+                                      "right": 0.0,
+                                      "bottom": 0.0,
+                                      "left": 0.0
+                                    },
+                                    "gap": 0.0,
+                                    "align": "stretch",
+                                    "justify": "start",
+                                    "weight": 1.0,
+                                    "min_width": 0.0,
+                                    "min_height": 0.0
+                                  },
+                                  "color_override": "#FCD31D"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "progress_bar",
+                          "id": "stat_dmg",
+                          "value": 0.86,
+                          "label": "电弧伤害  1,840",
+                          "color": "#FCD31D",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "progress_bar",
+                          "id": "stat_chg",
+                          "value": 0.74,
+                          "label": "充能效率  74%",
+                          "color": "#2DD4F7",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "progress_bar",
+                          "id": "stat_rng",
+                          "value": 0.82,
+                          "label": "穿透射程  82%",
+                          "color": "#38D46A",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 28.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "id": "det_desc_1",
+                          "text": "释放高能蜂电脉冲，命中目标触发 1.5 秒麻痹减速。",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#E2E8F0"
+                        },
+                        {
+                          "type": "label",
+                          "id": "det_desc_2",
+                          "text": "下一次主攻击额外附带 35% 连锁电弧穿透伤害。",
+                          "role": "body",
+                          "align": "left",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 26.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "color_override": "#CBD5E1"
+                        },
+                        {
+                          "type": "row",
+                          "id": "det_acts",
+                          "layout": {
+                            "width": "fill",
+                            "height": {
+                              "fixed": 60.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 14.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          },
+                          "children": [
+                            {
+                              "type": "button",
+                              "id": "btn_equip",
+                              "label": "装备上阵",
+                              "variant": "secondary",
+                              "icon": null,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_btn_cyan.svg",
+                                "bg_override": "#075985",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": {
+                                  "fixed": 165.0
+                                },
+                                "height": {
+                                  "fixed": 58.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            },
+                            {
+                              "type": "button",
+                              "id": "cta_upgrade",
+                              "label": "升级强化",
+                              "variant": "primary",
+                              "icon": null,
+                              "skin": {
+                                "svg_template_path": "e:/YYeGame/Github/PhotoCraft/cases/022_brawl_arcade_lobby_ui/svg_kit/skins/skin_brawl_cta_gold.svg",
+                                "bg_override": "#FCD31D",
+                                "provenance": {
+                                  "source": "reference/ref_brawl_arcade.jpg",
+                                  "crop": [
+                                    0.04,
+                                    0.04,
+                                    0.96,
+                                    0.96
+                                  ],
+                                  "silhouette_iou": 0.92,
+                                  "mean_delta_e": 6.8,
+                                  "cut_edges": [],
+                                  "completed": true,
+                                  "operations": [
+                                    "reference-grammar:brawl-skew",
+                                    "craft-svg:validated"
+                                  ],
+                                  "derived_from": "ref_brawl_arcade.jpg"
+                                }
+                              },
+                              "layout": {
+                                "width": "fill",
+                                "height": {
+                                  "fixed": 58.0
+                                },
+                                "padding": {
+                                  "top": 0.0,
+                                  "right": 0.0,
+                                  "bottom": 0.0,
+                                  "left": 0.0
+                                },
+                                "gap": 0.0,
+                                "align": "stretch",
+                                "justify": "start",
+                                "weight": 1.0,
+                                "min_width": 0.0,
+                                "min_height": 0.0
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

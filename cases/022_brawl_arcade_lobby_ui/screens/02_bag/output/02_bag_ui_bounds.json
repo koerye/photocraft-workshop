@@ -1,0 +1,379 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 23,
+      "right": 23,
+      "top": 23,
+      "bottom": 29
+    },
+    "unity_border": [
+      23,
+      29,
+      23,
+      23
+    ],
+    "godot_patch_margin": {
+      "left": 23,
+      "top": 23,
+      "right": 23,
+      "bottom": 29
+    },
+    "unreal_slate_margin": [
+      23,
+      23,
+      23,
+      29
+    ],
+    "unreal_slate_margin_uv": [
+      0.01796875,
+      0.031944446,
+      0.01796875,
+      0.04027778
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "brawl_bag_root_world",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "brawl_bag_root",
+      "kind": "anchor_overlay",
+      "x": 15.0,
+      "y": 15.0,
+      "width": 1251.0,
+      "height": 691.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_modal",
+      "kind": "panel",
+      "x": 79.0,
+      "y": 53.0,
+      "width": 1152.0,
+      "height": 644.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_hdr",
+      "kind": "row",
+      "x": 119.0,
+      "y": 87.0,
+      "width": 1072.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_title",
+      "kind": "label",
+      "x": 119.0,
+      "y": 92.0,
+      "width": 240.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_tabs",
+      "kind": "tab_bar",
+      "x": 373.0,
+      "y": 91.0,
+      "width": 750.0,
+      "height": 46.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_close",
+      "kind": "button",
+      "x": 1137.0,
+      "y": 90.0,
+      "width": 54.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_body",
+      "kind": "row",
+      "x": 119.0,
+      "y": 157.0,
+      "width": 1072.0,
+      "height": 506.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_grid_wrap",
+      "kind": "panel",
+      "x": 119.0,
+      "y": 157.0,
+      "width": 628.0,
+      "height": 506.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_grid_cap",
+      "kind": "label",
+      "x": 144.0,
+      "y": 182.0,
+      "width": 578.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_grid",
+      "kind": "grid",
+      "x": 144.0,
+      "y": 222.0,
+      "width": 578.0,
+      "height": 366.0,
+      "interactive": false
+    },
+    {
+      "id": "slot_0",
+      "kind": "icon_slot",
+      "x": 144.0,
+      "y": 222.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_1",
+      "kind": "icon_slot",
+      "x": 292.0,
+      "y": 222.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_2",
+      "kind": "icon_slot",
+      "x": 440.0,
+      "y": 222.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_3",
+      "kind": "icon_slot",
+      "x": 588.0,
+      "y": 222.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_4",
+      "kind": "icon_slot",
+      "x": 144.0,
+      "y": 412.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_5",
+      "kind": "icon_slot",
+      "x": 292.0,
+      "y": 412.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_6",
+      "kind": "icon_slot",
+      "x": 440.0,
+      "y": 412.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "slot_7",
+      "kind": "icon_slot",
+      "x": 588.0,
+      "y": 412.0,
+      "width": 134.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_foot",
+      "kind": "row",
+      "x": 144.0,
+      "y": 602.0,
+      "width": 578.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bdg_cap",
+      "kind": "badge",
+      "x": 144.0,
+      "y": 604.0,
+      "width": 148.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_tip",
+      "kind": "label",
+      "x": 304.0,
+      "y": 608.0,
+      "width": 418.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_detail",
+      "kind": "panel",
+      "x": 771.0,
+      "y": 157.0,
+      "width": 420.0,
+      "height": 506.0,
+      "interactive": false
+    },
+    {
+      "id": "det_top",
+      "kind": "row",
+      "x": 798.0,
+      "y": 182.0,
+      "width": 366.0,
+      "height": 128.0,
+      "interactive": false
+    },
+    {
+      "id": "det_icon",
+      "kind": "icon_slot",
+      "x": 798.0,
+      "y": 185.0,
+      "width": 122.0,
+      "height": 122.0,
+      "interactive": true
+    },
+    {
+      "id": "det_meta",
+      "kind": "column",
+      "x": 936.0,
+      "y": 182.0,
+      "width": 228.0,
+      "height": 128.0,
+      "interactive": false
+    },
+    {
+      "id": "det_name",
+      "kind": "label",
+      "x": 936.0,
+      "y": 197.0,
+      "width": 228.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "det_rar",
+      "kind": "badge",
+      "x": 936.0,
+      "y": 235.0,
+      "width": 156.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "det_pwr",
+      "kind": "label",
+      "x": 936.0,
+      "y": 271.0,
+      "width": 228.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "stat_dmg",
+      "kind": "progress_bar",
+      "x": 798.0,
+      "y": 322.0,
+      "width": 366.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "stat_chg",
+      "kind": "progress_bar",
+      "x": 798.0,
+      "y": 362.0,
+      "width": 366.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "stat_rng",
+      "kind": "progress_bar",
+      "x": 798.0,
+      "y": 402.0,
+      "width": 366.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "det_desc_1",
+      "kind": "label",
+      "x": 798.0,
+      "y": 442.0,
+      "width": 366.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "det_desc_2",
+      "kind": "label",
+      "x": 798.0,
+      "y": 480.0,
+      "width": 366.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "det_acts",
+      "kind": "row",
+      "x": 798.0,
+      "y": 518.0,
+      "width": 366.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "btn_equip",
+      "kind": "button",
+      "x": 798.0,
+      "y": 518.0,
+      "width": 165.0,
+      "height": 58.0,
+      "interactive": true
+    },
+    {
+      "id": "cta_upgrade",
+      "kind": "button",
+      "x": 977.0,
+      "y": 518.0,
+      "width": 187.0,
+      "height": 58.0,
+      "interactive": true
+    }
+  ]
+}

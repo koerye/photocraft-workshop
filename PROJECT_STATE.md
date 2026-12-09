@@ -9,12 +9,12 @@
 
 ## 当前可运行状态
 - **最新构建与便携打包产物**（Windows x64 | i9-14900KF | 64 GB RAM | RTX 4090 D | Rust `1.100.0`）：
-  - **根目录便携版（已同步最新 功能语义 v5.1 + 矢量工坊 + 实机体验 Release 版）**：`photocraft.exe`（`274.36 MiB`，`2026-12-04 19:20`，SHA-256 `71FA9293…`）、`photocraft-cli.exe`（`85.34 MiB`）、`craft-studio.exe`（`2026-12-04`，SHA-256 `91A804DD…`），与 `target\release\` SHA-256 逐字节一致。
-  - **Windows 便携压缩包**：`dist\release\photocraft-0.23.1-workshop-windows-x64-portable.zip`（`143.81 MiB`，`2026-12-04 19:21`，SHA-256 `F558DE16…`，已同步最新 `photocraft.exe` / `craft-studio.exe` / `photocraft-cli.exe`）及 `dist\release\SHA256SUMS.txt`。
-  - `craft-studio\target\release\craft-studio.exe`：最新 Release 编成（`2026-12-04`，已同步至根目录 `craft-studio.exe`，新增 `color outline`、`color role-budget`、`svg validate --role --luminance-key` 与 `svg_trace.rs` 4 条命令）。
-  - `photocraft\target\release\photocraft-cli.exe`：`85.34 MiB`（`2026-11-27 14:25`，`1,020` 条命令，已含全部安全/MCP 修复）。
-  - `photocraft\target\release\photocraft.exe`：`274.36 MiB`（`2026-12-04 19:20`，E-core Release 编成 `26m49s`，已集成 StyleDNA Inspector v5.1「功能语义边界 & 同色系描边推算」卡片 + 矢量工坊 + 实机体验模式）。
-- **构建稳定提示**：i9-14900KF 执行 ThinLTO Release 链接偶发 `rustc_driver.dll` `0xc0000005`；PowerShell 绑定 16 颗 E-core 请使用 `[IntPtr]::new([int64]4294901760)`（勿直接用负号截断的 `0xFFFF0000`）。
+  - **根目录便携版（已同步最新 Phase 2 `photocraft-workshop` 独立拆包 + v5.3 `image_skin`/旋转扇形/Inspector ±4096px 修复版）**：`photocraft.exe`（`276.09 MiB`，`2026-12-09 17:33`，`release-fast` + `rust-lld` 23.1.5，SHA-256 `C0C2DAB9…`）、`photocraft-cli.exe`（`86.08 MiB`，SHA-256 `BA7FD3D9…`）、`craft-studio.exe`（v5.3 Release，SHA-256 `405A5FBE…`）。
+  - **Windows 便携压缩包**：`dist\release\photocraft-0.23.1-workshop-windows-x64-portable.zip`（`134.52 MiB`，`2026-12-09 17:33`，277 条目，SHA-256 `55F1AFB6…`，已同步三大最新二进制、`craft-i18n` 与文档脚本）及 `dist\release\SHA256SUMS.txt`。
+  - `craft-studio\target\release\craft-studio.exe`：最新 v5.3 Release 编成（`2026-12-09`，已同步至根目录 `craft-studio.exe`，新增 `NodeSkin.image_skin` 雕刻图/9-Slice 皮肤、`Button.visible_label`、`AnchorItem` `rotation_deg` + `overlap_group` 防 7 层文字透穿遮罩、`ProvenanceKind::GeneratedRaster` SHA-256 溯源）。
+  - `photocraft\target\release\photocraft-cli.exe`：`86.08 MiB`（`2026-12-08`，`1,020` 条命令，已含全部安全/MCP 修复）。
+  - `photocraft\target\release-fast\photocraft.exe`：`276.09 MiB`（`2026-12-09 17:33`，Phase 1+2 快编 + 独立拆包链路：修改 `photocraft-workshop` 面板/MCP 热重编整份桌面端仅 **`22.13s`（73.2× 提速）**；修改底层 `craft-ui-composer` 引擎热重编整份桌面端仅 **`33.59s`（48.2× 提速）**，26.8 万行 `photocraft-ui-egui` 100% 跳过不重编；全核 `-j 12` + `lto="off"` 零 `0xc0000005` 崩溃）。
+- **构建稳定与快编提示**：日常便携版构建直接运行根目录 `.\build_photocraft_fast.ps1 -Jobs 12 -Pack`（采用 `lto = "off"` + `codegen-units = 16` + `rust-lld` + `RUST_MIN_STACK=67108864`，已验证全核零崩溃且 2.5 分钟出包）；仅大版本发版跑原 `[profile.release]` ThinLTO 时在 i9-14900KF 上绑定 16 颗 E-core：`[IntPtr]::new([int64]4294901760)`。
 
 ## 启动 / 构建 / 测试命令
 ```powershell
@@ -31,10 +31,11 @@ cargo build --release -p craft-studio-cli -j 4
 $env:CRAFT_I18N_DIR = "e:\YYeGame\Github\PhotoCraft\craft-i18n"
 Set-Location "e:\YYeGame\Github\PhotoCraft\photocraft"
 cargo xtask layers; cargo xtask panel-commands; cargo xtask i18n-report
-cargo test -j 4 -p photocraft-ui-egui --lib -- studio_project case_manager ui_studio material_studio studio_bridge control::studio seam_overlay menus::workshop
+cargo test -j 12 -p photocraft-workshop --lib
+cargo test -j 4 -p photocraft-ui-egui --lib -- seam_overlay menus::workshop
 cargo test -j 4 -p photocraft-automation --lib; cargo test -j 4 -p photocraft-engine-core --lib seamless_cmds
 cargo test -j 4 -p photocraft --bin photocraft -- discover_workspace_root auto_mcp_workspace
-cargo clippy -j 4 -p photocraft-ui-egui -p photocraft-automation -p photocraft-engine-core -p photocraft -p photocraft-cli --lib --bins
+cargo clippy -j 12 -p photocraft-ui-egui -p photocraft-workshop -p photocraft --lib --bins -- -D warnings
 
 # D. 案例库完整性门禁与 design_engine 回归
 Set-Location "e:\YYeGame\Github\PhotoCraft"
@@ -42,18 +43,44 @@ python tools/validate_cases.py; python -m unittest discover -s design_engine -v
 ```
 
 ## 核心文件与入口（10 项）
-1. `photocraft/crates/ui-egui/src/control/studio.rs` & `crates/automation/src/{workspace.rs,server.rs,server/conventions.rs}`：39 个 MCP 工具与 `AuthorizedWorkspace` 全路径读写沙箱。
-2. `photocraft/apps/photocraft/src/main.rs` & `services.rs`：受控自动 MCP 桥接（强制 `.photocraft_mcp.token` + 最小权限 `cases/outputs/benchmarks` 授权）。
-3. `photocraft/crates/ui-egui/src/material_studio/{worker.rs,mod.rs,node_meta.rs,preview.rs}`：非阻塞后台求值/3D GGX Worker、50 步 Undo/Redo、43 节点全覆盖端口元数据与检查器。
-4. `photocraft/crates/ui-egui/src/ui_studio/{worker.rs,mod.rs,inspector.rs,ops.rs,playtest.rs,svg_workshop.rs}`：异步 2× Retina 烘焙、50 步 Undo/Redo、**实机体验与实用性体检模式 (`▶ 实机体验` / `F5`)** 与 **✦ 矢量工坊 · 图像→CraftSVG**。
-5. `photocraft/crates/ui-egui/src/{studio_project.rs,case_manager.rs,studio_bridge.rs}`：安全删库（防符号链接误删+原子写）、LRU 缩略图 Worker、16-bit 内存直传桥接。
-6. `photocraft/crates/ui-egui/src/menus/workshop.rs`：全进程内调用 7 套 UI / 5 套材质预设（已清除硬编码子进程）。
+1. `photocraft/crates/ui-egui/src/workshop_host.rs` & `photocraft/crates/workshop/src/{lib.rs,control_studio.rs}`：`WorkshopHost` 解耦边界、`photocraft-workshop` L6 独立 crate 与 39 个 MCP 工具（全路径 `AuthorizedWorkspace` 沙箱）。
+2. `photocraft/apps/photocraft/src/main.rs` & `services.rs`：在应用启动时挂载 `photocraft_workshop::install(&mut app)` 与受控自动 MCP 桥接（强制 `.photocraft_mcp.token` + 最小权限 `cases/outputs/benchmarks` 授权）。
+3. `photocraft/crates/workshop/src/material_studio/{worker.rs,mod.rs,node_meta.rs,preview.rs}`：非阻塞后台求值/3D GGX Worker、50 步 Undo/Redo、43 节点全覆盖端口元数据与检查器。
+4. `photocraft/crates/workshop/src/ui_studio/{worker.rs,mod.rs,inspector.rs,ops.rs,playtest.rs,svg_workshop.rs}`：异步 2× Retina 烘焙、50 步 Undo/Redo、**实机体验与实用性体检模式 (`▶ 实机体验` / `F5`)** 与 **✦ 矢量工坊 · 图像→CraftSVG**。
+5. `photocraft/crates/workshop/src/{studio_project.rs,case_manager.rs,studio_bridge.rs,presets.rs}`：安全删库（防符号链接误删+原子写）、LRU 缩略图 Worker、16-bit 内存直传桥接与内置 7 UI / 5 材质预设生成。
+6. `photocraft/crates/ui-egui/src/menus/workshop.rs` & `xtask/src/layers.rs`：AI Workshop 菜单元数据/i18n 通知桥与 29-crate 依赖分层门禁（`FORBIDDEN_DEPS` 永久禁止 `ui-egui` 依赖 `craft-ui-composer`/`craft-matgraph`/`craft-pbr-preview`）。
 7. `craft-studio/crates/craft-ui-composer/src/{baker.rs,craft_primitives.rs,svg_skin.rs,color_intel.rs,layout.rs,linter.rs}`：v5 UI 引擎核心。
 8. `craft-studio/crates/{craft-matgraph,craft-pbr-preview,craft-seamless}/src/`：LRU `EvalCache`、16-bit 高度与 GL/DX 法线、GGX 预览、`rayon` 无缝引擎。
-9. `cases/{index.json,README.md}` & `tools/validate_cases.py`：20 个永久案例（`001`..`019`，含历史双 `007`；`next_case_number: 20`）与自动校验脚本。
+9. `cases/{index.json,README.md}` & `tools/validate_cases.py`：26 个永久案例（`001`..`024`，含历史双 `007` 与双 `020`；`next_case_number: 25`）与自动校验脚本。
 10. `craft-i18n/locales/zh-hans/photocraft.tsv`：简体中文 `1831/1831 (100.00%)`。
 
-## 已验证功能与证据（最后验证：2026-12-04 18:02 +08:00）
+## 已验证功能与证据（最后验证：2026-12-09 17:37 +08:00）
+- **Phase 2 架构彻底解耦：抽出独立 `photocraft-workshop` L6 Crate（`27 分钟 → 22 秒 / 33 秒`，实测 `48×–73×` 提速）**：
+  - **解耦架构**：在 `photocraft-ui-egui` 定义零 `craft-*` 依赖的 `WorkshopHost` trait（[workshop_host.rs](file:///e:/YYeGame/Github/PhotoCraft/photocraft/crates/ui-egui/src/workshop_host.rs)，`take-and-restore` 纯安全 Rust 满足 `unsafe_code = "forbid"`），从 26.8 万行 `photocraft-ui-egui` 完整抽离 2.2 万行工作室模块（`ui_studio` / `material_studio` / `case_manager` / `studio_project` / `studio_bridge` / `control_studio` / `presets`）至独立 crate `photocraft/crates/workshop`，并在 `apps/photocraft/src/main.rs` 装配 `photocraft_workshop::install(&mut app)`；`photocraft-ui-egui/Cargo.toml` 彻底移除 `craft-ui-composer` / `craft-matgraph` / `craft-pbr-preview`。
+  - **防回归门禁 (`xtask/src/layers.rs`)**：将 `workshop` 注册为 L6（排在 `ui-egui` 之后），并新增 `FORBIDDEN_DEPS` 硬门禁，永久禁止 `photocraft-ui-egui` 重新引入 `craft-ui-composer` / `craft-matgraph` / `craft-pbr-preview`；`cargo xtask layers`（**29 crates OK**）、`panel-commands`（**0 违规**）、`i18n-report`（**`zh-hans 1831/1831 100.00%`**）全绿。
+  - **实测 `--timings` 与单测提速**：
+    - 改 `photocraft-workshop` 面板/MCP → 重编整份 276 MiB `photocraft.exe`：**`22.13s`**（`workshop 9.18s` + `photocraft 11.38s`，`ui-egui 0.00s` 跳过，较 27 分钟 **`73.2×` 提速**）；
+    - 改底层 `craft-ui-composer`（`opt-level=3`）→ 重编整份 276 MiB `photocraft.exe`：**`33.59s`**（`craft-ui-composer 17.08s` 流水线衔接 `workshop 8.83s` + `photocraft 12.56s`，`ui-egui 0.00s` 跳过，较 27 分钟 **`48.2×` 提速**）；
+    - `cargo test --offline -j 12 -p photocraft-workshop --lib`：**44/44 PASS**（增量编译 **`21.29s`** + 运行 `4.24s`，原需 `4m 41s`）；三包 `clippy -D warnings` **0 警告**；
+  - **实机 MCP 全工作区等价验收**：新版便携包 `photocraft.exe`（SHA-256 `c0c2dab9…`）+ `dist\release\photocraft-0.23.1-workshop-windows-x64-portable.zip`（`134.52 MiB`，SHA-256 `55f1afb6…`）已实机启动并验证 `studio_status`、`studio_cases_list`、`ui_studio_load`（Case `024` v2 `01_home` `lintScore=100` / `renderedWcagMinRatio=4.93:1` + `ui_screenshot` 目检通过）与 `studio_case_open`（Case `017` 材质图 104 节点 `seamScore=0.0`）。
+- **Phase 1 构建提速落地（`27 分钟 → 2 分 26 秒`，实测 `11.1×` 提速）+ 桌面端 v5.3 打包与实机 Bug 修复**：
+  - **快编发布链路**：在 `photocraft/Cargo.toml` 新增 `[profile.release-fast]`（`lto = "off"`、`codegen-units = 16`、`craft-*` 保持 `opt-level = 3`、`photocraft-ui-egui` 设 `opt-level = 1`），并落地一键脚本 [build_photocraft_fast.ps1](file:///e:/YYeGame/Github/PhotoCraft/build_photocraft_fast.ps1)（自动解析工具链自带 `rust-lld.exe` 23.1.5 + `RUST_MIN_STACK=67108864` + 自动同步根目录 exe、重打便携 zip 与更新 `SHA256SUMS.txt`）。
+  - **实测 `--timings` 数据**：首次 911 单元全冷编 **`8m 41s`**（`craft-ui-composer 37.6s`、`photocraft-ui-egui 148.7s`、`photocraft` 编译+链接仅 **`15.7s`**）；二次增量热重编 + 链接 **`2m 26s`**，全核 `-j 12` 零崩溃；PE 延迟导入表实测完整保留 `opengl32.dll`、`prntvpt.dll`、`windows.data.pdf.dll`。
+  - **实机视觉验收顺手捕获并修复真 Bug**：首次实机 `ui_screenshot` 发现 `inspector.rs` 中 `AnchorItem.offset_x/y` 硬编码 `.range(-800.0..=800.0)` 导致 `1280×720` 画布右侧锚点被 egui 静默裁剪回 `800px`；已放宽至 `±4096px` + `.clamp_existing_to_range(false)` 并新增 `rotation_deg` 实时旋转角编辑框，热重编 `2m 26s` 后再次实机 MCP 加载 Case `024` v2 `01_home`（`lintScore=100`, `renderedWcagMinRatio=4.93:1`, `0 issues`）并留存实机截图 `cases/024_mayan_jungle_deck_ui/live_photocraft_v53_mayan_v2.png` 目检全通过。
+- **方案 A 落地：`craft-ui-composer` v5.3 雕刻贴图皮肤 + 旋转扇形引擎 + Case `024_mayan_jungle_deck_ui` v2 重制（Antigravity + GPT + DeepSeek 三方共识）**：
+  - **引擎升级 (`craft-ui-composer` v5.3)**：
+    - `NodeSkin.image_skin`（`Contain`/`Stretch`/`Cover`/`NineSlice { left, top, right, bottom }` + `content_insets` + 交互态预乘 Alpha 双线性渲染），支持 `Panel`/`Row`/`Button`/`IconSlot` 挂载无字雕刻手绘硬件贴图；
+    - `Button.visible_label: Option<bool>`：纯图标石雕按钮保留 `label` 供无障碍与 Playtest，关闭像素字形绘制并跳过对比度误报；
+    - `AnchorItem.{rotation_deg, overlap_group}`：2×2 超采样预乘 Alpha 旋转 + 同组前景 Alpha 遮罩同步擦除前序 `05_ornaments`/`06_components_overlay`/`07_typography`（彻底杜绝 7 层 PSD 扇形叠牌文字透穿）+ 旋转 `TextMark` AABB 映射；
+    - `TraceProvenance.{kind: VectorTrace|GeneratedRaster, model, sha256}`：诚实溯源生成栅格与描图矢量（`svg_workshop.rs` / `ops.rs` 同步适配）。
+  - **Case `024_mayan_jungle_deck_ui` v2 重制**：NanoBanana3 产 14 件玛雅石雕硬件与 5 张全出血牌画（连通域隔离 + W3C 三底质检零白边 + SHA-256 清单），精准修复用户 6 处红圈痛点（撕裂卷轴+5 Buff、石雕圆图标钮、羽毛翡翠 `END` 盾牌、底部遗迹石墙+双翼图腾柱+倾斜 `16`/`3` 牌堆、5 卡 `-9°..+9°` 扇形无透穿、9-Slice 青苔翡翠石框）；全 3 屏（`01_home` / `02_bag` / `03_settings`）像素级 Lint **100/100**（WCAG `>= 6.17:1`，像素实测 `>= 4.74:1`，barren `<= 1.1%`，0 重叠，0 警告），`photocraft-cli` 合成 3 份真 7 层 `.psd`（`5.56 / 3.04 / 2.79 MiB`，回环 `max_diff=1`）；同步沉淀双轨规范至 `.agents/skills/game-ui-design/SKILL.md` v5.3。
+  - **验证结果**：`craft-studio` 全仓单测 **122/122 PASS**（`craft-ui-composer` **74/74**，含 3 项 v5.3 新增回归测试）+ `clippy --all-targets -D warnings` **0 警告** + Release `craft-studio.exe` 重编同步；`photocraft-ui-egui` `ui_studio / studio_project / control::studio` **25/25 PASS** + `clippy --lib -D warnings` **0 警告**；`validate_cases.py` **PASS（0 错误，24 案例 / 348+541+217 路径全过）**。
+- **NanoBanana3 + PhotoCraft MCP 三风格×三界面商业游戏 UI 套件（Cases `022` / `023` / `024`，共 9 屏全部 `100/100` + 9 份实机 7 层 PSD）**：
+  - **生产链路**：利用 NanoBanana3 精确 HEX 色值控制与主体隔离生成 3 套 16:9 无 HUD 世界底图、3 枚孤立英雄立绘与 3×9=27 枚精绘装备/道具/圣物图标（全部经 3 底色 W3C 去白边质检零白边）；本地 RTX 4090 D `Unlimited-SVG` 实测矢量描图 `jade_amulet.svg`（`IoU=0.982`）与 `sun_shield.svg`（`IoU=0.975`）；作者编写 33 套参数化 CraftSVG 皮肤（`svg validate` 0 错误/0 警告）；全 9 屏经实时 PhotoCraft MCP（`ui_studio_load` → `ui_studio_send_to_photo` 7 层内存直建 → `doc_save`）零重编译验收并产出 9 份可编辑真 7 层 `.psd`（`1.07–4.52 MiB`）。
+  - **Case `022_brawl_arcade_lobby_ui`（荒野乱斗动感斜切街机卡通风，1280×720）**：`01_home` / `02_bag` / `03_settings` 全 3 屏 **100/100**（WCAG `>= 7.23:1`，像素实测 `>= 5.32:1`，barren `0%`，0 重叠，12 套斜切粗黑描边 CraftSVG，3×7 层 PSD）。
+  - **Case `023_pixel_dungeon_raid_ui`（我的勇者像素暗夜地牢 RPG 风，1280×720）**：`01_home` / `02_bag` / `03_settings` 全 3 屏 **100/100**（WCAG `>= 4.59:1`，像素实测 `>= 4.59:1`，barren `0%`，0 重叠，10 套阶梯像素双材质 CraftSVG，3×7 层 PSD）。
+  - **Case `024_mayan_jungle_deck_ui`（玛雅雨林手绘石雕卡牌风，1280×720）**：`01_home`（含左挂织布遗物旗与三连仪式手牌）/ `02_bag` / `03_settings` 全 3 屏 **100/100**（WCAG `>= 4.60:1`，barren `<= 3.0%`，0 重叠，11 套雕玉回纹与羊皮纸 CraftSVG + 2 枚实测描图 SVG，3×7 层 PSD）。
+  - **门禁**：`validate_cases.py` **PASS（0 错误，24 案例全绿）**。
 - **参考图描图成为必经流程（2026-12-08）**：
   - **来源门禁**：`StyleDNA.reference_images` 一旦声明，lint 要求每个装饰（AssetKit 冠饰/角饰/关闭按钮/图标）与 SVG 皮肤带 `TraceProvenance`（来源图、裁框、轮廓吻合度、色差、截断边、补全步骤）；手绘替身报 `UNTRACED_ORNAMENT`（每处 -4，至多 -16），截断未补全报 `TRACE_INCOMPLETE`（每处 -6，至多 -18）。Case 021 v1 手绘版在门禁下降为 84。
   - **截断检测与补全**：描图比对报告新增 `cut_edges`；`strip_svg_groups` / `mirror_complete_svg`；CLI `svg propose`（从参考图提出候选元素）、`svg complete`（去组 / 镜像并复检截断）。
@@ -109,7 +136,7 @@ python tools/validate_cases.py; python -m unittest discover -s design_engine -v
     - 生态：`design_engine` 单测 **17/17 PASS**（原 `15/16` 失败，已实测对接新版 Release `craft-studio.exe`），`python tools/validate_cases.py` **PASS（0 错误，14 案例 / 221+333+109 路径全过）**。
 
 ## 已知问题与未验证项
-- **尚未实施的中长期架构项（路线 B/C）**：根目录及 `craft-studio/` 尚未纳入统一 Git 仓库；`photocraft/crates/ui-egui` 仍有 ~20k LOC 工作室业务逻辑待抽离至 L5 `photocraft-workshop`（以实现无头 CLI/MCP 对等）；工作室面板仍有 319 处硬编码暗色 `Color32` 与中文直出；`wgpu` 实时 3D PBR 视口与 `taffy`+多行 CJK 布局待按独立原型推进。
+- **尚未实施的中长期架构项（路线 B/C）**：根目录及 `craft-studio/` 尚未纳入统一 Git 仓库；`photocraft-workshop` 已成功从 `photocraft-ui-egui` 拆离为 L6 独立 crate，后续若需“不发桌面版热更引擎”可按需演进至 Phase 3 Sidecar；工作室面板仍有 319 处硬编码暗色 `Color32` 与中文直出；`wgpu` 实时 3D PBR 视口与 `taffy`+多行 CJK 布局待按独立原型推进。
 - **未验证项**：未在 Unity/Unreal/Godot 引擎中实机导入验证 16-bit 高度图与 DirectX 伴生法线；未运行 `photocraft` 全仓 4000+ 历史单测与 `wasm32` 体积门禁。
 
 ## 下一步建议

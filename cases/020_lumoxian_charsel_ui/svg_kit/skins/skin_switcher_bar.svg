@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="ssDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2532"/>
+      <stop offset="100%" stop-color="#11151E"/>
+    </linearGradient>
+    <linearGradient id="ssBtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D374A"/>
+      <stop offset="100%" stop-color="#1B222F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="{{w-4}}" height="{{h-5}}" rx="7" fill="#06080C" opacity="0.72"/>
+  <rect x="2" y="2" width="44" height="{{h-6}}" rx="6" fill="#8C7141" stroke="#090C11" stroke-width="2.2"/>
+  <rect x="4" y="4" width="40" height="{{h-10}}" rx="4.2" fill="url(#ssBtn)"/>
+  <polygon points="28,{{h*0.5-7}} 18,{{h*0.5-1}} 28,{{h*0.5+5}}" fill="#F5EFE0"/>
+  <rect x="52" y="2" width="{{w-104}}" height="{{h-6}}" rx="6" fill="#705C3B" stroke="#090C11" stroke-width="2.2"/>
+  <rect x="54" y="4" width="{{w-108}}" height="{{h-10}}" rx="4.2" fill="url(#ssDark)"/>
+  <rect x="{{w-46}}" y="2" width="44" height="{{h-6}}" rx="6" fill="#8C7141" stroke="#090C11" stroke-width="2.2"/>
+  <rect x="{{w-44}}" y="4" width="40" height="{{h-10}}" rx="4.2" fill="url(#ssBtn)"/>
+  <polygon points="{{w-28}},{{h*0.5-7}} {{w-18}},{{h*0.5-1}} {{w-28}},{{h*0.5+5}}" fill="#F5EFE0"/>
+</svg>

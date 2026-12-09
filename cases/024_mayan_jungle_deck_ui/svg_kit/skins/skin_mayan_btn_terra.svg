@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}">
+  <polygon points="8,3 {{w-8}},3 {{w-3}},8 {{w-3}},{{h-8}} {{w-8}},{{h-3}} 8,{{h-3}} 3,{{h-8}} 3,8" fill="#A83828" stroke="#1C1810" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="10" y="7" width="{{w-20}}" height="4" fill="#F29E8E" opacity="0.48"/>
+</svg>

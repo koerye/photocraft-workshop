@@ -887,7 +887,7 @@ fn collect_style_artworks<'a>(style: &'a StyleDNA, out: &mut Vec<(String, Option
 fn collect_spec_artworks<'a>(node: &'a UINode, out: &mut Vec<(String, Option<&'a TraceProvenance>)>) {
     let mut push_skin = |id: &str, skin: &'a Option<NodeSkin>| {
         if let Some(sk) = skin {
-            if sk.has_svg_skin() {
+            if sk.has_custom_skin() {
                 out.push((format!("{id}.skin"), sk.provenance.as_ref()));
             }
             for (i, o) in sk.ornaments.iter().enumerate() {

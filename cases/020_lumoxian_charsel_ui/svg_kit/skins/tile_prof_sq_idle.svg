@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="sqiDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#202735"/>
+      <stop offset="55%" stop-color="#161C27"/>
+      <stop offset="100%" stop-color="#10151E"/>
+    </linearGradient>
+    <linearGradient id="sqiRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#876F49"/>
+      <stop offset="100%" stop-color="#3B332A"/>
+    </linearGradient>
+  </defs>
+  <!-- Grounded Contact Lip -->
+  <rect x="2.5" y="6" width="{{w-5}}" height="{{h-6}}" rx="8" fill="#05070B" opacity="0.76"/>
+  <!-- Outer Sculpted Bronze-Obsidian Square Bezel -->
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-6}}" rx="8" fill="url(#sqiRim)" stroke="#080B10" stroke-width="2.4"/>
+  <rect x="4.8" y="4.8" width="{{w-9.6}}" height="{{h-11.6}}" rx="5.5" fill="url(#sqiDark)"/>
+  <!-- Subtle Cross Seal Guide Lines -->
+  <line x1="{{w*0.5}}" y1="9" x2="{{w*0.5}}" y2="{{h-13}}" stroke="#8F764D" stroke-width="0.8" opacity="0.16"/>
+  <line x1="9" y1="{{(h-4)*0.5}}" x2="{{w-9}}" y2="{{(h-4)*0.5}}" stroke="#8F764D" stroke-width="0.8" opacity="0.16"/>
+  <!-- 4 Corner Antique-Bronze Rivets -->
+  <circle cx="10.5" cy="10.5" r="1.6" fill="#A68854" opacity="0.78"/>
+  <circle cx="{{w-10.5}}" cy="10.5" r="1.6" fill="#A68854" opacity="0.78"/>
+  <circle cx="10.5" cy="{{h-13.5}}" r="1.6" fill="#A68854" opacity="0.78"/>
+  <circle cx="{{w-10.5}}" cy="{{h-13.5}}" r="1.6" fill="#A68854" opacity="0.78"/>
+</svg>

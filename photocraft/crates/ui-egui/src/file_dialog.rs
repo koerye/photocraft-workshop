@@ -295,7 +295,7 @@ impl PhotocraftApp {
     }
 
     /// Asynchronous filtered file picker starting in `initial_dir` (e.g. the Case Library `cases/`).
-    pub(crate) fn pick_file_bytes_in_dir(
+    pub fn pick_file_bytes_in_dir(
         &mut self,
         extensions: &[&str],
         initial_dir: Option<PathBuf>,

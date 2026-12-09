@@ -1,0 +1,70 @@
+{
+  "case_id": "020_lumoxian_charsel_ui",
+  "number": 20,
+  "title": "《戮魔仙》选择角色 / 创建角色国漫炭墨宣纸重设计双态套件 (Lumoxian Character Select Ink-Scroll Shrine UI)",
+  "category": "game_ui",
+  "created_at": "2026-12-07T18:14:00+08:00",
+  "pipeline": "game-ui-design SKILL v5.1 (Ink-Scroll Shrine: Hand-Painted Guoman Cliff Bagua Dais + 5 W3C-Decontaminated Metallic/Enamel Sect Weapon Medallions + 16 Parametric CraftSVG Skins + Real Game Hero Rigs & Alimama DongFangDaKai / Alibaba PuHuiTi 2.0 Fonts + Single Electric-Gold 2.5D Primary CTA) + craft-ui-composer v5 + color_policy_version: 2 (SplitChiaroscuro / ParchmentPaper) + 2x 7-Layer PSD",
+  "style_dna": {
+    "name": "lumoxian_ink_scroll_v1",
+    "file": "lumoxian_ink_scroll_style.json",
+    "color_policy_version": 2,
+    "luminance_key": "split_chiaroscuro",
+    "shadow_material": "parchment_paper",
+    "surface_kind": "parchment",
+    "canvas_size": [
+      1280,
+      720
+    ],
+    "svg_skins_count": 17,
+    "painterly_assets_count": 9
+  },
+  "screens": [
+    {
+      "id": "01_charsel_sword_new",
+      "label": "01 剑修 · 全新修士创建态 (1280×720)",
+      "spec": "screens/01_charsel_sword_new/spec.json",
+      "composite": "screens/01_charsel_sword_new/output/01_charsel_sword_new_composite.png",
+      "ui_bounds": "screens/01_charsel_sword_new/output/01_charsel_sword_new_ui_bounds.json",
+      "nine_slice": "screens/01_charsel_sword_new/output/01_charsel_sword_new_nine_slice.json",
+      "lint": "screens/01_charsel_sword_new/output/01_charsel_sword_new_lint.json",
+      "psd": "01_charsel_sword_new_7layers.psd",
+      "lint_score": 100
+    },
+    {
+      "id": "02_charsel_dao_created",
+      "label": "02 刀修 · 已建渡劫九层态 (1280×720)",
+      "spec": "screens/02_charsel_dao_created/spec.json",
+      "composite": "screens/02_charsel_dao_created/output/02_charsel_dao_created_composite.png",
+      "ui_bounds": "screens/02_charsel_dao_created/output/02_charsel_dao_created_ui_bounds.json",
+      "nine_slice": "screens/02_charsel_dao_created/output/02_charsel_dao_created_nine_slice.json",
+      "lint": "screens/02_charsel_dao_created/output/02_charsel_dao_created_lint.json",
+      "psd": "02_charsel_dao_created_7layers.psd",
+      "lint_score": 100
+    }
+  ],
+  "showcase_board": "lumoxian_charsel_showcase.png",
+  "reference": "reference/ref_lumoxian_charsel_before.jpg",
+  "verification_sheets": [
+    "lumoxian_charsel_showcase.png",
+    "qa_020_before_after_compare.png",
+    "qa_020_3backdrops.png",
+    "lumoxian_charsel_stress_sheet.png",
+    "live_photocraft_case020.png"
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_charsel_sword_new": 100,
+      "02_charsel_dao_created": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 7.16,
+    "stress_sheet_min_ratio": 5.12,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 17,
+    "painterly_assets": 9,
+    "psd_files": 2,
+    "psd_layers": 7
+  }
+}

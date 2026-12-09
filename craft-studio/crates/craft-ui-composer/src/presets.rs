@@ -989,7 +989,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button { skin: None,
+                            UINode::Button { skin: None, visible_label: None,
                                 id: "btn_danger".to_owned(),
                                 label: "关闭".to_owned(),
                                 variant: ButtonVariant::Danger,
@@ -1015,7 +1015,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                                     ..LayoutProps::default()
                                 },
                                 children: vec![
-                                    UINode::Button { skin: None,
+                                    UINode::Button { skin: None, visible_label: None,
                                         id: "btn_cancel".to_owned(),
                                         label: "一键捐献".to_owned(),
                                         variant: ButtonVariant::Secondary,
@@ -1030,7 +1030,7 @@ pub fn xianxia_chibi_dialog_spec(style: &StyleDNA) -> UISpec {
                                             ..LayoutProps::default()
                                         },
                                     },
-                                    UINode::Button { skin: None,
+                                    UINode::Button { skin: None, visible_label: None,
                                         id: "btn_confirm".to_owned(),
                                         label: "前往修炼".to_owned(),
                                         variant: ButtonVariant::Primary,
@@ -1436,7 +1436,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                             ..LayoutProps::default()
                         },
                         children: vec![
-                            UINode::Button { skin: None,
+                            UINode::Button { skin: None, visible_label: None,
                                 id: "btn_danger".to_owned(),
                                 label: danger_lbl.to_owned(),
                                 variant: ButtonVariant::Danger,
@@ -1462,7 +1462,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                                     ..LayoutProps::default()
                                 },
                                 children: vec![
-                                    UINode::Button { skin: None,
+                                    UINode::Button { skin: None, visible_label: None,
                                         id: "btn_cancel".to_owned(),
                                         label: "CANCEL".to_owned(),
                                         variant: ButtonVariant::Secondary,
@@ -1477,7 +1477,7 @@ pub fn sample_dialog_spec(style: &StyleDNA) -> UISpec {
                                             ..LayoutProps::default()
                                         },
                                     },
-                                    UINode::Button { skin: None,
+                                    UINode::Button { skin: None, visible_label: None,
                                         id: "btn_confirm".to_owned(),
                                         label: confirm_lbl.to_owned(),
                                         variant: ButtonVariant::Primary,

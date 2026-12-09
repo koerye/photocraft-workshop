@@ -325,6 +325,14 @@ pub struct AnchorItem {
     pub width: SizeSpec,
     #[serde(default)]
     pub height: SizeSpec,
+    /// Optional rotation angle in degrees around the anchored item's center (ideal for fanned cards
+    /// and hand-inked tilted card stacks; `0.0` takes the fast orthogonal path).
+    #[serde(default)]
+    pub rotation_deg: f32,
+    /// Optional intentional overlap group name (e.g., `"hand_fan"`). Siblings sharing the same
+    /// group may overlap intentionally while preserving 7-layer z-masking and non-group overlap gates.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub overlap_group: Option<String>,
     pub node: Box<UINode>,
 }
 
@@ -493,11 +501,15 @@ pub enum UINode {
         surface_edge: Option<SurfaceEdgeSpec>,
         #[serde(default)]
         text_align: Option<TextAlign>,
-        /// Optional CraftSVG skin (`svg_template` / `svg_template_path`, `bg_override` = the skin's real
-        /// fill) replacing the procedural button body. The engine still draws the label, so the button
-        /// keeps its CTA, contrast and interaction semantics.
+        /// Optional CraftSVG or sculpted PNG skin replacing the procedural button body. The engine
+        /// still draws the label (unless `visible_label == Some(false)`), so the button keeps its
+        /// CTA, accessible name, contrast and interaction semantics.
         #[serde(default)]
         skin: Option<NodeSkin>,
+        /// When `Some(false)`, hides text rendering on icon-only sculpted medallion buttons while
+        /// preserving `label` as the semantic/accessible name and interactive hitbox.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        visible_label: Option<bool>,
         #[serde(default)]
         layout: LayoutProps,
     },

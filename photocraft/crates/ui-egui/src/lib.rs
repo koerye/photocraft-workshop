@@ -26,7 +26,6 @@ macro_rules! tl {
 }
 mod brush_mode_menu;
 pub mod canvas;
-pub mod case_manager;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod control;
 pub mod dialogs;
@@ -46,7 +45,6 @@ pub mod jobs_ui;
 pub(crate) mod last_brush;
 pub mod levels_clipping;
 pub mod links;
-pub mod material_studio;
 pub mod memory_warning;
 pub mod menu_catalog;
 pub mod menus;
@@ -60,9 +58,8 @@ pub mod proxy;
 pub mod render_path;
 pub(crate) mod scratch_reads;
 pub mod state;
-pub mod studio_bridge;
-pub mod studio_project;
-pub mod ui_studio;
+pub mod workshop_host;
+pub use workshop_host::WorkshopHost;
 
 /// Which of the three independent full-window studios is currently shown inside PhotoCraft.
 /// All three panels live in the same executable yet stay completely separate and stateful when
@@ -667,14 +664,9 @@ pub struct PhotocraftApp {
     pub(crate) autosave: craft::platform::autosave::Autosave,
     /// Active top-level studio panel (`Photo` | `MaterialGraph` | `UiStudio`).
     pub studio_mode: StudioMode,
-    /// Persistent state for the independent Substance-style Material Node Graph workspace.
-    pub material_studio: material_studio::MaterialStudioState,
-    /// Persistent bidirectional live asset bridge between Photo (PS) and Material Graph (SD).
-    pub studio_bridge: studio_bridge::StudioAssetBridge,
-    /// Persistent state for the independent Game UI Control Studio workspace.
-    pub ui_studio: ui_studio::UiStudioState,
-    /// Shared visual Case Library & PBR Texture Library thumbnail gallery / delete manager.
-    pub case_manager: case_manager::CaseManagerState,
+    /// Installed independent Workshop plugin (`photocraft-workshop`), holding Material Studio,
+    /// Game UI Studio, Case Library Manager, live PS <-> Material bridge, and `studio.*` MCP RPC.
+    pub(crate) workshop: Option<Box<dyn WorkshopHost>>,
     /// GPU canvas renderer, when running on the wgpu backend (see [`Self::set_wgpu`]). Dropped
     /// for the rest of the session when the device is lost (see `gpu_status`).
     gpu: Option<gpu_canvas::GpuCanvas>,

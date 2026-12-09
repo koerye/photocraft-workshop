@@ -29,9 +29,6 @@ photocraft-engine = { workspace = true }
 photocraft-io = { workspace = true }
 photocraft-plugins = { workspace = true }
 craft-seamless = { workspace = true }
-craft-matgraph = { workspace = true }
-craft-pbr-preview = { workspace = true }
-craft-ui-composer = { workspace = true }
 photocraft-algo = { workspace = true }
 photocraft-text = { workspace = true }
 photocraft-vector = { workspace = true }

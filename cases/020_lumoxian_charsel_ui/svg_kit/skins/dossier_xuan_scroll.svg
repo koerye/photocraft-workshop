@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="dxOuter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#352B23"/>
+      <stop offset="50%" stop-color="#1E1916"/>
+      <stop offset="100%" stop-color="#120F0E"/>
+    </linearGradient>
+    <linearGradient id="dxGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE295"/>
+      <stop offset="48%" stop-color="#CCA047"/>
+      <stop offset="100%" stop-color="#8A6421"/>
+    </linearGradient>
+    <linearGradient id="dxPaper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF4E6"/>
+      <stop offset="55%" stop-color="#F2E9D5"/>
+      <stop offset="100%" stop-color="#E5D7BC"/>
+    </linearGradient>
+    <radialGradient id="dxVign" cx="50%" cy="48%" r="66%">
+      <stop offset="65%" stop-color="#B09362" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#8C6D3F" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="8" width="{{w-6}}" height="{{h-6}}" rx="11" fill="#05070B" opacity="0.68"/>
+  <rect x="2" y="2" width="{{w-4}}" height="{{h-7}}" rx="10" fill="url(#dxOuter)" stroke="#080A0E" stroke-width="3"/>
+  <rect x="8.5" y="8.5" width="{{w-17}}" height="{{h-20}}" rx="7" fill="#0F0B08"/>
+  <rect x="10" y="10" width="{{w-20}}" height="{{h-23}}" rx="6" fill="url(#dxGold)"/>
+  <rect x="13.5" y="13.5" width="{{w-27}}" height="{{h-30}}" rx="4.5" fill="url(#dxPaper)"/>
+  <rect x="13.5" y="13.5" width="{{w-27}}" height="{{h-30}}" rx="4.5" fill="url(#dxVign)"/>
+  <path d="M 17 33 L 17 17 L 33 17 M 22 28 L 22 22 L 28 22" fill="none" stroke="#9B7125" stroke-width="2.1" stroke-linecap="square"/>
+  <rect x="19" y="19" width="4" height="4" fill="#1F8A5B"/>
+  <path d="M {{w-33}} 17 L {{w-17}} 17 L {{w-17}} 33 M {{w-28}} 22 L {{w-22}} 22 L {{w-22}} 28" fill="none" stroke="#9B7125" stroke-width="2.1" stroke-linecap="square"/>
+  <rect x="{{w-23}}" y="19" width="4" height="4" fill="#1F8A5B"/>
+  <path d="M 17 {{h-38}} L 17 {{h-22}} L 33 {{h-22}} M 22 {{h-33}} L 22 {{h-27}} L 28 {{h-27}}" fill="none" stroke="#9B7125" stroke-width="2.1" stroke-linecap="square"/>
+  <rect x="19" y="{{h-27.5}}" width="4" height="4" fill="#1F8A5B"/>
+  <path d="M {{w-33}} {{h-22}} L {{w-17}} {{h-22}} L {{w-17}} {{h-38}} M {{w-28}} {{h-27}} L {{w-22}} {{h-27}} L {{w-22}} {{h-33}}" fill="none" stroke="#9B7125" stroke-width="2.1" stroke-linecap="square"/>
+  <rect x="{{w-23}}" y="{{h-27.5}}" width="4" height="4" fill="#1F8A5B"/>
+  <rect x="28" y="4.5" width="{{w-56}}" height="2" rx="1" fill="#FCE295" opacity="0.45"/>
+</svg>

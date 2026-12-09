@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+  <defs>
+    <linearGradient id="mtdBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131821"/>
+      <stop offset="100%" stop-color="#1B2230"/>
+    </linearGradient>
+    <linearGradient id="mtdSpine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE374"/>
+      <stop offset="55%" stop-color="#DDA629"/>
+      <stop offset="100%" stop-color="#9A6810"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="{{w-2}}" height="{{h-2}}" rx="6" fill="#7D653C" stroke="#0B0E14" stroke-width="2.2"/>
+  <rect x="3" y="3" width="{{w-6}}" height="{{h-6}}" rx="4.5" fill="url(#mtdBg)"/>
+  <rect x="5" y="10" width="4.5" height="{{h-20}}" rx="2" fill="url(#mtdSpine)"/>
+  <circle cx="{{w-11}}" cy="11" r="2" fill="#D7A742" opacity="0.8"/>
+  <circle cx="{{w-11}}" cy="{{h-11}}" r="2" fill="#D7A742" opacity="0.8"/>
+</svg>

@@ -258,7 +258,7 @@ impl PhotocraftApp {
                     }
                     crate::StudioMode::MaterialGraph => {
                         let veil = DropVeil::new(tl!("Drop files to open")).show(ui, |ui, _| {
-                            crate::material_studio::show(app, ui);
+                            app.with_workshop(|ws, app| ws.show_material_studio(app, ui));
                         });
                         if let Some(dropped) = veil.output.dropped {
                             app.open_dropped(&ctx, dropped.files, crate::file_open::DropTo::Window);
@@ -266,7 +266,7 @@ impl PhotocraftApp {
                     }
                     crate::StudioMode::UiStudio => {
                         let veil = DropVeil::new(tl!("Drop files to open")).show(ui, |ui, _| {
-                            crate::ui_studio::show(app, ui);
+                            app.with_workshop(|ws, app| ws.show_ui_studio(app, ui));
                         });
                         if let Some(dropped) = veil.output.dropped {
                             app.open_dropped(&ctx, dropped.files, crate::file_open::DropTo::Window);
@@ -287,7 +287,7 @@ impl PhotocraftApp {
         // hosted dialog, then the other OS windows' contents.
         jobs_ui::dialog(self, ui);
         updates_ui::show(self, &ctx);
-        crate::case_manager::show_if_open(self, &ctx);
+        self.with_workshop(|ws, app| ws.show_case_manager_if_open(app, &ctx));
         // The Keyboard Shortcuts dialog draws while its session is open.
         prefs_ui::show_shortcuts(self, ui);
         crate::dialogs::run(self, ui);

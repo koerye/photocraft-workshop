@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="30" viewBox="0 0 376 30">
+  <defs>
+    <linearGradient id="slDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#273040"/>
+      <stop offset="100%" stop-color="#141922"/>
+    </linearGradient>
+    <linearGradient id="sgtIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141922"/>
+      <stop offset="50%" stop-color="#202734"/>
+      <stop offset="100%" stop-color="#283040"/>
+    </linearGradient>
+    <linearGradient id="sgfGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE97E"/>
+      <stop offset="42%" stop-color="#F2BD2B"/>
+      <stop offset="100%" stop-color="#B97B10"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2.5" width="60" height="27" rx="4.5" fill="#080A0E" opacity="0.32"/>
+  <rect x="1" y="1" width="60" height="26.5" rx="4.5" fill="#9A7A40" stroke="#0A0D12" stroke-width="1.8"/>
+  <rect x="3" y="3" width="56" height="22.5" rx="3" fill="url(#slDark)"/>
+  <path d="M566 41H928V-62H71V41H452V247H176V349H452V517H252Q210 422 152 334L54 394Q116 480 156 571Q197 662 224 772L332 746Q306 659 293 622H452V806L566 802V622H881V517H566V349H838V247H566Z" transform="translate(16.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <path d="M408 614Q363 514 296 421V-99H192V295Q134 234 78 183L28 297Q181 429 277 614H71V714H323Q343 764 358 814L476 799L449 714H919V614ZM931 277V179H691V27Q691 -22 681 -47Q671 -72 643 -84Q616 -96 560 -102L500 -108L468 -4L524 1Q562 5 574 16Q587 27 587 55V179H333V277H587V340L721 427H399V524H895V424L691 291V277Z" transform="translate(31.6,18.9) scale(0.01400,-0.01400)" fill="#FAF5E8"/>
+  <rect x="74" y="6.5" width="302" height="20" rx="4.5" fill="#0A0C10" opacity="0.22"/>
+  <rect x="74" y="5" width="302" height="20" rx="4.5" fill="url(#sgtIn)" stroke="#14110E" stroke-width="2.2"/>
+  <rect x="77" y="8" width="236.8" height="14" rx="2.2" fill="url(#sgfGold)"/>
+  <rect x="78.5" y="9.2" width="233.8" height="3.2" rx="1.4" fill="#FFF8CE" opacity="0.82"/>
+  <rect x="136.2" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="195.4" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="254.6" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="313.8" y="7" width="2" height="16" fill="#0D1118" opacity="0.65"/>
+  <rect x="76.5" y="7" width="297" height="2" rx="1" fill="#06080C" opacity="0.35"/>
+</svg>

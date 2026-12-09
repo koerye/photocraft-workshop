@@ -79,7 +79,7 @@ pub(crate) fn options_bar(app: &PhotocraftApp) -> u64 {
     let has_material_link = app
         .session
         .active()
-        .is_some_and(|st| app.studio_bridge.has_link_for_doc(st.doc.id));
+        .is_some_and(|st| app.has_workshop_bridge_link(st.doc.id));
     let workshop = (app.ui.view.seam_heatmap, has_material_link, crate::i18n::current().code());
     version(app, (view(app), sessions, shown, brush(app), colours(app), gesture, workshop))
 }

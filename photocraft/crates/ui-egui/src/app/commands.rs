@@ -418,7 +418,7 @@ impl PhotocraftApp {
             let ctx = self.ctx().clone();
             crate::dialogs::cancel_for_closed(self, &ctx, &closed);
             crate::canvas::seam_overlay::prune_closed(&ctx, &closed);
-            crate::studio_bridge::on_documents_closed(self, &closed);
+            self.with_workshop(|ws, app| ws.on_documents_closed(app, &closed));
         }
         self.view_docs = ids;
         self.sync_mask_targets();
@@ -433,31 +433,13 @@ impl PhotocraftApp {
     /// Route top-menu / keymap `edit.undo` and `edit.redo` to the active Studio workspace when not
     /// in Photo mode so studio Undo/Redo works uniformly without mutating background PS documents.
     fn intercept_studio_undo_redo(&mut self, id: &str) -> Option<Result<Value, String>> {
-        if !matches!(id, "edit.undo" | "edit.redo") {
+        if !matches!(id, "edit.undo" | "edit.redo") || self.studio_mode == crate::StudioMode::Photo {
             return None;
         }
         let is_undo = id == "edit.undo";
-        match self.studio_mode {
-            crate::StudioMode::Photo => None,
-            crate::StudioMode::MaterialGraph => {
-                let changed = if is_undo {
-                    self.material_studio.undo()
-                } else {
-                    self.material_studio.redo()
-                };
-                self.ctx().request_repaint();
-                Some(Ok(json!({ "studio": "material", "changed": changed })))
-            }
-            crate::StudioMode::UiStudio => {
-                let changed = if is_undo {
-                    self.ui_studio.undo()
-                } else {
-                    self.ui_studio.redo()
-                };
-                self.ctx().request_repaint();
-                Some(Ok(json!({ "studio": "ui", "changed": changed })))
-            }
-        }
+        let (studio, changed) = self.with_workshop(|ws, app| ws.undo_redo(app, is_undo)).flatten()?;
+        self.ctx().request_repaint();
+        Some(Ok(json!({ "studio": studio, "changed": changed })))
     }
 }
 

@@ -1389,8 +1389,12 @@ fn collect_contrast_checks(
             widget_state,
             surface_edge,
             skin,
+            visible_label,
             ..
         } => {
+            if *visible_label == Some(false) || label.trim().is_empty() {
+                return;
+            }
             let eff_legacy = widget_state.map_or(*state, |ws| ws.to_legacy());
             // Disabled / Cooldown controls are exempt from strict 4.5:1 per WCAG 2.1 SC 1.4.3,
             // though we still report them with a generous 2.2:1 legibility floor.
@@ -1399,7 +1403,7 @@ fn collect_contrast_checks(
             } else {
                 4.5
             };
-            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_custom_skin()) {
                 let bg = sk.bg_override.map_or_else(
                     || effective_button_colors(*variant, eff_legacy, parent_bg, style).0,
                     |c| c.over(parent_bg),

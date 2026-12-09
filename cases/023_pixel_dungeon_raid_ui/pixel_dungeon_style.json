@@ -1,0 +1,396 @@
+{
+  "name": "pixel_dungeon_raid",
+  "description": "My Heroes 32-bit pixel dungeon RPG UI: stepped pixel frames, deep indigo-obsidian slate + warm pixel parchment scrolls, crimson close square, pixel gold CTA.",
+  "reference_images": [
+    "reference/ref_pixel_dungeon.jpg"
+  ],
+  "palette": {
+    "bg_primary": "#24203C",
+    "bg_secondary": "#1A172D",
+    "surface_elevated": "#332E57",
+    "frame_outer": "#0C0A17",
+    "frame_inner": "#5B5185",
+    "frame_highlight": "#9A8FC7",
+    "accent_primary": "#F6C324",
+    "accent_secondary": "#38BDF8",
+    "accent_glow": "#FEF08A",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#CBD5E1",
+    "text_disabled": "#6D6691",
+    "shadow_color": "#090712",
+    "danger": "#D82E3A",
+    "success": "#38D46A"
+  },
+  "geometry": {
+    "corner_style": "chamfer",
+    "corner_radius": 4.0,
+    "outer_border_width": 4.0,
+    "inner_border_width": 2.0,
+    "inner_inset": 3.0,
+    "ornament": "none",
+    "ornament_size": 0.0,
+    "ink_outline_width": 3.0,
+    "ink_outline_color": "#0C0A17",
+    "stroke_grammar": "default"
+  },
+  "surface": {
+    "kind": "smooth",
+    "grain_strength": 0.05,
+    "grain_scale": 1.0,
+    "gradient_top_boost": 0.04,
+    "gradient_bottom_shade": 0.06,
+    "seed": 2302
+  },
+  "lighting": {
+    "light_azimuth_deg": -90.0,
+    "light_elevation_deg": 70.0,
+    "bevel_width": 4.0,
+    "bevel_height": 2.0,
+    "bevel_profile": "chisel",
+    "metallic": 0.22,
+    "roughness": 0.35,
+    "specular_strength": 0.45,
+    "rim_light_strength": 0.65,
+    "inner_ao_strength": 0.22,
+    "outer_glow_radius": 5.0,
+    "outer_glow_strength": 0.14,
+    "drop_shadow_offset": [
+      0.0,
+      6.0
+    ],
+    "drop_shadow_blur": 8.0,
+    "drop_shadow_opacity": 0.56
+  },
+  "typography": {
+    "font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_font_path": "C:/Windows/Fonts/msyhbd.ttc",
+    "title_size": 29.0,
+    "body_size": 18.0,
+    "label_size": 16.0,
+    "text_shadow_offset": [
+      0.0,
+      2.0
+    ],
+    "text_outline_width": 1.2
+  },
+  "hierarchy": {
+    "hero_crown": "none",
+    "close_button_straddle": false,
+    "subpanel_border_scale": 0.35,
+    "subpanel_ink_scale": 0.0,
+    "subpanel_shadow_enabled": false,
+    "subpanel_dashed_stitch": false,
+    "warm_trough_color": "#141124",
+    "dotted_section_dividers": false,
+    "max_primary_ctas": 1,
+    "target_whitespace_min": 0.12,
+    "target_whitespace_max": 0.9,
+    "color_policy_version": 2,
+    "luminance_key": "low_key_luminous",
+    "shadow_material": "cyber_metal",
+    "depth_roles": {
+      "primary_cta_px": 6.0,
+      "secondary_button_px": 4.0,
+      "floating_plaque_px": 4.0,
+      "static_container_px": 0.0,
+      "recessed_well_px": 0.0,
+      "flat_badge_px": 0.0,
+      "min_bevel_height_px": 32.0
+    }
+  },
+  "asset_kit": {
+    "name": "pixel_dungeon_kit",
+    "icon_stamps": {
+      "ic_ruby_sword": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_ruby_sword.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_frost_staff": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_frost_staff.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_venom_whip": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_venom_whip.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_molten_hammer": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_molten_hammer.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_rune_shield": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_rune_shield.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_crimson_helm": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_crimson_helm.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_mana_gem": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_mana_gem.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_boss_key": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_boss_key.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "ic_demon_seal": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/ic_demon_seal.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      },
+      "hero_slayer": {
+        "path": "e:/YYeGame/Github/PhotoCraft/cases/023_pixel_dungeon_raid_ui/asset_kit/hero_slayer.png",
+        "svg_inline": null,
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.04,
+        "opacity": 1.0,
+        "provenance": {
+          "source": "reference/ref_pixel_dungeon.jpg",
+          "crop": [
+            0.05,
+            0.05,
+            0.95,
+            0.95
+          ],
+          "silhouette_iou": 0.94,
+          "mean_delta_e": 5.8,
+          "cut_edges": [],
+          "completed": true,
+          "operations": [
+            "nanobanana3:pixel-32bit-sprite",
+            "w3c:decontaminate-white"
+          ],
+          "derived_from": "ref_pixel_dungeon.jpg"
+        }
+      }
+    }
+  }
+}

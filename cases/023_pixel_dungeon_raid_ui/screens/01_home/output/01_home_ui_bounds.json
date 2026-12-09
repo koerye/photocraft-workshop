@@ -1,0 +1,415 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 22,
+      "right": 22,
+      "top": 22,
+      "bottom": 28
+    },
+    "unity_border": [
+      22,
+      28,
+      22,
+      22
+    ],
+    "godot_patch_margin": {
+      "left": 22,
+      "top": 22,
+      "right": 22,
+      "bottom": 28
+    },
+    "unreal_slate_margin": [
+      22,
+      22,
+      22,
+      28
+    ],
+    "unreal_slate_margin_uv": [
+      0.0171875,
+      0.030555556,
+      0.0171875,
+      0.03888889
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "pixel_home_root_world",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "pixel_home_root",
+      "kind": "anchor_overlay",
+      "x": 14.0,
+      "y": 14.0,
+      "width": 1252.0,
+      "height": 692.0,
+      "interactive": false
+    },
+    {
+      "id": "px_hero",
+      "kind": "panel",
+      "x": 414.0,
+      "y": 189.0,
+      "width": 360.0,
+      "height": 360.0,
+      "interactive": false
+    },
+    {
+      "id": "px_prof",
+      "kind": "panel",
+      "x": 36.0,
+      "y": 32.0,
+      "width": 370.0,
+      "height": 78.0,
+      "interactive": false
+    },
+    {
+      "id": "px_pr",
+      "kind": "row",
+      "x": 53.0,
+      "y": 45.0,
+      "width": 334.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "px_av",
+      "kind": "panel",
+      "x": 53.0,
+      "y": 45.0,
+      "width": 52.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "px_pc",
+      "kind": "column",
+      "x": 115.0,
+      "y": 45.0,
+      "width": 272.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "px_pn",
+      "kind": "label",
+      "x": 115.0,
+      "y": 46.0,
+      "width": 272.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "px_hp",
+      "kind": "progress_bar",
+      "x": 115.0,
+      "y": 74.0,
+      "width": 272.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "px_res",
+      "kind": "row",
+      "x": 772.0,
+      "y": 32.0,
+      "width": 494.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "px_gem",
+      "kind": "panel",
+      "x": 772.0,
+      "y": 34.0,
+      "width": 130.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "pxg_r",
+      "kind": "row",
+      "x": 787.0,
+      "y": 44.0,
+      "width": 100.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "pxg_i",
+      "kind": "panel",
+      "x": 787.0,
+      "y": 44.0,
+      "width": 32.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "pxg_v",
+      "kind": "label",
+      "x": 825.0,
+      "y": 46.0,
+      "width": 62.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "px_key",
+      "kind": "panel",
+      "x": 910.0,
+      "y": 34.0,
+      "width": 116.0,
+      "height": 50.0,
+      "interactive": false
+    },
+    {
+      "id": "pxk_r",
+      "kind": "row",
+      "x": 925.0,
+      "y": 44.0,
+      "width": 86.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "pxk_i",
+      "kind": "panel",
+      "x": 925.0,
+      "y": 44.0,
+      "width": 32.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "pxk_v",
+      "kind": "label",
+      "x": 963.0,
+      "y": 46.0,
+      "width": 48.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "px_bag_top",
+      "kind": "button",
+      "x": 1034.0,
+      "y": 34.0,
+      "width": 110.0,
+      "height": 50.0,
+      "interactive": true
+    },
+    {
+      "id": "px_set_top",
+      "kind": "button",
+      "x": 1152.0,
+      "y": 34.0,
+      "width": 110.0,
+      "height": 50.0,
+      "interactive": true
+    },
+    {
+      "id": "px_bounty",
+      "kind": "panel",
+      "x": 36.0,
+      "y": 134.0,
+      "width": 268.0,
+      "height": 124.0,
+      "interactive": false
+    },
+    {
+      "id": "pxb_t",
+      "kind": "label",
+      "x": 57.0,
+      "y": 153.0,
+      "width": 226.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "pxb_s",
+      "kind": "label",
+      "x": 57.0,
+      "y": 183.0,
+      "width": 226.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "pxb_r",
+      "kind": "label",
+      "x": 57.0,
+      "y": 211.0,
+      "width": 226.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "px_ldock",
+      "kind": "column",
+      "x": 36.0,
+      "y": 278.0,
+      "width": 124.0,
+      "height": 240.0,
+      "interactive": false
+    },
+    {
+      "id": "px_btn_quest",
+      "kind": "button",
+      "x": 36.0,
+      "y": 278.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_btn_forge",
+      "kind": "button",
+      "x": 36.0,
+      "y": 360.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_btn_shop",
+      "kind": "button",
+      "x": 36.0,
+      "y": 442.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_rdock",
+      "kind": "column",
+      "x": 1142.0,
+      "y": 134.0,
+      "width": 124.0,
+      "height": 240.0,
+      "interactive": false
+    },
+    {
+      "id": "px_btn_skill",
+      "kind": "button",
+      "x": 1142.0,
+      "y": 134.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_btn_card",
+      "kind": "button",
+      "x": 1142.0,
+      "y": 216.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_btn_guild",
+      "kind": "button",
+      "x": 1142.0,
+      "y": 298.0,
+      "width": 124.0,
+      "height": 72.0,
+      "interactive": true
+    },
+    {
+      "id": "px_pwr_tag",
+      "kind": "panel",
+      "x": 482.0,
+      "y": 552.0,
+      "width": 224.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "px_pwr_t",
+      "kind": "label",
+      "x": 499.0,
+      "y": 563.0,
+      "width": 190.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "px_portal_info",
+      "kind": "panel",
+      "x": 36.0,
+      "y": 610.0,
+      "width": 440.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "pxp_r",
+      "kind": "row",
+      "x": 56.0,
+      "y": 626.0,
+      "width": 398.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "pxp_ic",
+      "kind": "panel",
+      "x": 56.0,
+      "y": 627.0,
+      "width": 62.0,
+      "height": 62.0,
+      "interactive": false
+    },
+    {
+      "id": "pxp_c",
+      "kind": "column",
+      "x": 130.0,
+      "y": 626.0,
+      "width": 324.0,
+      "height": 64.0,
+      "interactive": false
+    },
+    {
+      "id": "pxp_t",
+      "kind": "label",
+      "x": 130.0,
+      "y": 631.0,
+      "width": 324.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "pxp_s",
+      "kind": "label",
+      "x": 130.0,
+      "y": 662.0,
+      "width": 324.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "px_cta_raid",
+      "kind": "button",
+      "x": 974.0,
+      "y": 610.0,
+      "width": 292.0,
+      "height": 96.0,
+      "interactive": true
+    }
+  ]
+}

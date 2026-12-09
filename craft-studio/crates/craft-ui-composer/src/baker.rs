@@ -32,8 +32,8 @@ use crate::nineslice::{
 };
 use crate::render_audit::{AuditInputs, RenderAudit, audit_render};
 use crate::node_skin::{
-    NodeSkin, composite_node_caps_only, composite_node_ornaments, composite_node_skin_caps,
-    composite_node_svg_skin_scaled,
+    NodeSkin, composite_node_caps_only, composite_node_image_skin_scaled, composite_node_ornaments,
+    composite_node_skin_caps, composite_node_svg_skin_scaled,
 };
 use crate::sdf::{
     comic_wobble_delta, coverage, eval_bevel_height, eval_ornament, eval_slot_emblem, sd_diamond,
@@ -56,6 +56,8 @@ pub struct TextMark {
     pub rect: Rect,
     pub color: Color,
     pub text: String,
+    pub overlap_group: Option<String>,
+    pub owner_item: Option<usize>,
 }
 
 /// Floating-point straight-alpha RGBA image layer (`[r, g, b, a]` in `[0.0, 1.0]`).
@@ -839,6 +841,247 @@ fn render_backdrop(buf: &mut LayerBuffer, base: Color, vignette: bool, style: &S
     });
 }
 
+fn translate_layout_node(lnode: &LayoutNode, dx: f32, dy: f32) -> LayoutNode {
+    LayoutNode {
+        id: lnode.id.clone(),
+        kind: lnode.kind.clone(),
+        rect: Rect::new(lnode.rect.x + dx, lnode.rect.y + dy, lnode.rect.width, lnode.rect.height),
+        content_rect: Rect::new(
+            lnode.content_rect.x + dx,
+            lnode.content_rect.y + dy,
+            lnode.content_rect.width,
+            lnode.content_rect.height,
+        ),
+        semantic_id: lnode.semantic_id.clone(),
+        data_binding: lnode.data_binding.clone(),
+        children: lnode
+            .children
+            .iter()
+            .map(|c| translate_layout_node(c, dx, dy))
+            .collect(),
+    }
+}
+
+#[inline]
+fn sample_layer_bilinear(buf: &LayerBuffer, sx: f32, sy: f32) -> [f32; 4] {
+    if sx < -0.5 || sy < -0.5 || sx > buf.width as f32 - 0.5 || sy > buf.height as f32 - 0.5 {
+        return [0.0, 0.0, 0.0, 0.0];
+    }
+    let cx = sx.clamp(0.0, (buf.width - 1) as f32);
+    let cy = sy.clamp(0.0, (buf.height - 1) as f32);
+    let x0 = cx.floor() as u32;
+    let y0 = cy.floor() as u32;
+    let x1 = (x0 + 1).min(buf.width - 1);
+    let y1 = (y0 + 1).min(buf.height - 1);
+    let fx = cx - x0 as f32;
+    let fy = cy - y0 as f32;
+    let w00 = (1.0 - fx) * (1.0 - fy);
+    let w10 = fx * (1.0 - fy);
+    let w01 = (1.0 - fx) * fy;
+    let w11 = fx * fy;
+    let w = buf.width as usize;
+    let p00 = buf.pixels[y0 as usize * w + x0 as usize];
+    let p10 = buf.pixels[y0 as usize * w + x1 as usize];
+    let p01 = buf.pixels[y1 as usize * w + x0 as usize];
+    let p11 = buf.pixels[y1 as usize * w + x1 as usize];
+    let a = p00[3] * w00 + p10[3] * w10 + p01[3] * w01 + p11[3] * w11;
+    if a <= 1e-5 {
+        return [0.0, 0.0, 0.0, 0.0];
+    }
+    let mut rgb = [0.0f32; 3];
+    for c in 0..3 {
+        let pm = p00[c] * p00[3] * w00
+            + p10[c] * p10[3] * w10
+            + p01[c] * p01[3] * w01
+            + p11[c] * p11[3] * w11;
+        rgb[c] = (pm / a).clamp(0.0, 1.0);
+    }
+    [rgb[0], rgb[1], rgb[2], a.clamp(0.0, 1.0)]
+}
+
+#[inline]
+#[allow(clippy::too_many_arguments)]
+fn sample_layer_rotated_2x(
+    buf: &LayerBuffer,
+    gx: f32,
+    gy: f32,
+    pivot_gx: f32,
+    pivot_gy: f32,
+    pivot_lx: f32,
+    pivot_ly: f32,
+    cos_a: f32,
+    sin_a: f32,
+) -> [f32; 4] {
+    // 2x2 supersampled premultiplied-alpha lookup keeps hand-inked contours crisp under rotation.
+    const OFF: [(f32, f32); 4] = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)];
+    let mut pm = [0.0f32; 3];
+    let mut a_sum = 0.0f32;
+    for (ox, oy) in OFF {
+        let dx = (gx + ox) - pivot_gx;
+        let dy = (gy + oy) - pivot_gy;
+        let lx = pivot_lx + dx * cos_a + dy * sin_a;
+        let ly = pivot_ly - dx * sin_a + dy * cos_a;
+        let s = sample_layer_bilinear(buf, lx, ly);
+        if s[3] > 1e-5 {
+            pm[0] += s[0] * s[3];
+            pm[1] += s[1] * s[3];
+            pm[2] += s[2] * s[3];
+            a_sum += s[3];
+        }
+    }
+    let a = a_sum * 0.25;
+    if a <= 1e-5 {
+        return [0.0, 0.0, 0.0, 0.0];
+    }
+    [
+        (pm[0] / a_sum).clamp(0.0, 1.0),
+        (pm[1] / a_sum).clamp(0.0, 1.0),
+        (pm[2] / a_sum).clamp(0.0, 1.0),
+        a.clamp(0.0, 1.0),
+    ]
+}
+
+fn rotate_rect_aabb(r: Rect, pivot_x: f32, pivot_y: f32, cos_a: f32, sin_a: f32) -> Rect {
+    let corners = [
+        (r.x, r.y),
+        (r.right(), r.y),
+        (r.x, r.bottom()),
+        (r.right(), r.bottom()),
+    ];
+    let mut min_x = f32::INFINITY;
+    let mut min_y = f32::INFINITY;
+    let mut max_x = f32::NEG_INFINITY;
+    let mut max_y = f32::NEG_INFINITY;
+    for (cx, cy) in corners {
+        let dx = cx - pivot_x;
+        let dy = cy - pivot_y;
+        let rx = pivot_x + dx * cos_a - dy * sin_a;
+        let ry = pivot_y + dx * sin_a + dy * cos_a;
+        min_x = min_x.min(rx);
+        min_y = min_y.min(ry);
+        max_x = max_x.max(rx);
+        max_y = max_y.max(ry);
+    }
+    Rect::new(min_x, min_y, (max_x - min_x).max(1.0), (max_y - min_y).max(1.0))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn render_rotated_anchor_item(
+    item_idx: usize,
+    item: &crate::spec::AnchorItem,
+    cl: &LayoutNode,
+    style: &StyleDNA,
+    fonts: &FontEngine,
+    parent_bg: Color,
+    preview_scale: f32,
+    stack: &mut LayerStack,
+) {
+    let ps = preview_scale.clamp(0.25, 3.0);
+    let pad = (cl.rect.width.max(cl.rect.height) * 0.25 + 24.0 * ps).ceil();
+    let ox = cl.rect.x.floor() - pad;
+    let oy = cl.rect.y.floor() - pad;
+    let lw = (cl.rect.width.ceil() + pad * 2.0).max(4.0) as u32;
+    let lh = (cl.rect.height.ceil() + pad * 2.0).max(4.0) as u32;
+    let Ok(mut local) = LayerStack::new(lw, lh) else {
+        return;
+    };
+    let local_cl = translate_layout_node(cl, -ox, -oy);
+    render_node_recursive(
+        &item.node,
+        &local_cl,
+        style,
+        fonts,
+        parent_bg,
+        false,
+        preview_scale,
+        &mut local,
+    );
+    stack.die_cut_telemetry.append(&mut local.die_cut_telemetry);
+
+    let rad = item.rotation_deg.to_radians();
+    let cos_a = rad.cos();
+    let sin_a = rad.sin();
+    let pivot_gx = cl.rect.center_x();
+    let pivot_gy = cl.rect.center_y();
+    let pivot_lx = pivot_gx - ox;
+    let pivot_ly = pivot_gy - oy;
+
+    let g_bounds = rotate_rect_aabb(
+        Rect::new(ox, oy, lw as f32, lh as f32),
+        pivot_gx,
+        pivot_gy,
+        cos_a,
+        sin_a,
+    );
+    let gx0 = g_bounds.x.floor().max(0.0) as u32;
+    let gy0 = g_bounds.y.floor().max(0.0) as u32;
+    let gx1 = g_bounds.right().ceil().min(stack.base_surface.width as f32) as u32;
+    let gy1 = g_bounds.bottom().ceil().min(stack.base_surface.height as f32) as u32;
+    let mask_prior = item.overlap_group.is_some();
+
+    for gy in gy0..gy1 {
+        let fy = gy as f32 + 0.5;
+        let row_off = gy as usize * stack.base_surface.width as usize;
+        for gx in gx0..gx1 {
+            let fx = gx as f32 + 0.5;
+            let idx = row_off + gx as usize;
+
+            let s_ds = sample_layer_rotated_2x(&local.drop_shadow, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_bs = sample_layer_rotated_2x(&local.base_surface, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_mt = sample_layer_rotated_2x(&local.micro_texture, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_bl = sample_layer_rotated_2x(&local.bevel_lighting, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_or = sample_layer_rotated_2x(&local.ornaments, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_co = sample_layer_rotated_2x(&local.components_overlay, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+            let s_ty = sample_layer_rotated_2x(&local.typography, fx, fy, pivot_gx, pivot_gy, pivot_lx, pivot_ly, cos_a, sin_a);
+
+            if mask_prior {
+                // Prevent rear overlapping card's higher layers (05/06/07) from bleeding over this foreground card's body.
+                let mut front_a = 0.0f32;
+                for a in [s_bs[3], s_mt[3], s_bl[3], s_or[3], s_co[3], s_ty[3]] {
+                    front_a = front_a + a * (1.0 - front_a);
+                }
+                if front_a > 1e-4 {
+                    let keep = (1.0 - front_a).clamp(0.0, 1.0);
+                    stack.ornaments.pixels[idx][3] *= keep;
+                    stack.components_overlay.pixels[idx][3] *= keep;
+                    stack.typography.pixels[idx][3] *= keep;
+                }
+            }
+
+            if s_ds[3] > 1e-4 {
+                stack.drop_shadow.pixels[idx] = blend_over(s_ds, stack.drop_shadow.pixels[idx]);
+            }
+            if s_bs[3] > 1e-4 {
+                stack.base_surface.pixels[idx] = blend_over(s_bs, stack.base_surface.pixels[idx]);
+            }
+            if s_mt[3] > 1e-4 {
+                stack.micro_texture.pixels[idx] = blend_over(s_mt, stack.micro_texture.pixels[idx]);
+            }
+            if s_bl[3] > 1e-4 {
+                stack.bevel_lighting.pixels[idx] = blend_over(s_bl, stack.bevel_lighting.pixels[idx]);
+            }
+            if s_or[3] > 1e-4 {
+                stack.ornaments.pixels[idx] = blend_over(s_or, stack.ornaments.pixels[idx]);
+            }
+            if s_co[3] > 1e-4 {
+                stack.components_overlay.pixels[idx] =
+                    blend_over(s_co, stack.components_overlay.pixels[idx]);
+            }
+            if s_ty[3] > 1e-4 {
+                stack.typography.pixels[idx] = blend_over(s_ty, stack.typography.pixels[idx]);
+            }
+        }
+    }
+
+    for mut mark in local.typography.text_marks {
+        let g_rect = Rect::new(mark.rect.x + ox, mark.rect.y + oy, mark.rect.width, mark.rect.height);
+        mark.rect = rotate_rect_aabb(g_rect, pivot_gx, pivot_gy, cos_a, sin_a);
+        mark.overlap_group = item.overlap_group.clone();
+        mark.owner_item = Some(item_idx);
+        stack.typography.text_marks.push(mark);
+    }
+}
+
 fn resolve_dock_anchor_slots(node: &UINode, lnode: &LayoutNode) -> Option<(Rect, Rect)> {
     if let UINode::Panel { children, .. } = node
         && children.len() == 1
@@ -924,6 +1167,14 @@ fn render_node_recursive(
                         lnode.rect,
                         sk,
                         style,
+                        preview_scale,
+                    );
+                } else if sk.has_image_skin() {
+                    composite_node_image_skin_scaled(
+                        &mut stack.base_surface,
+                        lnode.rect,
+                        sk,
+                        InteractionState::Normal,
                         preview_scale,
                     );
                 } else if sk.has_contour_policy() || sk.has_surface_edge() {
@@ -1028,6 +1279,7 @@ fn render_node_recursive(
             let dock_anchors = dock.and_then(|_| resolve_dock_anchor_slots(node, lnode));
 
             let has_svg_skin = skin_ref.is_some_and(NodeSkin::has_svg_skin);
+            let has_image_skin = skin_ref.is_some_and(NodeSkin::has_image_skin);
             let mut svg_skin_rendered = false;
             if has_svg_skin
                 && let Some(sk) = skin_ref
@@ -1037,6 +1289,16 @@ fn render_node_recursive(
                     lnode.rect,
                     sk,
                     style,
+                    preview_scale,
+                );
+            } else if has_image_skin
+                && let Some(sk) = skin_ref
+            {
+                svg_skin_rendered = composite_node_image_skin_scaled(
+                    &mut stack.base_surface,
+                    lnode.rect,
+                    sk,
+                    InteractionState::Normal,
                     preview_scale,
                 );
             }
@@ -1251,14 +1513,17 @@ fn render_node_recursive(
             surface_edge,
             text_align,
             skin,
+            visible_label,
             ..
         } => {
-            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_custom_skin()) {
+                let eff_state = widget_state.map_or(*state, |ws| ws.to_legacy());
                 render_skinned_button(
                     lnode.rect,
                     label,
+                    *visible_label != Some(false),
                     *variant,
-                    *state,
+                    eff_state,
                     *text_align,
                     sk,
                     style,
@@ -1336,7 +1601,7 @@ fn render_node_recursive(
             skin,
             ..
         } => {
-            if let Some(sk) = skin.as_ref().filter(|s| s.has_svg_skin()) {
+            if let Some(sk) = skin.as_ref().filter(|s| s.has_custom_skin()) {
                 // The skin replaces the tile frame; the engine still draws emblem, badge and label.
                 let label_h = if label.is_some() {
                     style.typography.label_size + 6.0
@@ -1350,7 +1615,17 @@ fn render_node_recursive(
                     box_sz,
                     box_sz,
                 );
-                composite_node_svg_skin_scaled(&mut stack.components_overlay, tile, sk, style, preview_scale);
+                if sk.has_svg_skin() {
+                    composite_node_svg_skin_scaled(&mut stack.components_overlay, tile, sk, style, preview_scale);
+                } else {
+                    composite_node_image_skin_scaled(
+                        &mut stack.components_overlay,
+                        tile,
+                        sk,
+                        interaction_state.to_legacy(),
+                        preview_scale,
+                    );
+                }
                 render_icon_slot(
                     lnode.rect,
                     id,
@@ -1566,17 +1841,30 @@ fn render_node_recursive(
             );
         }
         UINode::AnchorOverlay { items, .. } => {
-            for (item, cl) in items.iter().zip(lnode.children.iter()) {
-                render_node_recursive(
-                    &item.node,
-                    cl,
-                    style,
-                    fonts,
-                    parent_bg,
-                    false,
-                    preview_scale,
-                    stack,
-                );
+            for (item_idx, (item, cl)) in items.iter().zip(lnode.children.iter()).enumerate() {
+                if item.rotation_deg.abs() < 0.05 && item.overlap_group.is_none() {
+                    render_node_recursive(
+                        &item.node,
+                        cl,
+                        style,
+                        fonts,
+                        parent_bg,
+                        false,
+                        preview_scale,
+                        stack,
+                    );
+                } else {
+                    render_rotated_anchor_item(
+                        item_idx,
+                        item,
+                        cl,
+                        style,
+                        fonts,
+                        parent_bg,
+                        preview_scale,
+                        stack,
+                    );
+                }
             }
         }
         UINode::DockSplit {
@@ -3646,6 +3934,7 @@ fn render_button_separated(
 fn render_skinned_button(
     rect: Rect,
     label: &str,
+    show_label: bool,
     variant: ButtonVariant,
     state: InteractionState,
     text_align: Option<TextAlign>,
@@ -3659,18 +3948,29 @@ fn render_skinned_button(
     let ps = preview_scale.clamp(0.25, 3.0);
     let shift_y = if state == InteractionState::Pressed { 2.0 * ps } else { 0.0 };
     let eff_rect = Rect::new(rect.x, rect.y + shift_y, rect.width, rect.height);
-    composite_node_svg_skin_scaled(&mut stack.components_overlay, eff_rect, skin, style, preview_scale);
-    let text_col = skinned_button_text_color(variant, state, skin, parent_bg, style);
-    draw_styled_text(
-        &mut stack.typography,
-        fonts,
-        label,
-        eff_rect.inset(2.0 * ps, 12.0 * ps, 2.0 * ps, 12.0 * ps),
-        style.typography.body_size,
-        text_col,
-        text_align.unwrap_or(TextAlign::Center),
-        style,
-    );
+    if skin.has_svg_skin() {
+        composite_node_svg_skin_scaled(&mut stack.components_overlay, eff_rect, skin, style, preview_scale);
+    } else {
+        composite_node_image_skin_scaled(&mut stack.components_overlay, eff_rect, skin, state, preview_scale);
+    }
+    if show_label && !label.trim().is_empty() {
+        let text_col = skinned_button_text_color(variant, state, skin, parent_bg, style);
+        let [t, r, b, l] = skin
+            .image_skin
+            .as_ref()
+            .and_then(|s| s.content_insets)
+            .unwrap_or([2.0, 12.0, 2.0, 12.0]);
+        draw_styled_text(
+            &mut stack.typography,
+            fonts,
+            label,
+            eff_rect.inset(t * ps, r * ps, b * ps, l * ps),
+            style.typography.body_size,
+            text_col,
+            text_align.unwrap_or(TextAlign::Center),
+            style,
+        );
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -5668,6 +5968,8 @@ fn record_text_mark(layer: &mut LayerBuffer, drawn: Option<[f32; 4]>, color: Col
             rect: Rect::new(x0, y0, (x1 - x0).max(1.0), (y1 - y0).max(1.0)),
             color,
             text: text.to_owned(),
+            overlap_group: None,
+            owner_item: None,
         });
     }
 }

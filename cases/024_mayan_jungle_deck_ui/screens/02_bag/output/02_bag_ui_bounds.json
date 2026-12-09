@@ -1,0 +1,370 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 24,
+      "right": 24,
+      "top": 24,
+      "bottom": 30
+    },
+    "unity_border": [
+      24,
+      30,
+      24,
+      24
+    ],
+    "godot_patch_margin": {
+      "left": 24,
+      "top": 24,
+      "right": 24,
+      "bottom": 30
+    },
+    "unreal_slate_margin": [
+      24,
+      24,
+      24,
+      30
+    ],
+    "unreal_slate_margin_uv": [
+      0.01875,
+      0.033333335,
+      0.01875,
+      0.041666668
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "mayan_bag_root_world",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "mayan_bag_root",
+      "kind": "anchor_overlay",
+      "x": 14.0,
+      "y": 14.0,
+      "width": 1252.0,
+      "height": 692.0,
+      "interactive": false
+    },
+    {
+      "id": "mj_bag_modal",
+      "kind": "panel",
+      "x": 34.0,
+      "y": 14.0,
+      "width": 1232.0,
+      "height": 692.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_hdr",
+      "kind": "row",
+      "x": 142.0,
+      "y": 108.0,
+      "width": 1022.0,
+      "height": 52.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_title",
+      "kind": "label",
+      "x": 142.0,
+      "y": 112.0,
+      "width": 230.0,
+      "height": 44.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_tabs",
+      "kind": "tab_bar",
+      "x": 386.0,
+      "y": 112.0,
+      "width": 712.0,
+      "height": 44.0,
+      "interactive": true
+    },
+    {
+      "id": "mjb_close",
+      "kind": "button",
+      "x": 1112.0,
+      "y": 110.0,
+      "width": 52.0,
+      "height": 48.0,
+      "interactive": true
+    },
+    {
+      "id": "mjb_body",
+      "kind": "row",
+      "x": 142.0,
+      "y": 176.0,
+      "width": 1022.0,
+      "height": 444.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_grid_box",
+      "kind": "panel",
+      "x": 142.0,
+      "y": 176.0,
+      "width": 622.0,
+      "height": 444.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_gcap",
+      "kind": "label",
+      "x": 165.0,
+      "y": 199.0,
+      "width": 576.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_grid",
+      "kind": "grid",
+      "x": 165.0,
+      "y": 239.0,
+      "width": 576.0,
+      "height": 310.0,
+      "interactive": false
+    },
+    {
+      "id": "mjs_0",
+      "kind": "icon_slot",
+      "x": 165.0,
+      "y": 239.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_1",
+      "kind": "icon_slot",
+      "x": 312.0,
+      "y": 239.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_2",
+      "kind": "icon_slot",
+      "x": 459.0,
+      "y": 239.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_3",
+      "kind": "icon_slot",
+      "x": 606.0,
+      "y": 239.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_4",
+      "kind": "icon_slot",
+      "x": 165.0,
+      "y": 400.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_5",
+      "kind": "icon_slot",
+      "x": 312.0,
+      "y": 400.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_6",
+      "kind": "icon_slot",
+      "x": 459.0,
+      "y": 400.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjs_7",
+      "kind": "icon_slot",
+      "x": 606.0,
+      "y": 400.0,
+      "width": 135.0,
+      "height": 138.0,
+      "interactive": true
+    },
+    {
+      "id": "mjb_gfoot",
+      "kind": "row",
+      "x": 165.0,
+      "y": 563.0,
+      "width": 576.0,
+      "height": 34.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_cap",
+      "kind": "badge",
+      "x": 165.0,
+      "y": 565.0,
+      "width": 146.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_tip",
+      "kind": "label",
+      "x": 323.0,
+      "y": 568.0,
+      "width": 418.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "mjb_det",
+      "kind": "panel",
+      "x": 786.0,
+      "y": 176.0,
+      "width": 378.0,
+      "height": 444.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_top",
+      "kind": "row",
+      "x": 811.0,
+      "y": 199.0,
+      "width": 328.0,
+      "height": 126.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_ic",
+      "kind": "icon_slot",
+      "x": 811.0,
+      "y": 202.0,
+      "width": 120.0,
+      "height": 120.0,
+      "interactive": true
+    },
+    {
+      "id": "mjd_m",
+      "kind": "column",
+      "x": 945.0,
+      "y": 199.0,
+      "width": 194.0,
+      "height": 126.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_n",
+      "kind": "label",
+      "x": 945.0,
+      "y": 215.0,
+      "width": 194.0,
+      "height": 30.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_r",
+      "kind": "badge",
+      "x": 945.0,
+      "y": 251.0,
+      "width": 164.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_p",
+      "kind": "label",
+      "x": 945.0,
+      "y": 285.0,
+      "width": 194.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "mjs_arm",
+      "kind": "progress_bar",
+      "x": 811.0,
+      "y": 337.0,
+      "width": 328.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "mjs_poi",
+      "kind": "progress_bar",
+      "x": 811.0,
+      "y": 377.0,
+      "width": 328.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_desc_1",
+      "kind": "label",
+      "x": 811.0,
+      "y": 417.0,
+      "width": 328.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_desc_2",
+      "kind": "label",
+      "x": 811.0,
+      "y": 455.0,
+      "width": 328.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "mjd_acts",
+      "kind": "row",
+      "x": 811.0,
+      "y": 493.0,
+      "width": 328.0,
+      "height": 58.0,
+      "interactive": false
+    },
+    {
+      "id": "mj_btn_sac",
+      "kind": "button",
+      "x": 811.0,
+      "y": 493.0,
+      "width": 160.0,
+      "height": 56.0,
+      "interactive": true
+    },
+    {
+      "id": "mj_cta_eq",
+      "kind": "button",
+      "x": 985.0,
+      "y": 493.0,
+      "width": 154.0,
+      "height": 56.0,
+      "interactive": true
+    }
+  ]
+}

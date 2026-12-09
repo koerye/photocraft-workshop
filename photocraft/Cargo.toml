@@ -40,6 +40,7 @@ photocraft-plugins = { path = "crates/plugins" }
 photocraft-engine = { path = "crates/engine" }
 photocraft-engine-core = { path = "crates/engine-core" }
 photocraft-ui-egui = { path = "crates/ui-egui" }
+photocraft-workshop = { path = "crates/workshop" }
 photocraft-testkit = { path = "crates/testkit" }
 photocraft-tablet = { path = "crates/tablet" }
 photocraft-ipp = { path = "crates/ipp" }
@@ -125,7 +126,7 @@ todo = "warn"
 # Every cl command selects these packages: each brings features the others lack, so a command that drops one
 # builds a second copy of egui, photocraft-io or craft-affinity and of everything above them.
 selection = [
-    "photocraft-ui-egui", "photocraft-engine", "photocraft-engine-core", "photocraft", "photocraft-algo", "photocraft-automation",
+    "photocraft-ui-egui", "photocraft-workshop", "photocraft-engine", "photocraft-engine-core", "photocraft", "photocraft-algo", "photocraft-automation",
     "photocraft-text", "photocraft-tablet", "photocraft-cli", "photocraft-paint", "photocraft-io", "photocraft-gpu",
 ]
 # Crates whose new builds cl names after a command, besides the framework's.
@@ -176,6 +177,8 @@ debug = "line-tables-only"
 # Measured on CI: Windows build 18.9 -> 15.4 min, test run 10.0 -> 10.5. `cargo run` and
 # `cargo build` use the dev profile and are unaffected.
 [profile.test.package.photocraft-ui-egui]
+opt-level = 0
+[profile.test.package.photocraft-workshop]
 opt-level = 0
 
 # Test builds compile the engine without optimization. Every test job compiles it, and at 0 its
@@ -274,6 +277,35 @@ opt-level = 3
 [profile.release]
 lto = "thin"
 codegen-units = 1
+
+# Fast desktop release profile for local iteration and portable builds:
+# disables ThinLTO (`lto = "off"`, avoiding crate-local ThinLTO from `lto = false`) and restores
+# 16 parallel codegen units while keeping all pixel/algorithm crates at opt-level 3.
+[profile.release-fast]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+incremental = false
+opt-level = 3
+debug = 0
+strip = "debuginfo"
+
+[profile.release-fast.package."*"]
+opt-level = 2
+
+[profile.release-fast.package.photocraft-ui-egui]
+opt-level = 1
+[profile.release-fast.package.photocraft-workshop]
+opt-level = 1
+
+[profile.release-fast.package.craft-seamless]
+opt-level = 3
+[profile.release-fast.package.craft-matgraph]
+opt-level = 3
+[profile.release-fast.package.craft-pbr-preview]
+opt-level = 3
+[profile.release-fast.package.craft-ui-composer]
+opt-level = 3
 
 # The browser build (apps/photocraft-web, `data-cargo-profile` in its index.html). Hosts cap the
 # size of a single file (Cloudflare Pages/Workers: 25 MiB), and the wasm is downloaded on every
