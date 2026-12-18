@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "photocraft": {
-      "command": "<REPO_ROOT>/photocraft/target/release/photocraft-cli.exe",
+      "command": "<REPO_ROOT>/photocraft-cli.exe",
       "args": [
         "mcp",
         "--bridge",
@@ -10,7 +10,8 @@
         "<REPO_ROOT>/.photocraft_mcp.token"
       ],
       "env": {
-        "PHOTOCRAFT_CASES_DIR": "<REPO_ROOT>/cases"
+        "PHOTOCRAFT_CASES_DIR": "<REPO_ROOT>/cases",
+        "CRAFT_I18N_DIR": "<REPO_ROOT>/craft-i18n"
       }
     }
   }

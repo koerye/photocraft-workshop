@@ -51,10 +51,16 @@ python tools/validate_cases.py; python -m unittest discover -s design_engine -v
 6. `photocraft/crates/ui-egui/src/menus/workshop.rs` & `xtask/src/layers.rs`：AI Workshop 菜单元数据/i18n 通知桥与 29-crate 依赖分层门禁（`FORBIDDEN_DEPS` 永久禁止 `ui-egui` 依赖 `craft-ui-composer`/`craft-matgraph`/`craft-pbr-preview`）。
 7. `craft-studio/crates/craft-ui-composer/src/{baker.rs,craft_primitives.rs,svg_skin.rs,color_intel.rs,layout.rs,linter.rs}`：v5 UI 引擎核心。
 8. `craft-studio/crates/{craft-matgraph,craft-pbr-preview,craft-seamless}/src/`：LRU `EvalCache`、16-bit 高度与 GL/DX 法线、GGX 预览、`rayon` 无缝引擎。
-9. `cases/{index.json,README.md}` & `tools/validate_cases.py`：26 个永久案例（`001`..`024`，含历史双 `007` 与双 `020`；`next_case_number: 25`）与自动校验脚本。
+9. `cases/{index.json,README.md}` & `tools/validate_cases.py`：27 个永久案例（`001`..`025`，含历史双 `007` 与双 `020`；`next_case_number: 26`）与自动校验脚本。
 10. `craft-i18n/locales/zh-hans/photocraft.tsv`：简体中文 `1831/1831 (100.00%)`。
 
-## 已验证功能与证据（最后验证：2026-12-09 17:37 +08:00）
+## 已验证功能与证据（最后验证：2026-12-16 15:30 +08:00）
+- **磁盘瘦身（方案 A）与根目录统一运行入口收口（与 GPT-6.3-Astra High 复核后落地）**：
+  - **清理结果**：`e:\YYeGame\Github\PhotoCraft` 由 **`132.20 GiB`（`119,794` 文件）** 降至 **`9.04 GiB`（`20,831` 文件）**，净释 **`123.16 GiB`**；E 盘剩余空间由 `197.87 GiB` 升至 `316.15 GiB`（删除 `photocraft/target/debug`、`photocraft/target/release` 构建缓存与旧 exe/pdb、`craft-studio/target/debug`、`cargo-timings`、`tmp`；暂留 `photocraft/target/release/photocraft.pre-render-audit.exe` `274.4 MiB` 待确认是否作为历史回归基准）。
+  - **资产保护与防破坏**：将 `photocraft/target/UI参考`（10 张 PNG，`12.27 MiB`）移至根目录 `UI参考/`；保留 `photocraft/target/release-fast`（`5.94 GiB`）、`craft-studio/target/release`（`0.67 GiB`）、`cases/`、`dist/`、`benchmarks/`、`outputs/` 与全部 3 个根目录 `.exe`（SHA-256 均未改动：`C0C2DAB97B95` / `BA7FD3D94FB3` / `405A5FBEE2E4`）；`photocraft` 与 `craft-i18n` Git 工作区均干净（未改受跟踪 Cargo 配置）。
+  - **统一运行入口**：已将全局 `~/.gemini/config/mcp_config.json`（补齐 `CRAFT_I18N_DIR`）与项目 `mcp_config.json` 统一改为根目录 `photocraft-cli.exe`（原配置已备份），结束旧 `debug/photocraft-cli.exe`（PID `131492`）后宿主已自动以根目录 `photocraft-cli.exe` 重拉；`start_photocraft_mcp.ps1` 改为优先启动根目录 `photocraft.exe`；同步更新 `AGENT_MANUAL.md` 与 `.agents/skills/{game-ui-design,material-graph,seamless-textures}` 的运行路径指向根目录 `.exe`（保留构建产物路径说明）。
+  - **端到端验证**：`photocraft-cli.exe mcp` `initialize` + `tools/list` 通过（`rc=0`，39 工具）；`craft-studio.exe material presets` 通过（`rc=0`，9 行）；`start_photocraft_mcp.ps1` 成功拉起根目录 `photocraft.exe` 并经 MCP `studio_status` 实测联通（`rc=0`，测毕关闭测试窗）；离线缓存验证 `craft-studio --release` 通过（`rc=0`，`35.33s`，仅重编 2 crate，因 `craft-ui-composer/src/lib.rs` 时间戳晚于旧产物 5s）与 `photocraft --profile release-fast` 通过（`rc=0`，`276.35s`，仅重编 4 crate，原地复用哈希目录零新增体积；同时发现 `photocraft-ui-egui/build.rs` 的 `rerun-if-env-changed=CRAFT_I18N_DIR` 对 Windows 盘符 `e:`/`E:` 大小写敏感）。
+  - **防膨胀建议**：`target/` 超过 `30 GiB` 时按 profile 定期清理非活跃 `debug` 缓存，跑单测/Clippy 时注意保持 `CARGO_INCREMENTAL=0` 与环境变量一致。
 - **Phase 2 架构彻底解耦：抽出独立 `photocraft-workshop` L6 Crate（`27 分钟 → 22 秒 / 33 秒`，实测 `48×–73×` 提速）**：
   - **解耦架构**：在 `photocraft-ui-egui` 定义零 `craft-*` 依赖的 `WorkshopHost` trait（[workshop_host.rs](file:///e:/YYeGame/Github/PhotoCraft/photocraft/crates/ui-egui/src/workshop_host.rs)，`take-and-restore` 纯安全 Rust 满足 `unsafe_code = "forbid"`），从 26.8 万行 `photocraft-ui-egui` 完整抽离 2.2 万行工作室模块（`ui_studio` / `material_studio` / `case_manager` / `studio_project` / `studio_bridge` / `control_studio` / `presets`）至独立 crate `photocraft/crates/workshop`，并在 `apps/photocraft/src/main.rs` 装配 `photocraft_workshop::install(&mut app)`；`photocraft-ui-egui/Cargo.toml` 彻底移除 `craft-ui-composer` / `craft-matgraph` / `craft-pbr-preview`。
   - **防回归门禁 (`xtask/src/layers.rs`)**：将 `workshop` 注册为 L6（排在 `ui-egui` 之后），并新增 `FORBIDDEN_DEPS` 硬门禁，永久禁止 `photocraft-ui-egui` 重新引入 `craft-ui-composer` / `craft-matgraph` / `craft-pbr-preview`；`cargo xtask layers`（**29 crates OK**）、`panel-commands`（**0 违规**）、`i18n-report`（**`zh-hans 1831/1831 100.00%`**）全绿。
@@ -137,6 +143,7 @@ python tools/validate_cases.py; python -m unittest discover -s design_engine -v
 
 ## 已知问题与未验证项
 - **尚未实施的中长期架构项（路线 B/C）**：根目录及 `craft-studio/` 尚未纳入统一 Git 仓库；`photocraft-workshop` 已成功从 `photocraft-ui-egui` 拆离为 L6 独立 crate，后续若需“不发桌面版热更引擎”可按需演进至 Phase 3 Sidecar；工作室面板仍有 319 处硬编码暗色 `Color32` 与中文直出；`wgpu` 实时 3D PBR 视口与 `taffy`+多行 CJK 布局待按独立原型推进。
+- **待确认残留（非阻断）**：`photocraft/target/release/photocraft.pre-render-audit.exe`（`2026-12-04`，`274.4 MiB`）按保守策略暂留待用户确认用途；`benchmarks/`（`348.4 MiB`）与 `outputs/`（`52.3 MiB`）未动。
 - **未验证项**：未在 Unity/Unreal/Godot 引擎中实机导入验证 16-bit 高度图与 DirectX 伴生法线；未运行 `photocraft` 全仓 4000+ 历史单测与 `wasm32` 体积门禁。
 
 ## 下一步建议

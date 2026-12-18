@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="selrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C763"/>
+      <stop offset="50%" stop-color="#DC9532"/>
+      <stop offset="100%" stop-color="#C57B20"/>
+    </linearGradient>
+    <linearGradient id="selwell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6CCC9"/>
+      <stop offset="100%" stop-color="#8BB6B8"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="1" y="5" width="{{w-2}}" height="{{h-5}}" rx="19" fill="#994F00" opacity="0.28"/>
+  </g>
+  <g id="frame">
+    <rect x="0" y="0" width="{{w}}" height="{{h-4}}" rx="19" fill="url(#selrim)"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="15" fill="#FFFDF6"/>
+    <rect x="10" y="10" width="{{w-20}}" height="{{h-24}}" rx="11" fill="url(#selwell)"/>
+    <ellipse cx="{{w*0.50}}" cy="{{h*0.44}}" rx="{{w*0.34}}" ry="{{w*0.32}}" fill="#E7F6F3" opacity="0.45"/>
+    <rect x="14" y="{{h-36}}" width="{{w-28}}" height="20" rx="10" fill="#FBF8EB" opacity="0.94"/>
+  </g>
+</svg>

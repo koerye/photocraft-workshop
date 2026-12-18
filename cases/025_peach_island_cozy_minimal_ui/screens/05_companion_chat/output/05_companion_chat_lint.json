@@ -1,0 +1,355 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 4.889514,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.91093856,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 2.0,
+  "border_density_ratio": 0.05263158,
+  "visual_weight_spread": 11.390223,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "high_key_sunlit",
+    "stage_oklab_l": 0.97441036,
+    "stage_oklab_c": 0.019989636,
+    "anchor_oklab_l": 0.98540723,
+    "backdrop_oklab_l": 0.97441036,
+    "stage_anchor_delta_l": 0.010996878,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.18710981,
+    "primary_cta_delta_l_vs_stage": 0.14216346,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "cht_tab_t",
+        "text": "与小桃谈心",
+        "role": "label_body",
+        "nominal_ratio": 8.434587,
+        "nominal_passed": true,
+        "rendered_ratio": 8.48554,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F5D387",
+        "glyph_samples": 426,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_tab_s",
+        "text": "晴日 · 西湾花海",
+        "role": "label_caption",
+        "nominal_ratio": 5.6287107,
+        "nominal_passed": true,
+        "rendered_ratio": 5.2836604,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EFC162",
+        "glyph_samples": 491,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_who",
+        "text": "小桃  ·  西湾花海",
+        "role": "label_caption",
+        "nominal_ratio": 4.889514,
+        "nominal_passed": true,
+        "rendered_ratio": 4.889514,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 461,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_t1",
+        "text": "午后的海风好温柔呀！刚去西湾转了一圈，",
+        "role": "label_body",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 11.373016,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 1820,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b1_t2",
+        "text": "枝头上的红玉浆果都熟透啦。",
+        "role": "label_body",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 11.373016,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 1298,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_who",
+        "text": "我  ·  刚刚",
+        "role": "label_caption",
+        "nominal_ratio": 6.2643805,
+        "nominal_passed": true,
+        "rendered_ratio": 6.2643805,
+        "required_ratio": 4.5,
+        "rendered_bg": "#DDECEB",
+        "glyph_samples": 259,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_t1",
+        "text": "正好待会儿采一篮回来，",
+        "role": "label_body",
+        "nominal_ratio": 10.831831,
+        "nominal_passed": true,
+        "rendered_ratio": 10.831831,
+        "required_ratio": 4.5,
+        "rendered_bg": "#DDECEB",
+        "glyph_samples": 918,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b2_t2",
+        "text": "我去石灶煮一壶花果茶给你喝！",
+        "role": "label_body",
+        "nominal_ratio": 10.831831,
+        "nominal_passed": true,
+        "rendered_ratio": 10.831831,
+        "required_ratio": 4.5,
+        "rendered_bg": "#DDECEB",
+        "glyph_samples": 1362,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_who",
+        "text": "小桃  ·  开心地笑",
+        "role": "label_caption",
+        "nominal_ratio": 4.889514,
+        "nominal_passed": true,
+        "rendered_ratio": 4.889514,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 402,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_t1",
+        "text": "太好啦！那我先去把小木桌擦干净，",
+        "role": "label_body",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 11.373016,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 1522,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_b3_t2",
+        "text": "再摆上两朵刚开的桃花等你哟。",
+        "role": "label_body",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 11.373016,
+        "required_ratio": 4.5,
+        "rendered_bg": "#FAF7E8",
+        "glyph_samples": 1492,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top_0",
+        "text": "一起去海边散步",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538986,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 727,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top_1",
+        "text": "去石灶煮花果茶",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538986,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 802,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_top_2",
+        "text": "送一份海岛小礼",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538986,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 626,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_inp_t",
+        "text": "想和小桃聊点什么轻松的岛屿日常...",
+        "role": "label_body",
+        "nominal_ratio": 6.492335,
+        "nominal_passed": true,
+        "rendered_ratio": 6.280571,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F5F4E2",
+        "glyph_samples": 1579,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_btn_send",
+        "text": "发送心意",
+        "role": "button",
+        "nominal_ratio": 7.22457,
+        "nominal_passed": true,
+        "rendered_ratio": 6.72063,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F2BD4C",
+        "glyph_samples": 422,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_lv_title",
+        "text": "桃风挚友 · 羁绊",
+        "role": "label_body",
+        "nominal_ratio": 11.554291,
+        "nominal_passed": true,
+        "rendered_ratio": 10.583913,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3E372D",
+        "glyph_samples": 712,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_lv_num",
+        "text": "Lv.5",
+        "role": "label_subtitle",
+        "nominal_ratio": 9.016898,
+        "nominal_passed": true,
+        "rendered_ratio": 7.00338,
+        "required_ratio": 3.0,
+        "rendered_bg": "#EFBF6A",
+        "glyph_samples": 203,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_ot_0",
+        "text": "赠礼",
+        "role": "label_caption",
+        "nominal_ratio": 11.216788,
+        "nominal_passed": true,
+        "rendered_ratio": 11.216788,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3B352A",
+        "glyph_samples": 158,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "cht_ot_1",
+        "text": "合影",
+        "role": "label_caption",
+        "nominal_ratio": 11.216788,
+        "nominal_passed": true,
+        "rendered_ratio": 11.216788,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3B352A",
+        "glyph_samples": 170,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 20,
+    "rendered_wcag_min_ratio": 4.889514,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.015566038
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 4.89:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（18 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（91%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.01，主按钮焦距 ΔE=0.19）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "65 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 20 处文字，最低 4.89:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 2%，内容与层次充足。"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 5.733807,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.826658,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 2.0,
+  "border_density_ratio": 0.071428575,
+  "visual_weight_spread": 52.24659,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "high_key_sunlit",
+    "stage_oklab_l": 0.97441036,
+    "stage_oklab_c": 0.019989636,
+    "anchor_oklab_l": 0.98540723,
+    "backdrop_oklab_l": 0.97441036,
+    "stage_anchor_delta_l": 0.010996878,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.18710981,
+    "primary_cta_delta_l_vs_stage": 0.14216346,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "set_tab_t",
+        "text": "岛屿设置",
+        "role": "label_subtitle",
+        "nominal_ratio": 8.434587,
+        "nominal_passed": true,
+        "rendered_ratio": 8.131865,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F1C86F",
+        "glyph_samples": 767,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_nav_0",
+        "text": "声画与镜头",
+        "role": "button",
+        "nominal_ratio": 7.5406265,
+        "nominal_passed": true,
+        "rendered_ratio": 7.373564,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F1C66B",
+        "glyph_samples": 559,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_nav_1",
+        "text": "操作与按键",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.576393,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 586,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_nav_2",
+        "text": "海岛存档",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.576393,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 458,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_sec_title",
+        "text": "声画与漫游视角",
+        "role": "label_title",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 11.287169,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F9F6E9",
+        "glyph_samples": 2309,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r1_l",
+        "text": "整体海岛音量",
+        "role": "label_body",
+        "nominal_ratio": 10.056013,
+        "nominal_passed": true,
+        "rendered_ratio": 10.056013,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 701,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r1_v",
+        "text": "88%",
+        "role": "label_body",
+        "nominal_ratio": 7.5608997,
+        "nominal_passed": true,
+        "rendered_ratio": 7.5608997,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 179,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r2_l",
+        "text": "海风与浪涛声",
+        "role": "label_body",
+        "nominal_ratio": 10.056013,
+        "nominal_passed": true,
+        "rendered_ratio": 10.056013,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 641,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r2_v",
+        "text": "76%",
+        "role": "label_body",
+        "nominal_ratio": 7.5608997,
+        "nominal_passed": true,
+        "rendered_ratio": 7.5608997,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 155,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r3_l",
+        "text": "默认漫游镜头",
+        "role": "label_body",
+        "nominal_ratio": 10.056013,
+        "nominal_passed": true,
+        "rendered_ratio": 10.056013,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 633,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_cam_1",
+        "text": "第三人称伴随",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.526402,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3B352A",
+        "glyph_samples": 634,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_cam_2",
+        "text": "海岛俯瞰",
+        "role": "button",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 10.634752,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F2E5",
+        "glyph_samples": 447,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_cam_3",
+        "text": "近景特写",
+        "role": "button",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 10.634752,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F3E5",
+        "glyph_samples": 433,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r4_l",
+        "text": "无边框沉浸全屏",
+        "role": "label_body",
+        "nominal_ratio": 10.056013,
+        "nominal_passed": true,
+        "rendered_ratio": 10.056013,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 723,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r4_s",
+        "text": "隐藏系统窗口边框，完整呈现阳光海景",
+        "role": "label_caption",
+        "nominal_ratio": 5.733807,
+        "nominal_passed": true,
+        "rendered_ratio": 5.733807,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 1359,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r5_l",
+        "text": "流畅 60FPS 漫游帧率",
+        "role": "label_body",
+        "nominal_ratio": 10.056013,
+        "nominal_passed": true,
+        "rendered_ratio": 10.056013,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 937,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_r5_s",
+        "text": "开启柔和风拂草海与丝滑角色缓冲动作",
+        "role": "label_caption",
+        "nominal_ratio": 5.733807,
+        "nominal_passed": true,
+        "rendered_ratio": 5.733807,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EEE9D7",
+        "glyph_samples": 1342,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_btn_reset",
+        "text": "恢复默认",
+        "role": "button",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 10.828384,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F3E5",
+        "glyph_samples": 430,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_btn_title",
+        "text": "返回主标题",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.576393,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 611,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "set_btn_apply",
+        "text": "应用设置",
+        "role": "button",
+        "nominal_ratio": 7.22457,
+        "nominal_passed": true,
+        "rendered_ratio": 6.6691446,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F2BC4C",
+        "glyph_samples": 467,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 20,
+    "rendered_wcag_min_ratio": 5.733807,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.023742137
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 5.73:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（13 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（83%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.01，主按钮焦距 ΔE=0.19）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "65 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 20 处文字，最低 5.73:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 2%，内容与层次充足。"
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.0234375,
+      0.041666668,
+      0.0234375,
+      0.047222223
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "03_satchel_bag_world",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "03_satchel_bag_overlay",
+      "kind": "anchor_overlay",
+      "x": 8.0,
+      "y": 8.0,
+      "width": 1264.0,
+      "height": 704.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ribbon",
+      "kind": "panel",
+      "x": 8.0,
+      "y": 18.0,
+      "width": 594.0,
+      "height": 80.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_rib_row",
+      "kind": "row",
+      "x": 25.0,
+      "y": 29.0,
+      "width": 536.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_tab_active",
+      "kind": "panel",
+      "x": 25.0,
+      "y": 29.0,
+      "width": 218.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_tab_t",
+      "kind": "label",
+      "x": 106.0,
+      "y": 42.0,
+      "width": 68.0,
+      "height": 14.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_tab_s",
+      "kind": "label",
+      "x": 106.0,
+      "y": 60.0,
+      "width": 52.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_cat_0",
+      "kind": "panel",
+      "x": 259.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_cat_1",
+      "kind": "panel",
+      "x": 331.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_cat_2",
+      "kind": "panel",
+      "x": 403.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_cat_3",
+      "kind": "panel",
+      "x": 475.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_hero_ic",
+      "kind": "panel",
+      "x": 22.0,
+      "y": 12.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_0",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 112.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_0",
+      "kind": "panel",
+      "x": 43.0,
+      "y": 125.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_0",
+      "kind": "panel",
+      "x": 84.0,
+      "y": 180.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_0",
+      "kind": "label",
+      "x": 93.0,
+      "y": 187.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_1",
+      "kind": "panel",
+      "x": 136.0,
+      "y": 112.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_1",
+      "kind": "panel",
+      "x": 149.0,
+      "y": 125.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_1",
+      "kind": "panel",
+      "x": 190.0,
+      "y": 180.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_1",
+      "kind": "label",
+      "x": 199.0,
+      "y": 187.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_2",
+      "kind": "panel",
+      "x": 242.0,
+      "y": 112.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_2",
+      "kind": "panel",
+      "x": 255.0,
+      "y": 125.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_2",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 180.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_2",
+      "kind": "label",
+      "x": 305.0,
+      "y": 187.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_3",
+      "kind": "panel",
+      "x": 348.0,
+      "y": 112.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_3",
+      "kind": "panel",
+      "x": 361.0,
+      "y": 125.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_3",
+      "kind": "panel",
+      "x": 402.0,
+      "y": 180.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_3",
+      "kind": "label",
+      "x": 411.0,
+      "y": 187.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_4",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 218.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_4",
+      "kind": "panel",
+      "x": 43.0,
+      "y": 231.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_4",
+      "kind": "panel",
+      "x": 84.0,
+      "y": 286.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_4",
+      "kind": "label",
+      "x": 93.0,
+      "y": 293.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_5",
+      "kind": "panel",
+      "x": 136.0,
+      "y": 218.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_5",
+      "kind": "panel",
+      "x": 149.0,
+      "y": 231.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_5",
+      "kind": "panel",
+      "x": 190.0,
+      "y": 286.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_5",
+      "kind": "label",
+      "x": 199.0,
+      "y": 293.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_6",
+      "kind": "panel",
+      "x": 242.0,
+      "y": 218.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_6",
+      "kind": "panel",
+      "x": 255.0,
+      "y": 231.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_6",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 286.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_6",
+      "kind": "label",
+      "x": 305.0,
+      "y": 293.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_7",
+      "kind": "panel",
+      "x": 348.0,
+      "y": 218.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_7",
+      "kind": "panel",
+      "x": 361.0,
+      "y": 231.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_7",
+      "kind": "panel",
+      "x": 402.0,
+      "y": 286.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_7",
+      "kind": "label",
+      "x": 411.0,
+      "y": 293.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_8",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 324.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_8",
+      "kind": "panel",
+      "x": 43.0,
+      "y": 337.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_8",
+      "kind": "panel",
+      "x": 84.0,
+      "y": 392.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_8",
+      "kind": "label",
+      "x": 93.0,
+      "y": 399.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_9",
+      "kind": "panel",
+      "x": 136.0,
+      "y": 324.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_9",
+      "kind": "panel",
+      "x": 149.0,
+      "y": 337.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_9",
+      "kind": "panel",
+      "x": 190.0,
+      "y": 392.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_9",
+      "kind": "label",
+      "x": 199.0,
+      "y": 399.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_10",
+      "kind": "panel",
+      "x": 242.0,
+      "y": 324.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_10",
+      "kind": "panel",
+      "x": 255.0,
+      "y": 337.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_10",
+      "kind": "panel",
+      "x": 296.0,
+      "y": 392.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_10",
+      "kind": "label",
+      "x": 305.0,
+      "y": 399.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_11",
+      "kind": "panel",
+      "x": 348.0,
+      "y": 324.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_ic_11",
+      "kind": "panel",
+      "x": 361.0,
+      "y": 337.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qty_11",
+      "kind": "panel",
+      "x": 402.0,
+      "y": 392.0,
+      "width": 38.0,
+      "height": 24.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qt_11",
+      "kind": "label",
+      "x": 411.0,
+      "y": 399.0,
+      "width": 20.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_12",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 430.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_13",
+      "kind": "panel",
+      "x": 136.0,
+      "y": 430.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_14",
+      "kind": "panel",
+      "x": 242.0,
+      "y": 430.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_slot_15",
+      "kind": "panel",
+      "x": 348.0,
+      "y": 430.0,
+      "width": 96.0,
+      "height": 96.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_detail_card",
+      "kind": "panel",
+      "x": 462.0,
+      "y": 140.0,
+      "width": 258.0,
+      "height": 388.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_title",
+      "kind": "label",
+      "x": 486.0,
+      "y": 212.0,
+      "width": 210.0,
+      "height": 40.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_sub",
+      "kind": "label",
+      "x": 486.0,
+      "y": 262.0,
+      "width": 210.0,
+      "height": 25.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_tags",
+      "kind": "row",
+      "x": 486.0,
+      "y": 297.0,
+      "width": 210.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_t1",
+      "kind": "panel",
+      "x": 499.0,
+      "y": 297.0,
+      "width": 88.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_t1_l",
+      "kind": "label",
+      "x": 507.0,
+      "y": 305.0,
+      "width": 72.0,
+      "height": 12.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_t2",
+      "kind": "panel",
+      "x": 595.0,
+      "y": 297.0,
+      "width": 88.0,
+      "height": 28.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_t2_l",
+      "kind": "label",
+      "x": 603.0,
+      "y": 305.0,
+      "width": 72.0,
+      "height": 12.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_d1",
+      "kind": "label",
+      "x": 486.0,
+      "y": 335.0,
+      "width": 210.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_d2",
+      "kind": "label",
+      "x": 486.0,
+      "y": 367.0,
+      "width": 210.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_btn_chest",
+      "kind": "button",
+      "x": 486.0,
+      "y": 398.0,
+      "width": 210.0,
+      "height": 42.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_btn_gift",
+      "kind": "button",
+      "x": 486.0,
+      "y": 450.0,
+      "width": 210.0,
+      "height": 42.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_det_med",
+      "kind": "panel",
+      "x": 535.0,
+      "y": 84.0,
+      "width": 112.0,
+      "height": 112.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_det_ic",
+      "kind": "panel",
+      "x": 552.0,
+      "y": 101.0,
+      "width": 78.0,
+      "height": 78.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_lv_pill",
+      "kind": "panel",
+      "x": 936.0,
+      "y": 24.0,
+      "width": 262.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_lv_title",
+      "kind": "label",
+      "x": 1003.0,
+      "y": 37.0,
+      "width": 100.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_lv_bar",
+      "kind": "panel",
+      "x": 1003.0,
+      "y": 59.0,
+      "width": 172.0,
+      "height": 7.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_lv_crest",
+      "kind": "panel",
+      "x": 906.0,
+      "y": 12.0,
+      "width": 82.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_lv_num",
+      "kind": "label",
+      "x": 917.0,
+      "y": 37.0,
+      "width": 60.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_btn_back",
+      "kind": "button",
+      "x": 1212.0,
+      "y": 24.0,
+      "width": 56.0,
+      "height": 56.0,
+      "interactive": true
+    },
+    {
+      "id": "bag_quickbar",
+      "kind": "panel",
+      "x": 30.0,
+      "y": 648.0,
+      "width": 464.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qb_r",
+      "kind": "row",
+      "x": 53.0,
+      "y": 659.0,
+      "width": 418.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qb_t",
+      "kind": "label",
+      "x": 83.0,
+      "y": 664.0,
+      "width": 68.0,
+      "height": 25.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_q1",
+      "kind": "panel",
+      "x": 165.0,
+      "y": 659.0,
+      "width": 44.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_q2",
+      "kind": "panel",
+      "x": 223.0,
+      "y": 659.0,
+      "width": 44.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_q3",
+      "kind": "panel",
+      "x": 281.0,
+      "y": 659.0,
+      "width": 44.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_q4",
+      "kind": "panel",
+      "x": 339.0,
+      "y": 659.0,
+      "width": 44.0,
+      "height": 36.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_qb_hint",
+      "kind": "label",
+      "x": 397.0,
+      "y": 666.0,
+      "width": 44.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "bag_btn_equip",
+      "kind": "button",
+      "x": 1058.0,
+      "y": 650.0,
+      "width": 210.0,
+      "height": 56.0,
+      "interactive": true
+    }
+  ]
+}

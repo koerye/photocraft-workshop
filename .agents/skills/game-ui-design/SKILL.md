@@ -21,10 +21,11 @@ file, this file wins.
 - `<ROOT>` is the workspace root of the current session: the directory that holds
   `AGENT_MANUAL.md`, `cases/`, `craft-studio/` and `photocraft/`. Never run binaries from, or
   archive into, a different checkout of PhotoCraft.
-- craft-studio CLI: `<ROOT>\craft-studio\target\release\craft-studio.exe`, else
-  `<ROOT>\craft-studio\target\debug\craft-studio.exe`, else the portable `<ROOT>\craft-studio.exe`.
-- PhotoCraft: `<ROOT>\photocraft\target\{release,debug}\photocraft.exe` and `photocraft-cli.exe`
-  (else portable copies in `<ROOT>`). Start it with live MCP via `<ROOT>\start_photocraft_mcp.ps1`.
+- craft-studio CLI: `<ROOT>\craft-studio.exe` (canonical synced runtime entrypoint; fallback to
+  build output `<ROOT>\craft-studio\target\release\craft-studio.exe` if rebuilt without syncing).
+- PhotoCraft: `<ROOT>\photocraft.exe` and `<ROOT>\photocraft-cli.exe` (canonical synced runtime
+  entrypoints; build outputs live under `<ROOT>\photocraft\target\{release-fast,release}\`). Start
+  it with live MCP via `<ROOT>\start_photocraft_mcp.ps1`.
 - Before trusting a lint result, check that the binary is newer than the last change under
   `craft-studio/crates/craft-ui-composer/src`.
 

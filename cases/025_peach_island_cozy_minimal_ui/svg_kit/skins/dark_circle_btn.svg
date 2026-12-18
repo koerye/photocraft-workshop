@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="cbtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#463F34"/>
+      <stop offset="100%" stop-color="#352F25"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <circle cx="{{w*0.50}}" cy="{{h*0.54}}" r="{{w*0.44}}" fill="#1F1B14" opacity="0.28"/>
+  </g>
+  <g id="btn">
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.44}}" fill="url(#cbtn)"/>
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.41}}" fill="none" stroke="#685F50" stroke-width="1.4" opacity="0.55"/>
+  </g>
+</svg>

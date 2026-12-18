@@ -1,0 +1,648 @@
+{
+  "ribbon_header_bar": {
+    "file": "nine_slice_skins/ribbon_header_bar.png",
+    "logical_size": [
+      560,
+      78
+    ],
+    "pixel_size": [
+      560,
+      78
+    ],
+    "margins": [
+      22,
+      14,
+      42,
+      14
+    ]
+  },
+  "ribbon_active_tab": {
+    "file": "nine_slice_skins/ribbon_active_tab.png",
+    "logical_size": [
+      252,
+      64
+    ],
+    "pixel_size": [
+      252,
+      64
+    ],
+    "margins": [
+      20,
+      12,
+      20,
+      12
+    ]
+  },
+  "grid_card_blue": {
+    "file": "nine_slice_skins/grid_card_blue.png",
+    "logical_size": [
+      120,
+      152
+    ],
+    "pixel_size": [
+      120,
+      152
+    ],
+    "margins": [
+      20,
+      20,
+      20,
+      38
+    ]
+  },
+  "grid_card_lilac": {
+    "file": "nine_slice_skins/grid_card_lilac.png",
+    "logical_size": [
+      120,
+      152
+    ],
+    "pixel_size": [
+      120,
+      152
+    ],
+    "margins": [
+      20,
+      20,
+      20,
+      38
+    ]
+  },
+  "grid_card_sage": {
+    "file": "nine_slice_skins/grid_card_sage.png",
+    "logical_size": [
+      120,
+      152
+    ],
+    "pixel_size": [
+      120,
+      152
+    ],
+    "margins": [
+      20,
+      20,
+      20,
+      38
+    ]
+  },
+  "grid_card_selected": {
+    "file": "nine_slice_skins/grid_card_selected.png",
+    "logical_size": [
+      120,
+      152
+    ],
+    "pixel_size": [
+      120,
+      152
+    ],
+    "margins": [
+      22,
+      22,
+      22,
+      40
+    ]
+  },
+  "detail_float_card": {
+    "file": "nine_slice_skins/detail_float_card.png",
+    "logical_size": [
+      260,
+      380
+    ],
+    "pixel_size": [
+      260,
+      380
+    ],
+    "margins": [
+      26,
+      26,
+      26,
+      28
+    ]
+  },
+  "detail_medallion_ring": {
+    "file": "nine_slice_skins/detail_medallion_ring.png",
+    "logical_size": [
+      112,
+      112
+    ],
+    "pixel_size": [
+      112,
+      112
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "dark_capsule_bar": {
+    "file": "nine_slice_skins/dark_capsule_bar.png",
+    "logical_size": [
+      260,
+      54
+    ],
+    "pixel_size": [
+      260,
+      54
+    ],
+    "margins": [
+      25,
+      0,
+      25,
+      0
+    ]
+  },
+  "dark_circle_btn": {
+    "file": "nine_slice_skins/dark_circle_btn.png",
+    "logical_size": [
+      56,
+      56
+    ],
+    "pixel_size": [
+      56,
+      56
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "dark_back_btn": {
+    "file": "nine_slice_skins/dark_back_btn.png",
+    "logical_size": [
+      56,
+      56
+    ],
+    "pixel_size": [
+      56,
+      56
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "gold_cta_btn": {
+    "file": "nine_slice_skins/gold_cta_btn.png",
+    "logical_size": [
+      220,
+      56
+    ],
+    "pixel_size": [
+      220,
+      56
+    ],
+    "margins": [
+      24,
+      14,
+      24,
+      16
+    ]
+  },
+  "cream_cta_btn": {
+    "file": "nine_slice_skins/cream_cta_btn.png",
+    "logical_size": [
+      220,
+      52
+    ],
+    "pixel_size": [
+      220,
+      52
+    ],
+    "margins": [
+      22,
+      14,
+      22,
+      14
+    ]
+  },
+  "gold_slider_capsule": {
+    "file": "nine_slice_skins/gold_slider_capsule.png",
+    "logical_size": [
+      326,
+      54
+    ],
+    "pixel_size": [
+      326,
+      54
+    ],
+    "margins": [
+      48,
+      0,
+      48,
+      0
+    ]
+  },
+  "setting_slider_88": {
+    "file": "nine_slice_skins/setting_slider_88.png",
+    "logical_size": [
+      380,
+      42
+    ],
+    "pixel_size": [
+      380,
+      42
+    ],
+    "margins": [
+      16,
+      0,
+      16,
+      0
+    ]
+  },
+  "setting_slider_76": {
+    "file": "nine_slice_skins/setting_slider_76.png",
+    "logical_size": [
+      380,
+      42
+    ],
+    "pixel_size": [
+      380,
+      42
+    ],
+    "margins": [
+      16,
+      0,
+      16,
+      0
+    ]
+  },
+  "gold_progress_slim": {
+    "file": "nine_slice_skins/gold_progress_slim.png",
+    "logical_size": [
+      180,
+      12
+    ],
+    "pixel_size": [
+      180,
+      12
+    ],
+    "margins": [
+      6,
+      0,
+      6,
+      0
+    ]
+  },
+  "float_orb_slot": {
+    "file": "nine_slice_skins/float_orb_slot.png",
+    "logical_size": [
+      94,
+      94
+    ],
+    "pixel_size": [
+      94,
+      94
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mini_tag_pill": {
+    "file": "nine_slice_skins/mini_tag_pill.png",
+    "logical_size": [
+      130,
+      28
+    ],
+    "pixel_size": [
+      130,
+      28
+    ],
+    "margins": [
+      14,
+      0,
+      14,
+      0
+    ]
+  },
+  "mini_dark_chip": {
+    "file": "nine_slice_skins/mini_dark_chip.png",
+    "logical_size": [
+      80,
+      24
+    ],
+    "pixel_size": [
+      80,
+      24
+    ],
+    "margins": [
+      12,
+      0,
+      12,
+      0
+    ]
+  },
+  "mini_gold_chip": {
+    "file": "nine_slice_skins/mini_gold_chip.png",
+    "logical_size": [
+      80,
+      24
+    ],
+    "pixel_size": [
+      80,
+      24
+    ],
+    "margins": [
+      12,
+      0,
+      12,
+      0
+    ]
+  },
+  "hud_cream_pill": {
+    "file": "nine_slice_skins/hud_cream_pill.png",
+    "logical_size": [
+      280,
+      52
+    ],
+    "pixel_size": [
+      280,
+      52
+    ],
+    "margins": [
+      24,
+      0,
+      24,
+      0
+    ]
+  },
+  "hud_label_scrim": {
+    "file": "nine_slice_skins/hud_label_scrim.png",
+    "logical_size": [
+      104,
+      26
+    ],
+    "pixel_size": [
+      104,
+      26
+    ],
+    "margins": [
+      13,
+      0,
+      13,
+      0
+    ]
+  },
+  "hud_keycap_dark": {
+    "file": "nine_slice_skins/hud_keycap_dark.png",
+    "logical_size": [
+      38,
+      26
+    ],
+    "pixel_size": [
+      38,
+      26
+    ],
+    "margins": [
+      9,
+      0,
+      9,
+      0
+    ]
+  },
+  "hud_alert_badge": {
+    "file": "nine_slice_skins/hud_alert_badge.png",
+    "logical_size": [
+      28,
+      28
+    ],
+    "pixel_size": [
+      28,
+      28
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "hud_task_toggle_pill": {
+    "file": "nine_slice_skins/hud_task_toggle_pill.png",
+    "logical_size": [
+      82,
+      52
+    ],
+    "pixel_size": [
+      82,
+      52
+    ],
+    "margins": [
+      22,
+      0,
+      22,
+      0
+    ]
+  },
+  "hud_quest_dot": {
+    "file": "nine_slice_skins/hud_quest_dot.png",
+    "logical_size": [
+      28,
+      28
+    ],
+    "pixel_size": [
+      28,
+      28
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "setting_card_cream": {
+    "file": "nine_slice_skins/setting_card_cream.png",
+    "logical_size": [
+      480,
+      360
+    ],
+    "pixel_size": [
+      480,
+      360
+    ],
+    "margins": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  "setting_row_recess": {
+    "file": "nine_slice_skins/setting_row_recess.png",
+    "logical_size": [
+      420,
+      56
+    ],
+    "pixel_size": [
+      420,
+      56
+    ],
+    "margins": [
+      16,
+      12,
+      16,
+      12
+    ]
+  },
+  "chat_bubble_xiaotao": {
+    "file": "nine_slice_skins/chat_bubble_xiaotao.png",
+    "logical_size": [
+      320,
+      88
+    ],
+    "pixel_size": [
+      320,
+      88
+    ],
+    "margins": [
+      20,
+      16,
+      20,
+      18
+    ]
+  },
+  "chat_bubble_player": {
+    "file": "nine_slice_skins/chat_bubble_player.png",
+    "logical_size": [
+      320,
+      88
+    ],
+    "pixel_size": [
+      320,
+      88
+    ],
+    "margins": [
+      20,
+      16,
+      20,
+      18
+    ]
+  },
+  "toggle_on": {
+    "file": "nine_slice_skins/toggle_on.png",
+    "logical_size": [
+      60,
+      32
+    ],
+    "pixel_size": [
+      60,
+      32
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "toggle_off": {
+    "file": "nine_slice_skins/toggle_off.png",
+    "logical_size": [
+      60,
+      32
+    ],
+    "pixel_size": [
+      60,
+      32
+    ],
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "slot_square_blue": {
+    "file": "nine_slice_skins/slot_square_blue.png",
+    "logical_size": [
+      92,
+      92
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "margins": [
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  "slot_square_lilac": {
+    "file": "nine_slice_skins/slot_square_lilac.png",
+    "logical_size": [
+      92,
+      92
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "margins": [
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  "slot_square_sage": {
+    "file": "nine_slice_skins/slot_square_sage.png",
+    "logical_size": [
+      92,
+      92
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "margins": [
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  "slot_square_selected": {
+    "file": "nine_slice_skins/slot_square_selected.png",
+    "logical_size": [
+      92,
+      92
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "margins": [
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "slot_square_empty": {
+    "file": "nine_slice_skins/slot_square_empty.png",
+    "logical_size": [
+      92,
+      92
+    ],
+    "pixel_size": [
+      92,
+      92
+    ],
+    "margins": [
+      18,
+      18,
+      18,
+      18
+    ]
+  }
+}

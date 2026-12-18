@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="orbwell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EFE7"/>
+      <stop offset="100%" stop-color="#E3DDD4"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <circle cx="{{w*0.50}}" cy="{{h*0.53}}" r="{{w*0.45}}" fill="#393328" opacity="0.22"/>
+  </g>
+  <g id="orb">
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.45}}" fill="#FCFBF5"/>
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.38}}" fill="url(#orbwell)"/>
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.45}}" fill="none" stroke="#FFFFFF" stroke-width="2.0" opacity="0.90"/>
+  </g>
+</svg>

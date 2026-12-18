@@ -1,0 +1,4427 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FAF7E8",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "03_satchel_bag_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/backdrops/backdrop_bag_stage.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "kind": "generated_raster",
+          "source": "reference/ref_cozy_minimal.jpg",
+          "model": "nanobanana3",
+          "sha256": "8e94f1f36957eeb92872b09cea4edcd6eeb01ce12ba1c7231e0a244ffd2684ad",
+          "completed": true,
+          "operations": [
+            "peach-island:3d-backdrop",
+            "w3c:decontaminate-white",
+            "qa:3backdrops-pass"
+          ]
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "03_satchel_bag_overlay",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 0.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 594.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_ribbon",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/ribbon_header_bar.svg",
+                "bg_override": "#B97832",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 36.0,
+                  "bottom": 10.0,
+                  "left": 12.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "bag_rib_row",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 16.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "bag_tab_active",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/ribbon_active_tab.svg",
+                        "bg_override": "#F1C56E",
+                        "surface_role": "flat_badge",
+                        "provenance": {
+                          "kind": "vector_trace",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "crop": [
+                            0.02,
+                            0.02,
+                            0.98,
+                            0.98
+                          ],
+                          "silhouette_iou": 0.94,
+                          "mean_delta_e": 5.2,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference:decompose-minimal-cozy",
+                            "craftsvg:parametric-skin",
+                            "svg:validate-pass"
+                          ]
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 218.0
+                        },
+                        "height": {
+                          "fixed": 64.0
+                        },
+                        "padding": {
+                          "top": 8.0,
+                          "right": 14.0,
+                          "bottom": 8.0,
+                          "left": 76.0
+                        },
+                        "gap": 4.0,
+                        "align": "start",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "bag_tab_t",
+                          "text": "随身行囊",
+                          "role": "body",
+                          "align": "left",
+                          "color_override": "#3A2B14",
+                          "layout": {
+                            "width": "auto",
+                            "height": {
+                              "fixed": 24.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        },
+                        {
+                          "type": "label",
+                          "id": "bag_tab_s",
+                          "text": "12 / 32",
+                          "role": "caption",
+                          "align": "left",
+                          "color_override": "#5F4316",
+                          "layout": {
+                            "width": "auto",
+                            "height": {
+                              "fixed": 18.0
+                            },
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_cat_0",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_wood_chest.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.15,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "f0dfb189ad322147d100499db4ad701748e90e080e8fa0b0655ee17979a65e50",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 56.0
+                        },
+                        "height": {
+                          "fixed": 56.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_cat_1",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_dish_fruit_tea.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.15,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "e6e4268816e27c96dd88c0e1f88136e756141f54fbc8a764e7e09def4f07c38d",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 56.0
+                        },
+                        "height": {
+                          "fixed": 56.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_cat_2",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_fishing_rod.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.15,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "a7e28b22c8e76d67e8739b1fce00bce91e4e808b08092e332efd69cb7ef96dda",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 56.0
+                        },
+                        "height": {
+                          "fixed": 56.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_cat_3",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_cedar_planks.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.15,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "7553deb85cfa120036a981a6aedb4b26880a8c0a612df8bf624a7e4aeb04123a",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 56.0
+                        },
+                        "height": {
+                          "fixed": 56.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 14.0,
+            "offset_y": 4.0,
+            "width": {
+              "fixed": 70.0
+            },
+            "height": {
+              "fixed": 70.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_hero_ic",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_woven_satchel.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.14,
+                    "opacity": 1.0,
+                    "provenance": {
+                      "kind": "generated_raster",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "model": "nanobanana3",
+                      "sha256": "d0e0f633edb355ab05828047b91041c7e39e9f6153dbbbbea3de02ff84e19139",
+                      "completed": true,
+                      "operations": [
+                        "nanobanana3:cozy-minimal-icon",
+                        "w3c:decontaminate-white",
+                        "qa:3backdrops-pass"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "layout": {
+                "width": {
+                  "fixed": 70.0
+                },
+                "height": {
+                  "fixed": 70.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 104.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_0",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_selected.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_0",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_cedar_planks.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "446f253f7bed6dda0dc499d027d3ffefdfcb5e2ea051003b3a28f71d73f65ffe",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 76.0,
+            "offset_y": 172.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_0",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_0",
+                  "text": "18",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 128.0,
+            "offset_y": 104.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_1",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_lilac.svg",
+                "bg_override": "#C3B3C6",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_1",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_cherry_berry.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "6b4b0d69270746673d5e3d8bbd7157fcce845d4ee55ed62593fc835830bd25d3",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 182.0,
+            "offset_y": 172.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_1",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_1",
+                  "text": "12",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 234.0,
+            "offset_y": 104.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_2",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_lilac.svg",
+                "bg_override": "#C3B3C6",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_2",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_peach_blossom.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "d60c4fa4b84cfac728509ad196ce92a6eb992f88e71b9e2c4cd785ffc70988fe",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 288.0,
+            "offset_y": 172.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_2",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_2",
+                  "text": "9",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 340.0,
+            "offset_y": 104.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_3",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_blue.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_3",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_fresh_bream.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "402f335d19d7b94d93e1d553697b5eca15d9c95af782f74166c79eccbb8c9113",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 394.0,
+            "offset_y": 172.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_3",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_3",
+                  "text": "5",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 210.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_4",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_sage.svg",
+                "bg_override": "#A0C2AE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_4",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_wood_mallet.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "e3a0fca3b86f750240edecfaffa23bc2639f21d66b606bd64b77ab548655dc9b",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 76.0,
+            "offset_y": 278.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_4",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_4",
+                  "text": "1",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 128.0,
+            "offset_y": 210.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_5",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_blue.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_5",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_fishing_rod.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "53f35e9a1bce6ce39eb8921190f6e04a27d77854d1df0d84c64a96e3c43391a3",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 182.0,
+            "offset_y": 278.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_5",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_5",
+                  "text": "1",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 234.0,
+            "offset_y": 210.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_6",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_sage.svg",
+                "bg_override": "#A0C2AE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_6",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_watering_can.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "2f0cf1ebc6e7516311f5a38391464bf873355f153c8290cc25b86a55b13a5946",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 288.0,
+            "offset_y": 278.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_6",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_6",
+                  "text": "1",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 340.0,
+            "offset_y": 210.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_7",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_blue.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_7",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_retro_camera.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "18c888b0d9ce4b6cdc0f6db422b514146b6550f875890c0019efdb388afd6bf8",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 394.0,
+            "offset_y": 278.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_7",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_7",
+                  "text": "1",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 316.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_8",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_lilac.svg",
+                "bg_override": "#C3B3C6",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_8",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/dish_fruit_tea.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "74a1d329340a87db5cefff44f6c71cca1ac00416da3f685e5bd79bcaf5524d57",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 76.0,
+            "offset_y": 384.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_8",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_8",
+                  "text": "3",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 128.0,
+            "offset_y": 316.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_9",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_blue.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_9",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/dish_sea_bream.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "bcb83fe6cd3e7fe503863836d7bb21b8f23cbd88466b90e4cf252dbf24c06862",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 182.0,
+            "offset_y": 384.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_9",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_9",
+                  "text": "2",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 234.0,
+            "offset_y": 316.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_10",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_lilac.svg",
+                "bg_override": "#C3B3C6",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_10",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/dish_peach_tart.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "0058b683700ba7efb9a49fa7e5b3fe2f4946d464c3d0131d8ef88dd4e2940c67",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 288.0,
+            "offset_y": 384.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_10",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_10",
+                  "text": "4",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 340.0,
+            "offset_y": 316.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_11",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_sage.svg",
+                "bg_override": "#A0C2AE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_ic_11",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/dish_island_salad.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.12,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "a780a0f4be8d031f31915bd6111d2aa1e7ff4925067856dc25b29b8f46947d46",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 70.0
+                    },
+                    "height": {
+                      "fixed": 70.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 394.0,
+            "offset_y": 384.0,
+            "width": {
+              "fixed": 38.0
+            },
+            "height": {
+              "fixed": 24.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_qty_11",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_dark_chip.svg",
+                "bg_override": "#3B352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 2.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_qt_11",
+                  "text": "2",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 422.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_12",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_empty.svg",
+                "bg_override": "#DED8C5",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 128.0,
+            "offset_y": 422.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_13",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_empty.svg",
+                "bg_override": "#DED8C5",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 234.0,
+            "offset_y": 422.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_14",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_empty.svg",
+                "bg_override": "#DED8C5",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 340.0,
+            "offset_y": 422.0,
+            "width": {
+              "fixed": 96.0
+            },
+            "height": {
+              "fixed": 96.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_slot_15",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/slot_square_empty.svg",
+                "bg_override": "#DED8C5",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 8.0,
+                  "bottom": 8.0,
+                  "left": 8.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 454.0,
+            "offset_y": 132.0,
+            "width": {
+              "fixed": 258.0
+            },
+            "height": {
+              "fixed": 388.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_detail_card",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/detail_float_card.svg",
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 66.0,
+                  "right": 18.0,
+                  "bottom": 18.0,
+                  "left": 18.0
+                },
+                "gap": 10.0,
+                "align": "center",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_det_title",
+                  "text": "蜜糖杉木板",
+                  "role": "title",
+                  "align": "center",
+                  "color_override": "#3D3426",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "bag_det_sub",
+                  "text": "随身 18  ·  共享箱 24",
+                  "role": "body",
+                  "align": "center",
+                  "color_override": "#635845",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "row",
+                  "id": "bag_det_tags",
+                  "layout": {
+                    "width": "fill",
+                    "height": {
+                      "fixed": 28.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 8.0,
+                    "align": "center",
+                    "justify": "center",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "bag_t1",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_tag_pill.svg",
+                        "bg_override": "#EAE5D0",
+                        "surface_role": "flat_badge",
+                        "provenance": {
+                          "kind": "vector_trace",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "crop": [
+                            0.02,
+                            0.02,
+                            0.98,
+                            0.98
+                          ],
+                          "silhouette_iou": 0.94,
+                          "mean_delta_e": 5.2,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference:decompose-minimal-cozy",
+                            "craftsvg:parametric-skin",
+                            "svg:validate-pass"
+                          ]
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 88.0
+                        },
+                        "height": {
+                          "fixed": 28.0
+                        },
+                        "padding": {
+                          "top": 3.0,
+                          "right": 3.0,
+                          "bottom": 3.0,
+                          "left": 3.0
+                        },
+                        "gap": 0.0,
+                        "align": "center",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "bag_t1_l",
+                          "text": "建造建材",
+                          "role": "caption",
+                          "align": "center",
+                          "color_override": "#4A4030",
+                          "layout": {
+                            "width": "fill",
+                            "height": "auto",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_t2",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_tag_pill.svg",
+                        "bg_override": "#EAE5D0",
+                        "surface_role": "flat_badge",
+                        "provenance": {
+                          "kind": "vector_trace",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "crop": [
+                            0.02,
+                            0.02,
+                            0.98,
+                            0.98
+                          ],
+                          "silhouette_iou": 0.94,
+                          "mean_delta_e": 5.2,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference:decompose-minimal-cozy",
+                            "craftsvg:parametric-skin",
+                            "svg:validate-pass"
+                          ]
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 88.0
+                        },
+                        "height": {
+                          "fixed": 28.0
+                        },
+                        "padding": {
+                          "top": 3.0,
+                          "right": 3.0,
+                          "bottom": 3.0,
+                          "left": 3.0
+                        },
+                        "gap": 0.0,
+                        "align": "center",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "bag_t2_l",
+                          "text": "可赠小桃",
+                          "role": "caption",
+                          "align": "center",
+                          "color_override": "#3A5E44",
+                          "layout": {
+                            "width": "fill",
+                            "height": "auto",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "id": "bag_det_d1",
+                  "text": "散发淡淡木香的刨光杉木料",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#5C503D",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "bag_det_d2",
+                  "text": "用于搭建海风木屋与手作家具",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#5C503D",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "bag_btn_chest",
+                  "label": "一键整理进共享箱",
+                  "visible_label": true,
+                  "variant": "secondary",
+                  "state": "normal",
+                  "skin": {
+                    "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/cream_cta_btn.svg",
+                    "bg_override": "#F7F3E3",
+                    "surface_role": "secondary_button",
+                    "provenance": {
+                      "kind": "vector_trace",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "crop": [
+                        0.02,
+                        0.02,
+                        0.98,
+                        0.98
+                      ],
+                      "silhouette_iou": 0.94,
+                      "mean_delta_e": 5.2,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference:decompose-minimal-cozy",
+                        "craftsvg:parametric-skin",
+                        "svg:validate-pass"
+                      ]
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 214.0
+                    },
+                    "height": {
+                      "fixed": 42.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "bag_btn_gift",
+                  "label": "作为心意赠予小桃",
+                  "visible_label": true,
+                  "variant": "secondary",
+                  "state": "normal",
+                  "skin": {
+                    "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/cream_cta_btn.svg",
+                    "bg_override": "#F7F3E3",
+                    "surface_role": "secondary_button",
+                    "provenance": {
+                      "kind": "vector_trace",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "crop": [
+                        0.02,
+                        0.02,
+                        0.98,
+                        0.98
+                      ],
+                      "silhouette_iou": 0.94,
+                      "mean_delta_e": 5.2,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference:decompose-minimal-cozy",
+                        "craftsvg:parametric-skin",
+                        "svg:validate-pass"
+                      ]
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 214.0
+                    },
+                    "height": {
+                      "fixed": 42.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 527.0,
+            "offset_y": 76.0,
+            "width": {
+              "fixed": 112.0
+            },
+            "height": {
+              "fixed": 112.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_det_med",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/detail_medallion_ring.svg",
+                "bg_override": "#9BBFBE",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 12.0,
+                  "right": 12.0,
+                  "bottom": 12.0,
+                  "left": 12.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "bag_det_ic",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "ornaments": [
+                      {
+                        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_cedar_planks.png",
+                        "anchor": "center_fill",
+                        "offset": [
+                          0.0,
+                          0.0
+                        ],
+                        "scale": 1.14,
+                        "opacity": 1.0,
+                        "provenance": {
+                          "kind": "generated_raster",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "model": "nanobanana3",
+                          "sha256": "446f253f7bed6dda0dc499d027d3ffefdfcb5e2ea051003b3a28f71d73f65ffe",
+                          "completed": true,
+                          "operations": [
+                            "nanobanana3:cozy-minimal-icon",
+                            "w3c:decontaminate-white",
+                            "qa:3backdrops-pass"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 80.0
+                    },
+                    "height": {
+                      "fixed": 80.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 928.0,
+            "offset_y": 16.0,
+            "width": {
+              "fixed": 262.0
+            },
+            "height": {
+              "fixed": 56.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_lv_pill",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 8.0,
+                  "right": 18.0,
+                  "bottom": 9.0,
+                  "left": 62.0
+                },
+                "gap": 5.0,
+                "align": "start",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_lv_title",
+                  "text": "行囊与桃木箱",
+                  "role": "body",
+                  "align": "left",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "auto",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "panel",
+                  "id": "bag_lv_bar",
+                  "title": null,
+                  "panel_style": "frameless",
+                  "close_button": false,
+                  "skin": {
+                    "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/gold_progress_slim.svg",
+                    "bg_override": "#28231B",
+                    "surface_role": "flat_badge",
+                    "provenance": {
+                      "kind": "vector_trace",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "crop": [
+                        0.02,
+                        0.02,
+                        0.98,
+                        0.98
+                      ],
+                      "silhouette_iou": 0.94,
+                      "mean_delta_e": 5.2,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference:decompose-minimal-cozy",
+                        "craftsvg:parametric-skin",
+                        "svg:validate-pass"
+                      ]
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 172.0
+                    },
+                    "height": {
+                      "fixed": 11.0
+                    },
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 898.0,
+            "offset_y": 4.0,
+            "width": {
+              "fixed": 82.0
+            },
+            "height": {
+              "fixed": 82.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_lv_crest",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/badges/badge_level_crest.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#F2C667",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "f760c5beac5f35520197c8a84233efc5c22209dbfc8dc31982c5deacc9130c61",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 16.0,
+                  "right": 6.0,
+                  "bottom": 16.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "bag_lv_num",
+                  "text": "Lv.5",
+                  "role": "subtitle",
+                  "align": "center",
+                  "color_override": "#3A2506",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1204.0,
+            "offset_y": 16.0,
+            "width": {
+              "fixed": 56.0
+            },
+            "height": {
+              "fixed": 56.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "bag_btn_back",
+              "label": "返回",
+              "visible_label": false,
+              "variant": "ghost",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_back_btn.svg",
+                "bg_override": "#393328",
+                "surface_role": "secondary_button",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 22.0,
+            "offset_y": 640.0,
+            "width": {
+              "fixed": 464.0
+            },
+            "height": {
+              "fixed": 60.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "bag_quickbar",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 18.0,
+                  "bottom": 8.0,
+                  "left": 18.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "bag_qb_r",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 14.0,
+                    "align": "center",
+                    "justify": "center",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "bag_qb_t",
+                      "text": "快捷手持",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#F6C763",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_q1",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_wood_mallet.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "0450bf6d0ed105e9519a2eb07556d5fe2d08aed2f621bd838cfa4a885ef57de6",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 44.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_q2",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_fishing_rod.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "a7e28b22c8e76d67e8739b1fce00bce91e4e808b08092e332efd69cb7ef96dda",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 44.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_q3",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/icons/item_watering_can.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "2f0cf1ebc6e7516311f5a38391464bf873355f153c8290cc25b86a55b13a5946",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 44.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "panel",
+                      "id": "bag_q4",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_retro_camera.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.1,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "a067b6bc0175a7d83300384cb763a5722f8cb86d4586372604dcdab4509f9549",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 44.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "label",
+                      "id": "bag_qb_hint",
+                      "text": "按 1-4",
+                      "role": "caption",
+                      "align": "left",
+                      "color_override": "#FAF6E6",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1050.0,
+            "offset_y": 642.0,
+            "width": {
+              "fixed": 210.0
+            },
+            "height": {
+              "fixed": 56.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "bag_btn_equip",
+              "label": "调入手持快捷栏",
+              "visible_label": true,
+              "variant": "primary",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/gold_cta_btn.svg",
+                "bg_override": "#F4BF4E",
+                "surface_role": "primary_cta",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

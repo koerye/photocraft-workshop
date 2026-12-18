@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <g id="cap">
+    <rect x="1" y="2" width="{{w-2}}" height="{{h-2}}" rx="9" fill="#1E1A13" opacity="0.35"/>
+    <rect x="1" y="0" width="{{w-2}}" height="{{h-2}}" rx="9" fill="#3C352A" stroke="#FAF6E6" stroke-width="1.4" opacity="0.96"/>
+  </g>
+</svg>

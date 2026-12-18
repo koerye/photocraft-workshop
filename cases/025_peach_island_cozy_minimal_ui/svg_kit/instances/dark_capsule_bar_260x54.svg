@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" width="260" height="54">
+  <defs>
+    <linearGradient id="charcoal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#443D32"/>
+      <stop offset="100%" stop-color="#352F25"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="2" y="4" width="256" height="50" rx="22" fill="#1F1B14" opacity="0.28"/>
+  </g>
+  <g id="pill">
+    <rect x="1" y="1" width="258" height="49" rx="22" fill="url(#charcoal)"/>
+    <rect x="3" y="2" width="254" height="46" rx="20" fill="none" stroke="#645B4D" stroke-width="1.2" opacity="0.55"/>
+  </g>
+</svg>

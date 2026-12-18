@@ -14,9 +14,9 @@ Use this workflow whenever a user wants to check whether a texture tiles cleanly
 
 ## Tool Locations
 
-- **Standalone high-speed CLI**: `e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe`
-- **PhotoCraft CLI (with `tile.*` commands)**: `e:\YYeGame\Github\PhotoCraft\photocraft\target\debug\photocraft-cli.exe` (or `target\release\photocraft-cli.exe`)
-- **PhotoCraft Desktop (with `View › Pattern Preview` & `View › Seam Heatmap`)**: `e:\YYeGame\Github\PhotoCraft\photocraft\target\debug\photocraft.exe` (or `target\release\photocraft.exe`)
+- **Standalone high-speed CLI**: `e:\YYeGame\Github\PhotoCraft\craft-studio.exe` (build output: `craft-studio\target\release\craft-studio.exe`)
+- **PhotoCraft CLI (with `tile.*` commands)**: `e:\YYeGame\Github\PhotoCraft\photocraft-cli.exe` (build output: `photocraft\target\release\photocraft-cli.exe`)
+- **PhotoCraft Desktop (with `View › Pattern Preview` & `View › Seam Heatmap`)**: `e:\YYeGame\Github\PhotoCraft\photocraft.exe` (build output: `photocraft\target\{release-fast,release}\photocraft.exe`)
 
 ## Standard Agent Loop (Mandatory Visual Verification)
 
@@ -24,7 +24,7 @@ Use this workflow whenever a user wants to check whether a texture tiles cleanly
 Run `craft-studio seamless analyze` to inspect seam discontinuity, lighting drift, and structure score:
 
 ```powershell
-& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" seamless analyze <input.png> `
+& "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" seamless analyze <input.png> `
   --axis both `
   --sheet-out <diag_sheet.png>
 ```
@@ -40,7 +40,7 @@ Run `craft-studio seamless analyze` to inspect seam discontinuity, lighting drif
 ### 2. Synthesize & Generate Before/After Comparison Sheet
 
 ```powershell
-& "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" seamless fix <input.png> `
+& "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" seamless fix <input.png> `
   --out <output_seamless.png> `
   --axis both `
   --strategy auto `

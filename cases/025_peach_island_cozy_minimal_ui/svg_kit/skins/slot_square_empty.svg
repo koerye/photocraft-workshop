@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <g id="slot">
+    <rect x="1" y="1" width="{{w-2}}" height="{{h-5}}" rx="15" fill="#FAFBF4" opacity="0.65"/>
+    <rect x="6" y="6" width="{{w-12}}" height="{{h-15}}" rx="11" fill="#DED8C5" opacity="0.72"/>
+  </g>
+</svg>

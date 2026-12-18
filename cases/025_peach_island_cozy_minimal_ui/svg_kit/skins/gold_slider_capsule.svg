@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} 54" width="{{w}}" height="54">
+  <defs>
+    <linearGradient id="slbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#433C31"/>
+      <stop offset="100%" stop-color="#342E24"/>
+    </linearGradient>
+    <linearGradient id="slgold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBD578"/>
+      <stop offset="100%" stop-color="#EEB540"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="2" y="5" width="{{w-4}}" height="48" rx="24" fill="#1F1B14" opacity="0.28"/>
+  </g>
+  <g id="capsule">
+    <rect x="1" y="1" width="{{w-2}}" height="48" rx="24" fill="url(#slbg)"/>
+    <circle cx="28" cy="25" r="15" fill="#FAF6E6"/>
+    <rect x="20" y="23" width="16" height="4" rx="2" fill="#393328"/>
+    <rect x="54" y="17" width="{{w-108}}" height="16" rx="8" fill="#252018"/>
+    <rect x="56" y="19" width="{{w*0.58}}" height="12" rx="6" fill="url(#slgold)"/>
+    <circle cx="{{w*0.75}}" cy="25" r="11" fill="#FBD578" stroke="#FFFDF5" stroke-width="2.8"/>
+    <circle cx="{{w-28}}" cy="25" r="15" fill="#5A5245"/>
+    <rect x="{{w-36}}" y="23" width="16" height="4" rx="2" fill="#FAF6E6"/>
+    <rect x="{{w-30}}" y="17" width="4" height="16" rx="2" fill="#FAF6E6"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="caramel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8863C"/>
+      <stop offset="55%" stop-color="#B97832"/>
+      <stop offset="100%" stop-color="#A66524"/>
+    </linearGradient>
+    <linearGradient id="topgloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE7B8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFE7B8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <path d="M 0,4 L {{w-6}},4 L {{w-16}},{{h*0.52}} L {{w-2}},{{h-2}} L 0,{{h-2}} Z" fill="#393328" opacity="0.22"/>
+  </g>
+  <g id="base">
+    <path d="M 0,0 L {{w-8}},0 L {{w-18}},{{h*0.50}} L {{w-4}},{{h-4}} L 0,{{h-4}} Z" fill="url(#caramel)"/>
+    <path d="M 0,0 L {{w-8}},0 L {{w-12}},{{h*0.24}} L 0,{{h*0.24}} Z" fill="url(#topgloss)"/>
+    <rect x="0" y="{{h-7}}" width="{{w-6}}" height="3" fill="#8C5219" opacity="0.40"/>
+  </g>
+</svg>

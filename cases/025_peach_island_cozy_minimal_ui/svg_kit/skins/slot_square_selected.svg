@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="sqsel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C763"/>
+      <stop offset="100%" stop-color="#CF8627"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="1" y="4" width="{{w-2}}" height="{{h-4}}" rx="17" fill="#994F00" opacity="0.26"/>
+  </g>
+  <g id="slot">
+    <rect x="0" y="0" width="{{w}}" height="{{h-4}}" rx="17" fill="url(#sqsel)"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="13" fill="#FFFDF6"/>
+    <rect x="9" y="9" width="{{w-18}}" height="{{h-22}}" rx="9" fill="#9BBFBE"/>
+    <circle cx="{{w*0.50}}" cy="{{h*0.48}}" r="{{w*0.30}}" fill="#EBF7F5" opacity="0.44"/>
+  </g>
+</svg>

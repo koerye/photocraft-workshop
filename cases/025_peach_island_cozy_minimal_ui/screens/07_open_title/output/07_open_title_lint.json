@@ -1,0 +1,199 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 6.484745,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.9295367,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 2.0,
+  "border_density_ratio": 0.25,
+  "visual_weight_spread": 8.689741,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "high_key_sunlit",
+    "stage_oklab_l": 0.97441036,
+    "stage_oklab_c": 0.019989636,
+    "anchor_oklab_l": 0.98540723,
+    "backdrop_oklab_l": 0.97441036,
+    "stage_anchor_delta_l": 0.010996878,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.18710981,
+    "primary_cta_delta_l_vs_stage": 0.14216346,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "ttl_sub_t",
+        "text": "桃源海岛 · 慢生活",
+        "role": "label_caption",
+        "nominal_ratio": 8.9178915,
+        "nominal_passed": true,
+        "rendered_ratio": 8.9178915,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F6C763",
+        "glyph_samples": 514,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_main",
+        "text": "桃 花 岛",
+        "role": "label_title",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 10.828256,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F6F2E1",
+        "glyph_samples": 977,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_tag",
+        "text": "在海风与花草之间，与小桃共度晴日",
+        "role": "label_caption",
+        "nominal_ratio": 6.484745,
+        "nominal_passed": true,
+        "rendered_ratio": 6.057724,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F4F0DE",
+        "glyph_samples": 1103,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_st_t",
+        "text": "上次停泊 · 晴日 14:20",
+        "role": "label_caption",
+        "nominal_ratio": 11.554291,
+        "nominal_passed": true,
+        "rendered_ratio": 10.850044,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C362B",
+        "glyph_samples": 587,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_continue",
+        "text": "继续海岛生活",
+        "role": "button",
+        "nominal_ratio": 7.22457,
+        "nominal_passed": true,
+        "rendered_ratio": 6.787924,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F2BC4C",
+        "glyph_samples": 666,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_new",
+        "text": "开启全新海岛",
+        "role": "button",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 10.828384,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F3E5",
+        "glyph_samples": 630,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_settings",
+        "text": "声画与岛屿设置",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538659,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 785,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_quit",
+        "text": "离开海岛",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538816,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 443,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 8,
+    "rendered_wcag_min_ratio": 6.057724,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.002201258
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 6.48:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（3 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（93%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.01，主按钮焦距 ΔE=0.19）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "49 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 8 处文字，最低 6.06:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 0%，内容与层次充足。"
+    }
+  ]
+}

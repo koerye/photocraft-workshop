@@ -1,0 +1,206 @@
+{
+  "layout_warnings": [],
+  "contrast": {
+    "checks": [
+      {
+        "node_id": "ttl_sub_t",
+        "text": "桃源海岛 · 慢生活",
+        "role": "label_caption",
+        "fg": "#3A280A",
+        "bg": "#F6C763",
+        "ratio": 8.9178915,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_main",
+        "text": "桃 花 岛",
+        "role": "label_title",
+        "fg": "#3D3426",
+        "bg": "#FAF7E8",
+        "ratio": 11.373016,
+        "required_ratio": 3.0,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_tag",
+        "text": "在海风与花草之间，与小桃共度晴日",
+        "role": "label_caption",
+        "fg": "#635845",
+        "bg": "#FAF7E8",
+        "ratio": 6.484745,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_st_t",
+        "text": "上次停泊 · 晴日 14:20",
+        "role": "label_caption",
+        "fg": "#FAF6E6",
+        "bg": "#393328",
+        "ratio": 11.554291,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_continue",
+        "text": "继续海岛生活",
+        "role": "button",
+        "fg": "#3D3426",
+        "bg": "#F4BF4E",
+        "ratio": 7.22457,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_new",
+        "text": "开启全新海岛",
+        "role": "button",
+        "fg": "#3D3426",
+        "bg": "#FAF7EA",
+        "ratio": 11.386327,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_settings",
+        "text": "声画与岛屿设置",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#393328",
+        "ratio": 12.287769,
+        "required_ratio": 4.5,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_quit",
+        "text": "离开海岛",
+        "role": "button",
+        "fg": "#FFFDF5",
+        "bg": "#393328",
+        "ratio": 12.287769,
+        "required_ratio": 4.5,
+        "passed": true
+      }
+    ],
+    "min_ratio": 6.484745,
+    "all_passed": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "ttl_sub_t",
+        "text": "桃源海岛 · 慢生活",
+        "role": "label_caption",
+        "nominal_ratio": 8.9178915,
+        "nominal_passed": true,
+        "rendered_ratio": 8.9178915,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F6C763",
+        "glyph_samples": 514,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_main",
+        "text": "桃 花 岛",
+        "role": "label_title",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 10.828256,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F6F2E1",
+        "glyph_samples": 977,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_tag",
+        "text": "在海风与花草之间，与小桃共度晴日",
+        "role": "label_caption",
+        "nominal_ratio": 6.484745,
+        "nominal_passed": true,
+        "rendered_ratio": 6.057724,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F4F0DE",
+        "glyph_samples": 1103,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_st_t",
+        "text": "上次停泊 · 晴日 14:20",
+        "role": "label_caption",
+        "nominal_ratio": 11.554291,
+        "nominal_passed": true,
+        "rendered_ratio": 10.850044,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C362B",
+        "glyph_samples": 587,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_continue",
+        "text": "继续海岛生活",
+        "role": "button",
+        "nominal_ratio": 7.22457,
+        "nominal_passed": true,
+        "rendered_ratio": 6.787924,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F2BC4C",
+        "glyph_samples": 666,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_new",
+        "text": "开启全新海岛",
+        "role": "button",
+        "nominal_ratio": 11.386327,
+        "nominal_passed": true,
+        "rendered_ratio": 10.828384,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F3E5",
+        "glyph_samples": 630,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_settings",
+        "text": "声画与岛屿设置",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538659,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 785,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ttl_btn_quit",
+        "text": "离开海岛",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.538816,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 443,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 8,
+    "rendered_wcag_min_ratio": 6.057724,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.002201258
+  }
+}

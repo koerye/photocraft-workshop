@@ -1,0 +1,2351 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FAF7E8",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "02_island_hud_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/backdrops/backdrop_hud_island.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "kind": "generated_raster",
+          "source": "reference/ref_cozy_minimal.jpg",
+          "model": "nanobanana3",
+          "sha256": "bb3ebbef137158dd5022ba113c75e9e377f2483c67894886879c35e5bb0ca480",
+          "completed": true,
+          "operations": [
+            "peach-island:3d-backdrop",
+            "w3c:decontaminate-white",
+            "qa:3backdrops-pass"
+          ]
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "02_island_hud_overlay",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 20.0,
+            "offset_y": 16.0,
+            "width": {
+              "fixed": 294.0
+            },
+            "height": {
+              "fixed": 52.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_time_pill",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 18.0,
+                  "bottom": 8.0,
+                  "left": 56.0
+                },
+                "gap": 0.0,
+                "align": "start",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_time_txt",
+                  "text": "晴日 14:20  ·  西湾木屋",
+                  "role": "body",
+                  "align": "left",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "auto",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 14.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 56.0
+            },
+            "height": {
+              "fixed": 56.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_loc_ic",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_island_cottage.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.14,
+                    "opacity": 1.0,
+                    "provenance": {
+                      "kind": "generated_raster",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "model": "nanobanana3",
+                      "sha256": "bc07e1f6fbe21a5cc520f5abfecac4eaea70febb822433c8c1a62cbd0050c6b0",
+                      "completed": true,
+                      "operations": [
+                        "nanobanana3:cozy-minimal-icon",
+                        "w3c:decontaminate-white",
+                        "qa:3backdrops-pass"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "layout": {
+                "width": {
+                  "fixed": 56.0
+                },
+                "height": {
+                  "fixed": 56.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 20.0,
+            "offset_y": 84.0,
+            "width": {
+              "fixed": 84.0
+            },
+            "height": {
+              "fixed": 52.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_task_btn",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_task_toggle_pill.svg",
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 116.0,
+            "offset_y": 84.0,
+            "width": {
+              "fixed": 52.0
+            },
+            "height": {
+              "fixed": 52.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_pin_ic",
+              "title": null,
+              "panel_style": "frameless",
+              "close_button": false,
+              "skin": {
+                "ornaments": [
+                  {
+                    "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_peach_heart.png",
+                    "anchor": "center_fill",
+                    "offset": [
+                      0.0,
+                      0.0
+                    ],
+                    "scale": 1.15,
+                    "opacity": 1.0,
+                    "provenance": {
+                      "kind": "generated_raster",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "model": "nanobanana3",
+                      "sha256": "cd09564f089fdd01dc2b1fcb418fbc365890faeb062695038c89a195af0fbe48",
+                      "completed": true,
+                      "operations": [
+                        "nanobanana3:cozy-minimal-icon",
+                        "w3c:decontaminate-white",
+                        "qa:3backdrops-pass"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "layout": {
+                "width": {
+                  "fixed": 52.0
+                },
+                "height": {
+                  "fixed": 52.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 20.0,
+            "offset_y": 146.0,
+            "width": {
+              "fixed": 338.0
+            },
+            "height": {
+              "fixed": 78.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_quest_box",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 10.0,
+                  "right": 16.0,
+                  "bottom": 10.0,
+                  "left": 14.0
+                },
+                "gap": 5.0,
+                "align": "start",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "hud_q_hrow",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 10.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "hud_q_dot",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_quest_dot.svg",
+                        "bg_override": "#F6C763",
+                        "surface_role": "flat_badge",
+                        "provenance": {
+                          "kind": "vector_trace",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "crop": [
+                            0.02,
+                            0.02,
+                            0.98,
+                            0.98
+                          ],
+                          "silhouette_iou": 0.94,
+                          "mean_delta_e": 5.2,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference:decompose-minimal-cozy",
+                            "craftsvg:parametric-skin",
+                            "svg:validate-pass"
+                          ]
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 24.0
+                        },
+                        "height": {
+                          "fixed": 24.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_q_title",
+                      "text": "小桃心愿 · 午后花果茶",
+                      "role": "subtitle",
+                      "align": "left",
+                      "color_override": "#FAF6E6",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "id": "hud_q_sub",
+                  "text": "› 前往海岛石灶，煮一杯和煦花果茶 (1/1)",
+                  "role": "caption",
+                  "align": "left",
+                  "color_override": "#F6D88C",
+                  "layout": {
+                    "width": "auto",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 782.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 80.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_j_ic",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_journal_book.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "79d889851100dcb96f308076b08b8a84694fe3c094c4fc1cc69123e3dbf928bd",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": {
+                  "fixed": 80.0
+                },
+                "height": {
+                  "fixed": 80.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 774.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 30.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_j_key",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_keycap_dark.svg",
+                "bg_override": "#3C352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 3.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_j_kt",
+                  "text": "J",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 842.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 26.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_j_dot",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_alert_badge.svg",
+                "bg_override": "#C23B17",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 1.0,
+                  "right": 2.0,
+                  "bottom": 2.0,
+                  "left": 2.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_j_dt",
+                  "text": "!",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FFFFFF",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 778.0,
+            "offset_y": 94.0,
+            "width": {
+              "fixed": 88.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_j_lbl",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 6.0,
+                  "bottom": 3.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_j_t",
+                  "text": "海岛手账",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 879.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 80.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_i_ic",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_woven_satchel.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "d0e0f633edb355ab05828047b91041c7e39e9f6153dbbbbea3de02ff84e19139",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": {
+                  "fixed": 80.0
+                },
+                "height": {
+                  "fixed": 80.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 871.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 30.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_i_key",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_keycap_dark.svg",
+                "bg_override": "#3C352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 3.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_i_kt",
+                  "text": "I",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 875.0,
+            "offset_y": 94.0,
+            "width": {
+              "fixed": 88.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_i_lbl",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 6.0,
+                  "bottom": 3.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_i_t",
+                  "text": "随身行囊",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 976.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 80.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_h_ic",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_island_cottage.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "bc07e1f6fbe21a5cc520f5abfecac4eaea70febb822433c8c1a62cbd0050c6b0",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": {
+                  "fixed": 80.0
+                },
+                "height": {
+                  "fixed": 80.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 968.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 30.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_h_key",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_keycap_dark.svg",
+                "bg_override": "#3C352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 3.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_h_kt",
+                  "text": "H",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 972.0,
+            "offset_y": 94.0,
+            "width": {
+              "fixed": 88.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_h_lbl",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 6.0,
+                  "bottom": 3.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_h_t",
+                  "text": "海风家园",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1073.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 80.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_t_ic",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_peach_heart.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "cd09564f089fdd01dc2b1fcb418fbc365890faeb062695038c89a195af0fbe48",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": {
+                  "fixed": 80.0
+                },
+                "height": {
+                  "fixed": 80.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1065.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 30.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_t_key",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_keycap_dark.svg",
+                "bg_override": "#3C352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 3.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_t_kt",
+                  "text": "T",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1133.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 26.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_t_dot",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_alert_badge.svg",
+                "bg_override": "#C23B17",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 1.0,
+                  "right": 2.0,
+                  "bottom": 2.0,
+                  "left": 2.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_t_dt",
+                  "text": "!",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FFFFFF",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1069.0,
+            "offset_y": 94.0,
+            "width": {
+              "fixed": 88.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_t_lbl",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 6.0,
+                  "bottom": 3.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_t_t",
+                  "text": "小桃伴行",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1170.0,
+            "offset_y": 14.0,
+            "width": {
+              "fixed": 80.0
+            },
+            "height": {
+              "fixed": 80.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_s_ic",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "image_skin": {
+                  "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_badge_wood_gear.png",
+                  "fit": "contain",
+                  "opacity": 1.0
+                },
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "generated_raster",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "model": "nanobanana3",
+                  "sha256": "c2f72809bc40d5a542a71cfa53badcbc3bfd8577bc5168a6d1d2a9f2f801fe91",
+                  "completed": true,
+                  "operations": [
+                    "nanobanana3:cozy-sculpted-badge",
+                    "w3c:decontaminate-white",
+                    "qa:3backdrops-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": {
+                  "fixed": 80.0
+                },
+                "height": {
+                  "fixed": 80.0
+                },
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": []
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1162.0,
+            "offset_y": 10.0,
+            "width": {
+              "fixed": 44.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_s_key",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_keycap_dark.svg",
+                "bg_override": "#3C352A",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 4.0,
+                  "bottom": 3.0,
+                  "left": 4.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_s_kt",
+                  "text": "Esc",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 1166.0,
+            "offset_y": 94.0,
+            "width": {
+              "fixed": 88.0
+            },
+            "height": {
+              "fixed": 26.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_d_s_lbl",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_label_scrim.svg",
+                "bg_override": "#2D271E",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 2.0,
+                  "right": 6.0,
+                  "bottom": 3.0,
+                  "left": 6.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "hud_d_s_t",
+                  "text": "岛屿设置",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 912.0,
+            "offset_y": 578.0,
+            "width": {
+              "fixed": 344.0
+            },
+            "height": {
+              "fixed": 54.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_interact_pill",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/hud_cream_pill.svg",
+                "bg_override": "#FAF7EA",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 18.0,
+                  "bottom": 8.0,
+                  "left": 14.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "hud_int_r",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 12.0,
+                    "align": "center",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "hud_int_key",
+                      "title": null,
+                      "panel_style": "section_card",
+                      "close_button": false,
+                      "skin": {
+                        "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_gold_chip.svg",
+                        "bg_override": "#F6C763",
+                        "surface_role": "flat_badge",
+                        "provenance": {
+                          "kind": "vector_trace",
+                          "source": "reference/ref_cozy_minimal.jpg",
+                          "crop": [
+                            0.02,
+                            0.02,
+                            0.98,
+                            0.98
+                          ],
+                          "silhouette_iou": 0.94,
+                          "mean_delta_e": 5.2,
+                          "cut_edges": [],
+                          "completed": true,
+                          "operations": [
+                            "reference:decompose-minimal-cozy",
+                            "craftsvg:parametric-skin",
+                            "svg:validate-pass"
+                          ]
+                        }
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 36.0
+                        },
+                        "height": {
+                          "fixed": 30.0
+                        },
+                        "padding": {
+                          "top": 2.0,
+                          "right": 2.0,
+                          "bottom": 2.0,
+                          "left": 2.0
+                        },
+                        "gap": 0.0,
+                        "align": "center",
+                        "justify": "center",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": [
+                        {
+                          "type": "label",
+                          "id": "hud_int_kt",
+                          "text": "F",
+                          "role": "body",
+                          "align": "center",
+                          "color_override": "#3A280A",
+                          "layout": {
+                            "width": "fill",
+                            "height": "auto",
+                            "padding": {
+                              "top": 0.0,
+                              "right": 0.0,
+                              "bottom": 0.0,
+                              "left": 0.0
+                            },
+                            "gap": 0.0,
+                            "align": "stretch",
+                            "justify": "start",
+                            "weight": 1.0,
+                            "min_width": 0.0,
+                            "min_height": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_int_txt",
+                      "text": "前往海岛石灶 · 一起做花果茶",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#3D3426",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 386.0,
+            "offset_y": 642.0,
+            "width": {
+              "fixed": 508.0
+            },
+            "height": {
+              "fixed": 58.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "hud_bottom_pill",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 22.0,
+                  "bottom": 8.0,
+                  "left": 18.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "id": "hud_bot_r",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 16.0,
+                    "align": "center",
+                    "justify": "center",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "panel",
+                      "id": "hud_hand_ic",
+                      "title": null,
+                      "panel_style": "frameless",
+                      "close_button": false,
+                      "skin": {
+                        "ornaments": [
+                          {
+                            "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/hud_stickers/sticker_item_wood_mallet.png",
+                            "anchor": "center_fill",
+                            "offset": [
+                              0.0,
+                              0.0
+                            ],
+                            "scale": 1.12,
+                            "opacity": 1.0,
+                            "provenance": {
+                              "kind": "generated_raster",
+                              "source": "reference/ref_cozy_minimal.jpg",
+                              "model": "nanobanana3",
+                              "sha256": "0450bf6d0ed105e9519a2eb07556d5fe2d08aed2f621bd838cfa4a885ef57de6",
+                              "completed": true,
+                              "operations": [
+                                "nanobanana3:cozy-minimal-icon",
+                                "w3c:decontaminate-white",
+                                "qa:3backdrops-pass"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "layout": {
+                        "width": {
+                          "fixed": 44.0
+                        },
+                        "height": {
+                          "fixed": 44.0
+                        },
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_hand_t",
+                      "text": "手持 · 大木槌",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#F6C763",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_sep1",
+                      "text": "·",
+                      "role": "caption",
+                      "align": "left",
+                      "color_override": "#C4B9A3",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_q_t",
+                      "text": "Q 轮盘",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#FAF6E6",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_sep2",
+                      "text": "·",
+                      "role": "caption",
+                      "align": "left",
+                      "color_override": "#C4B9A3",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_b_t",
+                      "text": "B 建造",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#FAF6E6",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_sep3",
+                      "text": "·",
+                      "role": "caption",
+                      "align": "left",
+                      "color_override": "#C4B9A3",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    },
+                    {
+                      "type": "label",
+                      "id": "hud_c_t",
+                      "text": "V 拍照",
+                      "role": "body",
+                      "align": "left",
+                      "color_override": "#FAF6E6",
+                      "layout": {
+                        "width": "auto",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

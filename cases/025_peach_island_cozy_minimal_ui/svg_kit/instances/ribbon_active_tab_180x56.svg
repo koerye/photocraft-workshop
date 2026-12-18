@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" width="180" height="56">
+  <defs>
+    <linearGradient id="goldtab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8D583"/>
+      <stop offset="100%" stop-color="#EBB954"/>
+    </linearGradient>
+  </defs>
+  <g id="base">
+    <rect x="0" y="0" width="180" height="53" rx="16" fill="url(#goldtab)"/>
+    <rect x="3" y="2" width="174" height="20.16" rx="12" fill="#FFF7DC" opacity="0.42"/>
+    <rect x="0" y="50" width="180" height="3" rx="2" fill="#D39424" opacity="0.45"/>
+  </g>
+</svg>

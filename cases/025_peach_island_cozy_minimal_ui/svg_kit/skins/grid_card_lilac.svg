@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="lilacwell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CCC0D0"/>
+      <stop offset="68%" stop-color="#BEAEC2"/>
+      <stop offset="100%" stop-color="#B09DB5"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="2" y="5" width="{{w-4}}" height="{{h-5}}" rx="18" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="frame">
+    <rect x="1" y="1" width="{{w-2}}" height="{{h-5}}" rx="17" fill="#FAFBF4"/>
+    <rect x="7" y="7" width="{{w-14}}" height="{{h-17}}" rx="12" fill="url(#lilacwell)"/>
+    <ellipse cx="{{w*0.50}}" cy="{{h*0.44}}" rx="{{w*0.35}}" ry="{{w*0.33}}" fill="#F3EAF5" opacity="0.36"/>
+    <rect x="12" y="{{h-34}}" width="{{w-24}}" height="20" rx="10" fill="#F2EDF3" opacity="0.88"/>
+  </g>
+</svg>

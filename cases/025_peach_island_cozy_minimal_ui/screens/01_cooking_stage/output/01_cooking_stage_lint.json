@@ -1,0 +1,290 @@
+{
+  "overall_score": 100,
+  "wcag_all_passed": true,
+  "wcag_min_ratio": 4.889514,
+  "sibling_overlaps": 0,
+  "primary_cta_count": 1,
+  "whitespace_ratio": 0.9414084,
+  "subpanel_weight_attenuated": true,
+  "has_focal_point": true,
+  "font_scale_spread": 2.0,
+  "border_density_ratio": 0.015625,
+  "visual_weight_spread": 29.431217,
+  "die_cut_total": 0,
+  "die_cut_fallbacks": 0,
+  "die_cut_telemetry": [],
+  "color_guardrails": {
+    "luminance_key": "high_key_sunlit",
+    "stage_oklab_l": 0.97441036,
+    "stage_oklab_c": 0.019989636,
+    "anchor_oklab_l": 0.98540723,
+    "backdrop_oklab_l": 0.97441036,
+    "stage_anchor_delta_l": 0.010996878,
+    "visible_chroma_budget_score": 0.0,
+    "primary_cta_delta_e_vs_stage": 0.18710981,
+    "primary_cta_delta_l_vs_stage": 0.14216346,
+    "reading_hierarchy_ok": true,
+    "chroma_budget_ok": true,
+    "interactive_focus_ok": true,
+    "warnings": []
+  },
+  "render_audit": {
+    "scale": 1.0,
+    "text_checks": [
+      {
+        "node_id": "ck_tab_t",
+        "text": "简易料理",
+        "role": "label_body",
+        "nominal_ratio": 8.434587,
+        "nominal_passed": true,
+        "rendered_ratio": 8.48554,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F5D388",
+        "glyph_samples": 459,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_tab_s",
+        "text": "12 / 18",
+        "role": "label_caption",
+        "nominal_ratio": 5.6287107,
+        "nominal_passed": true,
+        "rendered_ratio": 5.3238325,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EFC262",
+        "glyph_samples": 145,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_det_title",
+        "text": "和煦花果茶",
+        "role": "label_title",
+        "nominal_ratio": 11.373016,
+        "nominal_passed": true,
+        "rendered_ratio": 11.098594,
+        "required_ratio": 3.0,
+        "rendered_bg": "#F8F5E5",
+        "glyph_samples": 1708,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_det_prof_t",
+        "text": "熟练度等级",
+        "role": "label_body",
+        "nominal_ratio": 7.3164783,
+        "nominal_passed": true,
+        "rendered_ratio": 7.0729995,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F7F4E3",
+        "glyph_samples": 616,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_det_eff",
+        "text": "恢复 30 体力 · 饱腹 +24",
+        "role": "label_body",
+        "nominal_ratio": 6.484745,
+        "nominal_passed": true,
+        "rendered_ratio": 6.209984,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F6F2E1",
+        "glyph_samples": 922,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_tag_type_t",
+        "text": "茶饮 · 暖胃",
+        "role": "label_caption",
+        "nominal_ratio": 8.038392,
+        "nominal_passed": true,
+        "rendered_ratio": 8.038392,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EAE5D0",
+        "glyph_samples": 348,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_tag_flv_t",
+        "text": "桃岛清甜风味",
+        "role": "label_caption",
+        "nominal_ratio": 5.8011007,
+        "nominal_passed": true,
+        "rendered_ratio": 5.8011007,
+        "required_ratio": 4.5,
+        "rendered_bg": "#EAE5D0",
+        "glyph_samples": 482,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_det_more",
+        "text": "查看配方详情 ›",
+        "role": "label_caption",
+        "nominal_ratio": 4.889514,
+        "nominal_passed": true,
+        "rendered_ratio": 4.5648623,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F4EFDD",
+        "glyph_samples": 468,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_lv_title",
+        "text": "烹饪能力",
+        "role": "label_body",
+        "nominal_ratio": 11.554291,
+        "nominal_passed": true,
+        "rendered_ratio": 10.583913,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3E372D",
+        "glyph_samples": 421,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_lv_num",
+        "text": "Lv.6",
+        "role": "label_subtitle",
+        "nominal_ratio": 9.016898,
+        "nominal_passed": true,
+        "rendered_ratio": 7.027289,
+        "required_ratio": 3.0,
+        "rendered_bg": "#EFBF6A",
+        "glyph_samples": 215,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_ing_t_0",
+        "text": "5 / 5",
+        "role": "label_caption",
+        "nominal_ratio": 11.216788,
+        "nominal_passed": true,
+        "rendered_ratio": 11.216788,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3B352A",
+        "glyph_samples": 94,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_ing_t_1",
+        "text": "5 / 5",
+        "role": "label_caption",
+        "nominal_ratio": 11.216788,
+        "nominal_passed": true,
+        "rendered_ratio": 11.216788,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3B352A",
+        "glyph_samples": 94,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_btn_free_mode",
+        "text": "切换至自由烹饪",
+        "role": "button",
+        "nominal_ratio": 12.287769,
+        "nominal_passed": true,
+        "rendered_ratio": 11.576393,
+        "required_ratio": 4.5,
+        "rendered_bg": "#3C352B",
+        "glyph_samples": 838,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_max_t",
+        "text": "MAX 5",
+        "role": "label_caption",
+        "nominal_ratio": 8.9178915,
+        "nominal_passed": true,
+        "rendered_ratio": 8.9178915,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F6C763",
+        "glyph_samples": 180,
+        "measured": true,
+        "passed": true
+      },
+      {
+        "node_id": "ck_btn_cook_primary",
+        "text": "开始料理",
+        "role": "button",
+        "nominal_ratio": 7.22457,
+        "nominal_passed": true,
+        "rendered_ratio": 6.72063,
+        "required_ratio": 4.5,
+        "rendered_bg": "#F2BD4C",
+        "glyph_samples": 470,
+        "measured": true,
+        "passed": true
+      }
+    ],
+    "measured_texts": 15,
+    "rendered_wcag_min_ratio": 4.5648623,
+    "rendered_wcag_failures": 0,
+    "hidden_wcag_failures": 0,
+    "barren_area_applicable": true,
+    "text_collisions": [],
+    "barren_area_ratio": 0.00047169812
+  },
+  "issues": [
+    {
+      "severity": "pass",
+      "code": "OVERLAP_OK",
+      "message": "零控件重叠，Auto-Layout 对齐通过。"
+    },
+    {
+      "severity": "pass",
+      "code": "WCAG_OK",
+      "message": "WCAG 2.1 可读性全部达标（最低 4.89:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "CTA_FOCUS",
+      "message": "主操作焦点清晰（主按钮 1 个）。"
+    },
+    {
+      "severity": "pass",
+      "code": "HIERARCHY_OK",
+      "message": "视觉权重层级清晰（63 个轻量内容卡，外框与内卡主次分明）。"
+    },
+    {
+      "severity": "pass",
+      "code": "FOCAL_OK",
+      "message": "具备顶部主视觉横幅（HeroBanner），浏览节奏清晰。"
+    },
+    {
+      "severity": "pass",
+      "code": "WHITESPACE_OK",
+      "message": "呼吸留白比例舒适（94%）。"
+    },
+    {
+      "severity": "pass",
+      "code": "COLOR_GUARDRAILS_OK",
+      "message": "v2 OKLCH 配色护栏全部通过（阅读面明度差 ΔL=0.01，主按钮焦距 ΔE=0.19）。"
+    },
+    {
+      "severity": "pass",
+      "code": "TRACE_PROVENANCE_OK",
+      "message": "108 处装饰/皮肤均来自参考图描图且已补全。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_WCAG_OK",
+      "message": "实际渲染像素对比度全部达标（实测 15 处文字，最低 4.56:1）。"
+    },
+    {
+      "severity": "pass",
+      "code": "RENDER_SURFACE_OK",
+      "message": "主面板空白浅色平涂仅占 0%，内容与层次充足。"
+    }
+  ]
+}

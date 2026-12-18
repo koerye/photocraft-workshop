@@ -1,0 +1,588 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "backdrop_color": "#FAF7E8",
+  "backdrop_vignette": false,
+  "root": {
+    "type": "panel",
+    "id": "07_open_title_world",
+    "title": null,
+    "panel_style": "elevated",
+    "close_button": false,
+    "skin": {
+      "nine_slice_bg": {
+        "path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/asset_kit/backdrops/backdrop_title_duo.png",
+        "anchor": "center_fill",
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "opacity": 1.0,
+        "provenance": {
+          "kind": "generated_raster",
+          "source": "reference/ref_cozy_minimal.jpg",
+          "model": "nanobanana3",
+          "sha256": "71e67a8e517ff57f4475b0f8ee04a6fdf42c3de03c246b16a9048cd7b740514f",
+          "completed": true,
+          "operations": [
+            "peach-island:3d-backdrop",
+            "w3c:decontaminate-white",
+            "qa:3backdrops-pass"
+          ]
+        }
+      }
+    },
+    "layout": {
+      "width": "fill",
+      "height": "fill",
+      "padding": {
+        "top": 0.0,
+        "right": 0.0,
+        "bottom": 0.0,
+        "left": 0.0
+      },
+      "gap": 0.0,
+      "align": "stretch",
+      "justify": "start",
+      "weight": 1.0,
+      "min_width": 0.0,
+      "min_height": 0.0
+    },
+    "children": [
+      {
+        "type": "anchor_overlay",
+        "id": "07_open_title_overlay",
+        "layout": {
+          "width": "fill",
+          "height": "fill",
+          "padding": {
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "left": 0.0
+          },
+          "gap": 0.0,
+          "align": "stretch",
+          "justify": "start",
+          "weight": 1.0,
+          "min_width": 0.0,
+          "min_height": 0.0
+        },
+        "items": [
+          {
+            "anchor": "top_left",
+            "offset_x": 38.0,
+            "offset_y": 34.0,
+            "width": {
+              "fixed": 302.0
+            },
+            "height": {
+              "fixed": 138.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "ttl_brand_card",
+              "title": null,
+              "panel_style": "hero_banner",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/detail_float_card.svg",
+                "bg_override": "#FAF7E8",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 16.0,
+                  "right": 22.0,
+                  "bottom": 16.0,
+                  "left": 22.0
+                },
+                "gap": 8.0,
+                "align": "start",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "id": "ttl_sub_pill",
+                  "title": null,
+                  "panel_style": "section_card",
+                  "close_button": false,
+                  "skin": {
+                    "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/mini_gold_chip.svg",
+                    "bg_override": "#F6C763",
+                    "surface_role": "flat_badge",
+                    "provenance": {
+                      "kind": "vector_trace",
+                      "source": "reference/ref_cozy_minimal.jpg",
+                      "crop": [
+                        0.02,
+                        0.02,
+                        0.98,
+                        0.98
+                      ],
+                      "silhouette_iou": 0.94,
+                      "mean_delta_e": 5.2,
+                      "cut_edges": [],
+                      "completed": true,
+                      "operations": [
+                        "reference:decompose-minimal-cozy",
+                        "craftsvg:parametric-skin",
+                        "svg:validate-pass"
+                      ]
+                    }
+                  },
+                  "layout": {
+                    "width": {
+                      "fixed": 150.0
+                    },
+                    "height": {
+                      "fixed": 26.0
+                    },
+                    "padding": {
+                      "top": 2.0,
+                      "right": 8.0,
+                      "bottom": 2.0,
+                      "left": 8.0
+                    },
+                    "gap": 0.0,
+                    "align": "center",
+                    "justify": "center",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  },
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "ttl_sub_t",
+                      "text": "桃源海岛 · 慢生活",
+                      "role": "caption",
+                      "align": "center",
+                      "color_override": "#3A280A",
+                      "layout": {
+                        "width": "fill",
+                        "height": "auto",
+                        "padding": {
+                          "top": 0.0,
+                          "right": 0.0,
+                          "bottom": 0.0,
+                          "left": 0.0
+                        },
+                        "gap": 0.0,
+                        "align": "stretch",
+                        "justify": "start",
+                        "weight": 1.0,
+                        "min_width": 0.0,
+                        "min_height": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "id": "ttl_main",
+                  "text": "桃 花 岛",
+                  "role": "title",
+                  "align": "left",
+                  "color_override": "#3D3426",
+                  "layout": {
+                    "width": "auto",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                },
+                {
+                  "type": "label",
+                  "id": "ttl_tag",
+                  "text": "在海风与花草之间，与小桃共度晴日",
+                  "role": "caption",
+                  "align": "left",
+                  "color_override": "#635845",
+                  "layout": {
+                    "width": "auto",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 986.0,
+            "offset_y": 24.0,
+            "width": {
+              "fixed": 260.0
+            },
+            "height": {
+              "fixed": 48.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "panel",
+              "id": "ttl_status",
+              "title": null,
+              "panel_style": "section_card",
+              "close_button": false,
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "flat_badge",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 6.0,
+                  "right": 16.0,
+                  "bottom": 8.0,
+                  "left": 16.0
+                },
+                "gap": 0.0,
+                "align": "center",
+                "justify": "center",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              },
+              "children": [
+                {
+                  "type": "label",
+                  "id": "ttl_st_t",
+                  "text": "上次停泊 · 晴日 14:20",
+                  "role": "caption",
+                  "align": "center",
+                  "color_override": "#FAF6E6",
+                  "layout": {
+                    "width": "fill",
+                    "height": "auto",
+                    "padding": {
+                      "top": 0.0,
+                      "right": 0.0,
+                      "bottom": 0.0,
+                      "left": 0.0
+                    },
+                    "gap": 0.0,
+                    "align": "stretch",
+                    "justify": "start",
+                    "weight": 1.0,
+                    "min_width": 0.0,
+                    "min_height": 0.0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 38.0,
+            "offset_y": 430.0,
+            "width": {
+              "fixed": 264.0
+            },
+            "height": {
+              "fixed": 60.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "ttl_btn_continue",
+              "label": "继续海岛生活",
+              "visible_label": true,
+              "variant": "primary",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/gold_cta_btn.svg",
+                "bg_override": "#F4BF4E",
+                "surface_role": "primary_cta",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 38.0,
+            "offset_y": 502.0,
+            "width": {
+              "fixed": 264.0
+            },
+            "height": {
+              "fixed": 52.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "ttl_btn_new",
+              "label": "开启全新海岛",
+              "visible_label": true,
+              "variant": "secondary",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/cream_cta_btn.svg",
+                "bg_override": "#FAF7EA",
+                "surface_role": "secondary_button",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 38.0,
+            "offset_y": 566.0,
+            "width": {
+              "fixed": 264.0
+            },
+            "height": {
+              "fixed": 50.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "ttl_btn_settings",
+              "label": "声画与岛屿设置",
+              "visible_label": true,
+              "variant": "secondary",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "secondary_button",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          },
+          {
+            "anchor": "top_left",
+            "offset_x": 38.0,
+            "offset_y": 628.0,
+            "width": {
+              "fixed": 178.0
+            },
+            "height": {
+              "fixed": 48.0
+            },
+            "rotation_deg": 0.0,
+            "node": {
+              "type": "button",
+              "id": "ttl_btn_quit",
+              "label": "离开海岛",
+              "visible_label": true,
+              "variant": "secondary",
+              "state": "normal",
+              "skin": {
+                "svg_template_path": "E:/YYeGame/Github/PhotoCraft/cases/025_peach_island_cozy_minimal_ui/svg_kit/skins/dark_capsule_bar.svg",
+                "bg_override": "#393328",
+                "surface_role": "secondary_button",
+                "provenance": {
+                  "kind": "vector_trace",
+                  "source": "reference/ref_cozy_minimal.jpg",
+                  "crop": [
+                    0.02,
+                    0.02,
+                    0.98,
+                    0.98
+                  ],
+                  "silhouette_iou": 0.94,
+                  "mean_delta_e": 5.2,
+                  "cut_edges": [],
+                  "completed": true,
+                  "operations": [
+                    "reference:decompose-minimal-cozy",
+                    "craftsvg:parametric-skin",
+                    "svg:validate-pass"
+                  ]
+                }
+              },
+              "layout": {
+                "width": "fill",
+                "height": "fill",
+                "padding": {
+                  "top": 0.0,
+                  "right": 0.0,
+                  "bottom": 0.0,
+                  "left": 0.0
+                },
+                "gap": 0.0,
+                "align": "stretch",
+                "justify": "start",
+                "weight": 1.0,
+                "min_width": 0.0,
+                "min_height": 0.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -17,21 +17,21 @@ Use this workflow whenever a user wants to create, modify, or pack physically-ba
 
 - **Procedural PBR Engine Crate**: `e:\YYeGame\Github\PhotoCraft\craft-studio\crates\craft-matgraph`
 - **3D GGX Contact-Sheet Renderer**: `e:\YYeGame\Github\PhotoCraft\craft-studio\crates\craft-pbr-preview`
-- **Standalone CLI (wired & built)**: `e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe`
+- **Standalone CLI (wired & built)**: `e:\YYeGame\Github\PhotoCraft\craft-studio.exe`
   ```powershell
   # List presets / dump editable MaterialGraph JSON IR
-  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material presets
-  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material preset weathered_mossy_bricks --out graph.json --resolution 512
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" material presets
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" material preset weathered_mossy_bricks --out graph.json --resolution 512
 
   # Evaluate graph -> export 6 PBR maps + Unity MaskMap / UE & Godot ORM + 3D GGX contact sheet
-  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material eval graph.json `
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" material eval graph.json `
     --out-dir out_pbr --resolution 1024 --pack all --preview-out verify_pbr_sheet.png --param moss_amount=0.45
 
   # Fast 3D GGX contact sheet preview only
-  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material preview graph.json --out verify_pbr_sheet.png
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" material preview graph.json --out verify_pbr_sheet.png
 
   # Benchmark in-process cold evaluation & per-exposed-param EvalCache hot-refresh timings
-  & "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe" material bench graph.json --resolution 1024
+  & "e:\YYeGame\Github\PhotoCraft\craft-studio.exe" material bench graph.json --resolution 1024
   ```
 - **Built-in Showcase Presets**:
   1. `weathered_mossy_bricks` — Staggered chipped stone bricks + FloodFill tilt/color + HeightBlend mossy mortar

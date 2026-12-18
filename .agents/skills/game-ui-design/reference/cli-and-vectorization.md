@@ -6,30 +6,30 @@
 
 ### 1. Semantic Brief -> 3 Candidates & 5-Screen Acceptance Benchmark
 ```powershell
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui brief `
+& "<ROOT>\craft-studio.exe" ui brief `
   --brief guild --style xianxia_chibi --out-dir out_guild
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui benchmark5 `
+& "<ROOT>\craft-studio.exe" ui benchmark5 `
   --style xianxia_chibi --out-dir out_benchmark_5
 ```
 (`--brief` accepts a custom `brief.json` or canonical archetype slug `guild | inventory | character | quest_log | settings`; `benchmark5` outputs all 5 screens, 7-layer PNGs, PSD recipes, 9-slice/bounds JSON, lint reports, and the unified showcase board.)
 
 ### 2. Direct UISpec Compile, Aesthetic Lint, Stress Sheet & Standalone 9-Slice
 ```powershell
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui lint --style xianxia_chibi --spec dialog.json
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui compile --style style_dna.json --spec dialog.json --out-dir out_ui --stem screen
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui stress --style xianxia_chibi --out stress_sheet.png
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" ui nine-slice --style xianxia_chibi --width 180 --height 140 --out-dir out_panel --stem frame_panel
+& "<ROOT>\craft-studio.exe" ui lint --style xianxia_chibi --spec dialog.json
+& "<ROOT>\craft-studio.exe" ui compile --style style_dna.json --spec dialog.json --out-dir out_ui --stem screen
+& "<ROOT>\craft-studio.exe" ui stress --style xianxia_chibi --out stress_sheet.png
+& "<ROOT>\craft-studio.exe" ui nine-slice --style xianxia_chibi --width 180 --height 140 --out-dir out_panel --stem frame_panel
 ```
 
 ### 3. Modular CraftSVG Validation, Render, Layer Split & Local `Unlimited-SVG` Vectorization Loop (`resvg 0.48.1`, 192 MiB LRU Cache)
 ```powershell
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg validate --in master.svg [--profile template|asset]
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg render --in master.svg --out preview.png
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg split --in master.svg --out-dir out_split
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg trace --in atomic_icon.png --out icon.svg --mode icon --qa-out qa_icon.png
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg purify --in raw.svg --out clean.svg --mode widget-skin --strip-text
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg recolor --in icon.svg --out icon_jade.svg --hue-shift 150
-& "<ROOT>\craft-studio\target\release\craft-studio.exe" svg compare --source atomic_icon.png --svg icon.svg --mode icon --qa-out qa_icon.png
+& "<ROOT>\craft-studio.exe" svg validate --in master.svg [--profile template|asset]
+& "<ROOT>\craft-studio.exe" svg render --in master.svg --out preview.png
+& "<ROOT>\craft-studio.exe" svg split --in master.svg --out-dir out_split
+& "<ROOT>\craft-studio.exe" svg trace --in atomic_icon.png --out icon.svg --mode icon --qa-out qa_icon.png
+& "<ROOT>\craft-studio.exe" svg purify --in raw.svg --out clean.svg --mode widget-skin --strip-text
+& "<ROOT>\craft-studio.exe" svg recolor --in icon.svg --out icon_jade.svg --hue-shift 150
+& "<ROOT>\craft-studio.exe" svg compare --source atomic_icon.png --svg icon.svg --mode icon --qa-out qa_icon.png
 ```
 (Author 5–6 semantic 4–10 KB partial SVGs rather than one monolithic file; `svg split` emits full-canvas RGBA layers, cropped standalone SVGs, `ui_bounds.json`, and `photocraft_recipe.json`.)
 
@@ -59,7 +59,7 @@ Never throw a raw full-screen UI screenshot or blurry tiny compound card straigh
 python -m design_engine run `
   --brief <request.json> `
   --out-dir <out_dir> `
-  --craft-studio "<ROOT>\craft-studio\target\release\craft-studio.exe"
+  --craft-studio "<ROOT>\craft-studio.exe"
 ```
 Runs the 7-stage pipeline: signal normalizer (`brief.normalized.json`) -> OpenCV/LAB Reference Interpreter (`reference_evidence.json` + `StyleDNA` with `StrokeGrammar` & `VisualBudget`) -> visual-independent `UI-IR` -> 6 Universal Macro Space Families (`ModalDialog`, `SplitInspector`, `EdgeAnchoredHUD`, `DockWorkspace`, `ScrollForm`, `CardDeck`) -> Rust render + anti-office-form CV audit -> anonymized blind A/B boards (`qa/blind_compare_{AB,BA}.png`) + single-shot `repair_once` -> `cases/design_memory.json` tracking.
 

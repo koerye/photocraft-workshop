@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="scard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7EA"/>
+      <stop offset="100%" stop-color="#F4EFE0"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="3" y="7" width="474" height="353" rx="24" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="card">
+    <rect x="1" y="1" width="478" height="353" rx="23" fill="#FFFFFF"/>
+    <rect x="5" y="5" width="470" height="345" rx="19" fill="url(#scard)"/>
+  </g>
+</svg>

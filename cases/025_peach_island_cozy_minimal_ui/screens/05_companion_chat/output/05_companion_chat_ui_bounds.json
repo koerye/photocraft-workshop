@@ -1,0 +1,424 @@
+{
+  "canvas_width": 1280,
+  "canvas_height": 720,
+  "scale": 1.0,
+  "pixel_width": 1280,
+  "pixel_height": 720,
+  "nine_slice": {
+    "source_size": [
+      1280,
+      720
+    ],
+    "border": {
+      "left": 30,
+      "right": 30,
+      "top": 30,
+      "bottom": 34
+    },
+    "unity_border": [
+      30,
+      34,
+      30,
+      30
+    ],
+    "godot_patch_margin": {
+      "left": 30,
+      "top": 30,
+      "right": 30,
+      "bottom": 34
+    },
+    "unreal_slate_margin": [
+      30,
+      30,
+      30,
+      34
+    ],
+    "unreal_slate_margin_uv": [
+      0.0234375,
+      0.041666668,
+      0.0234375,
+      0.047222223
+    ],
+    "scale": 1.0
+  },
+  "components": [
+    {
+      "id": "05_companion_chat_world",
+      "kind": "panel",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1280.0,
+      "height": 720.0,
+      "interactive": false
+    },
+    {
+      "id": "05_companion_chat_overlay",
+      "kind": "anchor_overlay",
+      "x": 8.0,
+      "y": 8.0,
+      "width": 1264.0,
+      "height": 704.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ribbon",
+      "kind": "panel",
+      "x": 8.0,
+      "y": 18.0,
+      "width": 462.0,
+      "height": 80.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_rib_row",
+      "kind": "row",
+      "x": 25.0,
+      "y": 29.0,
+      "width": 404.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tab_active",
+      "kind": "panel",
+      "x": 25.0,
+      "y": 29.0,
+      "width": 236.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tab_t",
+      "kind": "label",
+      "x": 106.0,
+      "y": 42.0,
+      "width": 84.0,
+      "height": 14.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_tab_s",
+      "kind": "label",
+      "x": 106.0,
+      "y": 60.0,
+      "width": 99.0,
+      "height": 10.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_cat_0",
+      "kind": "panel",
+      "x": 277.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_cat_1",
+      "kind": "panel",
+      "x": 349.0,
+      "y": 29.0,
+      "width": 56.0,
+      "height": 54.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_hero_ic",
+      "kind": "panel",
+      "x": 22.0,
+      "y": 12.0,
+      "width": 70.0,
+      "height": 70.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 118.0,
+      "width": 466.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1_who",
+      "kind": "label",
+      "x": 60.0,
+      "y": 138.0,
+      "width": 107.0,
+      "height": 19.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1_t1",
+      "kind": "label",
+      "x": 60.0,
+      "y": 162.0,
+      "width": 308.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b1_t2",
+      "kind": "label",
+      "x": 60.0,
+      "y": 188.0,
+      "width": 212.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2",
+      "kind": "panel",
+      "x": 104.0,
+      "y": 246.0,
+      "width": 424.0,
+      "height": 110.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2_who",
+      "kind": "label",
+      "x": 131.0,
+      "y": 265.0,
+      "width": 67.0,
+      "height": 18.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2_t1",
+      "kind": "label",
+      "x": 131.0,
+      "y": 288.0,
+      "width": 180.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b2_t2",
+      "kind": "label",
+      "x": 131.0,
+      "y": 314.0,
+      "width": 228.0,
+      "height": 21.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 370.0,
+      "width": 466.0,
+      "height": 114.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3_who",
+      "kind": "label",
+      "x": 59.0,
+      "y": 389.0,
+      "width": 107.0,
+      "height": 19.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3_t1",
+      "kind": "label",
+      "x": 59.0,
+      "y": 413.0,
+      "width": 260.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_b3_t2",
+      "kind": "label",
+      "x": 59.0,
+      "y": 441.0,
+      "width": 228.0,
+      "height": 22.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_top_0",
+      "kind": "button",
+      "x": 32.0,
+      "y": 584.0,
+      "width": 166.0,
+      "height": 46.0,
+      "interactive": true
+    },
+    {
+      "id": "cht_top_1",
+      "kind": "button",
+      "x": 208.0,
+      "y": 584.0,
+      "width": 166.0,
+      "height": 46.0,
+      "interactive": true
+    },
+    {
+      "id": "cht_top_2",
+      "kind": "button",
+      "x": 384.0,
+      "y": 584.0,
+      "width": 166.0,
+      "height": 46.0,
+      "interactive": true
+    },
+    {
+      "id": "cht_input",
+      "kind": "panel",
+      "x": 32.0,
+      "y": 648.0,
+      "width": 396.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_inp_t",
+      "kind": "label",
+      "x": 57.0,
+      "y": 665.0,
+      "width": 258.0,
+      "height": 20.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_btn_send",
+      "kind": "button",
+      "x": 440.0,
+      "y": 648.0,
+      "width": 138.0,
+      "height": 56.0,
+      "interactive": true
+    },
+    {
+      "id": "cht_lv_pill",
+      "kind": "panel",
+      "x": 936.0,
+      "y": 24.0,
+      "width": 262.0,
+      "height": 56.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_lv_title",
+      "kind": "label",
+      "x": 1003.0,
+      "y": 37.0,
+      "width": 117.0,
+      "height": 17.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_lv_bar",
+      "kind": "panel",
+      "x": 1003.0,
+      "y": 59.0,
+      "width": 172.0,
+      "height": 7.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_lv_crest",
+      "kind": "panel",
+      "x": 906.0,
+      "y": 12.0,
+      "width": 82.0,
+      "height": 82.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_lv_num",
+      "kind": "label",
+      "x": 917.0,
+      "y": 37.0,
+      "width": 60.0,
+      "height": 32.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_btn_back",
+      "kind": "button",
+      "x": 1212.0,
+      "y": 24.0,
+      "width": 56.0,
+      "height": 56.0,
+      "interactive": true
+    },
+    {
+      "id": "cht_orb_0",
+      "kind": "panel",
+      "x": 1170.0,
+      "y": 296.0,
+      "width": 94.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_oic_0",
+      "kind": "panel",
+      "x": 1187.0,
+      "y": 313.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ocap_0",
+      "kind": "panel",
+      "x": 1186.0,
+      "y": 372.0,
+      "width": 62.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ot_0",
+      "kind": "label",
+      "x": 1195.0,
+      "y": 379.0,
+      "width": 44.0,
+      "height": 12.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_orb_1",
+      "kind": "panel",
+      "x": 1170.0,
+      "y": 420.0,
+      "width": 94.0,
+      "height": 94.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_oic_1",
+      "kind": "panel",
+      "x": 1187.0,
+      "y": 437.0,
+      "width": 60.0,
+      "height": 60.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ocap_1",
+      "kind": "panel",
+      "x": 1186.0,
+      "y": 496.0,
+      "width": 62.0,
+      "height": 26.0,
+      "interactive": false
+    },
+    {
+      "id": "cht_ot_1",
+      "kind": "label",
+      "x": 1195.0,
+      "y": 503.0,
+      "width": 44.0,
+      "height": 12.0,
+      "interactive": false
+    }
+  ]
+}

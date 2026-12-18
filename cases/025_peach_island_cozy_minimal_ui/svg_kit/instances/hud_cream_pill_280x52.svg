@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 52" width="280" height="52">
+  <g id="shadow">
+    <rect x="2" y="4" width="276" height="48" rx="22" fill="#393328" opacity="0.18"/>
+  </g>
+  <g id="pill">
+    <rect x="1" y="1" width="278" height="47" rx="21" fill="#FAF7EA" opacity="0.96"/>
+    <rect x="2" y="2" width="276" height="45" rx="20" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 152" width="120" height="152">
+  <defs>
+    <linearGradient id="bluewell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A1C5C4"/>
+      <stop offset="68%" stop-color="#90B7B7"/>
+      <stop offset="100%" stop-color="#84AEB1"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="2" y="5" width="116" height="147" rx="18" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="frame">
+    <rect x="1" y="1" width="118" height="147" rx="17" fill="#FAFBF4"/>
+    <rect x="7" y="7" width="106" height="135" rx="12" fill="url(#bluewell)"/>
+    <ellipse cx="60" cy="66.88" rx="42" ry="39.6" fill="#DDF0ED" opacity="0.34"/>
+    <rect x="12" y="118" width="96" height="20" rx="10" fill="#EDF4EE" opacity="0.88"/>
+  </g>
+</svg>

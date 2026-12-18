@@ -1,0 +1,132 @@
+{
+  "case_id": "025_peach_island_cozy_minimal_ui",
+  "number": 25,
+  "title": "桃花岛《暖岛轻语》整体 UI 极简治愈重构 7 屏套件 (PhotoCraft v5.3 + NanoBanana3)",
+  "category": "game_ui",
+  "created_at": "2026-12-14T18:05:00+08:00",
+  "pipeline": "PhotoCraft v5.3 Dual-Track (33 validated CraftSVG skins + OKLab/OKLCH calibrated StyleDNA v2 + craft-ui-composer 100/100 pixel-audited) × NanoBanana3 (27 W3C 3-backdrop decontaminated cozy gouache icons & badges + 3D cooking stage backdrop) + photocraft-cli 7-Layer PSD Assembly + Godot 4.6.1 Drop-In Pack",
+  "summary": "彻底告别居中大白表单框的桃花岛整体 UI 重构方案：1:1 提炼参考图的『厚白边低饱和三粉彩格位（雾蓝/藕荷/鼠尾草）× 无边框奶白破框徽章详情浮卡 × 深暖炭褐胶囊锚点 × 焦糖暖木丝带 × 蜜糖琥珀金单主强调』视觉语法，与 3D 桃花岛实景舞台无缝共生。覆盖烹饪/手作、极简主 HUD、随身行囊与共享箱、晴日手账与心愿、小桃伴行与谈心、极简设置、开放式海景主标题全 7 大核心界面，全部 100/100 Lint（像素实测 WCAG >= 4.56:1、0 重叠、9-Slice 0px 变形、27 枚 NanoBanana3 图标三底零白边、7 份真 7 层可编辑 PSD）并同步导出 Godot UI/cozy_minimal_v13 资产包。",
+  "reference_images": [
+    "reference/ref_cozy_minimal.jpg",
+    "reference/ref_hud_fig2.jpg"
+  ],
+  "style_dna": "peach_island_cozy_minimal_style.json",
+  "primary_preview": "025_peach_island_cozy_minimal_showcase_board.png",
+  "comparison_board": "qa_025_ref_vs_generated.png",
+  "stress_sheet": "025_peach_island_cozy_minimal_stress_sheet.png",
+  "qa_3backdrops": "qa_025_3backdrops.png",
+  "screens": [
+    {
+      "id": "01_cooking_stage",
+      "title": "01 岛屿烹饪与手作（3D同屏浮卡）",
+      "spec": "screens/01_cooking_stage/spec.json",
+      "composite": "screens/01_cooking_stage/output/01_cooking_stage_composite.png",
+      "lint_report": "screens/01_cooking_stage/output/01_cooking_stage_lint.json",
+      "ui_bounds": "screens/01_cooking_stage/output/01_cooking_stage_ui_bounds.json",
+      "nine_slice": "screens/01_cooking_stage/output/01_cooking_stage_nine_slice.json",
+      "layered_psd": "screens/01_cooking_stage/01_cooking_stage_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 5.39
+    },
+    {
+      "id": "02_island_hud",
+      "title": "02 极简清透海岛主 HUD",
+      "spec": "screens/02_island_hud/spec.json",
+      "composite": "screens/02_island_hud/output/02_island_hud_composite.png",
+      "lint_report": "screens/02_island_hud/output/02_island_hud_lint.json",
+      "ui_bounds": "screens/02_island_hud/output/02_island_hud_ui_bounds.json",
+      "nine_slice": "screens/02_island_hud/output/02_island_hud_nine_slice.json",
+      "layered_psd": "screens/02_island_hud/02_island_hud_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 5.93
+    },
+    {
+      "id": "03_satchel_bag",
+      "title": "03 随身行囊与共享桃木箱",
+      "spec": "screens/03_satchel_bag/spec.json",
+      "composite": "screens/03_satchel_bag/output/03_satchel_bag_composite.png",
+      "lint_report": "screens/03_satchel_bag/output/03_satchel_bag_lint.json",
+      "ui_bounds": "screens/03_satchel_bag/output/03_satchel_bag_ui_bounds.json",
+      "nine_slice": "screens/03_satchel_bag/output/03_satchel_bag_nine_slice.json",
+      "layered_psd": "screens/03_satchel_bag/03_satchel_bag_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 4.23
+    },
+    {
+      "id": "04_journal_guide",
+      "title": "04 晴日手账与小桃心愿",
+      "spec": "screens/04_journal_guide/spec.json",
+      "composite": "screens/04_journal_guide/output/04_journal_guide_composite.png",
+      "lint_report": "screens/04_journal_guide/output/04_journal_guide_lint.json",
+      "ui_bounds": "screens/04_journal_guide/output/04_journal_guide_ui_bounds.json",
+      "nine_slice": "screens/04_journal_guide/output/04_journal_guide_nine_slice.json",
+      "layered_psd": "screens/04_journal_guide/04_journal_guide_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 2.84
+    },
+    {
+      "id": "05_companion_chat",
+      "title": "05 小桃伴行与轻盈谈心",
+      "spec": "screens/05_companion_chat/spec.json",
+      "composite": "screens/05_companion_chat/output/05_companion_chat_composite.png",
+      "lint_report": "screens/05_companion_chat/output/05_companion_chat_lint.json",
+      "ui_bounds": "screens/05_companion_chat/output/05_companion_chat_ui_bounds.json",
+      "nine_slice": "screens/05_companion_chat/output/05_companion_chat_nine_slice.json",
+      "layered_psd": "screens/05_companion_chat/05_companion_chat_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 4.3
+    },
+    {
+      "id": "06_minimal_settings",
+      "title": "06 极简声画与岛屿设置",
+      "spec": "screens/06_minimal_settings/spec.json",
+      "composite": "screens/06_minimal_settings/output/06_minimal_settings_composite.png",
+      "lint_report": "screens/06_minimal_settings/output/06_minimal_settings_lint.json",
+      "ui_bounds": "screens/06_minimal_settings/output/06_minimal_settings_ui_bounds.json",
+      "nine_slice": "screens/06_minimal_settings/output/06_minimal_settings_nine_slice.json",
+      "layered_psd": "screens/06_minimal_settings/06_minimal_settings_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 2.34
+    },
+    {
+      "id": "07_open_title",
+      "title": "07 开放式双人海景主标题",
+      "spec": "screens/07_open_title/spec.json",
+      "composite": "screens/07_open_title/output/07_open_title_composite.png",
+      "lint_report": "screens/07_open_title/output/07_open_title_lint.json",
+      "ui_bounds": "screens/07_open_title/output/07_open_title_ui_bounds.json",
+      "nine_slice": "screens/07_open_title/output/07_open_title_nine_slice.json",
+      "layered_psd": "screens/07_open_title/07_open_title_7layers.psd",
+      "lint_score": 100,
+      "psd_layers": 7,
+      "psd_size_mib": 4.97
+    }
+  ],
+  "metrics": {
+    "screens_scores": {
+      "01_cooking_stage": 100,
+      "02_island_hud": 100,
+      "03_satchel_bag": 100,
+      "04_journal_guide": 100,
+      "05_companion_chat": 100,
+      "06_minimal_settings": 100,
+      "07_open_title": 100
+    },
+    "wcag_all_passed": true,
+    "wcag_min_ratio": 4.89,
+    "rendered_wcag_min_ratio": 4.56,
+    "barren_area_max": 0.024,
+    "sibling_overlaps": 0,
+    "nine_slice_max_corner_diff_px": 0,
+    "svg_skins": 38,
+    "painterly_assets": 43,
+    "psd_files": 7,
+    "psd_layers": 7
+  }
+}

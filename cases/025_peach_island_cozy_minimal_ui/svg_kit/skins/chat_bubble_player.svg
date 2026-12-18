@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <g id="shadow">
+    <rect x="2" y="4" width="{{w-4}}" height="{{h-4}}" rx="18" fill="#393328" opacity="0.14"/>
+  </g>
+  <g id="bubble">
+    <rect x="1" y="1" width="{{w-2}}" height="{{h-5}}" rx="18" fill="#FFFFFF"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-11}}" rx="15" fill="#DDECEB"/>
+  </g>
+</svg>

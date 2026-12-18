@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50">
+  <defs>
+    <linearGradient id="creambtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#F2ECDA"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="2" y="4" width="216" height="46" rx="20" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="body">
+    <rect x="1" y="2" width="218" height="45" rx="20" fill="#DDD4BC"/>
+    <rect x="1" y="0" width="218" height="43" rx="19" fill="url(#creambtn)"/>
+    <rect x="4" y="2" width="212" height="39" rx="17" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.85"/>
+  </g>
+</svg>

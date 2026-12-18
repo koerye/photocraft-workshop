@@ -2,8 +2,8 @@
   "schema_version": 1,
   "library_name": "PhotoCraft AI Art Case Library (AI 作品案例库)",
   "root_dir": "cases",
-  "next_case_number": 25,
-  "updated_at": "2026-12-09T18:20:00+08:00",
+  "next_case_number": 26,
+  "updated_at": "2026-12-18T21:55:00+08:00",
   "archival_policy": "Every AI-completed Game UI, PBR Material Graph, or Seamless Texture task in this workspace is archived under cases/NNN_<slug>/ with reference copies, editable source JSON (StyleDNA/UISpec/UIBrief/MaterialGraph), final PNGs, engine packs, layered PSD, verification sheets, and case_meta.json, and registered here.",
   "cases": [
     {
@@ -1165,6 +1165,47 @@
         "psd_layers": 7
       },
       "meta": "cases/024_mayan_jungle_deck_ui/case_meta.json"
+    },
+    {
+      "id": "025_peach_island_cozy_minimal_ui",
+      "number": 25,
+      "title": "桃花岛《暖岛轻语》整体 UI 极简治愈重构 7 屏套件 (PhotoCraft v5.3 + NanoBanana3)",
+      "category": "game_ui",
+      "created_at": "2026-12-14T18:05:00+08:00",
+      "dir": "cases/025_peach_island_cozy_minimal_ui",
+      "primary_preview": "cases/025_peach_island_cozy_minimal_ui/025_peach_island_cozy_minimal_showcase_board.png",
+      "style_dna": "cases/025_peach_island_cozy_minimal_ui/peach_island_cozy_minimal_style.json",
+      "screens": [
+        "01_cooking_stage",
+        "02_island_hud",
+        "03_satchel_bag",
+        "04_journal_guide",
+        "05_companion_chat",
+        "06_minimal_settings",
+        "07_open_title"
+      ],
+      "metrics": {
+        "screens_scores": {
+          "01_cooking_stage": 100,
+          "02_island_hud": 100,
+          "03_satchel_bag": 100,
+          "04_journal_guide": 100,
+          "05_companion_chat": 100,
+          "06_minimal_settings": 100,
+          "07_open_title": 100
+        },
+        "wcag_all_passed": true,
+        "wcag_min_ratio": 4.89,
+        "rendered_wcag_min_ratio": 4.56,
+        "barren_area_max": 0.024,
+        "sibling_overlaps": 0,
+        "nine_slice_max_corner_diff_px": 0,
+        "svg_skins": 38,
+        "painterly_assets": 43,
+        "psd_files": 7,
+        "psd_layers": 7
+      },
+      "meta": "cases/025_peach_island_cozy_minimal_ui/case_meta.json"
     }
   ],
   "historical_baseline_cases": [

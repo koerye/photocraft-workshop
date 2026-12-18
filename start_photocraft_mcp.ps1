@@ -7,10 +7,11 @@ param(
 )
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$ReleaseExe = Join-Path $Root "photocraft\target\release\photocraft.exe"
 $PortableExe = Join-Path $Root "photocraft.exe"
+$ReleaseFastExe = Join-Path $Root "photocraft\target\release-fast\photocraft.exe"
+$ReleaseExe = Join-Path $Root "photocraft\target\release\photocraft.exe"
 $DebugExe = Join-Path $Root "photocraft\target\debug\photocraft.exe"
-$Exe = if (Test-Path $ReleaseExe) { $ReleaseExe } elseif (Test-Path $PortableExe) { $PortableExe } else { $DebugExe }
+$Exe = if (Test-Path $PortableExe) { $PortableExe } elseif (Test-Path $ReleaseFastExe) { $ReleaseFastExe } elseif (Test-Path $ReleaseExe) { $ReleaseExe } else { $DebugExe }
 $TokenFile = Join-Path $Root ".photocraft_mcp.token"
 $CasesDir = Join-Path $Root "cases"
 $I18nDir = Join-Path $Root "craft-i18n"

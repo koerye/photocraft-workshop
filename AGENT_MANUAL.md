@@ -46,9 +46,9 @@
 ## 2. 路径、环境变量与服务启动
 
 ### 核心二进制与目录路径（相对工作区根 `<ROOT>`，本机为 `e:\YYeGame\Github\PhotoCraft`）
-- **桌面主程序（推荐 Release）**：`<ROOT>\photocraft\target\release\photocraft.exe`（回退 Debug：`target\debug\photocraft.exe`）
-- **无头 CLI & MCP Server**：`<ROOT>\photocraft\target\release\photocraft-cli.exe`（`1,020` 条引擎命令）
-- **独立高速计算引擎 CLI**：`<ROOT>\craft-studio\target\release\craft-studio.exe`
+- **桌面主程序（统一运行入口，已同步最新版）**：`<ROOT>\photocraft.exe`（构建产物位于 `photocraft\target\{release-fast,release}\photocraft.exe`，经 `build_photocraft_fast.ps1 -Pack` 同步至根目录）
+- **无头 CLI & MCP Server（统一运行入口）**：`<ROOT>\photocraft-cli.exe`（`1,020` 条引擎命令；构建产物位于 `photocraft\target\release\photocraft-cli.exe`）
+- **独立高速计算引擎 CLI（统一运行入口）**：`<ROOT>\craft-studio.exe`（构建产物位于 `craft-studio\target\release\craft-studio.exe`）
 - **永久案例库**：`<ROOT>\cases\`（通过 `PHOTOCRAFT_CASES_DIR` 指定）
 - **简体中文词库（100% 1832/1832）**：`<ROOT>\craft-i18n\`（通过 `CRAFT_I18N_DIR` 指定）
 - **本地控制令牌（机密，禁止入库）**：`<ROOT>\.photocraft_mcp.token`
@@ -64,7 +64,7 @@
 ```powershell
 $env:PHOTOCRAFT_CASES_DIR = "e:\YYeGame\Github\PhotoCraft\cases"
 $env:CRAFT_I18N_DIR = "e:\YYeGame\Github\PhotoCraft\craft-i18n"
-Start-Process -Wait -FilePath "e:\YYeGame\Github\PhotoCraft\photocraft\target\release\photocraft.exe" -ArgumentList @(
+Start-Process -Wait -FilePath "e:\YYeGame\Github\PhotoCraft\photocraft.exe" -ArgumentList @(
   "--new-instance", "--control", "27878",
   "--control-token-file", "e:\YYeGame\Github\PhotoCraft\.photocraft_mcp.token",
   "--automation-read-root", "e:\YYeGame\Github\PhotoCraft",
@@ -157,7 +157,7 @@ Start-Process -Wait -FilePath "e:\YYeGame\Github\PhotoCraft\photocraft\target\re
 ## 4. 离线高速 CLI 速查（均经 `--help` 实测核对）
 
 ### 4.1 `craft-studio.exe`（四大独立 Rust 计算引擎）
-路径：`e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe`
+路径：`e:\YYeGame\Github\PhotoCraft\craft-studio.exe`（最新 Release 构建产物为 `craft-studio\target\release\craft-studio.exe`）
 
 #### 游戏 UI (`craft-studio ui`)
 ```powershell
@@ -227,7 +227,7 @@ craft-studio.exe seamless offset-half fixed.png --out offset_half.png
 ```
 
 ### 4.2 `photocraft-cli.exe`（无头 PS 引擎与真分层 `.psd` 装配黄金模板）
-路径：`e:\YYeGame\Github\PhotoCraft\photocraft\target\release\photocraft-cli.exe`
+路径：`e:\YYeGame\Github\PhotoCraft\photocraft-cli.exe`（最新 Release 构建产物为 `photocraft\target\release\photocraft-cli.exe`）
 
 ```powershell
 # 查询 1,020 条引擎命令（如无缝相关）
@@ -256,7 +256,7 @@ photocraft-cli.exe run layers/01_drop_shadow.png `
 > 生产 v4/v5 流程请直接调用 `craft-studio.exe` 与 `photocraft-cli.exe`；`design_engine/` 现处于维护模式（详见 `design_engine/README.md`）。
 ```powershell
 python -m design_engine run --brief request.json --out-dir out_run `
-  --craft-studio "e:\YYeGame\Github\PhotoCraft\craft-studio\target\release\craft-studio.exe"
+  --craft-studio "e:\YYeGame\Github\PhotoCraft\craft-studio.exe"
 ```
 
 ---

@@ -1,0 +1,36 @@
+{
+  "theme_name": "cozy_minimal_v13",
+  "source_case": "025_peach_island_cozy_minimal_ui",
+  "palette": {
+    "card_cream": "#FAF7E8",
+    "card_cream_bottom": "#F3EEDC",
+    "card_white_rim": "#FAFBF4",
+    "row_linen": "#EEE9D7",
+    "tag_sand": "#EAE5D0",
+    "anchor_charcoal": "#393328",
+    "anchor_charcoal_top": "#443D32",
+    "anchor_charcoal_rim": "#645B4D",
+    "ribbon_caramel": "#B97832",
+    "ribbon_gold_active": "#F1C56E",
+    "accent_gold": "#F4BF4E",
+    "accent_gold_lip": "#D39424",
+    "accent_gold_hi": "#FBD578",
+    "pastel_blue": "#94B9B8",
+    "pastel_lilac": "#C2B1C4",
+    "pastel_sage": "#9DC0AC",
+    "text_primary": "#3D3426",
+    "text_secondary": "#635845",
+    "text_on_dark": "#FAF6E6",
+    "text_on_gold": "#3A280A",
+    "success": "#3D7E5C",
+    "danger": "#A83629"
+  },
+  "layout_principles": {
+    "modal_paradigm": "floating_side_cards_over_3d_stage",
+    "left_grid_zero_text": true,
+    "right_stage_open_ratio": 0.45,
+    "top_left_ribbon_height_dp": 62,
+    "top_right_back_circle_dp": 50,
+    "primary_cta_max_per_screen": 1
+  }
+}

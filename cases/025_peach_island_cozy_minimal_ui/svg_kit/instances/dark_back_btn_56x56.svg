@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <defs>
+    <linearGradient id="bbtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#463F34"/>
+      <stop offset="100%" stop-color="#352F25"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <circle cx="28" cy="30.24" r="24.64" fill="#1F1B14" opacity="0.28"/>
+  </g>
+  <g id="btn">
+    <circle cx="28" cy="26.88" r="24.64" fill="url(#bbtn)"/>
+    <circle cx="28" cy="26.88" r="22.96" fill="none" stroke="#685F50" stroke-width="1.4" opacity="0.55"/>
+    <path d="M 29.68,16.8 L 17.36,26.88 L 29.68,36.96 L 29.68,31.36 L 38.64,31.36 L 38.64,22.4 L 29.68,22.4 Z" fill="#FAF6E6" stroke="#FAF6E6" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+</svg>

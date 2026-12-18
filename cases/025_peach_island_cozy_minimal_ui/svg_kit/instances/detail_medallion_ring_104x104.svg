@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" width="104" height="104">
+  <defs>
+    <linearGradient id="medwell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8CCCA"/>
+      <stop offset="100%" stop-color="#8AB3B4"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <circle cx="52" cy="55.12" r="47.84" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="ring">
+    <circle cx="52" cy="52" r="47.84" fill="#FAF7E8"/>
+    <circle cx="52" cy="52" r="37.44" fill="url(#medwell)"/>
+    <circle cx="52" cy="52" r="37.44" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.72"/>
+  </g>
+</svg>

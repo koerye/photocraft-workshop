@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{w}} {{h}}" width="{{w}}" height="{{h}}">
+  <defs>
+    <linearGradient id="creamcard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7E8"/>
+      <stop offset="100%" stop-color="#F3EEDC"/>
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <rect x="4" y="8" width="{{w-8}}" height="{{h-8}}" rx="22" fill="#393328" opacity="0.16"/>
+  </g>
+  <g id="surface">
+    <rect x="2" y="2" width="{{w-4}}" height="{{h-8}}" rx="22" fill="url(#creamcard)"/>
+    <rect x="4" y="4" width="{{w-8}}" height="{{h-12}}" rx="20" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.85"/>
+  </g>
+</svg>
